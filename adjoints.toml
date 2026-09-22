@@ -1,0 +1,15 @@
+# Adjoint registry. Maintained by the adjoint-registry skill and tools/check_stale.py.
+# Do not hand-edit forward_sha256; run `python3 tools/check_stale.py --update <name>`.
+#
+# status: pending | verified | stale | failed
+#
+# [[function]]
+# name           = "f_example"
+# forward        = "src/forward/f_example.hpp"
+# forward_sha256 = ""
+# adjoint        = "src/adjoint/f_example_adj.hpp"
+# test           = "tests/adjoint/test_f_example.cpp"
+# depends_on     = []            # other registered functions called by this one
+# status         = "pending"
+# verified_at    = ""
+# reviewer_notes = ""

@@ -1,0 +1,35 @@
+# AAD — tapeless adjoint AD library (C++20 / CUDA 13)
+
+Read `DESIGN.md` before changing anything under `include/`, `src/`, or `tests/`. It is normative.
+
+## What this repo is
+- `include/aad/`: the number type `ad<T>`, assignment proxies `ref<T,Mode>`, expression templates, math library.
+- `src/forward/`: forward functions, generic in scalar type, each wrapped in `// AAD-FORWARD-BEGIN <name>` … `END` markers.
+- `src/adjoint/`: hand-written adjoints `<name>_adj`. Never edit these by hand outside the `derive-adjoint` workflow.
+- `adjoints.toml`: registry mapping every forward function to its adjoint, test, and forward-source hash.
+- `.claude/`: agents (`adjoint-writer`, `adjoint-reviewer`), skills (`aad-semantics`, `derive-adjoint`, `verify-adjoint`, `adjoint-registry`).
+
+## Semantics in one breath
+`y = e` assigns value right-to-left and leaves `y.a` alone. `adj(y) = e` reads `y.a`, zeros it,
+and pushes `∂e/∂x_i · ȳ` into each leaf's `.a` left-to-right; it leaves `y.v` alone. Adjoint bodies are
+SSA, alias-free, and the reverse sweep is the forward sweep mirrored (DESIGN.md §3–§5).
+
+## Build and test
+- Configure: `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release` (add `-DAAD_CUDA=ON` when nvcc is present)
+- Build: `cmake --build build -j`
+- All tests: `ctest --test-dir build --output-on-failure`
+- One adjoint: `ctest --test-dir build -R adjoint_<name>`
+- Registry check: `python3 tools/check_stale.py`
+
+## Conventions
+- C++20, `-Wall -Wextra -Werror`, headers only under `include/`, `AAD_HD` on every function.
+- No allocation, virtuals, exceptions, `thread_local`, or globals in `include/` or `src/`.
+- Math via `aad::sin(...)` etc., never bare `std::` in forward or adjoint functions.
+- Tests use doctest (`tests/doctest.h`), one executable per adjoint, registered with ctest as `adjoint_<name>`.
+- Commits: `feat(core)`, `feat(math)`, `adj(<name>)`, `test(<name>)`, `fix`, `docs`, `agents`.
+
+## Workflow rules
+- Any new or changed forward function → run `/derive-adjoint <path>::<name>`; never hand-edit `src/adjoint/`.
+- An adjoint is done only when `verify-adjoint` passes V1–V3 and `adjoint-reviewer` has approved.
+- `tools/check_stale.py` runs as a hook after edits; if it reports stale adjoints, re-derive them before continuing other work.
+- When DESIGN.md changes, update `.claude/skills/aad-semantics` in the same change.

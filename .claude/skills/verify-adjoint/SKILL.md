@@ -11,19 +11,32 @@ Target `$ARGUMENTS`: a function name, or `all` (default when empty).
 - Build first: `cmake --build build -j`.
 - One function: `ctest --test-dir build -R adjoint_<name> --output-on-failure`
 - All: `ctest --test-dir build -R 'adjoint_' --output-on-failure`, then `python3 tools/check_stale.py`.
-- Device (only if `build/` was configured with `-DAAD_CUDA=ON`): `ctest --test-dir build -R 'cuda_'`.
+- Device (Session 3+): two build trees configured with `-DAAD_CUDA=ON`, one with
+  `-DAAD_CUDA_FMAD=OFF` (bitwise check) and one with defaults (tolerance check);
+  `ctest --test-dir <tree> -R 'cuda_'` in each.
+
+## What each test means (tolerances are hard-coded in `tests/adjoint/verify.hpp`, DESIGN §9)
+- V1: central FD on `f<double>`, `|fd − ad| ≤ 1e-6·max(1,|fd|)`; kink points ≥ 10h from the kink.
+- V2: `⟨ȳ,ẏ⟩ = ⟨x̄,ẋ⟩` with `ẏ` from `f<dual>`, `≤ 1e-12·scale`, `scale = max(1,|⟨ȳ,ẏ⟩|,|⟨x̄,ẋ⟩|)`.
+- V3: seed `y.a = ȳ`, call → `y.a == 0`, `y.v` matches `f<double>` to `1e-14·max(1,|y|)`, input
+  values unchanged; **reseed**, call again → `x̄` exactly doubled.
+- V4: V2+V3 in a kernel; private leaves bitwise (`--fmad=false`) / ≤ 1e-14; shared leaves
+  ≤ 1e-12·scale·√(contributors) against the host serial run.
 
 ## Interpret
 | Symptom | Likely cause | Where to look |
 |---|---|---|
 | V1 fails, V2 passes | forward function differs from what the adjoint mirrors, or FD step hits a kink | forward source; move test points |
-| V2 fails, V1 passes | wrong partial, TBR/aliasing error, `+=` vs `=` in a leaf | reverse sweep statement order, R1/R2 |
+| V2 fails, V1 passes | wrong partial, TBR/aliasing error, `+=` vs `=` in a leaf, or an `ad<T>` object copy (R8) | reverse sweep statement order, R1/R2/R8 |
 | V3 `y.a != 0` after call | reverse assignment bypassed (hand-written push instead of `adj(y) = …`) | R3 |
-| V3 second call ≠ 2× | input adjoints being overwritten instead of accumulated | contract §4 |
-| V2 passes on host, V4 fails | FMA contraction or `float` intrinsic; if error ≫ 1e-12, a `__host__`-only path was hit | build with `--fmad=false` first |
-| ctest passes but `check_stale.py` reports stale | forward edited after verification | run `/derive-adjoint` |
+| V3 second call ≠ 2× | input adjoints overwritten instead of accumulated, or the test forgot to reseed `ȳ` | contract §4; test |
+| V3 input `.v` changed | an input argument assigned in the forward sweep | R1 |
+| V2 passes on host, V4 fails on private leaves | FMA contraction or `float` intrinsic; if error ≫ 1e-12, a `__host__`-only path was hit | build with `--fmad=false` first |
+| V4 differs only on shared leaves, within tolerance | atomic accumulation order — expected | nothing |
+| V4 differs on shared leaves beyond tolerance, or on a leaf not listed `shared` | a leaf several threads write without `aad::shared` | R9, registry `shared` list |
+| ctest passes but `check_stale.py` reports stale | forward edited after derivation | run `/derive-adjoint` |
 
 ## Report
-Return a table: function, V1, V2, V3, V4 (or n/a), max error observed, status. Update
-`status` in `adjoints.toml` to `verified` or `failed` accordingly. Never mark `verified`
-on the strength of V1 alone.
+Return a table: function, V1, V2, V3, V4 (or n/a), max error observed, pass/fail. This skill
+**reports only**; it never changes `status` in `adjoints.toml` — status moves only on the
+reviewer's verdict (see `adjoint-registry`). Never call an adjoint verified on the strength of V1 alone.

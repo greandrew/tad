@@ -39,8 +39,9 @@ Gate 0: hook fires on a forward edit; `check_stale.py` exits 0 on a clean tree; 
 > returning ad<T> temporaries — no expression templates yet, no math functions beyond arithmetic.
 > The reverse assignment must follow §3 exactly, including the read-bar → zero → propagate order.
 > Write tests/test_core.cpp covering §3 consequences 1–4 directly (seeding, accumulation, y.a==0
-> after reverse assignment, adj(x) = 2*x). Then, instead of writing adjoints for the test functions
-> yourself, add three forward functions to src/forward/ (a polynomial, a rational function with a
+> after reverse assignment, adj(x) = 2*x). Write tests/adjoint/verify.hpp (the V1/V2/V3 drivers
+> with the DESIGN.md §9 tolerances hard-coded; the writer may not edit it). Then, instead of
+> writing adjoints for the test functions yourself, add three forward functions to src/forward/ (a polynomial, a rational function with a
 > branch on sign, a three-statement chain with an overwritten local) and invoke /derive-adjoint for
 > each. After each, run adjoint-reviewer on the result. Report all three review verdicts.
 
@@ -85,8 +86,9 @@ Gate 2: all tests green; forward overhead ratio ≤ 1.1; `partials.md` and `math
 > every place you had to change host code to satisfy nvcc, and whether any of those changes should
 > become a rule in DESIGN.md §8.
 
-Gate 3: device tests pass; no `#ifdef` forks in `src/adjoint/` (adjoint code must stay
-platform-agnostic — if nvcc forced one, that is a library problem).
+Gate 3: device tests pass; no `#ifdef` forks, atomics or warp intrinsics in `src/adjoint/`
+(R9: adjoint code must stay platform-agnostic — shared leaves go through `aad::shared`, uniform
+parameters are reduced by the kernel wrapper; if nvcc forced anything else, that is a library problem).
 
 ---
 

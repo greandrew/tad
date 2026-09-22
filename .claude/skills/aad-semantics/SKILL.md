@@ -1,6 +1,6 @@
 ---
 name: aad-semantics
-description: Reference for the aad library's number type, assignment semantics, expression nodes and math partials. Load this whenever writing, reviewing or debugging anything that uses ad<T>, adj(), dual<T>, aad::sin etc., or any file under src/adjoint/, src/forward/ or include/aad/ — even if the user just says "the AD type" or "the adjoint of".
+description: Reference for the aad library's number type, assignment semantics, expression nodes, canonical adjoint forms (branch, loop, snapshot, composite call, shared leaf) and math partials. Load this whenever writing, reviewing or debugging anything that uses ad<T>, adj(), dual<T>, aad::sin etc., or any file under src/adjoint/, src/forward/ or include/aad/ — even if the user just says "the AD type" or "the adjoint of".
 ---
 
 # aad semantics (reference)
@@ -18,33 +18,106 @@ Source of truth is `DESIGN.md`; this is the working summary. If they disagree, D
   leaf holding the value it had when its statement ran → SSA (R1), no aliasing (R2).
 - Plain `T` in an expression is a constant; it receives no adjoint.
 - Outputs are seeded by the caller (`y.a = ȳ`); input adjoints accumulate (`+=`).
+- `ad<T> t = e;` declares with `t.v = e.value()` and `t.a = 0`.
+- A bare `ad<T>` on the RHS (`t = x;`, `ad<T> t = x;`) is a **struct copy** that also copies `.a`.
+  It is never written in an adjoint body (R8). A value copy is the identity node `+x`.
+- `aad::shared(x)` is a leaf node whose accumulation is an `atomicAdd` on device (R9).
 
 ## Adjoint function shape
 
 ```cpp
 template <class T>
-AAD_HD void NAME_adj(ad<T>& in1, ..., ad<T>& out1, ...) {
-    // forward sweep: the forward body, SSA-renamed, every local an ad<T>
-    // reverse sweep: same statements, reversed, LHS wrapped in adj(); calls g(...) become g_adj(...)
+AAD_HD void NAME_adj(ad<T>& in1, ..., T c, int n, ..., ad<T>& out) {
+    // TBR: <local> (stmt k) live; ...          ← normative format, see below
+    // ---- forward sweep ----
+    //   the forward body, SSA-renamed; differentiated locals are ad<T>,
+    //   non-differentiated locals keep their plain type (T, int, bool) — R7/R4
+    // ---- reverse sweep ----
+    //   same statements, reversed, LHS wrapped in adj(); g(...) → g_adj(...)
 }
 ```
-Forward functions are templates on the scalar `S` and use `aad::` math so they run on
-`double`, `float`, `dual<T>`, and inside kernels.
+Signature mapping (DESIGN §4): differentiated parameters → `ad<T>&` in place; R7 parameters keep
+their forward type and position; the return value → one trailing `ad<T>&`. Inputs first, outputs last.
+Forward functions are templates on the scalar `S`, use `aad::` math, and are instantiated on
+`double`, `float`, `dual<T>` (never `ad<T>`). `dual<T>` has comparison operators (on `.v`) so
+forward branches compile for V2; `ad<T>` does not — adjoint bodies compare `.v` explicitly.
 
-## Rules R1–R7 (short form; full text in DESIGN.md §5)
-R1 single assignment · R2 LHS never on RHS · R3 reverse sweep is the exact mirror ·
+## Rules R1–R9 (short form; full text in DESIGN.md §5)
+R1 single assignment per control path (inputs never assigned, outputs once, in-out only via R6) ·
+R2 LHS never on RHS · R3 reverse sweep is the exact mirror incl. control flow (canonical forms) ·
 R4 branches recorded in a bool · R5 loops fixed-count, per-iteration state in local arrays ·
-R6 in-place external state snapshotted into locals · R7 non-differentiated quantities are plain `T`.
+R6 in-place external state snapshotted into locals · R7 non-differentiated quantities are plain
+`T`/`int`/`bool`, literals `T(2)` · R8 no `ad<T>` object copies, value copies are `+x` ·
+R9 no atomics/warp intrinsics/`#ifdef` in bodies; shared leaves only via `aad::shared(...)`.
+
+## Canonical forms (normative — the reviewer checks R3–R9 against these textually)
+
+**Markers.** The body is exactly: the `// TBR:` block, `// ---- forward sweep ----`, statements,
+`// ---- reverse sweep ----`, statements. Nothing before, between or after.
+
+**Straight line.** `v_k = e_k;` ↔ `adj(v_k) = e_k;` — identical expression text.
+
+**Constants (R7).** Forward `S(2)` → `T(2)`; never bare `2`. Non-differentiated reads use `.v`.
+
+**Branch (R4).**
+```cpp
+const bool b1 = (x.v > T(0));                 // forward: recorded once, from .v
+if (b1) { t = aad::log(x); } else { t = -x; }
+...
+if (b1) { adj(t) = aad::log(x); } else { adj(t) = -x; }   // reverse: same b1, arms mirrored as blocks
+```
+R1 means "assigned once on every path". The predicate is never re-evaluated in the reverse sweep.
+
+**Loop (R5).** Trip count is `constexpr` or a template parameter; the index is `int`.
+```cpp
+ad<T> s[N + 1];
+s[0] = +x0;                                                    // R8: value copy via identity node
+for (int i = 0; i < N; ++i) { s[i + 1] = s[i] * k + c; }      // forward
+...
+for (int i = N - 1; i >= 0; --i) { adj(s[i + 1]) = s[i] * k + c; }   // reverse: same body, reversed order
+adj(s[0]) = +x0;
+```
+Each array element is a distinct SSA local. Reverse loops always run backwards, storage or not.
+
+**Snapshot (R6).** An external element written anywhere in the forward sweep appears on a RHS
+only inside its snapshot statement:
+```cpp
+ad<T> g0 = +grid[j];          // forward: snapshot before the update
+grid[j] = g0 + x;             // the update (grid[j] is in-out state)
+...
+adj(grid[j]) = g0 + x;        // reverse
+adj(g0) = +grid[j];           // pushes ḡ0 into the pre-update slot
+```
+If indices are parameters, the test includes an aliasing case (`j == k`).
+
+**Composite call (§4).** `ad<T> u = g(a.v, b.v, c);` ↔ `g_adj(a, b, c, u);` — `g` called on
+values in the forward sweep, `g_adj` on the `ad<T>` objects at the mirrored position, same
+argument order (inputs, R7 constants, then outputs).
+
+**Shared leaf (R9).** Every use of an argument the registry lists under `shared`:
+`aad::shared(grid[j])` in both sweeps. No other argument is wrapped. Uniform parameters are
+accumulated thread-privately; the kernel wrapper reduces them.
+
+**TBR block** (one line per item, normative):
+```
+// TBR: t (stmt 1) live; s[i] stored per iteration (R5); grid[j] snapshotted before update (R6)
+// ARGS: x private; grid shared-scattered; k uniform
+```
+
+## Verification protocol (DESIGN §9, drivers in `tests/adjoint/verify.hpp`)
+V1 central FD `|fd − ad| ≤ 1e-6·max(1,|fd|)`, kink points ≥ 10h from the kink · V2 dot-product
+`≤ 1e-12·scale` · V3 seed, call, check `y.a == 0`, `y.v`, inputs unchanged; **reseed**, call,
+check `x̄` doubled · V4 device: bitwise (`--fmad=false`) for private leaves, tolerance for shared.
 
 ## Expression nodes
 - CRTP `Expr<D>`; node stores children (`ad<T>&` for lvalues, by value for rvalue nodes and scalars) and an eager `T v`.
-- `propagate(bar)` calls children with `partial * bar`.
+- `propagate(bar)` calls children with `partial * bar`. `pos` (unary `+`) forwards `bar` unchanged.
 - Never store a reference to a temporary. Never convert `ad<T>` to `T` implicitly.
 
 ## Where things live
 `include/aad/{ad,expr,ops,math,dual,cuda}.hpp` · forward functions `src/forward/<name>.hpp` with
 `AAD-FORWARD-BEGIN/END <name>` markers · adjoints `src/adjoint/<name>_adj.hpp` ·
-tests `tests/adjoint/test_<name>.cpp` · registry `adjoints.toml`.
+tests `tests/adjoint/test_<name>.cpp` + harness `tests/adjoint/verify.hpp` · registry `adjoints.toml`.
 
 ## Partials
 See `references/partials.md` for every math function's derivative and its branch/tie convention.

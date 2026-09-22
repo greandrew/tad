@@ -10,6 +10,8 @@ All functions live in namespace `aad` with overloads for `T`, `dual<T>`, and exp
 | `u * w` | w | u | |
 | `u / w` | 1/w | −u/w² | |
 | `-u` | −1 | | |
+| `+u` (`pos`) | 1 | | identity node; the only way to copy a value (R8) |
+| `shared(x)` | 1 | | leaf wrapper; `atomicAdd` into `x.a` on device (R9) |
 | `sin(u)` | cos u | | |
 | `cos(u)` | −sin u | | |
 | `tan(u)` | 1 + tan²u | | use cached value: 1+v² |

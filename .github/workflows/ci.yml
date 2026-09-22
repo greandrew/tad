@@ -1,0 +1,18 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  host:
+    runs-on: ubuntu-24.04   # gcc 13, cmake >= 3.28, python 3.12 (tomllib)
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build -j
+      - name: Test (V1–V3 on host)
+        run: ctest --test-dir build --output-on-failure
+      - name: Registry consistency
+        run: python3 tools/check_stale.py

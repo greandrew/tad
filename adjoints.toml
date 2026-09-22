@@ -1,7 +1,11 @@
 # Adjoint registry. Maintained by the adjoint-registry skill and tools/check_stale.py.
 # Do not hand-edit forward_sha256; run `python3 tools/check_stale.py --update <name>`.
 #
-# status: pending | verified | stale | failed
+# status: pending | review | verified | failed   (stale is derived by check_stale.py, never stored)
+#   pending  — entry exists, adjoint not derived; hash may be empty
+#   review   — adjoint-writer finished V1–V3 and ran --update; awaiting adjoint-reviewer
+#   verified — reviewer APPROVE (main agent records verified_at + reviewer_notes)
+#   failed   — reviewer REJECT (findings in reviewer_notes); fails CI
 #
 # [[function]]
 # name           = "f_example"
@@ -10,6 +14,19 @@
 # adjoint        = "src/adjoint/f_example_adj.hpp"
 # test           = "tests/adjoint/test_f_example.cpp"
 # depends_on     = []            # other registered functions called by this one
+# shared         = []            # arguments accessed via aad::shared(...) (DESIGN §8, R9)
 # status         = "pending"
 # verified_at    = ""
 # reviewer_notes = ""
+
+[[function]]
+name           = "f_example"
+forward        = "src/forward/f_example.hpp"
+forward_sha256 = "d8bdf693b494811c7d758f62398f00f1e851371a02e94904ed81fcd593c8ad67"
+adjoint        = "src/adjoint/f_example_adj.hpp"
+test           = "tests/adjoint/test_f_example.cpp"
+depends_on     = []
+shared         = []
+status         = "pending"
+verified_at    = ""
+reviewer_notes = ""

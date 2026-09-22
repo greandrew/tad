@@ -32,7 +32,7 @@ Non-goals for v0.x
 | `fwd`, `rev` | Empty mode tags. |
 | `ref<T, Mode>` | Lightweight assignment proxy. `ref<T,fwd>` is what `ad<T>::operator=` delegates to; `ref<T,rev>` is returned by `adj(y)`. |
 | `Expr<Derived>` | CRTP base for expression nodes. |
-| nodes | `add, sub, mul, div, neg, sin, exp, …` each with `value()` and `propagate(bar)`. |
+| nodes | `add, sub, mul, div, neg, pos, sin, exp, …` each with `value()` and `propagate(bar)`; leaf wrapper `shared` (§3). |
 | `AAD_HD` | Expands to `__host__ __device__` under nvcc, empty otherwise. |
 
 **Why the mode lives on the assignment, not on the storage.** Kernels and SoA arrays want one
@@ -64,6 +64,20 @@ Leaf rules: an `ad<T>` leaf's `propagate(bar)` is `a += bar`. A plain `T` leaf i
 `propagate` is a no-op. Node partials are evaluated at the **current** leaf values, which is why
 the forward sweep must leave every leaf holding the value it had when the statement ran (§5).
 
+**Declarations.** `ad<T> t = e;` (e an expression node or a plain `T`) is `ad<T> t; t = e;`:
+`t.v = e.value()`, `t.a = 0`. Every `ad<T>` starts with `.a == 0` (default member initialisers;
+the type stays trivially copyable).
+
+**Copies are not assignments.** `ad<T> t = x;` and `t = x;` with a bare `ad<T>` on the RHS are
+struct copies (trivially copyable) and copy `.a` as well — they are *not* forward assignments and
+never appear in adjoint bodies (rule R8). A value copy is written with the identity node
+`+x` (`pos`, partial 1): `ad<T> t = +x;` sets `t.v = x.v`, `t.a = 0`, and its mirror
+`adj(t) = +x;` pushes `t̄` into `x.a`.
+
+**Shared leaves.** `aad::shared(x)` is a leaf node with value `x.v` whose `propagate(bar)` is
+`atomicAdd(&x.a, bar)` under `__CUDA_ARCH__` and `x.a += bar` on host. It is the only way an
+adjoint body may accumulate into a leaf that another device thread may also touch (§8, R9).
+
 Consequences the agents rely on:
 1. Output adjoints are **seeded by the caller** (`y.a = ȳ`) before calling `f_adj`.
 2. Input adjoints are **accumulated** (`+=`); the caller zeros them first.
@@ -89,8 +103,10 @@ AAD_HD S f_example(S x1, S x2) {
 ```
 Math is called as `aad::sin`, `aad::exp`, … (§7). The marker comments delimit what the registry hashes.
 
-**Adjoint function** — named `<name>_adj`, `void`, `AAD_HD`, one `ad<T>&` per argument and per
-result, inputs first then outputs:
+**Adjoint function** — named `<name>_adj`, `void`, `AAD_HD`. Signature mapping from the forward
+function: each differentiated parameter becomes `ad<T>&` in the same position; each
+non-differentiated parameter (R7: `int n`, a `T` constant) keeps its forward type and position;
+the return value becomes one trailing `ad<T>&` output. Inputs first, then outputs:
 ```cpp
 // src/adjoint/f_example_adj.hpp
 template <class T>
@@ -107,18 +123,32 @@ Contract on entry: inputs hold values, input adjoints hold whatever the caller w
 into (usually 0); outputs hold the seed adjoint `ȳ` (value ignored).
 Contract on exit: outputs hold recomputed value and adjoint 0; input adjoints have `∂y/∂x_i · ȳ` added.
 
-Composite functions call other adjoints: forward sweep calls `g(...)`; reverse sweep calls
-`g_adj(...)` at the mirrored position. `g_adj` recomputes `g` internally (tapeless recompute).
+Composite functions call other adjoints. Forward functions are instantiated on `T` and `dual<T>`
+only, never on `ad<T>`, so the forward sweep calls `g` on values and the reverse sweep calls
+`g_adj` on the `ad<T>` objects at the mirrored position:
+```cpp
+ad<T> u = g(a.v, b.v, c);     // forward sweep  (c is an R7 constant)
+g_adj(a, b, c, u);            // reverse sweep, mirrored position
+```
+`g_adj` recomputes `g` internally (tapeless recompute) and obeys the contract above, so `u.a` is
+consumed and `a.a`, `b.a` accumulated exactly as `adj(u) = …` would.
+
+Multi-output forward functions and array / in-out parameters are **not yet specified**; define
+them (here and in `aad-semantics`) when the first such function is registered.
 
 ---
 
 ## 5. Rules for adjoint bodies (checked by `adjoint-reviewer`)
 
-- **R1 SSA.** In the adjoint body every local is assigned exactly once. Rewrite `x = 2*x` in the
-  source as `x1 = 2*x0`. Function arguments are never assigned in the forward sweep.
+- **R1 SSA.** In the adjoint body every local is assigned exactly once on every control path.
+  Rewrite `x = 2*x` in the source as `x1 = 2*x0`. Each element of a local array is a distinct
+  local. Input arguments are never assigned; each output argument is assigned exactly once;
+  in-out external state (arrays updated in place) is assigned only under R6.
 - **R2 No aliasing.** The LHS variable never appears on the RHS of the same statement.
 - **R3 Mirror.** The reverse sweep is exactly the forward sweep's statements in reverse order with
-  `adj()` on the LHS. Nothing else appears in the reverse sweep except mirrored calls to `*_adj`.
+  `adj()` on the LHS, with control flow mirrored per the canonical forms in
+  `.claude/skills/aad-semantics` (branch: same recorded `bool`; loop: same bounds, reversed;
+  call: `g(...)` → `g_adj(...)`). Nothing else appears in the reverse sweep.
 - **R4 Branches.** Record the branch decision in a `bool` in the forward sweep; the reverse sweep
   takes the same branch. At a kink the derivative is that of the branch taken.
 - **R5 Loops.** Fixed trip count only in v0.x. Loop-carried state is stored per iteration in a
@@ -128,6 +158,14 @@ Composite functions call other adjoints: forward sweep calls `g(...)`; reverse s
   forward sweep copies the pre-update values into locals before the update, and the reverse sweep
   reads the copies. This is the only form of "recording" allowed.
 - **R7 Constants.** Anything not differentiated is a plain `T`, never an `ad<T>` with a dead adjoint.
+  Literals are written `T(2)`, never bare `2`; predicates and other non-differentiated reads use `.v`.
+- **R8 No object copies.** An `ad<T>` is never copied from or assigned another `ad<T>` in an
+  adjoint body (§3: a struct copy carries `.a`). Value copies — snapshots (R6), loop-state
+  initialisation (R5) — are written `+x`.
+- **R9 No device primitives.** Adjoint bodies contain no atomics, warp intrinsics, `__syncthreads`
+  or `#ifdef` forks. A leaf that other device threads may also accumulate into is accessed only
+  through `aad::shared(...)` (§8), in both sweeps, and the function's registry entry lists it under
+  `shared`. Reductions of uniform parameters belong to the kernel wrapper, not the adjoint.
 
 ---
 
@@ -141,6 +179,12 @@ Composite functions call other adjoints: forward sweep calls `g(...)`; reverse s
 - **Eager values.** `v` is computed in the constructor. `value()` returns it. This keeps
   `propagate` O(n) (partials need child values) and keeps the value in registers on device.
 - `propagate(bar)` for `mul`: `l.propagate(r.value()*bar); r.propagate(l.value()*bar);`.
+- `pos` (unary `+`) is the identity node: value `x.v`, `propagate(bar)` = `x.propagate(bar)`.
+  `shared(x)` is a leaf node: value `x.v`, `propagate(bar)` = `atomicAdd(&x.a, bar)` on device,
+  `x.a += bar` on host.
+- Comparison operators (`<`, `<=`, `>`, `>=`, `==`, `!=`) exist for `dual<T>` (compare `.v`) so
+  forward functions with branches instantiate on `dual<T>` for V2. They do **not** exist for
+  `ad<T>` or nodes: adjoint bodies compare `.v` explicitly (R7).
 - Operators are `AAD_HD constexpr` free functions constrained (concept `IsExpr`) so `ad<T>`,
   nodes and `T` scalars mix freely; `ad<T> op ad<T>` must never fall back to an implicit conversion.
 - No `ad<T>` implicit conversion to `T`. Use `.v` explicitly.
@@ -154,8 +198,9 @@ with `if constexpr` on `float`/`double`), `dual<T>`, and an expression node. The
 documented in a comment and in `.claude/skills/aad-semantics/references/partials.md`.
 
 v0.1 set: `sin cos tan exp log log1p expm1 sqrt cbrt pow(x,y) pow(x,c) abs min max tanh sinh cosh
-atan atan2 erf hypot`. `fabs`, `min`, `max` are piecewise (R4 applies): the partial is that of
-the selected branch; at ties, choose the first argument.
+atan atan2 erf hypot`. `abs`, `min`, `max` are piecewise (R4 applies): the partial is that of
+the selected branch; at ties `min`/`max` choose the first argument, and `abs` takes
+`sign(0) = +1`.
 
 ---
 
@@ -167,6 +212,24 @@ the selected branch; at ties, choose the first argument.
   and compared with the host run. nvcc contracts FMA by default; device tests compile with
   `--fmad=false` for the bitwise check and with defaults for the tolerance check.
 - Relaxed constexpr is required; do not rely on `std::` constexpr math.
+- Build: `CMAKE_CUDA_ARCHITECTURES` defaults to `native` and must be ≥ 60 (`atomicAdd(double*)`);
+  `AAD_CUDA_FMAD=OFF` selects the `--fmad=false` configuration. Math is routed by `__CUDA_ARCH__`
+  inside `math.hpp` only. `dual<T>` is `AAD_HD` so V2 can run inside a kernel.
+- Layout: SoA means one `ad<T>` array per variable, one point per thread. No shared memory in v0.x.
+
+**Adjoint accumulation on device.** `x.a += bar` is a data race when more than one thread can
+propagate into `x`. Every adjoint argument is therefore classified (by the writer, in the TBR block
+and the registry):
+- *thread-private* — the thread owns the slot (its SoA element): plain `+=`.
+- *shared-scattered* — other threads may touch the element (neighbour cells, in-place grids): every
+  appearance in the adjoint body is `aad::shared(grid[j])`; on device this is an `atomicAdd`.
+- *uniform parameter* — one value read by all threads (a constant being calibrated): the adjoint
+  accumulates into a thread-private `ad<T>` copy; the kernel wrapper reduces (warp shuffle, then
+  one `atomicAdd` per warp, or a block reduction). Warp collectives never appear inside an
+  adjoint body (R9): under R4 divergence they are unsafe, and keeping `f_adj` free of them keeps it
+  host/device identical and testable by V1–V3.
+Whether the uniform-parameter reduction is warp-level or block-level, and whether `shared()` gets a
+compile-time single-writer fallback, is decided in Session 3 with measurements.
 
 ---
 
@@ -176,11 +239,16 @@ the selected branch; at ties, choose the first argument.
 |---|---|---|
 | V1 finite difference | central difference on `f<double>`, `h = ε^{1/3}·max(1,|x|)` | relative error ≤ 1e-6 per component |
 | V2 dot-product | random `ẋ`, `ȳ`; `ẏ` from `f<dual>`; `x̄` from `f_adj`; check `⟨ȳ,ẏ⟩ = ⟨x̄,ẋ⟩` | abs error ≤ 1e-12 · scale |
-| V3 contract | after `f_adj`: `y.a == 0`; calling twice doubles `x̄`; `y.v` matches `f<double>` | exact / ≤ 1e-14 |
-| V4 device | V2 and V3 repeated inside a kernel | agreement with host ≤ 1e-14 (or bitwise with `--fmad=false`) |
+| V3 contract | seed `y.a = ȳ`, call: `y.a == 0`, `y.v` matches `f<double>`, input `.v` unchanged; **reseed** `ȳ`, call again: `x̄` doubled (§3 consequence 3: without the reseed the second call pushes zero) | `y.a` exact; value `≤ 1e-14·max(1,|y|)`; doubling exact |
+| V4 device | V2 and V3 repeated inside a kernel | thread-private leaves: bitwise with `--fmad=false`, ≤ 1e-14 with defaults; shared / reduced leaves: ≤ 1e-12·scale·√(contributors) against the host serial run (atomic order is not reproducible) |
 
 V1–V3 run on host in CI. V4 runs where a GPU is available. Test inputs: 8 random points from a
-seeded generator plus any hand-chosen points near branches/kinks.
+seeded generator, drawn from a per-argument domain the test declares (so `log`, `sqrt`, `pow` get
+valid inputs), plus hand-chosen points near branches/kinks. V1 kink points sit at distance ≥ 10h
+from the kink on each side (a central difference straddling a kink fails by construction); V2/V3
+may sit exactly on it. Error definitions: V1 `|fd − ad| ≤ 1e-6·max(1,|fd|)`; V2
+`scale = max(1, |⟨ȳ,ẏ⟩|, |⟨x̄,ẋ⟩|)`. The drivers and tolerances live once in
+`tests/adjoint/verify.hpp`; a test declares only function, arity, domain and hand-chosen points.
 
 ---
 
@@ -190,10 +258,10 @@ seeded generator plus any hand-chosen points near branches/kinks.
 include/aad/        ad.hpp expr.hpp ops.hpp math.hpp dual.hpp cuda.hpp aad.hpp
 src/forward/        one header per forward function, with AAD-FORWARD markers
 src/adjoint/        <name>_adj.hpp
-tests/              test_core.cpp test_math.cpp adjoint/test_<name>.cpp cuda/
+tests/              test_core.cpp test_math.cpp adjoint/verify.hpp adjoint/test_<name>.cpp cuda/
 tools/              check_stale.py, gen_test.py (later)
 adjoints.toml       registry (see .claude/skills/adjoint-registry)
-docs/               DESIGN.md is the spec; decisions.md is the log
+DESIGN.md           this file (the spec); docs/decisions.md is the log
 ```
 
 ---
@@ -204,3 +272,6 @@ docs/               DESIGN.md is the spec; decisions.md is the log
 - 2026-09-22 Reverse assignment does not write `y.v`; values are forward values held by SSA (§3, R1).
 - 2026-09-22 Eager node values (§6).
 - 2026-09-22 Adjoint functions recompute their forward sweep; no caller-side tapes (§4).
+- 2026-09-22 Registry state machine `pending → review → verified | failed`; `stale` is derived (registry skill).
+- 2026-09-22 Identity node `+x` and R8: `ad<T>` objects are never copied in adjoint bodies (§3).
+- 2026-09-22 Device accumulation policy on the leaf access (`aad::shared`), never in the body (§8, R9).

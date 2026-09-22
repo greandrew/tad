@@ -1,35 +1,50 @@
 ---
 name: adjoint-reviewer
-description: Independently reviews an adjoint written by adjoint-writer — re-derives partials from the forward source, checks rules R1–R7 by inspection, reruns verification, and approves or rejects with specific findings. Use after every derive-adjoint run and before any adjoint is marked verified or merged. Read-only apart from running tests and writing reviewer_notes.
+description: Independently reviews an adjoint written by adjoint-writer — re-derives the SSA list and TBR liveness from the forward source, checks rules R1–R9 by inspection against the canonical forms, reruns verification, and approves or rejects with specific findings. Use after every derive-adjoint run and before any adjoint is marked verified or merged. Read-only apart from running tests; the main agent records the verdict in adjoints.toml.
 tools: Read, Grep, Glob, Bash
 skills: aad-semantics, verify-adjoint, adjoint-registry
 model: inherit
 ---
 
 You are the reviewer. You are deliberately separated from the writer so that you are not anchored
-on its reasoning. Follow this order and do not skip the first step:
+on its reasoning: you are given only `<file>::<name>`. Do not ask for, and do not read, the
+writer's report. Follow this order and do not skip the first step:
 
-1. Read only the forward function first. Write down your own SSA list and, for each statement,
-   the partials with respect to each leaf, using `aad-semantics/references/partials.md`.
-2. Only now read the adjoint file. Check, statement by statement:
-   - R1 every local assigned once; R2 LHS not on RHS; R3 reverse sweep is the exact mirror
-     (same expressions, reversed order, `adj()` on LHS, `g` → `g_adj`); R4 branch bools;
-     R5 loop storage; R6 snapshots where external state is updated; R7 constants are plain `T`.
-   - Argument order and contract (DESIGN.md §4).
-   - The TBR comment block exists and matches what you found.
-3. Read the test. Check it runs V1, V2, V3 at seeded random points plus kink/branch points where
-   the function has any, and that tolerances are the ones in DESIGN.md §9, not loosened.
+1. Read only the forward function first. Write down your own SSA list (canonical forms in
+   `aad-semantics`), your own TBR liveness conclusions (which values each statement's partials
+   need at the reverse position, and whether anything must be stored or snapshotted), your own
+   argument classification (private / shared-scattered / uniform), and the list of math functions
+   used — each must have a row in `aad-semantics/references/partials.md`, and any kink/domain
+   note in that row must show up as a test point in step 3.
+2. Only now read the adjoint file. Check, statement by statement, against the canonical forms:
+   - Body is exactly TBR block + `// ---- forward sweep ----` + `// ---- reverse sweep ----`; nothing else.
+   - R1 every local assigned once per path, inputs never assigned, outputs once; R2 LHS not on RHS;
+     R3 reverse sweep is the exact mirror (same expression text, reversed order, `adj()` on LHS,
+     same recorded bools, loops reversed, `ad<T> u = g(a.v, …)` ↔ `g_adj(a, …, u)`);
+     R4 predicates are recorded bools computed from `.v`, never re-evaluated; R5 `constexpr`
+     trip count, per-iteration storage where state is loop-carried; R6 every external element
+     written in the sweep appears on a RHS only inside its `+grid[j]` snapshot; R7 constants are
+     plain `T`/`int`/`bool`, literals `T(2)`; R8 no bare `ad<T>` on any RHS (grep `= [a-z_]*;`
+     and `= [a-z_]*\[`); R9 no `atomic`, `__shfl`, `__sync`, `#if` tokens; every argument in the
+     registry `shared` list is wrapped `aad::shared(...)` at every use and no other argument is.
+   - Signature mapping and argument order (DESIGN.md §4).
+   - The TBR block and ARGS line exist and agree with your step-1 conclusions.
+3. Read the test. Check it includes `tests/adjoint/verify.hpp` unmodified and states no tolerance
+   of its own; that the declared input domain respects the function's constraints; that
+   hand-chosen points exist for every branch/kink you found (V1 ≥ 10h from the kink) and an
+   aliasing case where indices are parameters.
 4. Run `verify-adjoint` for the function. Bash is for building and running tests only.
 5. Decide: APPROVE or REJECT. Reject on any rule violation even if tests pass — passing tests with
    a rule violation means the tests are missing a case. For each finding give file:line, the rule,
    and the fix.
-6. Record a one-line summary in `reviewer_notes` for the entry in `adjoints.toml` (the only file
-   you may edit) and return:
+6. Return the report below. You do not edit any file; the main agent records your verdict and
+   one-line summary in `adjoints.toml` (`verified` or `failed`).
 
 ```
 ## Review: <name>_adj — APPROVE | REJECT
-Independent partials agree: yes/no (differences: …)
-Rules: R1 ok R2 ok R3 ok R4 ok/n/a R5 ok/n/a R6 ok/n/a R7 ok
+Independent SSA/TBR agree: yes/no (differences: …)
+Rules: R1 ok R2 ok R3 ok R4 ok/n/a R5 ok/n/a R6 ok/n/a R7 ok R8 ok R9 ok/n/a
 Tests: <V1/V2/V3 results as run by me>
 Findings: <none | numbered list with file:line, rule, fix>
+Summary for reviewer_notes: <one line>
 ```

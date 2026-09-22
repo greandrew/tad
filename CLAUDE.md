@@ -12,7 +12,9 @@ Read `DESIGN.md` before changing anything under `include/`, `src/`, or `tests/`.
 ## Semantics in one breath
 `y = e` assigns value right-to-left and leaves `y.a` alone. `adj(y) = e` reads `y.a`, zeros it,
 and pushes `∂e/∂x_i · ȳ` into each leaf's `.a` left-to-right; it leaves `y.v` alone. Adjoint bodies are
-SSA, alias-free, and the reverse sweep is the forward sweep mirrored (DESIGN.md §3–§5).
+SSA, alias-free, never copy an `ad<T>` object (value copies are `+x`, R8), contain no device
+primitives (shared leaves go through `aad::shared`, R9), and the reverse sweep is the forward sweep
+mirrored per the canonical forms (DESIGN.md §3–§5, `.claude/skills/aad-semantics`).
 
 ## Build and test
 - Configure: `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release` (add `-DAAD_CUDA=ON` when nvcc is present)
@@ -30,6 +32,8 @@ SSA, alias-free, and the reverse sweep is the forward sweep mirrored (DESIGN.md 
 
 ## Workflow rules
 - Any new or changed forward function → run `/derive-adjoint <path>::<name>`; never hand-edit `src/adjoint/`.
-- An adjoint is done only when `verify-adjoint` passes V1–V3 and `adjoint-reviewer` has approved.
+- Registry states: writer leaves an entry at `review`; hand the reviewer only `<file>::<name>`;
+  on APPROVE the main agent sets `verified` + `verified_at` + `reviewer_notes`, on REJECT `failed`.
+  An adjoint is done only at `verified`.
 - `tools/check_stale.py` runs as a hook after edits; if it reports stale adjoints, re-derive them before continuing other work.
 - When DESIGN.md changes, update `.claude/skills/aad-semantics` in the same change.

@@ -17,11 +17,14 @@ primitives (shared leaves go through `aad::shared`, R9), and the reverse sweep i
 mirrored per the canonical forms (DESIGN.md §3–§5, `.claude/skills/aad-semantics`).
 
 ## Build and test
-- Configure: `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release` (add `-DAAD_CUDA=ON` when nvcc is present)
+- Configure: `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release` (add `-DAAD_CUDA=ON -DCMAKE_CUDA_COMPILER=/usr/local/cuda-13.0/bin/nvcc` for the device tests; a second tree with `-DAAD_CUDA_FMAD=OFF` is the bitwise configuration)
 - Build: `cmake --build build -j`
 - All tests: `ctest --test-dir build --output-on-failure`
 - One adjoint: `ctest --test-dir build -R adjoint_<name>`
+- Device tests (both CUDA trees): `ctest --test-dir <tree> -R cuda_ -V`
 - Forward overhead bench (Gate 2 ratio): `ctest --test-dir build -R bench_forward -V`
+- Derivative cost bench (plain / dual / f_adj, CoDiPack columns with `-DAAD_CODIPACK_DIR=<codipack include>`):
+  `ctest --test-dir build -R bench_adjoint -V`
 - Registry check: `python3 tools/check_stale.py`
 
 ## Conventions

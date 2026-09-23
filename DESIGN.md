@@ -133,8 +133,26 @@ g_adj(a, b, c, u);            // reverse sweep, mirrored position
 `g_adj` recomputes `g` internally (tapeless recompute) and obeys the contract above, so `u.a` is
 consumed and `a.a`, `b.a` accumulated exactly as `adj(u) = …` would.
 
-Multi-output forward functions and array / in-out parameters are **not yet specified**; define
-them (here and in `aad-semantics`) when the first such function is registered.
+**In-out parameters and multiple outputs (state functions).** A forward function may update
+state in place: `void f(S& s1, …, S x1, …)` — each `S&` parameter is *in-out* (read, then written),
+`S` parameters are pure inputs, and there is no return value (a return value may coexist and is
+mapped as above). The adjoint keeps every parameter in place as `ad<T>&`. Contract for an in-out
+slot: on entry `.v` holds the pre-state and `.a` the seed for the post-state; on exit `.v` holds
+the post-state and `.a` holds the adjoint with respect to the pre-state — the seed is consumed by
+the update's reverse statement and the pre-state adjoint is written into the now-empty slot
+(it is *replaced*, not accumulated onto a caller-supplied value). Pure inputs and outputs follow
+the contract above. In the adjoint body the in-out slot is external state under R6: the forward
+sweep snapshots it (`ad<T> s0 = +s;`), all computation reads the snapshot and the SSA locals, and
+the update is the single statement `s = +sN;` (or an expression over locals); the reverse sweep
+mirrors it, so `adj(s0) = +s;` is what writes the pre-state adjoint. The caller (test driver or
+kernel wrapper) owns the pre-state: to call the adjoint again it must restore `.v`. Passing an
+in-out argument through a *composite* call (`g_adj` on a slot the enclosing body also updates) is
+**not yet specified** — the callee would need the pre-state the caller has overwritten — and is
+rejected by the reviewer until it is. **Fixed-size array parameters** `S (&a)[N]` are N slots
+with the contract above applied element-wise (in-out if any element is read before it is written,
+pure output otherwise); the adjoint takes `ad<T> (&a)[N]` in the same position and assigns each
+element exactly once (R1). Verification of state functions: §9, `*_io` drivers; an array
+parameter is flattened into the driver's argument list by the test.
 
 ---
 
@@ -231,6 +249,10 @@ recorded `bool` (R4) for a library `abs`/`min`/`max` call, only for a source-lev
   and compared with the host run. nvcc contracts FMA by default; device tests compile with
   `--fmad=false` for the bitwise check and with defaults for the tolerance check.
 - Relaxed constexpr is required; do not rely on `std::` constexpr math.
+- Constants read by forward or adjoint code are literals (`T(2)`), `constexpr` scalars, or
+  `AAD_HD constexpr` functions — never namespace-scope arrays: device code cannot read a host
+  `constexpr` array through a loop index (the one host-code change nvcc 13 forced in Session 3,
+  `ring_fractions`' ring radii).
 - Build: `CMAKE_CUDA_ARCHITECTURES` defaults to `native` and must be ≥ 60 (`atomicAdd(double*)`);
   `AAD_CUDA_FMAD=OFF` selects the `--fmad=false` configuration. Math is routed by `__CUDA_ARCH__`
   inside `math.hpp` only. `dual<T>` is `AAD_HD` so V2 can run inside a kernel.
@@ -247,8 +269,12 @@ and the registry):
   one `atomicAdd` per warp, or a block reduction). Warp collectives never appear inside an
   adjoint body (R9): under R4 divergence they are unsafe, and keeping `f_adj` free of them keeps it
   host/device identical and testable by V1–V3.
-Whether the uniform-parameter reduction is warp-level or block-level, and whether `shared()` gets a
-compile-time single-writer fallback, is decided in Session 3 with measurements.
+**Reduction strategy (decided Session 3, measured in `tests/cuda/test_device.cu` on an RTX 4090,
+1e6 points):** one `atomicAdd` per thread 1.36 ns/point; warp shuffle + one atomic per warp
+0.045 ns/point; warp shuffle + shared-memory block reduction + one atomic per block 0.015 ns/point.
+Kernel wrappers reduce uniform parameters **block-level**; `shared()` stays an unconditional
+`atomicAdd` in v0.x (no single-writer fallback; revisit only if profiling a real kernel shows the
+atomics on shared-scattered leaves dominate).
 
 ---
 
@@ -259,7 +285,7 @@ compile-time single-writer fallback, is decided in Session 3 with measurements.
 | V1 finite difference | central difference on `f<double>`, `h = ε^{1/3}·max(1,|x|)` | relative error ≤ 1e-6 per component |
 | V2 dot-product | random `ẋ`, `ȳ`; `ẏ` from `f<dual>`; `x̄` from `f_adj`; check `⟨ȳ,ẏ⟩ = ⟨x̄,ẋ⟩` | abs error ≤ 1e-12 · scale |
 | V3 contract | seed `y.a = ȳ`, call: `y.a == 0`, `y.v` matches `f<double>`, input `.v` unchanged; **reseed** `ȳ`, call again: `x̄` doubled (§3 consequence 3: without the reseed the second call pushes zero) | `y.a` exact; value `≤ 1e-14·max(1,|y|)`; doubling `≤ 1e-14·max(1,|x̄|)` |
-| V4 device | V2 and V3 repeated inside a kernel | thread-private leaves: bitwise with `--fmad=false`, ≤ 1e-14 with defaults; shared / reduced leaves: ≤ 1e-12·scale·√(contributors) against the host serial run (atomic order is not reproducible) |
+| V4 device | V2 and V3 repeated inside a kernel | thread-private leaves of **arithmetic-only** functions: bitwise with `--fmad=false`, ≤ 1e-14 with defaults; functions calling §7 math: ≤ 1e-14 in both configurations (CUDA device math is not glibc: observed ≤ 5e-16 relative with 4–30 % of values differing in the last bit); shared / reduced leaves: ≤ 1e-12·scale·√(contributors) against the host serial run (atomic order is not reproducible) |
 
 V1–V3 run on host in CI. V4 runs where a GPU is available. Test inputs: 8 random points from a
 seeded generator, drawn from a per-argument domain the test declares (so `log`, `sqrt`, `pow` get
@@ -272,6 +298,12 @@ running sum left by the first, so a leaf receiving ≥ 2 contributions (e.g. `x*
 differently (observed at ≈ 5 % of random points); `y.a == 0` and input `.v` unchanged remain exact.
 The drivers and tolerances live once in
 `tests/adjoint/verify.hpp`; a test declares only function, arity, domain and hand-chosen points.
+State functions (§4 in-out) use the `_io` drivers with an in-out mask: outputs are the post-states
+of the in-out slots (M of them), inputs are all N pre-states. V1 compares each `∂post_m/∂pre_i`
+with a central difference; V2 seeds all M slots with random `ȳ`; V3 checks post-state values,
+pure inputs unchanged, then **restores the in-out `.v` to the pre-state**, reseeds and calls
+again: pure-input adjoints doubled, in-out adjoints equal to the first call (replaced, not
+accumulated).
 
 ---
 
@@ -281,8 +313,9 @@ The drivers and tolerances live once in
 include/aad/        ad.hpp expr.hpp ops.hpp math.hpp dual.hpp cuda.hpp aad.hpp
 src/forward/        one header per forward function, with AAD-FORWARD markers
 src/adjoint/        <name>_adj.hpp
-tests/              test_core.cpp test_math.cpp adjoint/verify.hpp adjoint/test_<name>.cpp cuda/
-bench/              forward_bench.cpp (ctest name bench_forward; forward overhead ratio, Gate 2)
+tests/              test_core.cpp test_math.cpp adjoint/verify.hpp adjoint/test_<name>.cpp cuda/test_device.cu
+bench/              forward_bench.cpp (ctest bench_forward; forward overhead ratio, Gate 2)
+                    adjoint_bench.cpp (ctest bench_adjoint; plain / dual / f_adj / CoDiPack cost per point)
 tools/              check_stale.py, gen_test.py (later)
 adjoints.toml       registry (see .claude/skills/adjoint-registry)
 DESIGN.md           this file (the spec); docs/decisions.md is the log
@@ -301,4 +334,6 @@ DESIGN.md           this file (the spec); docs/decisions.md is the log
 - 2026-09-22 Device accumulation policy on the leaf access (`aad::shared`), never in the body (§8, R9).
 - 2026-09-23 Phase-1 operators return `lin<T,N>` linear-form nodes (§6 note); replaced by expression templates in Session 2.
 - 2026-09-23 V3 doubling check is `≤ 1e-14·max(1,|x̄|)`, not bitwise (§9).
+- 2026-09-23 Session 3: nvcc 13 forced one host-code rule (no namespace-scope constant arrays, §8); V4 bitwise criterion limited to arithmetic-only functions (§9); uniform parameters reduced block-level in the kernel wrapper, `shared()` unconditional atomicAdd (§8).
+- 2026-09-23 In-out parameters (state functions) specified for leaf adjoints: seed in, pre-state adjoint out, slot replaced not accumulated; composite calls with in-out arguments still open (§4, §9).
 - 2026-09-23 §6 nodes landed (Session 2): child storage is a constraint on the node templates; scalar children never have their partial evaluated; math partials live once, in the op tables, shared by the `dual<T>` forms (§6, §7).

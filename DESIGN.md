@@ -32,7 +32,7 @@ Non-goals for v0.x
 | `fwd`, `rev` | Empty mode tags. |
 | `ref<T, Mode>` | Lightweight assignment proxy. `ref<T,fwd>` is what `ad<T>::operator=` delegates to; `ref<T,rev>` is returned by `adj(y)`. |
 | `Expr<Derived>` | CRTP base for expression nodes. |
-| nodes | `add, sub, mul, div, neg, pos, sin, exp, …` each with `value()` and `propagate(bar)`; leaf wrapper `shared` (§3). |
+| nodes | `binary<L,R,Op>`, `unary<X,Op>` (Op tables `op_add, op_mul, op_sin, op_exp, …`), identity `pos<X>`, leaf wrapper `shared_leaf<T>` (§3); each has `value()` and `propagate(bar)`. |
 | `AAD_HD` | Expands to `__host__ __device__` under nvcc, empty otherwise. |
 
 **Why the mode lives on the assignment, not on the storage.** Kernels and SoA arrays want one
@@ -189,29 +189,37 @@ them (here and in `aad-semantics`) when the first such function is registered.
   nodes and `T` scalars mix freely; `ad<T> op ad<T>` must never fall back to an implicit conversion.
 - No `ad<T>` implicit conversion to `T`. Use `.v` explicitly.
 
-**Phase-1 note (Session 1, until Session 2 lands the nodes above).** `include/aad/ops.hpp`
-implements the operators as ordinary overloads returning a *linear-form node* `lin<T,N>`: the eager
-value plus N `(leaf pointer, partial, shared flag)` entries collected left-to-right, one entry per
-leaf occurrence (`x*x` holds two entries for `x`), scalars contributing none. It honours every
-statement of §3 — `value()`, `propagate(bar)` accumulates `partial·bar` into each leaf
-left-to-right, `shared` entries use `atomicAdd` under `__CUDA_ARCH__` — rejects rvalue `ad<T>`
-operands (a leaf pointer must never dangle), and is assignable through the same `IsExpr`
-constraint the CRTP nodes will satisfy. Session 2 replaces `ops.hpp` (and adds `expr.hpp`) with no
-change to any adjoint, test or statement text. An `ad<T>` temporary cannot serve as the operator
-result: it has no link back to its leaves, so `adj(y) = x1 * x2` would have nothing to propagate into.
+- Child storage is a constraint on the node templates (`expr.hpp`, concept `child`): a child is
+  exactly `ad<T>&` (non-const lvalue), a node type by value, or an arithmetic scalar by value.
+  `binary<ad<T>&&, …>`, `binary<const ad<T>&, …>` and `binary<node&, …>` are substitution
+  failures, so a node holding a reference to a temporary cannot be named, let alone formed
+  (`tests/test_core.cpp`, "compile-time contract"). Operators and math functions take nodes as
+  `const E&` and copy them into the parent; an `ad<T>` binds only to `ad<T>&`; rvalue `ad<T>`
+  overloads are deleted.
+- A scalar child has no adjoint, so `propagate` never evaluates its partial (`if constexpr`):
+  `pow(x, c)` never computes `log u`, `pow(c, x)` never computes `c·u^(c−1)`.
+- Files: `expr.hpp` (base, `child`, nodes, arithmetic op tables), `ops.hpp` (operators, `leaf`,
+  `shared`), `math.hpp` (§7). The phase-1 `lin<T,N>` linear-form node (Session 1) was replaced by
+  these nodes in Session 2 with no change to any adjoint, adjoint test or statement text.
 
 ---
 
 ## 7. Math library (`include/aad/math.hpp`)
 
-Each function has three overloads: `T` (forwards to `std::` on host, CUDA math on device, chosen
-with `if constexpr` on `float`/`double`), `dual<T>`, and an expression node. The node's partial is
-documented in a comment and in `.claude/skills/aad-semantics/references/partials.md`.
+Each function has three forms: `T` (`float`/`double` only; forwards to `std::` on host, CUDA
+math on device chosen with `if constexpr` on `float`/`double`), `dual<T>`, and the expression
+form (overloads on an `ad<T>&` leaf and on any node, returning `unary`/`binary` nodes; rvalue
+`ad<T>` deleted). The partial lives in exactly one place — the function's op table in `math.hpp`,
+which the `dual<T>` form reuses — documented in a comment there and, normatively, in
+`.claude/skills/aad-semantics/references/partials.md`. `abs`, `min`, `max` are plain selects in
+every form (no `fabs`/`fmin`), so host and device agree bitwise and the conventions below are literal.
 
 v0.1 set: `sin cos tan exp log log1p expm1 sqrt cbrt pow(x,y) pow(x,c) abs min max tanh sinh cosh
-atan atan2 erf hypot`. `abs`, `min`, `max` are piecewise (R4 applies): the partial is that of
+atan atan2 erf hypot`. `abs`, `min`, `max` are piecewise: the partial is that of
 the selected branch; at ties `min`/`max` choose the first argument, and `abs` takes
-`sign(0) = +1`.
+`sign(0) = +1`. The select lives inside the node and is re-evaluated in the reverse sweep on leaf
+values that R1 guarantees unchanged, so it always takes the forward arm: an adjoint body needs no
+recorded `bool` (R4) for a library `abs`/`min`/`max` call, only for a source-level `if`.
 
 ---
 
@@ -274,6 +282,7 @@ include/aad/        ad.hpp expr.hpp ops.hpp math.hpp dual.hpp cuda.hpp aad.hpp
 src/forward/        one header per forward function, with AAD-FORWARD markers
 src/adjoint/        <name>_adj.hpp
 tests/              test_core.cpp test_math.cpp adjoint/verify.hpp adjoint/test_<name>.cpp cuda/
+bench/              forward_bench.cpp (ctest name bench_forward; forward overhead ratio, Gate 2)
 tools/              check_stale.py, gen_test.py (later)
 adjoints.toml       registry (see .claude/skills/adjoint-registry)
 DESIGN.md           this file (the spec); docs/decisions.md is the log
@@ -292,3 +301,4 @@ DESIGN.md           this file (the spec); docs/decisions.md is the log
 - 2026-09-22 Device accumulation policy on the leaf access (`aad::shared`), never in the body (§8, R9).
 - 2026-09-23 Phase-1 operators return `lin<T,N>` linear-form nodes (§6 note); replaced by expression templates in Session 2.
 - 2026-09-23 V3 doubling check is `≤ 1e-14·max(1,|x̄|)`, not bitwise (§9).
+- 2026-09-23 §6 nodes landed (Session 2): child storage is a constraint on the node templates; scalar children never have their partial evaluated; math partials live once, in the op tables, shared by the `dual<T>` forms (§6, §7).

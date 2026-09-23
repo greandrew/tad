@@ -109,15 +109,25 @@ V1 central FD `|fd − ad| ≤ 1e-6·max(1,|fd|)`, kink points ≥ 10h from the 
 `≤ 1e-12·scale` · V3 seed, call, check `y.a == 0`, `y.v`, inputs unchanged; **reseed**, call,
 check `|x̄₂ − 2x̄₁| ≤ 1e-14·max(1,|x̄₁|)` (not bitwise) · V4 device: bitwise (`--fmad=false`) for private leaves, tolerance for shared.
 
-## Expression nodes
-- CRTP `Expr<D>`; node stores children (`ad<T>&` for lvalues, by value for rvalue nodes and scalars) and an eager `T v`.
-- `propagate(bar)` calls children with `partial * bar`. `pos` (unary `+`) forwards `bar` unchanged.
-- Never store a reference to a temporary. Never convert `ad<T>` to `T` implicitly.
-- Phase 1 (until Session 2): operators in `ops.hpp` return `lin<T,N>` — same `value()`/`propagate()`
-  contract, entries left-to-right, one per leaf occurrence, scalars none; `shared(x)` flags its entry.
+## Expression nodes (DESIGN §6, `include/aad/expr.hpp`)
+- CRTP `Expr<D>`. Nodes: `binary<L,R,Op>`, `unary<X,Op>`, identity `pos<X>` (unary `+`, forwards
+  `bar` unchanged), leaf wrapper `shared_leaf<T>` (from `aad::shared(x)`; `atomicAdd` on device).
+  Op tables `detail::op_add … op_div, op_neg` (expr.hpp) and `op_sin … op_hypot` (math.hpp) hold
+  `value(...)` and the partial (`d`, or `dl`/`dr`), evaluated at the forward values with the
+  node's cached `v` where partials.md says so.
+- Child storage is a *constraint* (concept `child`): an lvalue `ad<T>` is stored as `ad<T>&`, a
+  node by value, a scalar by value; anything else (rvalue or const `ad<T>`, `node&`) is a
+  substitution failure. Operators and math functions take nodes as `const E&` and copy them;
+  rvalue `ad<T>` overloads are deleted. So a node can never hold a reference to a temporary.
+- Every node has an eager `T v` computed in its constructor. `propagate(bar)` pushes
+  `partial·bar` into each child left-to-right; a scalar child's partial is never evaluated
+  (`pow(x, T(2))` never calls `log`). Leaf: `x.a += bar`.
+- `aad::leaf(x)` is `pos<ad<T>&>`; never convert `ad<T>` to `T` implicitly (`.v`).
 
 ## Where things live
-`include/aad/{ad,expr,ops,math,dual,cuda}.hpp` · forward functions `src/forward/<name>.hpp` with
+`include/aad/{ad,expr,ops,math,dual,cuda}.hpp` (ad = type + assignments; expr = nodes; ops =
+operators; math = §7 functions in T / dual / expression forms) · `bench/forward_bench.cpp` (ctest
+`bench_forward`) · forward functions `src/forward/<name>.hpp` with
 `AAD-FORWARD-BEGIN/END <name>` markers · adjoints `src/adjoint/<name>_adj.hpp` ·
 tests `tests/adjoint/test_<name>.cpp` + harness `tests/adjoint/verify.hpp` · registry `adjoints.toml`.
 

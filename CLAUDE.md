@@ -3,7 +3,7 @@
 Read `DESIGN.md` before changing anything under `include/`, `src/`, or `tests/`. It is normative.
 
 ## What this repo is
-- `include/aad/`: the number type `ad<T>`, assignment proxies `ref<T,Mode>`, expression templates, math library.
+- `include/aad/`: the number type `ad<T>`, assignment proxies `ref<T,Mode>` (`ad.hpp`), expression nodes (`expr.hpp`, operators in `ops.hpp`), math library (`math.hpp`).
 - `src/forward/`: forward functions, generic in scalar type, each wrapped in `// AAD-FORWARD-BEGIN <name>` … `END` markers.
 - `src/adjoint/`: hand-written adjoints `<name>_adj`. Never edit these by hand outside the `derive-adjoint` workflow.
 - `adjoints.toml`: registry mapping every forward function to its adjoint, test, and forward-source hash.
@@ -21,6 +21,7 @@ mirrored per the canonical forms (DESIGN.md §3–§5, `.claude/skills/aad-seman
 - Build: `cmake --build build -j`
 - All tests: `ctest --test-dir build --output-on-failure`
 - One adjoint: `ctest --test-dir build -R adjoint_<name>`
+- Forward overhead bench (Gate 2 ratio): `ctest --test-dir build -R bench_forward -V`
 - Registry check: `python3 tools/check_stale.py`
 
 ## Conventions

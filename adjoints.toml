@@ -90,3 +90,39 @@ shared         = []
 status         = "verified"
 verified_at    = "2026-09-23"
 reviewer_notes = "SSA/TBR match an independent derivation; mirror is exact; max kink tested on both sides (V1 at 1e-3) and on the tie (V2/V3); V1 4.1e-11, V2 2.8e-16, V3 ok."
+
+[[function]]
+name           = "sf_substeps"
+forward        = "src/forward/sf_substeps.hpp"
+forward_sha256 = "cb6d241c20b08dd88cd9dd8e18ce5f31b8634efcb8c4096e7fffa0b8fd18952b"
+adjoint        = "src/adjoint/sf_substeps_adj.hpp"
+test           = "tests/adjoint/test_sf_substeps.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-23"
+reviewer_notes = "Independent SSA/TBR matches; R1-R9 clean (in-out snapshot/mirror per canonical form, 6 recorded bools per iteration, shared=[]); V1 6.1e-7 (FD truncation on 1/rgas at the low end of the domain), V2 3.9e-14, V3 ok; all six branches covered by hand points."
+
+[[function]]
+name           = "exponential_tail"
+forward        = "src/forward/exponential_tail.hpp"
+forward_sha256 = "e995e1a5221672a9b21559feb01f43b86f57a41c9a7252509768cdc2852549bc"
+adjoint        = "src/adjoint/exponential_tail_adj.hpp"
+test           = "tests/adjoint/test_exponential_tail.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-23"
+reviewer_notes = "Single-statement mirror of (1+u)/exp(u), no locals and u private; R1-R9 ok; V1 1.7e-11, V2 5.6e-17, V3 ok; domain [0,20] avoids exp overflow."
+
+[[function]]
+name           = "ring_fractions"
+forward        = "src/forward/ring_fractions.hpp"
+forward_sha256 = "0218e5c459faa08f7853610607615f84b1a8dfd7d8d16b02e166fa1395fa4e1f"
+adjoint        = "src/adjoint/ring_fractions_adj.hpp"
+test           = "tests/adjoint/test_ring_fractions.cpp"
+depends_on     = ["exponential_tail"]
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-23"
+reviewer_notes = "Array-output composite over exponential_tail, re-derived after ring_radius became an AAD_HD constexpr function; one tail local per ring collects both uses, all arguments private, frac pure output; R1-R9 ok; V1 2.9e-11, V2 1.1e-16, V3 ok; V4 on device: 1e-14 both FMA configurations."

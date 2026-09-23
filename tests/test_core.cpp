@@ -345,3 +345,46 @@ const aad::verify::spec<2> sq_spec{
 };
 }
 AAD_VERIFY_ADJOINT(sq, sq_spec)
+
+// Harness self-test for state functions (DESIGN §4 in-out): a two-step in-place update with a
+// pure input, hand-mirrored per the "In-out slot" canonical form.
+template <class S>
+AAD_HD void bump(S& s, S x) {
+    s = s * x + x;
+    s = s * s;
+}
+template <class U>
+AAD_HD void bump_adj(ad<U>& s, ad<U>& x) {
+    // TBR: s0 (snapshot) live; s1 (stmt 2) live
+    // ARGS: s private; x private
+    // ---- forward sweep ----
+    ad<U> s0 = +s;
+    ad<U> s1 = s0 * x + x;
+    ad<U> s2 = s1 * s1;
+    s = +s2;
+    // ---- reverse sweep ----
+    adj(s) = +s2;
+    adj(s2) = s1 * s1;
+    adj(s1) = s0 * x + x;
+    adj(s0) = +s;
+}
+namespace {
+const aad::verify::io_spec<2> bump_spec{
+    .name = "bump",
+    .io = {true, false},
+    .domain = {{-2.0, 2.0}, {-2.0, 2.0}},
+};
+}
+AAD_VERIFY_ADJOINT_IO(bump, bump_spec)
+
+TEST_CASE("in-out contract: seed consumed, pre-state adjoint replaces it, pure input accumulates") {
+    ad<T> s(2), x(3);
+    x.a = 10;                    // pre-existing accumulator on the pure input
+    s.a = 1;                     // seed for the post-state
+    bump_adj(s, x);
+    // s1 = 2*3+3 = 9, s2 = 81; ds2/ds0 = 2*s1*x = 54, ds2/dx = 2*s1*(s0+1) = 54
+    CHECK(s.v == 81.0);
+    CHECK(s.a == 54.0);          // replaced: 0 + 54, the seed is gone
+    CHECK(x.a == 64.0);          // accumulated: 10 + 54
+    CHECK(x.v == 3.0);
+}

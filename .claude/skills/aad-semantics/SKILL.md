@@ -107,12 +107,14 @@ accumulated thread-privately; the kernel wrapper reduces them.
 ## Verification protocol (DESIGN §9, drivers in `tests/adjoint/verify.hpp`)
 V1 central FD `|fd − ad| ≤ 1e-6·max(1,|fd|)`, kink points ≥ 10h from the kink · V2 dot-product
 `≤ 1e-12·scale` · V3 seed, call, check `y.a == 0`, `y.v`, inputs unchanged; **reseed**, call,
-check `x̄` doubled · V4 device: bitwise (`--fmad=false`) for private leaves, tolerance for shared.
+check `|x̄₂ − 2x̄₁| ≤ 1e-14·max(1,|x̄₁|)` (not bitwise) · V4 device: bitwise (`--fmad=false`) for private leaves, tolerance for shared.
 
 ## Expression nodes
 - CRTP `Expr<D>`; node stores children (`ad<T>&` for lvalues, by value for rvalue nodes and scalars) and an eager `T v`.
 - `propagate(bar)` calls children with `partial * bar`. `pos` (unary `+`) forwards `bar` unchanged.
 - Never store a reference to a temporary. Never convert `ad<T>` to `T` implicitly.
+- Phase 1 (until Session 2): operators in `ops.hpp` return `lin<T,N>` — same `value()`/`propagate()`
+  contract, entries left-to-right, one per leaf occurrence, scalars none; `shared(x)` flags its entry.
 
 ## Where things live
 `include/aad/{ad,expr,ops,math,dual,cuda}.hpp` · forward functions `src/forward/<name>.hpp` with

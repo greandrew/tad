@@ -9,7 +9,7 @@ struct fwd {};
 struct rev {};
 
 // Anything assignable to an ad<T>: an eager value() and a propagate(bar) that pushes
-// (∂e/∂x_i)·bar into each leaf. Phase 1: lin<T,N> (ops.hpp); Session 2: Expr<D> nodes.
+// (∂e/∂x_i)·bar into each leaf: the Expr<D> nodes of expr.hpp / ops.hpp / math.hpp.
 // ad<T> itself and plain T do not satisfy it, so struct copies and operator=(T) are unaffected.
 template <class E>
 concept IsExpr = requires(const E& e) {

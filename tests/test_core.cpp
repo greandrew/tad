@@ -1,5 +1,5 @@
-// tests/test_core.cpp — DESIGN.md §3 semantics of ad<T>, ref<T,Mode>, adj(), the phase-1 lin<T,N>
-// operators, dual<T>, and a self-test of the tests/adjoint/verify.hpp harness.
+// tests/test_core.cpp — DESIGN.md §3 semantics of ad<T>, ref<T,Mode>, adj(), the §6 expression
+// nodes and their storage policy, dual<T>, and a self-test of the tests/adjoint/verify.hpp harness.
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "doctest.h"
 #include <aad/aad.hpp>
@@ -12,7 +12,6 @@ using T = double;
 using aad::ad;
 using aad::adj;
 using aad::dual;
-using aad::lin;
 
 TEST_CASE("forward assignment sets v only") {
     ad<T> x(3), y;
@@ -185,36 +184,50 @@ TEST_CASE("every operator, both orders, nesting") {
     CHECK(grad([&] { return (x * y) + (x - y); }) == std::pair{6.0, 1.0});   // lin op lin
 }
 
-TEST_CASE("lin entries are collected left-to-right, one per leaf occurrence") {
+TEST_CASE("nodes store lvalue leaves by reference, nodes and scalars by value, values eagerly (§6)") {
+    using aad::binary;
+    using aad::detail::op_add;
+    using aad::detail::op_mul;
     ad<T> x(2), y(5);
     auto e = x * y;
-    static_assert(std::is_same_v<decltype(e), lin<T, 2>>);
+    static_assert(std::is_same_v<decltype(e), binary<ad<T>&, ad<T>&, op_mul>>);
     CHECK(e.value() == 10.0);
-    CHECK(e.leaf[0] == &x);
-    CHECK(e.leaf[1] == &y);
-    CHECK(e.partial[0] == 5.0);
-    CHECK(e.partial[1] == 2.0);
-    auto f = (x * y) * x;
-    static_assert(std::is_same_v<decltype(f), lin<T, 3>>);
-    CHECK(f.leaf[2] == &x);
-    CHECK(f.partial[2] == 10.0);
-    auto c = T(2) * x;
-    static_assert(std::is_same_v<decltype(c), lin<T, 1>>);
+    CHECK(&e.l == &x);
+    CHECK(&e.r == &y);
+    auto f = (x * y) * x;                       // inner node copied by value, x by reference
+    static_assert(std::is_same_v<decltype(f), binary<binary<ad<T>&, ad<T>&, op_mul>, ad<T>&, op_mul>>);
+    CHECK(f.value() == 20.0);
+    CHECK(&f.r == &x);
+    CHECK(&f.l.l == &x);
+    auto c = T(2) * x;                          // scalar by value
+    static_assert(std::is_same_v<decltype(c), binary<T, ad<T>&, op_mul>>);
+    CHECK(c.l == 2.0);
+    CHECK(c.value() == 4.0);
+    x.v = 3;                                    // eager: cached values do not follow the leaf
+    CHECK(e.value() == 10.0);
+    CHECK(c.value() == 4.0);
+    auto s = e + T(1);
+    static_assert(std::is_same_v<decltype(s), binary<decltype(e), T, op_add>>);
+    static_assert(std::is_same_v<decltype(+x), aad::pos<ad<T>&>>);
+    static_assert(std::is_same_v<decltype(-x), aad::unary<ad<T>&, aad::detail::op_neg>>);
+    static_assert(std::is_same_v<decltype(aad::sin(x)), aad::unary<ad<T>&, aad::detail::op_sin>>);
+    static_assert(std::is_same_v<decltype(aad::pow(x, T(2))), binary<ad<T>&, T, aad::detail::op_pow>>);
 }
 
-TEST_CASE("shared(x) accumulates on host and flags its entry") {
+TEST_CASE("shared(x) accumulates on host and is its own leaf node") {
     ad<T> x(2), y(5), z;
     z.a = 1;
     adj(z) = aad::shared(x) * y;
     CHECK(x.a == 5.0);
     CHECK(y.a == 2.0);
     CHECK(z.a == 0.0);
-    CHECK(aad::shared(x).is_shared[0]);
-    CHECK(!aad::leaf(x).is_shared[0]);
+    static_assert(std::is_same_v<decltype(aad::shared(x)), aad::shared_leaf<T>>);
+    static_assert(std::is_same_v<decltype(aad::leaf(x)), aad::pos<ad<T>&>>);
     auto e = aad::shared(x) * y + x;
-    CHECK(e.is_shared[0]);
-    CHECK(!e.is_shared[1]);
-    CHECK(!e.is_shared[2]);
+    static_assert(std::is_same_v<decltype(e),
+                  aad::binary<aad::binary<aad::shared_leaf<T>, ad<T>&, aad::detail::op_mul>, ad<T>&, aad::detail::op_add>>);
+    CHECK(&e.l.l.x == &x);
+    CHECK(&e.r == &x);
 }
 
 TEST_CASE("dual arithmetic and comparisons") {
@@ -257,12 +270,28 @@ template <class A> constexpr bool struct_copy_ok    = requires(A x, A y) { y = x
 template <class A> constexpr bool fwd_assign_ok     = requires(A x, A y) { y = x * x; };
 template <class A> constexpr bool rev_assign_ok     = requires(A x, A y) { aad::adj(y) = x * x; };
 template <class A> constexpr bool rev_const_ok      = requires(A y) { aad::adj(y) = 2.0; };
+// §6: a node holding a reference to a temporary cannot be formed — neither through the operators
+// and math functions (rvalue ad<T> operands) nor by naming the node type directly.
+template <class A> constexpr bool leaf_temp         = requires { aad::leaf(A{}); };
+template <class A> constexpr bool sin_temp          = requires { aad::sin(A{}); };
+template <class A> constexpr bool pow_temp          = requires(A x) { aad::pow(A{}, x); };
+template <class A> constexpr bool max_temp          = requires(A x) { aad::max(x, A{}); };
+template <class A> constexpr bool node_rvalue_ref   = requires { typename aad::binary<A&&, A&, aad::detail::op_mul>; };
+template <class A> constexpr bool node_const_ref    = requires { typename aad::binary<const A&, A&, aad::detail::op_mul>; };
+template <class A> constexpr bool node_node_ref     = requires { typename aad::binary<aad::pos<A&>&, A&, aad::detail::op_mul>; };
+template <class A> constexpr bool unary_rvalue_ref  = requires { typename aad::unary<A&&, aad::detail::op_neg>; };
+template <class A> constexpr bool node_from_temp    = std::is_constructible_v<aad::binary<A&, A&, aad::detail::op_mul>, A, A>;
+template <class A> constexpr bool pos_from_temp     = std::is_constructible_v<aad::pos<A&>, A>;
+template <class A> constexpr bool shared_from_temp  = std::is_constructible_v<aad::shared_leaf<double>, A>;
+template <class A> constexpr bool math_nested_ok    = requires(A x) { aad::sin(x * x); aad::pow(x, 2.0); aad::max(x, x * x); aad::hypot(x * x, x); };
 
 TEST_CASE("compile-time contract") {
     static_assert(std::is_trivially_copyable_v<ad<double>> && std::is_standard_layout_v<ad<double>>);
     static_assert(std::is_trivially_copyable_v<ad<float>> && std::is_standard_layout_v<ad<float>>);
     static_assert(std::is_trivially_copyable_v<dual<double>> && std::is_standard_layout_v<dual<double>>);
-    static_assert(std::is_trivially_copyable_v<lin<double, 3>>);
+    static_assert(std::is_trivially_copyable_v<aad::binary<ad<double>&, ad<double>&, aad::detail::op_mul>>);
+    static_assert(std::is_trivially_copyable_v<aad::unary<ad<double>&, aad::detail::op_sin>>);
+    static_assert(std::is_trivially_copyable_v<aad::shared_leaf<double>>);
     static_assert(!std::is_convertible_v<ad<double>, double>);
     static_assert(!std::is_convertible_v<dual<double>, double>);
     static_assert(!mul_rvalue_leaf<ad<double>>);
@@ -280,6 +309,18 @@ TEST_CASE("compile-time contract") {
     static_assert(fwd_assign_ok<ad<double>>);
     static_assert(rev_assign_ok<ad<double>>);
     static_assert(rev_const_ok<ad<double>>);
+    static_assert(!leaf_temp<ad<double>>);
+    static_assert(!sin_temp<ad<double>>);
+    static_assert(!pow_temp<ad<double>>);
+    static_assert(!max_temp<ad<double>>);
+    static_assert(!node_rvalue_ref<ad<double>>);
+    static_assert(!node_const_ref<ad<double>>);
+    static_assert(!node_node_ref<ad<double>>);
+    static_assert(!unary_rvalue_ref<ad<double>>);
+    static_assert(!node_from_temp<ad<double>>);
+    static_assert(!pos_from_temp<ad<double>>);
+    static_assert(!shared_from_temp<ad<double>>);
+    static_assert(math_nested_ok<ad<double>>);
     CHECK(true);
 }
 

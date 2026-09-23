@@ -5,6 +5,7 @@ project(aad LANGUAGES CXX)
 option(AAD_CUDA "Build the CUDA (device) tests with nvcc, CUDA 13+" OFF)
 option(AAD_CUDA_FMAD "Allow FMA contraction on device (OFF = --fmad=false, the bitwise configuration)" ON)
 set(AAD_CUDA_ARCH "native" CACHE STRING "CUDA architectures (must be >= 60 for double atomicAdd)")
+set(AAD_CODIPACK_DIR "" CACHE PATH "CoDiPack include directory; enables the CoDiPack columns of bench/adjoint_bench")
 
 # ---- host toolchain --------------------------------------------------------
 set(CMAKE_CXX_STANDARD 20)
@@ -31,7 +32,7 @@ if(AAD_CUDA)
   set(CMAKE_CUDA_STANDARD_REQUIRED ON)
   set(CMAKE_CUDA_EXTENSIONS OFF)
   set(CMAKE_CUDA_ARCHITECTURES ${AAD_CUDA_ARCH})
-  target_compile_definitions(aad INTERFACE AAD_HAVE_CUDA=1)
+  target_compile_definitions(aad INTERFACE AAD_HAVE_CUDA=1 AAD_CUDA_FMAD=$<BOOL:${AAD_CUDA_FMAD}>)
   target_compile_options(aad INTERFACE
     $<$<COMPILE_LANGUAGE:CUDA>:--expt-relaxed-constexpr -Werror all-warnings -Xcompiler=-Wall,-Wextra,-Werror>
     $<$<AND:$<COMPILE_LANGUAGE:CUDA>,$<NOT:$<BOOL:${AAD_CUDA_FMAD}>>>:--fmad=false>)

@@ -61,6 +61,8 @@ The build globs `tests/adjoint/test_*.cpp`; the ctest name is `adjoint_<name>` a
 
 ## 6. Build and verify
 `cmake --build build -j && ctest --test-dir build -R adjoint_<name> --output-on-failure`.
+Then `ctest --test-dir build -R adjoint_<name> -V` to read the harness summary lines
+`V1 max rel err`, `V2 max abs err`, `V3 ok|fail` that your report must quote (hidden on pass otherwise).
 If V2 fails but V1 passes, the bug is almost always a TBR/aliasing error — go back to step 3.
 If V1 fails and V2 passes, the forward function is not what you think it is — re-read step 1.
 

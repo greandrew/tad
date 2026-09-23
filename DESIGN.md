@@ -189,6 +189,17 @@ them (here and in `aad-semantics`) when the first such function is registered.
   nodes and `T` scalars mix freely; `ad<T> op ad<T>` must never fall back to an implicit conversion.
 - No `ad<T>` implicit conversion to `T`. Use `.v` explicitly.
 
+**Phase-1 note (Session 1, until Session 2 lands the nodes above).** `include/aad/ops.hpp`
+implements the operators as ordinary overloads returning a *linear-form node* `lin<T,N>`: the eager
+value plus N `(leaf pointer, partial, shared flag)` entries collected left-to-right, one entry per
+leaf occurrence (`x*x` holds two entries for `x`), scalars contributing none. It honours every
+statement of §3 — `value()`, `propagate(bar)` accumulates `partial·bar` into each leaf
+left-to-right, `shared` entries use `atomicAdd` under `__CUDA_ARCH__` — rejects rvalue `ad<T>`
+operands (a leaf pointer must never dangle), and is assignable through the same `IsExpr`
+constraint the CRTP nodes will satisfy. Session 2 replaces `ops.hpp` (and adds `expr.hpp`) with no
+change to any adjoint, test or statement text. An `ad<T>` temporary cannot serve as the operator
+result: it has no link back to its leaves, so `adj(y) = x1 * x2` would have nothing to propagate into.
+
 ---
 
 ## 7. Math library (`include/aad/math.hpp`)
@@ -239,7 +250,7 @@ compile-time single-writer fallback, is decided in Session 3 with measurements.
 |---|---|---|
 | V1 finite difference | central difference on `f<double>`, `h = ε^{1/3}·max(1,|x|)` | relative error ≤ 1e-6 per component |
 | V2 dot-product | random `ẋ`, `ȳ`; `ẏ` from `f<dual>`; `x̄` from `f_adj`; check `⟨ȳ,ẏ⟩ = ⟨x̄,ẋ⟩` | abs error ≤ 1e-12 · scale |
-| V3 contract | seed `y.a = ȳ`, call: `y.a == 0`, `y.v` matches `f<double>`, input `.v` unchanged; **reseed** `ȳ`, call again: `x̄` doubled (§3 consequence 3: without the reseed the second call pushes zero) | `y.a` exact; value `≤ 1e-14·max(1,|y|)`; doubling exact |
+| V3 contract | seed `y.a = ȳ`, call: `y.a == 0`, `y.v` matches `f<double>`, input `.v` unchanged; **reseed** `ȳ`, call again: `x̄` doubled (§3 consequence 3: without the reseed the second call pushes zero) | `y.a` exact; value `≤ 1e-14·max(1,|y|)`; doubling `≤ 1e-14·max(1,|x̄|)` |
 | V4 device | V2 and V3 repeated inside a kernel | thread-private leaves: bitwise with `--fmad=false`, ≤ 1e-14 with defaults; shared / reduced leaves: ≤ 1e-12·scale·√(contributors) against the host serial run (atomic order is not reproducible) |
 
 V1–V3 run on host in CI. V4 runs where a GPU is available. Test inputs: 8 random points from a
@@ -247,7 +258,11 @@ seeded generator, drawn from a per-argument domain the test declares (so `log`, 
 valid inputs), plus hand-chosen points near branches/kinks. V1 kink points sit at distance ≥ 10h
 from the kink on each side (a central difference straddling a kink fails by construction); V2/V3
 may sit exactly on it. Error definitions: V1 `|fd − ad| ≤ 1e-6·max(1,|fd|)`; V2
-`scale = max(1, |⟨ȳ,ẏ⟩|, |⟨x̄,ẋ⟩|)`. The drivers and tolerances live once in
+`scale = max(1, |⟨ȳ,ẏ⟩|, |⟨x̄,ẋ⟩|)`; V3 doubling `|x̄₂ − 2x̄₁| ≤ 1e-14·max(1,|x̄₁|)`. The doubling is
+a tolerance, not a bitwise check: the second call adds every leaf contribution onto the nonzero
+running sum left by the first, so a leaf receiving ≥ 2 contributions (e.g. `x*x`) rounds
+differently (observed at ≈ 5 % of random points); `y.a == 0` and input `.v` unchanged remain exact.
+The drivers and tolerances live once in
 `tests/adjoint/verify.hpp`; a test declares only function, arity, domain and hand-chosen points.
 
 ---
@@ -275,3 +290,5 @@ DESIGN.md           this file (the spec); docs/decisions.md is the log
 - 2026-09-22 Registry state machine `pending → review → verified | failed`; `stale` is derived (registry skill).
 - 2026-09-22 Identity node `+x` and R8: `ad<T>` objects are never copied in adjoint bodies (§3).
 - 2026-09-22 Device accumulation policy on the leaf access (`aad::shared`), never in the body (§8, R9).
+- 2026-09-23 Phase-1 operators return `lin<T,N>` linear-form nodes (§6 note); replaced by expression templates in Session 2.
+- 2026-09-23 V3 doubling check is `≤ 1e-14·max(1,|x̄|)`, not bitwise (§9).

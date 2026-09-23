@@ -11,6 +11,8 @@ Target `$ARGUMENTS`: a function name, or `all` (default when empty).
 - Build first: `cmake --build build -j`.
 - One function: `ctest --test-dir build -R adjoint_<name> --output-on-failure`
 - All: `ctest --test-dir build -R 'adjoint_' --output-on-failure`, then `python3 tools/check_stale.py`.
+- Use `-V` instead of `--output-on-failure` to see the harness summary lines `V1 max rel err`,
+  `V2 max abs err`, `V3 ok|fail` (hidden on pass otherwise); the writer quotes them in its report.
 - Device (Session 3+): two build trees configured with `-DAAD_CUDA=ON`, one with
   `-DAAD_CUDA_FMAD=OFF` (bitwise check) and one with defaults (tolerance check);
   `ctest --test-dir <tree> -R 'cuda_'` in each.
@@ -19,7 +21,7 @@ Target `$ARGUMENTS`: a function name, or `all` (default when empty).
 - V1: central FD on `f<double>`, `|fd − ad| ≤ 1e-6·max(1,|fd|)`; kink points ≥ 10h from the kink.
 - V2: `⟨ȳ,ẏ⟩ = ⟨x̄,ẋ⟩` with `ẏ` from `f<dual>`, `≤ 1e-12·scale`, `scale = max(1,|⟨ȳ,ẏ⟩|,|⟨x̄,ẋ⟩|)`.
 - V3: seed `y.a = ȳ`, call → `y.a == 0`, `y.v` matches `f<double>` to `1e-14·max(1,|y|)`, input
-  values unchanged; **reseed**, call again → `x̄` exactly doubled.
+  values unchanged; **reseed**, call again → `x̄` doubled to `1e-14·max(1,|x̄|)`.
 - V4: V2+V3 in a kernel; private leaves bitwise (`--fmad=false`) / ≤ 1e-14; shared leaves
   ≤ 1e-12·scale·√(contributors) against the host serial run.
 

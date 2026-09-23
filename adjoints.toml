@@ -27,9 +27,9 @@ adjoint        = "src/adjoint/f_example_adj.hpp"
 test           = "tests/adjoint/test_f_example.cpp"
 depends_on     = []
 shared         = []
-status         = "pending"
-verified_at    = ""
-reviewer_notes = ""
+status         = "verified"
+verified_at    = "2026-09-23"
+reviewer_notes = "Independent SSA/TBR agrees (t live, no storage); R1-R9 clean, reverse sweep mirrors the forward text exactly; V1 5.9e-11, V2 5.6e-17, V3 ok."
 
 [[function]]
 name           = "poly"
@@ -41,7 +41,7 @@ depends_on     = []
 shared         = []
 status         = "verified"
 verified_at    = "2026-09-23"
-reviewer_notes = "Independent SSA/TBR matches; single-statement mirror, R1-R9 clean; V1 5.2e-11, V2 8.9e-16, V3 ok."
+reviewer_notes = "Re-derived on Session 2 nodes, identical to Session 1; independent SSA/TBR agrees (single straight-line statement, no storage, x/y private); R1-R9 clean; V1 5.2e-11, V2 8.9e-16, V3 ok."
 
 [[function]]
 name           = "rational"
@@ -53,7 +53,7 @@ depends_on     = []
 shared         = []
 status         = "verified"
 verified_at    = "2026-09-23"
-reviewer_notes = "Independent SSA/TBR match; R1-R9 clean; branch recorded from x.v and mirrored; V1 2.3e-11, V2 5.6e-17, V3 ok; test points at x=+-1e-3 cover both arms."
+reviewer_notes = "Re-derived on Session 2 nodes, identical to Session 1; branch recorded once in b1 and reverse arms mirror the forward text exactly; no locals, nothing stored; V1 2.3e-11, V2 5.6e-17, V3 ok, points on both sides of the x=0 branch."
 
 [[function]]
 name           = "chain"
@@ -65,4 +65,28 @@ depends_on     = []
 shared         = []
 status         = "verified"
 verified_at    = "2026-09-23"
-reviewer_notes = "SSA/TBR match an independent derivation; R1-R9 clean; V1 5.9e-10, V2 2.2e-16, V3 ok; nit: TBR line has extra prose beyond the normative format."
+reviewer_notes = "Re-derived on Session 2 nodes, statements identical to Session 1, TBR line now normative; SSA/TBR agree independently (t0, t1 live, no storage, x/y private); R1-R9 clean; V1 5.9e-10, V2 2.2e-16, V3 ok."
+
+[[function]]
+name           = "attenuate"
+forward        = "src/forward/attenuate.hpp"
+forward_sha256 = "1a1e1c2c9adbdb23b793dfb54775f6138dd93ce2c2631eb0929e117dc12f8dbf"
+adjoint        = "src/adjoint/attenuate_adj.hpp"
+test           = "tests/adjoint/test_attenuate.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-23"
+reviewer_notes = "Independent SSA/TBR matches (t live, no storage); R1-R9 clean; V1 5.3e-12, V2 1.4e-17, V3 ok; domain y in [0.5,3] avoids the sqrt singularity."
+
+[[function]]
+name           = "clamp_pow"
+forward        = "src/forward/clamp_pow.hpp"
+forward_sha256 = "5c50ed583e073370394e2349b9ab86d6d66e7eb89fd333e5892718d164d55cfe"
+adjoint        = "src/adjoint/clamp_pow_adj.hpp"
+test           = "tests/adjoint/test_clamp_pow.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-23"
+reviewer_notes = "SSA/TBR match an independent derivation; mirror is exact; max kink tested on both sides (V1 at 1e-3) and on the tie (V2/V3); V1 4.1e-11, V2 2.8e-16, V3 ok."

@@ -26,7 +26,7 @@ template <std::size_t N>
 struct spec {
     const char* name;                                     // seeds the generator and labels messages
     range domain[N];                                      // per-argument [lo, hi] for the random points
-    std::vector<std::array<double, N>> v1_points{};       // extra V1 points, >= 10h from any kink
+    std::vector<std::array<double, N>> v1_points{};       // extra V1 points, >= 10h from any kink (h: fd_step)
     std::vector<std::array<double, N>> v23_points{};      // extra V2/V3 points; may sit exactly on a kink
 };
 
@@ -87,17 +87,23 @@ std::array<double, N> gradient(A& adj, const std::array<double, N>& x, double yb
     return g;
 }
 
-// V1: central finite difference on f<double>, h = eps^(1/3) * max(1, |x_i|).
+// V1 step (DESIGN §9): h_i = eps^(1/3) * max(|x_i|, D_i), D_i = max(|lo_i|, |hi_i|) of the declared
+// domain — a floor of 1 was a 0.1 % step on arguments of magnitude 0.005 (truncation error 1e-6).
+inline double fd_step(double x, const range& d) {
+    const double cbrt_eps = std::cbrt(std::numeric_limits<double>::epsilon());
+    return cbrt_eps * std::max(std::fabs(x), std::max(std::fabs(d.lo), std::fabs(d.hi)));
+}
+
+// V1: central finite difference on f<double>.
 template <std::size_t N, class F, class A>
 void v1(const spec<N>& s, F f, A adj) {
     const auto pts = points(s, s.v1_points);
-    const double cbrt_eps = std::cbrt(std::numeric_limits<double>::epsilon());
     double max_rel = 0.0;
     for (std::size_t p = 0; p < pts.size(); ++p) {
         const auto& x = pts[p];
         const auto g = gradient(adj, x, 1.0);
         for (std::size_t i = 0; i < N; ++i) {
-            const double h = cbrt_eps * std::max(1.0, std::fabs(x[i]));
+            const double h = fd_step(x[i], s.domain[i]);
             auto xp = x; xp[i] = x[i] + h;
             auto xm = x; xm[i] = x[i] - h;
             const double fd = (eval(f, xp) - eval(f, xm)) / (xp[i] - xm[i]);   // realised step
@@ -234,7 +240,6 @@ std::array<double, N> gradient_io(A& adj, const io_spec<N>& s, const std::array<
 template <std::size_t N, class F, class A>
 void v1_io(const io_spec<N>& s, F f, A adj) {
     const auto pts = points(s, s.v1_points);
-    const double cbrt_eps = std::cbrt(std::numeric_limits<double>::epsilon());
     double max_rel = 0.0;
     for (std::size_t p = 0; p < pts.size(); ++p) {
         const auto& x = pts[p];
@@ -244,7 +249,7 @@ void v1_io(const io_spec<N>& s, F f, A adj) {
             e[m] = 1.0;
             const auto g = gradient_io(adj, s, x, e);
             for (std::size_t i = 0; i < N; ++i) {
-                const double h = cbrt_eps * std::max(1.0, std::fabs(x[i]));
+                const double h = fd_step(x[i], s.domain[i]);
                 auto xp = x; xp[i] = x[i] + h;
                 auto xm = x; xm[i] = x[i] - h;
                 const double fd = (eval_io(f, xp)[m] - eval_io(f, xm)[m]) / (xp[i] - xm[i]);

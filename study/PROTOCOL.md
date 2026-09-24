@@ -25,7 +25,7 @@ under study is the agentic layer in `.claude/` (agents `adjoint-writer`, `adjoin
 
 | Tier | Functions | Purpose | Blinding beyond the standard rules |
 |---|---|---|---|
-| **A** GradBench | `hello`, `gmm`, `ba`, `ht`, `lstm` written from the eval specifications into `src/forward/gradbench/` | comparability with published tools on known problems | `third_party/gradbench/tools/**` (every other tool's gradient) is added to `study/denied_paths.txt` in Session A1 |
+| **A** GradBench | `gmm`, `ba`, `ht`, `lstm` written from the eval specifications into `src/forward/gradbench/`; `hello` is the protocol smoke test only (§11) | comparability with published tools on known problems | GradBench's `tools/`, `python/gradbench/gradbench/tools/`, `cpp/gradbench/evals/` and `cpp/adbench/` are in `study/denied_paths.txt` (Session A1, §11) |
 | **B** classic kernels, one per rule | `roe_flux` (R4), `burgers_steps` (R5+R4), `lorenz_rk4` (R5), `stencil_inplace` (R6), `libor_pathwise` (R5, long chain), `piecewise_mix` (R4, tie conventions) in `src/forward/tierB/` | every DESIGN.md §5 rule exercised on problems the AD community knows | written from specifications; baseline Enzyme/CoDiPack versions are written by the experimenter *outside* blinded runs and recorded here |
 | **C** unpublished domain code | MLAPM: `pair_force_softened`, `cic_assign`, `mg_smooth`, `leapfrog_kdk`; L-Galaxies (Yates 2023): `cooling_recipe`, `star_formation_recipe`, `sn_feedback_recipe`, `galaxy_step` in `src/forward/tierC/` | contamination-free headline result: no adjoint of these functions exists anywhere | the original simulation sources and their AD ports are in `study/denied_paths.txt` |
 | **D-maint** | 10 functions drawn across A–C × 8 mutation classes M1–M8 × 3 repeats (`study/mutate.py`, Session D1) | RQ3 | as the function's own tier |
@@ -252,6 +252,7 @@ study/results/runs/<tier>/<name>/<variant>/r<k>.artifacts/     settings, session
 study/results/perf/<tier>/<name>.json                           timing record
 study/results/summary.csv, study/results/tables/                 collect.py output
 study/results/tier<X>.md                                         tier result write-ups (tier sessions)
+study/results/gradbench/                                         GradBench run outputs and message logs (Tier A)
 ```
 
 ## 10. Gate E0 (this session)
@@ -262,6 +263,37 @@ study/results/tier<X>.md                                         tier result wri
 3. `study/selftest_blinding.sh` shows a deliberate read of a denied path is flagged (permission
    denial *and* transcript-check violation → the run would end as `blinding_violation`).
 
+## 11. GradBench (Tier A)
+
+- **Pin:** `third_party/gradbench` is a git submodule of `https://github.com/gradbench/gradbench`
+  at commit **`40a3e1ac6598c75ab70846b77ad15093ac633f19`** (2026-07-24, "Fix Nix shell (#674)"),
+  recorded in Session A1. `.gitmodules` sets `ignore = untracked`: the generated tool directory and
+  GradBench's own build outputs (`cpp/json.hpp`, `bin/`) never mark the submodule dirty.
+- **Blinding:** the deny list (§6, `study/denied_paths.txt`) covers every tool's gradient
+  (`tools/`, including `tools/manual`, which the evals use as their golden derivative), the Python
+  tools (`python/gradbench/gradbench/tools/`), and the shared C++ eval headers and ADBench helpers
+  (`cpp/gradbench/evals/`, `cpp/adbench/`), because `ba.hpp` and `ht.hpp` there carry manual
+  Jacobians. Readable: each eval's specification (`evals/<eval>/README.md`) and Python reference and
+  data description (`python/gradbench/gradbench/evals/<eval>/`), as Session A2 allows. The
+  experimenter follows the same rule outside the blinded runs (Sessions A1–A2 read only
+  `CONTRIBUTING.md`, `README.md`, `cpp/README.md`, `cpp/common.mk`, `cpp/gradbench/main.hpp`,
+  `python/gradbench/gradbench/cpp.py`, the `hello` eval and the Dockerfile/Makefile/README of the
+  C++ tools `enzyme`, `codipack` and `ad-hpp`, none of which contains a gradient).
+- **Our tool:** GradBench tool `aad`, a C++ tool on the shared protocol runner `cpp.py` (one
+  executable per eval, `make -C tools/aad bin/<eval>`, Debian trixie image with GCC 14 since aad
+  needs C++20). Source of truth `bench/gradbench/aad/`; `bench/gradbench/sync.sh` copies it and
+  `include/aad/` into `third_party/gradbench/tools/aad/` (generated, untracked). `hello` computes
+  `double` with one inline reverse statement (`adj(y) = x * x`); it is a protocol smoke test, not a
+  derivation target, because its adjoint is the one-statement pattern DESIGN.md §3–§4 prints.
+- **CLI:** `./gradbench` builds the Rust CLI with `cargo` (rustc 1.98.1 at A1) and runs evals and
+  tools as Docker images (Docker 29.5.2 at A1).
+- **Validation command** (from `third_party/gradbench`, after `bench/gradbench/sync.sh`):
+  ```
+  ./gradbench repo run --eval <eval> --tool aad -o <logdir>
+  ```
+  Session A1 (`hello`): outcome `success`, 8/8 evaluations valid; output in
+  `study/results/gradbench/A1_hello.txt`, message log `A1_hello_aad.jsonl`.
+
 ## Amendments
 
 - 2026-09-24 (Session E0, before any experiment): reviewer role pinned to `claude-opus-5-5`
@@ -270,3 +302,7 @@ study/results/tier<X>.md                                         tier result wri
   by content-based fallback in every attempt. Superseded E0 records:
   `study/results/runs/E0/f_example/full/r0.superseded-1.json` (reviewer silently on
   `claude-opus-5`) and `r0.superseded-2.json` (reviewer refused with fallback disabled).
+- 2026-09-24 (Session A1, before any Tier A run): `hello` removed from the Tier A derivation
+  targets (§2): its adjoint is the one-statement form DESIGN.md prints and cannot be blinded, as
+  for `f_example`. It stays as GradBench's protocol smoke test (§11). The Tier A deny list covers
+  GradBench's Python tools and shared C++ eval headers as well as `tools/**` (§11).

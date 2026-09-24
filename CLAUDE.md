@@ -8,6 +8,9 @@ Read `DESIGN.md` before changing anything under `include/`, `src/`, or `tests/`.
 - `src/adjoint/`: hand-written adjoints `<name>_adj`. Never edit these by hand outside the `derive-adjoint` workflow.
 - `adjoints.toml`: registry mapping every forward function to its adjoint, test, and forward-source hash.
 - `.claude/`: agents (`adjoint-writer`, `adjoint-reviewer`, `documentation-engineer`), skills (`aad-semantics`, `derive-adjoint`, `verify-adjoint`, `adjoint-registry`, `doxygen-author`).
+- `third_party/gradbench`: GradBench submodule (pinned, study/PROTOCOL.md §11); our tool's source is `bench/gradbench/aad/`,
+  copied in by `bench/gradbench/sync.sh`. Its `tools/`, `python/.../tools/`, `cpp/gradbench/evals/`, `cpp/adbench/` are other
+  tools' derivatives: never read them (study deny list).
 - `docs/Doxyfile.in`: Doxygen template for the `docs` target (`include/`, `src/forward/`, DESIGN.md as main page).
 
 ## Semantics in one breath

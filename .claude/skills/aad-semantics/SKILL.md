@@ -38,6 +38,12 @@ AAD_HD void NAME_adj(ad<T>& in1, ..., T c, int n, ..., ad<T>& out) {
 ```
 Signature mapping (DESIGN §4): differentiated parameters → `ad<T>&` in place; R7 parameters keep
 their forward type and position; the return value → one trailing `ad<T>&`. Inputs first, outputs last.
+**State functions** (`void f(S& s, …, S x, …)`): every parameter stays in place as `ad<T>&`; an
+`S&` slot is in-out — on entry `.v` = pre-state, `.a` = seed for the post-state; on exit `.v` =
+post-state, `.a` = adjoint w.r.t. the pre-state (replaced, not accumulated). Composite calls with
+in-out arguments are not yet specified: reject them. A fixed-size array parameter `S (&a)[N]`
+is N slots (pure output when every element is written before any read; in-out otherwise), `ad<T>
+(&a)[N]` in the adjoint, each element assigned once; the test flattens it for the `_io` drivers.
 Forward functions are templates on the scalar `S`, use `aad::` math, and are instantiated on
 `double`, `float`, `dual<T>` (never `ad<T>`). `dual<T>` has comparison operators (on `.v`) so
 forward branches compile for V2; `ad<T>` does not — adjoint bodies compare `.v` explicitly.
@@ -79,6 +85,19 @@ adj(s[0]) = +x0;
 ```
 Each array element is a distinct SSA local. Reverse loops always run backwards, storage or not.
 
+**In-out slot (R6 + R5).** An in-out parameter is external state: snapshot it first, compute on
+locals, write it once at the end; the mirror of the snapshot is what delivers the pre-state adjoint.
+```cpp
+ad<T> c[N + 1];
+c[0] = +cold;                                  // snapshot of the in-out slot (R6, R8)
+for (int i = 0; i < N; ++i) { c[i + 1] = c[i] - c[i] * k; }
+cold = +c[N];                                  // the single update of the slot
+...
+adj(cold) = +c[N];                             // consumes the seed, pushes it into c[N]
+for (int i = N - 1; i >= 0; --i) { adj(c[i + 1]) = c[i] - c[i] * k; }
+adj(c[0]) = +cold;                             // writes ∂/∂pre-state into cold.a (now empty)
+```
+
 **Snapshot (R6).** An external element written anywhere in the forward sweep appears on a RHS
 only inside its snapshot statement:
 ```cpp
@@ -92,32 +111,55 @@ If indices are parameters, the test includes an aliasing case (`j == k`).
 
 **Composite call (§4).** `ad<T> u = g(a.v, b.v, c);` ↔ `g_adj(a, b, c, u);` — `g` called on
 values in the forward sweep, `g_adj` on the `ad<T>` objects at the mirrored position, same
-argument order (inputs, R7 constants, then outputs).
+argument order (inputs, R7 constants, then outputs). Repeated calls of a registered (pure)
+function on arguments that are identical after loop-index substitution (the same expression over
+the same SSA locals and R7 constants) may be merged into one SSA local, hoisted into one per-index
+loop ahead of the first use; its `g_adj` then collects every use's adjoint before it runs.
 
 **Shared leaf (R9).** Every use of an argument the registry lists under `shared`:
 `aad::shared(grid[j])` in both sweeps. No other argument is wrapped. Uniform parameters are
 accumulated thread-privately; the kernel wrapper reduces them.
 
-**TBR block** (one line per item, normative):
+**TBR block** (normative; the reviewer reports deviations as a format finding): exactly two
+comment lines, `// TBR:` and `// ARGS:`, however long — no continuation lines. The TBR line lists
+locals and external state only, one `;`-separated item each, never inputs (R1 makes them live);
+with no locals it reads `// TBR: none`.
 ```
 // TBR: t (stmt 1) live; s[i] stored per iteration (R5); grid[j] snapshotted before update (R6)
 // ARGS: x private; grid shared-scattered; k uniform
 ```
+ARGS classes (DESIGN §8): *private* (the thread's own SoA element, incl. in-out state),
+*shared-scattered* (other threads may write it → `aad::shared`, registry `shared`), *uniform* (one
+value read by all threads, e.g. a calibration parameter → accumulated thread-privately, reduced by
+the kernel wrapper).
 
 ## Verification protocol (DESIGN §9, drivers in `tests/adjoint/verify.hpp`)
-V1 central FD `|fd − ad| ≤ 1e-6·max(1,|fd|)`, kink points ≥ 10h from the kink · V2 dot-product
+V1 central FD `|fd − ad| ≤ 1e-6·max(1,|fd|)` with `h_i = ε^{1/3}·max(|x_i|, max(|lo_i|,|hi_i|))`, kink points ≥ 10h from the kink · V2 dot-product
 `≤ 1e-12·scale` · V3 seed, call, check `y.a == 0`, `y.v`, inputs unchanged; **reseed**, call,
-check `|x̄₂ − 2x̄₁| ≤ 1e-14·max(1,|x̄₁|)` (not bitwise) · V4 device: bitwise (`--fmad=false`) for private leaves, tolerance for shared.
+check `|x̄₂ − 2x̄₁| ≤ 1e-14·max(1,|x̄₁|)` (not bitwise) · V4 device: bitwise (`--fmad=false`) for private leaves of arithmetic-only functions, `≤ 1e-14` for functions using §7 math (CUDA math ≠ glibc), `≤ 1e-12·scale·√contributors` for shared / reduced leaves. Constants in forward/adjoint code: literals, `constexpr` scalars or `AAD_HD constexpr` functions, never namespace-scope arrays (§8).
+State functions: `AAD_VERIFY_ADJOINT_IO(NAME, SPEC)` with `io_spec<N>` (in-out mask + domain);
+outputs are the in-out post-states; V3 restores the in-out `.v` before the second call and expects
+in-out adjoints *equal* to the first call, pure-input adjoints doubled.
 
-## Expression nodes
-- CRTP `Expr<D>`; node stores children (`ad<T>&` for lvalues, by value for rvalue nodes and scalars) and an eager `T v`.
-- `propagate(bar)` calls children with `partial * bar`. `pos` (unary `+`) forwards `bar` unchanged.
-- Never store a reference to a temporary. Never convert `ad<T>` to `T` implicitly.
-- Phase 1 (until Session 2): operators in `ops.hpp` return `lin<T,N>` — same `value()`/`propagate()`
-  contract, entries left-to-right, one per leaf occurrence, scalars none; `shared(x)` flags its entry.
+## Expression nodes (DESIGN §6, `include/aad/expr.hpp`)
+- CRTP `Expr<D>`. Nodes: `binary<L,R,Op>`, `unary<X,Op>`, identity `pos<X>` (unary `+`, forwards
+  `bar` unchanged), leaf wrapper `shared_leaf<T>` (from `aad::shared(x)`; `atomicAdd` on device).
+  Op tables `detail::op_add … op_div, op_neg` (expr.hpp) and `op_sin … op_hypot` (math.hpp) hold
+  `value(...)` and the partial (`d`, or `dl`/`dr`), evaluated at the forward values with the
+  node's cached `v` where partials.md says so.
+- Child storage is a *constraint* (concept `child`): an lvalue `ad<T>` is stored as `ad<T>&`, a
+  node by value, a scalar by value; anything else (rvalue or const `ad<T>`, `node&`) is a
+  substitution failure. Operators and math functions take nodes as `const E&` and copy them;
+  rvalue `ad<T>` overloads are deleted. So a node can never hold a reference to a temporary.
+- Every node has an eager `T v` computed in its constructor. `propagate(bar)` pushes
+  `partial·bar` into each child left-to-right; a scalar child's partial is never evaluated
+  (`pow(x, T(2))` never calls `log`). Leaf: `x.a += bar`.
+- `aad::leaf(x)` is `pos<ad<T>&>`; never convert `ad<T>` to `T` implicitly (`.v`).
 
 ## Where things live
-`include/aad/{ad,expr,ops,math,dual,cuda}.hpp` · forward functions `src/forward/<name>.hpp` with
+`include/aad/{ad,expr,ops,math,dual,cuda}.hpp` (ad = type + assignments; expr = nodes; ops =
+operators; math = §7 functions in T / dual / expression forms) · `bench/forward_bench.cpp` (ctest
+`bench_forward`) · forward functions `src/forward/<name>.hpp` with
 `AAD-FORWARD-BEGIN/END <name>` markers · adjoints `src/adjoint/<name>_adj.hpp` ·
 tests `tests/adjoint/test_<name>.cpp` + harness `tests/adjoint/verify.hpp` · registry `adjoints.toml`.
 

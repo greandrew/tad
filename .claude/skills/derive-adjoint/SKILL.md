@@ -29,18 +29,27 @@ canonical forms:
 - loops: `constexpr`/template trip count, `int` index, per-iteration storage `s[N+1]` (R5);
 - in-place external updates: snapshot statement `ad<T> g0 = +grid[j];` before the write (R6);
 - any value copy is `+x`, never a bare `ad<T>` RHS (R8); literals are `T(2)` (R7);
-- differentiated locals are `ad<T>`; non-differentiated locals keep their plain type (R7).
+- differentiated locals are `ad<T>`; non-differentiated locals keep their plain type (R7);
+- an in-out parameter (`S&` in the forward) is external state: snapshot it into the loop/SSA
+  locals first (`c[0] = +cold;`), compute on locals, and write it back exactly once at the end
+  (`cold = +c[N];`) — see the "In-out slot" canonical form; a branch inside a loop records one
+  `bool b[N]` element per iteration.
 If a statement cannot be put into this form, stop and report why rather than improvising.
 
 ## 3. TBR (to-be-recorded) analysis — write this in the comment block at the top of the adjoint
 For each statement k, list which values its partials need and confirm each is still live and
-unmodified at the reverse position. Under R1/R2 this is automatic for locals; the point of the
+unmodified at the reverse position. The block is exactly two comment lines, `// TBR:` and
+`// ARGS:`, however long (no continuation lines). List locals and external state only; inputs
+are never assigned (R1) and never appear in the TBR line; a function with no locals writes
+`// TBR: none`. The reviewer reports any deviation as a format finding. Under R1/R2 this is automatic for locals; the point of the
 step is external state and loops. Anything not live must be snapshotted (R6). Record the outcome in
 the normative format:
 ```
 // TBR: t (stmt 1) live; s[i] stored per iteration (R5); grid[j] snapshotted before update (R6)
 // ARGS: x private; grid shared-scattered; k uniform
 ```
+(`// TBR: none` for a single-statement function.) Test points near kinks use the harness step
+`h_i = ε^{1/3}·max(|x_i|, max(|lo_i|,|hi_i|))`, not a floor of 1.
 
 ## 4. Write `src/adjoint/<name>_adj.hpp`
 Template shape and argument order per DESIGN.md §4. Body = TBR block, `// ---- forward sweep ----`,
@@ -57,6 +66,11 @@ only: the function and its adjoint, arity, a per-argument input domain that resp
 function's constraints (`log`, `sqrt`, `pow` …), the 8 seeded random points (harness default),
 hand-chosen points near every branch/kink (V1 points ≥ 10h from the kink; V2/V3 may sit on it),
 and, if indices are parameters, an aliasing case (`j == k`). Never restate a tolerance.
+A state function (in-out parameters) uses `aad::verify::io_spec<N>` (name, in-out mask, domain,
+points) and `AAD_VERIFY_ADJOINT_IO(NAME, SPEC)`; choose the domain so that at the random points every
+predicate stays ≥ 10h from its threshold (branches may differ between iterations — that is not a
+kink); hand-chosen points that exercise the other arm of each branch go in the V1 list too, as
+long as their predicates are ≥ 10h from flipping, and points exactly on a flip go in V2/V3 only.
 The build globs `tests/adjoint/test_*.cpp`; the ctest name is `adjoint_<name>` automatically.
 
 ## 6. Build and verify

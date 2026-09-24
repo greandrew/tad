@@ -4,7 +4,7 @@
 
 template <class T>
 AAD_HD void chain_adj(aad::ad<T>& x, aad::ad<T>& y, aad::ad<T>& out) {
-    // TBR: t0 (stmt 1) live; t1 (stmt 2) live; out (stmt 3) needs t1, y — t1 local assigned once, x, y inputs never assigned, live
+    // TBR: t0 (stmt 1) live; t1 (stmt 2) live
     // ARGS: x private; y private
     // ---- forward sweep ----
     aad::ad<T> t0 = x * y;

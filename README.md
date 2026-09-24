@@ -16,10 +16,15 @@ Contents
   do is derived from §3 (assignment semantics), §4 (function contract), §5 (rules R1–R7) and §9
   (verification). If you disagree with a decision, change it here before Session 0.
 - `CLAUDE.md` — project facts and build commands; stays short on purpose.
-- `.claude/agents/adjoint-writer.md`, `adjoint-reviewer.md` — the two subagents. The reviewer is
+- `.claude/agents/adjoint-writer.md`, `adjoint-reviewer.md` — the two adjoint subagents. The reviewer is
   read-only (plus test runs) and is told to derive partials before reading the writer's output.
+- `.claude/agents/documentation-engineer.md` — writes Doxygen for `include/aad/` and `src/forward/`
+  via the `doxygen-author` skill; never touches `src/adjoint/` or a marked forward region.
 - `.claude/skills/` — `aad-semantics` (reference), `derive-adjoint` (procedure, forks into the
-  writer), `verify-adjoint` (protocol + symptom table), `adjoint-registry` (registry rules).
+  writer), `verify-adjoint` (protocol + symptom table), `adjoint-registry` (registry rules),
+  `doxygen-author` (API comment rules).
+- `docs/Doxyfile.in` — Doxygen template; `cmake --build build --target docs` writes
+  `build/docs/html/`.
 - `.claude/settings.json` — permissions for build/test commands and a PostToolUse hook that runs
   `tools/check_stale.py --hook` after every edit.
 - `tools/check_stale.py` — registry checker; hashes the marked forward region, detects stale,

@@ -1,0 +1,37 @@
+# CMake template (configure_file @ONLY) -> <build-dir>/Doxyfile; run via the `docs` target.
+# Only non-default settings are listed. See .claude/skills/doxygen-author for the comment rules.
+
+PROJECT_NAME           = aad
+PROJECT_BRIEF          = "Tapeless adjoint AD library (C++20 / CUDA)"
+OUTPUT_DIRECTORY       = @DOXYGEN_OUTPUT_DIRECTORY@
+STRIP_FROM_PATH        = @CMAKE_SOURCE_DIR@
+STRIP_FROM_INC_PATH    = @CMAKE_SOURCE_DIR@/include
+
+# src/adjoint/ is left out: those files are owned by derive-adjoint and carry no Doxygen.
+INPUT                  = @CMAKE_SOURCE_DIR@/include @CMAKE_SOURCE_DIR@/src/forward @CMAKE_SOURCE_DIR@/DESIGN.md
+USE_MDFILE_AS_MAINPAGE = @CMAKE_SOURCE_DIR@/DESIGN.md
+FILE_PATTERNS          = *.hpp *.md
+RECURSIVE              = YES
+
+# Only documented entities appear; undocumented public ones are warned about.
+EXTRACT_ALL            = NO
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_DOC_ERROR      = YES
+WARN_NO_PARAMDOC       = YES
+WARN_FORMAT            = "$file:$line: $text"
+WARN_LOGFILE           = @DOXYGEN_WARN_LOGFILE@
+QUIET                  = YES
+
+# AAD_HD is __host__ __device__ under nvcc and empty otherwise; Doxygen sees the host view.
+# Other macros (AAD_BINARY_EXPR, ...) are left unexpanded on purpose.
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = YES
+PREDEFINED             = AAD_HD=
+EXPAND_AS_DEFINED      =
+
+GENERATE_HTML          = YES
+GENERATE_TREEVIEW      = YES
+GENERATE_LATEX         = NO
+USE_MATHJAX            = YES
+HAVE_DOT               = @DOXYGEN_HAVE_DOT@

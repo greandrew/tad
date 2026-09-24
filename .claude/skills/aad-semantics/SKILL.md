@@ -131,7 +131,9 @@ with no locals it reads `// TBR: none`.
 ARGS classes (DESIGN §8): *private* (the thread's own SoA element, incl. in-out state),
 *shared-scattered* (other threads may write it → `aad::shared`, registry `shared`), *uniform* (one
 value read by all threads, e.g. a calibration parameter → accumulated thread-privately, reduced by
-the kernel wrapper).
+the kernel wrapper). The ARGS line names every argument that receives an accumulation — inputs,
+in-out slots, array output slots (`frac private`) — in signature order; **a scalar return output
+(the trailing `ad<T>& out`) is never listed**: it is seeded and consumed, not accumulated.
 
 ## Verification protocol (DESIGN §9, drivers in `tests/adjoint/verify.hpp`)
 V1 central FD `|fd − ad| ≤ 1e-6·max(1,|fd|)` with `h_i = ε^{1/3}·max(|x_i|, max(|lo_i|,|hi_i|))`, kink points ≥ 10h from the kink · V2 dot-product

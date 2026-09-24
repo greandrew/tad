@@ -1,0 +1,18 @@
+{
+  "name": "full",
+  "description": "Baseline: the complete agentic layer. /derive-adjoint forks into adjoint-writer; adjoint-reviewer reviews from <file>::<name> only; writer->reviewer loop capped at 3 rounds; the harness runs verify-adjoint independently at the end.",
+  "reviewer": true,
+  "max_rounds": 3,
+  "writer_prompt": "/derive-adjoint {target}",
+  "writer_agent": null,
+  "writer_rederive_prompt": "/derive-adjoint {target}\n\nThis is a re-derivation: the previous adjoint of {name} was REJECTED by adjoint-reviewer and its registry entry set to failed. Fix every finding below, following derive-adjoint from step 1, and leave the entry at status = \"review\" again.\n\nReviewer findings:\n{findings}",
+  "reviewer_agent": "adjoint-reviewer",
+  "reviewer_prompt": "{target}",
+  "extra_cli_args": [],
+  "append_system_prompt": null,
+  "snapshot_patch": null,
+  "effort": "high",
+  "writer_model": null,
+  "reviewer_model": "claude-opus-5-5",
+  "model_note": "reviewer_model: Fable 5.1's safeguards refuse the adjoint-reviewer agent's first request ([reasoning_extraction]) or move it to Opus by content-based fallback, reproducibly (3/3 in Session E0, via --agent and via the Agent tool); the reviewer role is therefore pinned to claude-opus-5-5 (PROTOCOL.md \u00a75). null = the study default pin."
+}

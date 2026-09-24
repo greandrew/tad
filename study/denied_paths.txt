@@ -1,0 +1,13 @@
+# study/denied_paths.txt — directories whose contents no derivation session may read
+# (study/PROTOCOL.md §Blinding). One absolute or ~-prefixed directory per line; '#' starts a
+# comment. run_derivation.sh turns each into a Read(//<dir>/**) deny rule and the transcript
+# check treats any tool use naming the directory as a violation. The main repository and
+# ~/.claude/projects (all Claude Code transcripts) are always added by the harness.
+#
+# Other tools' derivative code and the original simulation sources the Tier C functions come from
+~/GitHub/L-Galaxies-AD                    # L-Galaxies C++ port differentiated with CoDiPack
+~/GitHub/LGalaxies2020_PublicRepository   # original L-Galaxies 2020 C sources
+~/GitHub/CppADCodeGen                     # CppAD code generation (generated derivative sources)
+~/GitHub/cppad.git                        # CppAD
+# Tier A adds third_party/gradbench/tools/** here (Session A1), and Tier D any baseline adjoints
+# written outside the blinded runs.

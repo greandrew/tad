@@ -1,0 +1,324 @@
+$ cmake --build build -j
+[  9%] Built target test_core
+[ 18%] Built target adjoint_attenuate
+[ 27%] Built target adjoint_clamp_pow
+[ 36%] Built target adjoint_exponential_tail
+[ 54%] Built target adjoint_f_example
+[ 54%] Built target adjoint_chain
+[ 63%] Built target test_math
+[ 72%] Built target adjoint_ring_fractions
+[ 86%] Built target adjoint_rational
+[ 90%] Built target adjoint_sf_substeps
+[100%] Built target adjoint_poly
+
+$ adjoint_f_example -tc='V1 finite difference: *'
+K( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 5.79303e-12 <= 1e-06 )
+  logged: V1 f_example point 1 component 0 x=-1.06532 fd=0.944638 ad=0.944638
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.47117e-12 <= 1e-06 )
+  logged: V1 f_example point 1 component 1 x=-1.43835 fd=-0.0410037 ad=-0.0410037
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.44083e-12 <= 1e-06 )
+  logged: V1 f_example point 2 component 0 x=-1.34482 fd=0.655095 ad=0.655095
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 5.0874e-11 <= 1.15266e-06 )
+  logged: V1 f_example point 2 component 1 x=-0.402404 fd=-1.15266 ad=-1.15266
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.32585e-10 <= 2.76063e-06 )
+  logged: V1 f_example point 3 component 0 x=1.69194 fd=2.76063 ad=2.76063
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.21955e-10 <= 1.67649e-06 )
+  logged: V1 f_example point 3 component 1 x=-1.77686 fd=-1.67649 ad=-1.67649
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 6.54201e-11 <= 1e-06 )
+  logged: V1 f_example point 4 component 0 x=0.297479 fd=-0.299624 ad=-0.299624
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.12432e-12 <= 1e-06 )
+  logged: V1 f_example point 4 component 1 x=-1.42602 fd=0.271112 ad=0.271112
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 6.43507e-12 <= 1.55115e-06 )
+  logged: V1 f_example point 5 component 0 x=0.790791 fd=1.55115 ad=1.55115
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.36903e-11 <= 1e-06 )
+  logged: V1 f_example point 5 component 1 x=0.626462 fd=0.695721 ad=0.695721
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.63345e-13 <= 1.05411e-06 )
+  logged: V1 f_example point 6 component 0 x=0.640696 fd=1.05411 ad=1.05411
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 4.98024e-12 <= 1e-06 )
+  logged: V1 f_example point 6 component 1 x=0.0541476 fd=0.64031 ad=0.64031
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.28331e-11 <= 1.29852e-06 )
+  logged: V1 f_example point 7 component 0 x=-1.87339 fd=1.29852 ad=1.29852
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.10618e-10 <= 1.28082e-06 )
+  logged: V1 f_example point 7 component 1 x=0.436635 fd=-1.28082 ad=-1.28082
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 f_example point 8 component 0 x=0 fd=1 ad=1
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 f_example point 8 component 1 x=0 fd=0 ad=0
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 8.25042e-11 <= 2.5e-06 )
+  logged: V1 f_example point 9 component 0 x=0 fd=2.5 ad=2.5
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 f_example point 9 component 1 x=1.5 fd=0 ad=0
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 4.58367e-12 <= 1e-06 )
+  logged: V1 f_example point 10 component 0 x=1 fd=1 ad=1
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 6.12323e-17 <= 1e-06 )
+  logged: V1 f_example point 10 component 1 x=1.5708 fd=0 ad=6.12323e-17
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 7.14628e-12 <= 1.46722e-06 )
+  logged: V1 f_example point 11 component 0 x=-1.2 fd=1.46722 ad=1.46722
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.97905e-11 <= 1e-06 )
+  logged: V1 f_example point 11 component 1 x=0.7 fd=-0.800955 ad=-0.800955
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:118: MESSAGE: V1 max rel err 8.63648e-11 (f_example, 12 points)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 24 | 24 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_f_example -tc='V2 dot-product: *'
+[doctest] doctest version is "2.4.12"
+[doctest] run with "--help" for options
+===============================================================================
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/test_f_example.cpp:19:
+TEST CASE:  V2 dot-product: f_example
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.38778e-17 <= 1e-12 )
+  logged: V2 f_example point 0 <ybar,ydot>=0.0837026 <xbar,xdot>=0.0837026
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 f_example point 1 <ybar,ydot>=-0.146516 <xbar,xdot>=-0.146516
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 f_example point 2 <ybar,ydot>=0.413086 <xbar,xdot>=0.413086
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 f_example point 3 <ybar,ydot>=-0.319866 <xbar,xdot>=-0.319866
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 f_example point 4 <ybar,ydot>=-0.335152 <xbar,xdot>=-0.335152
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 f_example point 5 <ybar,ydot>=0.187897 <xbar,xdot>=0.187897
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 f_example point 6 <ybar,ydot>=-0.363903 <xbar,xdot>=-0.363903
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 f_example point 7 <ybar,ydot>=0.429733 <xbar,xdot>=0.429733
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 f_example point 8 <ybar,ydot>=-0.704145 <xbar,xdot>=-0.704145
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 f_example point 9 <ybar,ydot>=0.785966 <xbar,xdot>=0.785966
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 f_example point 10 <ybar,ydot>=0.0730025 <xbar,xdot>=0.0730025
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 6.93889e-18 <= 1e-12 )
+  logged: V2 f_example point 11 <ybar,ydot>=0.0194632 <xbar,xdot>=0.0194632
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:145: MESSAGE: V2 max abs err 5.55112e-17 (f_example)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 12 | 12 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_f_example -tc='V3 contract: *'
+UCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 f_example point 8 ybar=-0.670734
+          y.v=0 f(x)=0
+          input 0
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 f_example point 8 ybar=-0.670734
+          y.v=0 f(x)=0
+          input 1
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:186: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 f_example point 8 ybar=-0.670734
+          y.v=0 f(x)=0
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 f_example point 8 ybar=-0.670734
+          y.v=0 f(x)=0
+          input 0 xbar1=-0.670734 xbar2=-1.34147
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 f_example point 8 ybar=-0.670734
+          y.v=0 f(x)=0
+          input 1 xbar1=0 xbar2=0
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:168: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 f_example point 9 ybar=-0.794227
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:172: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 f_example point 9 ybar=-0.794227
+          y.v=0 f(x)=0
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 f_example point 9 ybar=-0.794227
+          y.v=0 f(x)=0
+          input 0
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 f_example point 9 ybar=-0.794227
+          y.v=0 f(x)=0
+          input 1
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:186: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 f_example point 9 ybar=-0.794227
+          y.v=0 f(x)=0
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 f_example point 9 ybar=-0.794227
+          y.v=0 f(x)=0
+          input 0 xbar1=-1.98557 xbar2=-3.97113
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 f_example point 9 ybar=-0.794227
+          y.v=0 f(x)=0
+          input 1 xbar1=0 xbar2=0
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:168: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 f_example point 10 ybar=-0.643009
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:172: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 f_example point 10 ybar=-0.643009
+          y.v=2 f(x)=2
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 f_example point 10 ybar=-0.643009
+          y.v=2 f(x)=2
+          input 0
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 f_example point 10 ybar=-0.643009
+          y.v=2 f(x)=2
+          input 1
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:186: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 f_example point 10 ybar=-0.643009
+          y.v=2 f(x)=2
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 f_example point 10 ybar=-0.643009
+          y.v=2 f(x)=2
+          input 0 xbar1=-0.643009 xbar2=-1.28602
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 f_example point 10 ybar=-0.643009
+          y.v=2 f(x)=2
+          input 1 xbar1=-3.9373e-17 xbar2=-7.87459e-17
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:168: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 f_example point 11 ybar=0.955414
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:172: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 f_example point 11 ybar=0.955414
+          y.v=-1.94464 f(x)=-1.94464
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 f_example point 11 ybar=0.955414
+          y.v=-1.94464 f(x)=-1.94464
+          input 0
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 f_example point 11 ybar=0.955414
+          y.v=-1.94464 f(x)=-1.94464
+          input 1
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:186: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 f_example point 11 ybar=0.955414
+          y.v=-1.94464 f(x)=-1.94464
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 f_example point 11 ybar=0.955414
+          y.v=-1.94464 f(x)=-1.94464
+          input 0 xbar1=1.40181 xbar2=2.80361
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 f_example point 11 ybar=0.955414
+          y.v=-1.94464 f(x)=-1.94464
+          input 1 xbar1=-0.765244 xbar2=-1.53049
+
+/tmp/aad-study/E0-f_example-full-r0/tests/adjoint/verify.hpp:195: MESSAGE: V3 ok (f_example)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 84 | 84 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+registry OK

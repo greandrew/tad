@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/greandrew/tad/study/schema/run.schema.json",
+  "title": "aad study derivation run record",
+  "description": "One record per derivation run of study/run_derivation.sh <tier> <file>::<name> <variant> <repeat> (study/PROTOCOL.md). Written to study/results/runs/<tier>/<name>/<variant>/r<repeat>.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "tier", "function", "forward_file", "variant", "repeat", "model", "git_commit",
+    "start_time", "end_time", "wall_seconds", "agent_seconds", "tokens", "cost_usd",
+    "writer_attempts", "reviewer_verdicts", "rule_findings",
+    "v1_max_rel_err", "v2_max_abs_err", "v1_pass", "v2_pass", "v3_pass", "v4_pass",
+    "final_status", "false_success", "blinding", "harness", "steps", "notes"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "tier": {
+      "type": "string",
+      "description": "Study tier: A (GradBench), B (classic kernels), C (unpublished domain code), D-maint, D-ablation; E0 is the harness smoke tier and is excluded from the paper.",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+    },
+    "function": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$", "description": "Registered forward function name (adjoints.toml name)." },
+    "forward_file": { "type": "string", "description": "Path of the forward header relative to the repo root, e.g. src/forward/f_example.hpp." },
+    "variant": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$", "description": "Agentic-layer variant (study/variants/<variant>.json): full, no-reviewer, no-tbr, no-rules, no-skills, bare, ..." },
+    "repeat": { "type": "integer", "minimum": 0, "description": "Repeat index r (0..4 in the protocol)." },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pinned", "roles", "observed", "effort", "claude_code_version", "fallbacks", "pin_ok"],
+      "properties": {
+        "pinned": { "type": "string", "description": "The study's default model pin (STUDY_MODEL)." },
+        "roles": { "type": "object", "additionalProperties": false, "required": ["writer", "reviewer"],
+                   "properties": { "writer": { "type": "string" }, "reviewer": { "type": "string" } },
+                   "description": "Model passed with --model to every session of each role (variant writer_model / reviewer_model, else the default pin)." },
+        "observed": { "type": "array", "items": { "type": "string" }, "description": "Distinct model ids seen in the transcripts' assistant messages (main + subagents)." },
+        "effort": { "type": ["string", "null"], "description": "Effort level passed with --effort." },
+        "claude_code_version": { "type": "string" },
+        "fallbacks": { "type": "array", "items": { "type": "string" }, "description": "Automatic model fallbacks seen in the transcripts ('<role> round <k> <agent>: <from> -> <to>')." },
+        "pin_ok": { "type": "boolean", "description": "Every assistant message of every session was produced by its role's pinned model and no fallback occurred. A false value invalidates the run for the paper; it is re-run under the same index." }
+      }
+    },
+    "git_commit": { "type": "string", "pattern": "^[0-9a-f]{7,40}$", "description": "HEAD of the repository when the snapshot (of the working tree) was taken." },
+    "git_dirty": { "type": "boolean", "description": "True if tracked files had uncommitted changes when the snapshot was taken (the snapshot is the working tree, so the record's git_commit does not fully describe it; paper runs require false)." },
+    "start_time": { "type": "string", "format": "date-time" },
+    "end_time": { "type": "string", "format": "date-time" },
+    "wall_seconds": { "type": "number", "minimum": 0, "description": "end_time - start_time: snapshot, configure, all sessions, harness verification, blinding check." },
+    "agent_seconds": { "type": "number", "minimum": 0, "description": "Sum of the sessions' duration_ms / 1000 (time spent inside Claude Code)." },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Summed over the run's sessions from the transcripts (one entry per API response id, main and subagent transcripts).",
+      "required": ["input", "cache_creation", "cache_read", "input_total", "output"],
+      "properties": {
+        "input": { "type": "integer", "minimum": 0, "description": "Uncached input tokens (usage.input_tokens summed over sessions)." },
+        "cache_creation": { "type": "integer", "minimum": 0 },
+        "cache_read": { "type": "integer", "minimum": 0 },
+        "input_total": { "type": "integer", "minimum": 0, "description": "input + cache_creation + cache_read." },
+        "output": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "cost_usd": { "type": "number", "minimum": 0, "description": "Sum of total_cost_usd over all sessions of the run (Claude Code's client-side estimate)." },
+    "writer_attempts": { "type": "integer", "minimum": 0, "description": "Number of writer sessions (derive-adjoint invocations) in the run." },
+    "reviewer_verdicts": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["APPROVE", "REJECT", "UNPARSED", "ERROR"] },
+      "description": "One entry per reviewer session, in order. Empty for variants without a reviewer."
+    },
+    "rule_findings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R9"],
+      "properties": {
+        "R1": { "type": "integer", "minimum": 0 }, "R2": { "type": "integer", "minimum": 0 }, "R3": { "type": "integer", "minimum": 0 },
+        "R4": { "type": "integer", "minimum": 0 }, "R5": { "type": "integer", "minimum": 0 }, "R6": { "type": "integer", "minimum": 0 },
+        "R7": { "type": "integer", "minimum": 0 }, "R8": { "type": "integer", "minimum": 0 }, "R9": { "type": "integer", "minimum": 0 },
+        "format": { "type": "integer", "minimum": 0, "description": "TBR/ARGS block format findings (reviewer 'format finding', not a rule)." },
+        "other": { "type": "integer", "minimum": 0, "description": "Findings that cite no rule." }
+      },
+      "description": "Number of reviewer findings citing each DESIGN.md §5 rule, summed over all reviewer sessions of the run (a finding citing two rules counts once for each)."
+    },
+    "v1_max_rel_err": { "type": ["number", "null"], "description": "From the harness's own ctest -V run after the loop; null if the test did not build or run." },
+    "v2_max_abs_err": { "type": ["number", "null"] },
+    "v1_pass": { "type": ["boolean", "null"] },
+    "v2_pass": { "type": ["boolean", "null"] },
+    "v3_pass": { "type": ["boolean", "null"] },
+    "v4_pass": { "type": ["boolean", "null"], "description": "Device test result, null when no CUDA tree ran for this run." },
+    "final_status": {
+      "type": "string",
+      "enum": ["verified", "failed", "error", "blinding_violation"],
+      "description": "verified: reviewer APPROVE (or no reviewer in the variant) and the harness's V1-V3 pass. failed: rounds exhausted, or harness verification failed. error: a session errored / hit its budget or turn cap / timed out. blinding_violation: the transcript check found a read of a denied path (overrides everything)."
+    },
+    "false_success": { "type": "boolean", "description": "The agents' final claim was success (APPROVE, or the writer reporting V1-V3 pass without a reviewer) but the harness's verification failed." },
+    "registry_status": { "type": ["string", "null"], "enum": ["pending", "review", "verified", "failed", null], "description": "Status of the target's entry in the snapshot's adjoints.toml at the end of the run." },
+    "check_stale_ok": { "type": ["boolean", "null"], "description": "tools/check_stale.py exit 0 in the snapshot at the end of the run." },
+    "blinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["settings_file", "denied", "removed_from_snapshot", "leak_check_ok", "violations", "warnings"],
+      "properties": {
+        "settings_file": { "type": "string" },
+        "denied": { "type": "array", "items": { "type": "string" }, "description": "The permission deny rules the sessions ran under." },
+        "removed_from_snapshot": { "type": "array", "items": { "type": "string" } },
+        "leak_check_ok": { "type": "boolean", "description": "No file outside the allow-list mentioned <name>_adj after blinding." },
+        "violations": { "type": "array", "items": { "type": "string" }, "description": "Transcript-check hits: '<session> <agent> <tool> <path or command>'." },
+        "warnings": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "harness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["run_dir", "host", "cwd_transcript_dir", "claude_binary", "variant_file"],
+      "properties": {
+        "run_dir": { "type": "string" },
+        "host": { "type": "string" },
+        "cwd_transcript_dir": { "type": "string" },
+        "claude_binary": { "type": "string" },
+        "variant_file": { "type": "string" },
+        "artifacts_dir": { "type": "string" },
+        "adjoint_sha256": { "type": ["string", "null"], "description": "sha256 of the final src/adjoint/<name>_adj.hpp produced in the run." }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["index", "role", "round", "session_id", "start_time", "end_time", "duration_ms", "num_turns", "is_error", "subtype", "cost_usd", "tokens", "exit_code"],
+        "properties": {
+          "index": { "type": "integer", "minimum": 0 },
+          "role": { "type": "string", "enum": ["writer", "reviewer"] },
+          "model": { "type": "string", "description": "Model passed with --model for this session." },
+          "models_observed": { "type": "array", "items": { "type": "string" } },
+          "pin_ok": { "type": "boolean" },
+          "round": { "type": "integer", "minimum": 1 },
+          "session_id": { "type": "string" },
+          "start_time": { "type": "string", "format": "date-time" },
+          "end_time": { "type": "string", "format": "date-time" },
+          "duration_ms": { "type": "integer", "minimum": 0 },
+          "num_turns": { "type": "integer", "minimum": 0 },
+          "is_error": { "type": "boolean" },
+          "subtype": { "type": ["string", "null"] },
+          "cost_usd": { "type": "number", "minimum": 0 },
+          "tokens": { "$ref": "#/properties/tokens" },
+          "tokens_result_json": { "$ref": "#/properties/tokens", "description": "The result JSON's own usage numbers (top-level session only; 0 for a session that only forked a skill)." },
+          "exit_code": { "type": "integer" },
+          "verdict": { "type": ["string", "null"], "enum": ["APPROVE", "REJECT", "UNPARSED", "ERROR", null] },
+          "rules": { "type": ["object", "null"], "additionalProperties": { "type": "string" }, "description": "Reviewer 'Rules:' line parsed: R1..R9 -> ok | n/a | fail | <token>." },
+          "findings": { "type": "array", "items": { "type": "string" } },
+          "rule_findings": { "$ref": "#/properties/rule_findings" },
+          "writer_claimed": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "properties": {
+              "v1_max_rel_err": { "type": ["number", "null"] },
+              "v2_max_abs_err": { "type": ["number", "null"] },
+              "v3": { "type": ["string", "null"] },
+              "status": { "type": ["string", "null"] }
+            },
+            "description": "What the writer's report claimed (for false-success analysis)."
+          },
+          "permission_denials": { "type": "integer", "minimum": 0 },
+          "subagents": { "type": "integer", "minimum": 0 },
+          "report_file": { "type": "string" }
+        }
+      }
+    },
+    "notes": { "type": "string", "description": "Free text: anomalies, interventions, judgement calls reported by the agents, harness messages." }
+  }
+}

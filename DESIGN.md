@@ -259,8 +259,10 @@ recorded `bool` (R4) for a library `abs`/`min`/`max` call, only for a source-lev
 - Layout: SoA means one `ad<T>` array per variable, one point per thread. No shared memory in v0.x.
 
 **Adjoint accumulation on device.** `x.a += bar` is a data race when more than one thread can
-propagate into `x`. Every adjoint argument is therefore classified (by the writer, in the TBR block
-and the registry):
+propagate into `x`. Every adjoint argument that receives an accumulation — inputs, in-out slots and
+array output slots — is therefore classified (by the writer, in the `// ARGS:` line and the
+registry); a scalar return output is seeded by the caller and consumed, never accumulated, so it is
+not listed:
 - *thread-private* — the thread owns the slot (its SoA element): plain `+=`.
 - *shared-scattered* — other threads may touch the element (neighbour cells, in-place grids): every
   appearance in the adjoint body is `aad::shared(grid[j])`; on device this is an `atomicAdd`.
@@ -337,4 +339,5 @@ DESIGN.md           this file (the spec); docs/decisions.md is the log
 - 2026-09-23 V1 step floor is the argument's domain magnitude, not 1 (a 0.1 % step on `rgas ≈ 0.005` left V1 at 6e-7); TBR lines naming inputs or using prose/continuation lines are a reviewer format finding (§9, skills).
 - 2026-09-23 Session 3: nvcc 13 forced one host-code rule (no namespace-scope constant arrays, §8); V4 bitwise criterion limited to arithmetic-only functions (§9); uniform parameters reduced block-level in the kernel wrapper, `shared()` unconditional atomicAdd (§8).
 - 2026-09-23 In-out parameters (state functions) specified for leaf adjoints: seed in, pre-state adjoint out, slot replaced not accumulated; composite calls with in-out arguments still open (§4, §9).
+- 2026-09-24 `// ARGS:` line lists inputs, in-out slots and array output slots in signature order, never the scalar return output (seeded, not accumulated); an omission or an output on the line is a reviewer format finding (§8, skills).
 - 2026-09-23 §6 nodes landed (Session 2): child storage is a constraint on the node templates; scalar children never have their partial evaluated; math partials live once, in the op tables, shared by the `dual<T>` forms (§6, §7).

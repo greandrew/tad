@@ -48,7 +48,9 @@ the normative format:
 // TBR: t (stmt 1) live; s[i] stored per iteration (R5); grid[j] snapshotted before update (R6)
 // ARGS: x private; grid shared-scattered; k uniform
 ```
-(`// TBR: none` for a single-statement function.) Test points near kinks use the harness step
+(`// TBR: none` for a single-statement function.) The ARGS line lists, in signature order, every
+argument that receives an accumulation — inputs, in-out slots, array output slots — and never the
+scalar return output (it is seeded, not accumulated). Test points near kinks use the harness step
 `h_i = ε^{1/3}·max(|x_i|, max(|lo_i|,|hi_i|))`, not a floor of 1.
 
 ## 4. Write `src/adjoint/<name>_adj.hpp`

@@ -31,9 +31,11 @@ writer's report. Follow this order and do not skip the first step:
    - The TBR block and ARGS line exist and agree with your step-1 conclusions, and follow the
      normative format: exactly two comment lines `// TBR:` and `// ARGS:` (no continuation
      lines), the TBR line naming locals and external state only (`// TBR: none` when there are
-     none). An input named in the TBR line, prose beyond the `;`-separated items, or a third
-     line is a **format finding** (report it under Findings with the fix; it does not by itself
-     reject, but it is not "harmless").
+     none), the ARGS line naming inputs, in-out slots and array output slots in signature order
+     and never the scalar return output (it is seeded, not accumulated). An input named in the
+     TBR line, an output or a missing argument on the ARGS line, prose beyond the `;`-separated
+     items, or a third line is a **format finding** (report it under Findings with the fix; it
+     does not by itself reject, but it is not "harmless").
 3. Read the test. Check it includes `tests/adjoint/verify.hpp` unmodified and states no tolerance
    of its own; that the declared input domain respects the function's constraints; that
    hand-chosen points exist for every branch/kink you found (V1 ≥ 10h from the kink) and an

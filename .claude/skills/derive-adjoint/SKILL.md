@@ -38,14 +38,18 @@ If a statement cannot be put into this form, stop and report why rather than imp
 
 ## 3. TBR (to-be-recorded) analysis — write this in the comment block at the top of the adjoint
 For each statement k, list which values its partials need and confirm each is still live and
-unmodified at the reverse position. List locals and external state only; inputs are never
-assigned (R1) and do not belong in the TBR line. Under R1/R2 this is automatic for locals; the point of the
+unmodified at the reverse position. The block is exactly two comment lines, `// TBR:` and
+`// ARGS:`, however long (no continuation lines). List locals and external state only; inputs
+are never assigned (R1) and never appear in the TBR line; a function with no locals writes
+`// TBR: none`. The reviewer reports any deviation as a format finding. Under R1/R2 this is automatic for locals; the point of the
 step is external state and loops. Anything not live must be snapshotted (R6). Record the outcome in
 the normative format:
 ```
 // TBR: t (stmt 1) live; s[i] stored per iteration (R5); grid[j] snapshotted before update (R6)
 // ARGS: x private; grid shared-scattered; k uniform
 ```
+(`// TBR: none` for a single-statement function.) Test points near kinks use the harness step
+`h_i = ε^{1/3}·max(|x_i|, max(|lo_i|,|hi_i|))`, not a floor of 1.
 
 ## 4. Write `src/adjoint/<name>_adj.hpp`
 Template shape and argument order per DESIGN.md §4. Body = TBR block, `// ---- forward sweep ----`,

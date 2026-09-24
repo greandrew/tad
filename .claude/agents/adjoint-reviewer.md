@@ -28,7 +28,12 @@ writer's report. Follow this order and do not skip the first step:
      and `= [a-z_]*\[`); R9 no `atomic`, `__shfl`, `__sync`, `#if` tokens; every argument in the
      registry `shared` list is wrapped `aad::shared(...)` at every use and no other argument is.
    - Signature mapping and argument order (DESIGN.md §4).
-   - The TBR block and ARGS line exist and agree with your step-1 conclusions.
+   - The TBR block and ARGS line exist and agree with your step-1 conclusions, and follow the
+     normative format: exactly two comment lines `// TBR:` and `// ARGS:` (no continuation
+     lines), the TBR line naming locals and external state only (`// TBR: none` when there are
+     none). An input named in the TBR line, prose beyond the `;`-separated items, or a third
+     line is a **format finding** (report it under Findings with the fix; it does not by itself
+     reject, but it is not "harmless").
 3. Read the test. Check it includes `tests/adjoint/verify.hpp` unmodified and states no tolerance
    of its own; that the declared input domain respects the function's constraints; that
    hand-chosen points exist for every branch/kink you found (V1 ≥ 10h from the kink) and an

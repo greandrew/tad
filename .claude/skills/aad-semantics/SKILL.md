@@ -120,7 +120,10 @@ loop ahead of the first use; its `g_adj` then collects every use's adjoint befor
 `aad::shared(grid[j])` in both sweeps. No other argument is wrapped. Uniform parameters are
 accumulated thread-privately; the kernel wrapper reduces them.
 
-**TBR block** (one line per item, normative — list locals and external state only, never inputs):
+**TBR block** (normative; the reviewer reports deviations as a format finding): exactly two
+comment lines, `// TBR:` and `// ARGS:`, however long — no continuation lines. The TBR line lists
+locals and external state only, one `;`-separated item each, never inputs (R1 makes them live);
+with no locals it reads `// TBR: none`.
 ```
 // TBR: t (stmt 1) live; s[i] stored per iteration (R5); grid[j] snapshotted before update (R6)
 // ARGS: x private; grid shared-scattered; k uniform
@@ -131,7 +134,7 @@ value read by all threads, e.g. a calibration parameter → accumulated thread-p
 the kernel wrapper).
 
 ## Verification protocol (DESIGN §9, drivers in `tests/adjoint/verify.hpp`)
-V1 central FD `|fd − ad| ≤ 1e-6·max(1,|fd|)`, kink points ≥ 10h from the kink · V2 dot-product
+V1 central FD `|fd − ad| ≤ 1e-6·max(1,|fd|)` with `h_i = ε^{1/3}·max(|x_i|, max(|lo_i|,|hi_i|))`, kink points ≥ 10h from the kink · V2 dot-product
 `≤ 1e-12·scale` · V3 seed, call, check `y.a == 0`, `y.v`, inputs unchanged; **reseed**, call,
 check `|x̄₂ − 2x̄₁| ≤ 1e-14·max(1,|x̄₁|)` (not bitwise) · V4 device: bitwise (`--fmad=false`) for private leaves of arithmetic-only functions, `≤ 1e-14` for functions using §7 math (CUDA math ≠ glibc), `≤ 1e-12·scale·√contributors` for shared / reduced leaves. Constants in forward/adjoint code: literals, `constexpr` scalars or `AAD_HD constexpr` functions, never namespace-scope arrays (§8).
 State functions: `AAD_VERIFY_ADJOINT_IO(NAME, SPEC)` with `io_spec<N>` (in-out mask + domain);

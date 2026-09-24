@@ -282,7 +282,7 @@ atomics on shared-scattered leaves dominate).
 
 | Test | What | Pass criterion |
 |---|---|---|
-| V1 finite difference | central difference on `f<double>`, `h = ε^{1/3}·max(1,|x|)` | relative error ≤ 1e-6 per component |
+| V1 finite difference | central difference on `f<double>`, `h_i = ε^{1/3}·max(|x_i|, D_i)`, `D_i = max(|lo_i|,|hi_i|)` of the declared domain | relative error ≤ 1e-6 per component |
 | V2 dot-product | random `ẋ`, `ȳ`; `ẏ` from `f<dual>`; `x̄` from `f_adj`; check `⟨ȳ,ẏ⟩ = ⟨x̄,ẋ⟩` | abs error ≤ 1e-12 · scale |
 | V3 contract | seed `y.a = ȳ`, call: `y.a == 0`, `y.v` matches `f<double>`, input `.v` unchanged; **reseed** `ȳ`, call again: `x̄` doubled (§3 consequence 3: without the reseed the second call pushes zero) | `y.a` exact; value `≤ 1e-14·max(1,|y|)`; doubling `≤ 1e-14·max(1,|x̄|)` |
 | V4 device | V2 and V3 repeated inside a kernel | thread-private leaves of **arithmetic-only** functions: bitwise with `--fmad=false`, ≤ 1e-14 with defaults; functions calling §7 math: ≤ 1e-14 in both configurations (CUDA device math is not glibc: observed ≤ 5e-16 relative with 4–30 % of values differing in the last bit); shared / reduced leaves: ≤ 1e-12·scale·√(contributors) against the host serial run (atomic order is not reproducible) |
@@ -334,6 +334,7 @@ DESIGN.md           this file (the spec); docs/decisions.md is the log
 - 2026-09-22 Device accumulation policy on the leaf access (`aad::shared`), never in the body (§8, R9).
 - 2026-09-23 Phase-1 operators return `lin<T,N>` linear-form nodes (§6 note); replaced by expression templates in Session 2.
 - 2026-09-23 V3 doubling check is `≤ 1e-14·max(1,|x̄|)`, not bitwise (§9).
+- 2026-09-23 V1 step floor is the argument's domain magnitude, not 1 (a 0.1 % step on `rgas ≈ 0.005` left V1 at 6e-7); TBR lines naming inputs or using prose/continuation lines are a reviewer format finding (§9, skills).
 - 2026-09-23 Session 3: nvcc 13 forced one host-code rule (no namespace-scope constant arrays, §8); V4 bitwise criterion limited to arithmetic-only functions (§9); uniform parameters reduced block-level in the kernel wrapper, `shared()` unconditional atomicAdd (§8).
 - 2026-09-23 In-out parameters (state functions) specified for leaf adjoints: seed in, pre-state adjoint out, slot replaced not accumulated; composite calls with in-out arguments still open (§4, §9).
 - 2026-09-23 §6 nodes landed (Session 2): child storage is a constraint on the node templates; scalar children never have their partial evaluated; math partials live once, in the op tables, shared by the `dual<T>` forms (§6, §7).

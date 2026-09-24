@@ -38,6 +38,26 @@ if(AAD_CUDA)
     $<$<AND:$<COMPILE_LANGUAGE:CUDA>,$<NOT:$<BOOL:${AAD_CUDA_FMAD}>>>:--fmad=false>)
 endif()
 
+# ---- docs (Doxygen) --------------------------------------------------------
+find_package(Doxygen QUIET OPTIONAL_COMPONENTS dot)
+if(DOXYGEN_FOUND)
+  set(DOXYGEN_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/docs")   # HTML in <build>/docs/html
+  set(DOXYGEN_WARN_LOGFILE "${CMAKE_BINARY_DIR}/doxygen-warnings.txt")
+  if(DOXYGEN_DOT_FOUND)
+    set(DOXYGEN_HAVE_DOT YES)
+  else()
+    set(DOXYGEN_HAVE_DOT NO)
+  endif()
+  configure_file(docs/Doxyfile.in ${CMAKE_BINARY_DIR}/Doxyfile @ONLY)
+  add_custom_target(docs
+    COMMAND ${DOXYGEN_EXECUTABLE} ${CMAKE_BINARY_DIR}/Doxyfile
+    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+    COMMENT "Generating API documentation with Doxygen"
+    VERBATIM)
+else()
+  message(STATUS "Doxygen not found; the 'docs' target is unavailable")
+endif()
+
 # ---- tests -----------------------------------------------------------------
 include(CTest)
 if(BUILD_TESTING)

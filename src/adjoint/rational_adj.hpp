@@ -4,7 +4,7 @@
 
 template <class T>
 AAD_HD void rational_adj(aad::ad<T>& x, aad::ad<T>& y, aad::ad<T>& out) {
-    // TBR: b1 (stmt 1) recorded once from x.v (R4); out (stmt 2) needs x, y — inputs, never assigned, live
+    // TBR: b1 (stmt 1) recorded once from x.v, live (R4)
     // ARGS: x private; y private
     // ---- forward sweep ----
     const bool b1 = (x.v > T(0));

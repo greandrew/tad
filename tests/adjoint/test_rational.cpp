@@ -7,8 +7,9 @@
 #include "src/adjoint/rational_adj.hpp"
 
 // Branch at x == 0 (x > 0 takes the first arm). Denominators x + 2 (only when x > 0) and 1 + y*y
-// never vanish on [-2, 2]^2. V1 points sit at |x| = 1e-3 on both sides of the branch, well beyond
-// 10h (h ~ 6e-6 for |x| <= 1); V2/V3 points sit exactly on it (else arm taken, matching f<dual>).
+// never vanish on [-2, 2]^2. V1 step is domain-scaled: h = eps^(1/3) * max(|x|, 2) ~ 1.2e-5, so
+// 10h ~ 1.2e-4; the V1 points at |x| = 1e-3 on both sides of the branch are ~ 83h from it.
+// V2/V3 points sit exactly on it (else arm taken, matching f<dual>).
 static const aad::verify::spec<2> rational_spec{
     "rational",
     {{-2.0, 2.0}, {-2.0, 2.0}},

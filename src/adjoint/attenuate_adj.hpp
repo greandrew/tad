@@ -4,7 +4,7 @@
 
 template <class T>
 AAD_HD void attenuate_adj(aad::ad<T>& x, aad::ad<T>& y, aad::ad<T>& out) {
-    // TBR: t (stmt 1) live; x, y inputs never assigned, live
+    // TBR: t (stmt 1) live
     // ARGS: x private; y private
     // ---- forward sweep ----
     aad::ad<T> t = aad::sqrt(x * x + y);

@@ -25,14 +25,14 @@ AAD_HD S f_example(S x1, S x2) {
 ```
 **TBR block**
 ```
-// TBR: t (stmt 1) live; x1, x2 inputs never assigned, live
+// TBR: t (stmt 1) live
 // ARGS: x1 private; x2 private
 ```
 **Adjoint (`src/adjoint/f_example_adj.hpp`)**
 ```cpp
 template <class T>
 AAD_HD void f_example_adj(aad::ad<T>& x1, aad::ad<T>& x2, aad::ad<T>& y) {
-    // TBR: t (stmt 1) live; x1, x2 inputs never assigned, live
+    // TBR: t (stmt 1) live
     // ARGS: x1 private; x2 private
     // ---- forward sweep ----
     aad::ad<T> t = x1 * x2;
@@ -42,7 +42,7 @@ AAD_HD void f_example_adj(aad::ad<T>& x1, aad::ad<T>& x2, aad::ad<T>& y) {
     adj(t) = x1 * x2;
 }
 ```
-**Review:** VERIFIED (2026-09-23) — Independent SSA/TBR agrees (t live, no storage); R1-R9 clean, reverse sweep mirrors the forward text exactly; V1 5.9e-11, V2 5.6e-17, V3 ok.
+**Review:** VERIFIED (2026-09-24) — Independent SSA/TBR matches; R1-R9 clean, TBR/ARGS format normative; V1 8.6e-11, V2 5.6e-17, V3 ok.
 
 
 ## poly
@@ -60,14 +60,14 @@ AAD_HD S poly(S x, S y) {
 ```
 **TBR block**
 ```
-// TBR: out (stmt 1) needs x, y — inputs, never assigned, live
+// TBR: none
 // ARGS: x private; y private
 ```
 **Adjoint (`src/adjoint/poly_adj.hpp`)**
 ```cpp
 template <class T>
 AAD_HD void poly_adj(aad::ad<T>& x, aad::ad<T>& y, aad::ad<T>& out) {
-    // TBR: out (stmt 1) needs x, y — inputs, never assigned, live
+    // TBR: none
     // ARGS: x private; y private
     // ---- forward sweep ----
     out = x * x * y + T(2) * x - y * y * y;
@@ -75,7 +75,7 @@ AAD_HD void poly_adj(aad::ad<T>& x, aad::ad<T>& y, aad::ad<T>& out) {
     adj(out) = x * x * y + T(2) * x - y * y * y;
 }
 ```
-**Review:** VERIFIED (2026-09-23) — Re-derived on Session 2 nodes, identical to Session 1; independent SSA/TBR agrees (single straight-line statement, no storage, x/y private); R1-R9 clean; V1 5.2e-11, V2 8.9e-16, V3 ok.
+**Review:** VERIFIED (2026-09-24) — SSA/TBR/ARGS agree with an independent derivation (single statement, TBR none, x,y private); R1-R9 clean; V1 1.5e-10, V2 8.9e-16, V3 ok.
 
 
 ## rational
@@ -97,14 +97,14 @@ AAD_HD S rational(S x, S y) {
 ```
 **TBR block**
 ```
-// TBR: b1 (stmt 1) recorded once from x.v (R4); out (stmt 2) needs x, y — inputs, never assigned, live
+// TBR: b1 (stmt 1) recorded once from x.v, live (R4)
 // ARGS: x private; y private
 ```
 **Adjoint (`src/adjoint/rational_adj.hpp`)**
 ```cpp
 template <class T>
 AAD_HD void rational_adj(aad::ad<T>& x, aad::ad<T>& y, aad::ad<T>& out) {
-    // TBR: b1 (stmt 1) recorded once from x.v (R4); out (stmt 2) needs x, y — inputs, never assigned, live
+    // TBR: b1 (stmt 1) recorded once from x.v, live (R4)
     // ARGS: x private; y private
     // ---- forward sweep ----
     const bool b1 = (x.v > T(0));
@@ -113,7 +113,7 @@ AAD_HD void rational_adj(aad::ad<T>& x, aad::ad<T>& y, aad::ad<T>& out) {
     if (b1) { adj(out) = (x * y + T(1)) / (x + T(2)); } else { adj(out) = (x - y) / (T(1) + y * y); }
 }
 ```
-**Review:** VERIFIED (2026-09-23) — Re-derived on Session 2 nodes, identical to Session 1; branch recorded once in b1 and reverse arms mirror the forward text exactly; no locals, nothing stored; V1 2.3e-11, V2 5.6e-17, V3 ok, points on both sides of the x=0 branch.
+**Review:** VERIFIED (2026-09-24) — Branch-on-sign adjoint mirrors the forward exactly with recorded b1; R1-R9 clean; V1 9.5e-11, V2 5.6e-17, V3 ok; points +-1e-3 (~83h) on both arms, x=0 exercised in V2/V3.
 
 
 ## chain
@@ -171,14 +171,14 @@ AAD_HD S attenuate(S x, S y) {
 ```
 **TBR block**
 ```
-// TBR: t (stmt 1) live; x, y inputs never assigned, live
+// TBR: t (stmt 1) live
 // ARGS: x private; y private
 ```
 **Adjoint (`src/adjoint/attenuate_adj.hpp`)**
 ```cpp
 template <class T>
 AAD_HD void attenuate_adj(aad::ad<T>& x, aad::ad<T>& y, aad::ad<T>& out) {
-    // TBR: t (stmt 1) live; x, y inputs never assigned, live
+    // TBR: t (stmt 1) live
     // ARGS: x private; y private
     // ---- forward sweep ----
     aad::ad<T> t = aad::sqrt(x * x + y);
@@ -188,7 +188,7 @@ AAD_HD void attenuate_adj(aad::ad<T>& x, aad::ad<T>& y, aad::ad<T>& out) {
     adj(t) = aad::sqrt(x * x + y);
 }
 ```
-**Review:** VERIFIED (2026-09-23) — Independent SSA/TBR matches (t live, no storage); R1-R9 clean; V1 5.3e-12, V2 1.4e-17, V3 ok; domain y in [0.5,3] avoids the sqrt singularity.
+**Review:** VERIFIED (2026-09-24) — SSA/TBR agree (t live); exact mirror, R1-R9 clean; V1 6.3e-11, V2 1.4e-17, V3 ok; sqrt domain kept by y in [0.5,3].
 
 
 ## clamp_pow
@@ -207,14 +207,14 @@ AAD_HD S clamp_pow(S x, S y) {
 ```
 **TBR block**
 ```
-// TBR: m (stmt 1) live; x, y inputs never assigned, live
+// TBR: m (stmt 1) live
 // ARGS: x private; y private
 ```
 **Adjoint (`src/adjoint/clamp_pow_adj.hpp`)**
 ```cpp
 template <class T>
 AAD_HD void clamp_pow_adj(aad::ad<T>& x, aad::ad<T>& y, aad::ad<T>& out) {
-    // TBR: m (stmt 1) live; x, y inputs never assigned, live
+    // TBR: m (stmt 1) live
     // ARGS: x private; y private
     // ---- forward sweep ----
     aad::ad<T> m = aad::max(x, y);
@@ -224,7 +224,7 @@ AAD_HD void clamp_pow_adj(aad::ad<T>& x, aad::ad<T>& y, aad::ad<T>& out) {
     adj(m) = aad::max(x, y);
 }
 ```
-**Review:** VERIFIED (2026-09-23) — SSA/TBR match an independent derivation; mirror is exact; max kink tested on both sides (V1 at 1e-3) and on the tie (V2/V3); V1 4.1e-11, V2 2.8e-16, V3 ok.
+**Review:** VERIFIED (2026-09-24) — SSA/TBR agree independently (m live, x/y private); R1-R9 clean; max kink covered at ~55h on both sides for V1 and exactly on the tie for V2/V3; V1 2.5e-10, V2 2.8e-16, V3 ok.
 
 
 ## sf_substeps
@@ -389,14 +389,14 @@ AAD_HD S exponential_tail(S u) {
 ```
 **TBR block**
 ```
-// TBR: out (stmt 1) needs u — input, never assigned, live; no locals
+// TBR: none
 // ARGS: u private
 ```
 **Adjoint (`src/adjoint/exponential_tail_adj.hpp`)**
 ```cpp
 template <class T>
 AAD_HD void exponential_tail_adj(aad::ad<T>& u, aad::ad<T>& out) {
-    // TBR: out (stmt 1) needs u — input, never assigned, live; no locals
+    // TBR: none
     // ARGS: u private
     // ---- forward sweep ----
     out = (T(1) + u) / aad::exp(u);
@@ -404,7 +404,7 @@ AAD_HD void exponential_tail_adj(aad::ad<T>& u, aad::ad<T>& out) {
     adj(out) = (T(1) + u) / aad::exp(u);
 }
 ```
-**Review:** VERIFIED (2026-09-23) — Single-statement mirror of (1+u)/exp(u), no locals and u private; R1-R9 ok; V1 1.7e-11, V2 5.6e-17, V3 ok; domain [0,20] avoids exp overflow.
+**Review:** VERIFIED (2026-09-24) — Single-statement mirror of (1+u)/exp(u); TBR none and u private agree with independent derivation; R1-R9 and TBR format clean; V1 4.9e-9, V2 5.6e-17, V3 ok.
 
 
 ## ring_fractions

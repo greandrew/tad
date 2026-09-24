@@ -4,7 +4,7 @@
 
 template <class T>
 AAD_HD void poly_adj(aad::ad<T>& x, aad::ad<T>& y, aad::ad<T>& out) {
-    // TBR: out (stmt 1) needs x, y — inputs, never assigned, live
+    // TBR: none
     // ARGS: x private; y private
     // ---- forward sweep ----
     out = x * x * y + T(2) * x - y * y * y;

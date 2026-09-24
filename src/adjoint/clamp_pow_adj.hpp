@@ -4,7 +4,7 @@
 
 template <class T>
 AAD_HD void clamp_pow_adj(aad::ad<T>& x, aad::ad<T>& y, aad::ad<T>& out) {
-    // TBR: m (stmt 1) live; x, y inputs never assigned, live
+    // TBR: m (stmt 1) live
     // ARGS: x private; y private
     // ---- forward sweep ----
     aad::ad<T> m = aad::max(x, y);

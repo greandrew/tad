@@ -126,3 +126,87 @@ shared         = []
 status         = "verified"
 verified_at    = "2026-09-23"
 reviewer_notes = "Array-output composite over exponential_tail, re-derived after ring_radius became an AAD_HD constexpr function; one tail local per ring collects both uses, all arguments private, frac pure output; R1-R9 ok; V1 2.9e-11, V2 1.1e-16, V3 ok; V4 on device: 1e-14 both FMA configurations."
+
+[[function]]
+name           = "gmm_beta"
+forward        = "src/forward/gradbench/gmm_beta.hpp"
+forward_sha256 = ""
+adjoint        = "src/adjoint/gmm_beta_adj.hpp"
+test           = "tests/adjoint/test_gmm_beta.cpp"
+depends_on     = []
+shared         = []
+status         = "pending"
+verified_at    = ""
+reviewer_notes = ""
+
+[[function]]
+name           = "gmm_loglik"
+forward        = "src/forward/gradbench/gmm_loglik.hpp"
+forward_sha256 = ""
+adjoint        = "src/adjoint/gmm_loglik_adj.hpp"
+test           = "tests/adjoint/test_gmm_loglik.cpp"
+depends_on     = ["gmm_beta"]
+shared         = []
+status         = "pending"
+verified_at    = ""
+reviewer_notes = ""
+
+[[function]]
+name           = "gmm_log_wishart"
+forward        = "src/forward/gradbench/gmm_log_wishart.hpp"
+forward_sha256 = ""
+adjoint        = "src/adjoint/gmm_log_wishart_adj.hpp"
+test           = "tests/adjoint/test_gmm_log_wishart.cpp"
+depends_on     = []
+shared         = []
+status         = "pending"
+verified_at    = ""
+reviewer_notes = ""
+
+[[function]]
+name           = "ba_reproj"
+forward        = "src/forward/gradbench/ba_reproj.hpp"
+forward_sha256 = ""
+adjoint        = "src/adjoint/ba_reproj_adj.hpp"
+test           = "tests/adjoint/test_ba_reproj.cpp"
+depends_on     = []
+shared         = []
+status         = "pending"
+verified_at    = ""
+reviewer_notes = ""
+
+[[function]]
+name           = "ba_weight"
+forward        = "src/forward/gradbench/ba_weight.hpp"
+forward_sha256 = ""
+adjoint        = "src/adjoint/ba_weight_adj.hpp"
+test           = "tests/adjoint/test_ba_weight.cpp"
+depends_on     = []
+shared         = []
+status         = "pending"
+verified_at    = ""
+reviewer_notes = ""
+
+[[function]]
+name           = "ode_rk4_step"
+forward        = "src/forward/gradbench/ode_rk4_step.hpp"
+forward_sha256 = ""
+adjoint        = "src/adjoint/ode_rk4_step_adj.hpp"
+test           = "tests/adjoint/test_ode_rk4_step.cpp"
+depends_on     = []
+shared         = []
+status         = "pending"
+verified_at    = ""
+reviewer_notes = ""
+
+[[function]]
+name           = "llsq_term"
+forward        = "src/forward/gradbench/llsq_term.hpp"
+forward_sha256 = ""
+adjoint        = "src/adjoint/llsq_term_adj.hpp"
+test           = "tests/adjoint/test_llsq_term.cpp"
+depends_on     = []
+shared         = []
+status         = "pending"
+verified_at    = ""
+reviewer_notes = ""

@@ -25,7 +25,7 @@ under study is the agentic layer in `.claude/` (agents `adjoint-writer`, `adjoin
 
 | Tier | Functions | Purpose | Blinding beyond the standard rules |
 |---|---|---|---|
-| **A** GradBench | `gmm`, `ba`, `ht`, `lstm` written from the eval specifications into `src/forward/gradbench/`; `hello` is the protocol smoke test only (§11) | comparability with published tools on known problems | GradBench's `tools/`, `python/gradbench/gradbench/tools/`, `cpp/gradbench/evals/` and `cpp/adbench/` are in `study/denied_paths.txt` (Session A1, §11) |
+| **A** GradBench | forward functions for the evals `gmm` (`gmm_beta`, `gmm_loglik`, `gmm_log_wishart`), `ba` (`ba_reproj`, `ba_weight`), `ode` (`ode_rk4_step`) and `llsq` (`llsq_term`) written from the eval specifications into `src/forward/gradbench/`; `ode` and `llsq` replace `ht` and `lstm`, which no allowed source specifies (§11); `hello` is the protocol smoke test only | comparability with published tools on known problems | GradBench's `tools/`, `python/gradbench/gradbench/tools/`, `cpp/gradbench/evals/` and `cpp/adbench/` are in `study/denied_paths.txt` (Session A1, §11) |
 | **B** classic kernels, one per rule | `roe_flux` (R4), `burgers_steps` (R5+R4), `lorenz_rk4` (R5), `stencil_inplace` (R6), `libor_pathwise` (R5, long chain), `piecewise_mix` (R4, tie conventions) in `src/forward/tierB/` | every DESIGN.md §5 rule exercised on problems the AD community knows | written from specifications; baseline Enzyme/CoDiPack versions are written by the experimenter *outside* blinded runs and recorded here |
 | **C** unpublished domain code | MLAPM: `pair_force_softened`, `cic_assign`, `mg_smooth`, `leapfrog_kdk`; L-Galaxies (Yates 2023): `cooling_recipe`, `star_formation_recipe`, `sn_feedback_recipe`, `galaxy_step` in `src/forward/tierC/` | contamination-free headline result: no adjoint of these functions exists anywhere | the original simulation sources and their AD ports are in `study/denied_paths.txt` |
 | **D-maint** | 10 functions drawn across A–C × 8 mutation classes M1–M8 × 3 repeats (`study/mutate.py`, Session D1) | RQ3 | as the function's own tier |
@@ -269,6 +269,10 @@ study/results/gradbench/                                         GradBench run o
   at commit **`40a3e1ac6598c75ab70846b77ad15093ac633f19`** (2026-07-24, "Fix Nix shell (#674)"),
   recorded in Session A1. `.gitmodules` sets `ignore = untracked`: the generated tool directory and
   GradBench's own build outputs (`cpp/json.hpp`, `bin/`) never mark the submodule dirty.
+- **Evals in Tier A:** `gmm`, `ba`, `ode`, `llsq`. `ode` takes over lstm's role (a sequential loop
+  that a reverse-mode tool must store or recompute) and `llsq` is a second sum-over-samples
+  gradient. `lse` was not chosen: it is one reduction over up to 1.28 million inputs with no small
+  per-sample unit.
 - **Blinding:** the deny list (§6, `study/denied_paths.txt`) covers every tool's gradient
   (`tools/`, including `tools/manual`, which the evals use as their golden derivative), the Python
   tools (`python/gradbench/gradbench/tools/`), and the shared C++ eval headers and ADBench helpers
@@ -278,7 +282,11 @@ study/results/gradbench/                                         GradBench run o
   experimenter follows the same rule outside the blinded runs (Sessions A1–A2 read only
   `CONTRIBUTING.md`, `README.md`, `cpp/README.md`, `cpp/common.mk`, `cpp/gradbench/main.hpp`,
   `python/gradbench/gradbench/cpp.py`, the `hello` eval and the Dockerfile/Makefile/README of the
-  C++ tools `enzyme`, `codipack` and `ad-hpp`, none of which contains a gradient).
+  C++ tools `enzyme`, `codipack` and `ad-hpp`; in A2 the READMEs and Python evals of `gmm`, `ba`,
+  `ht`, `lstm`, `ode`, `llsq`, `lse`, `evals/ht/io.py`, the data classes in
+  `python/gradbench/gradbench/adbench/`, the ADBench paper (arXiv:1807.10129) §4, and the cmpad
+  documentation pages `an_ode` and `llsq_obj`; none of these contains a gradient. The file-level check that
+  located derivative code in `cpp/gradbench/evals/` was a `grep -il` listing file names only).
 - **Our tool:** GradBench tool `aad`, a C++ tool on the shared protocol runner `cpp.py` (one
   executable per eval, `make -C tools/aad bin/<eval>`, Debian trixie image with GCC 14 since aad
   needs C++20). Source of truth `bench/gradbench/aad/`; `bench/gradbench/sync.sh` copies it and
@@ -293,6 +301,56 @@ study/results/gradbench/                                         GradBench run o
   ```
   Session A1 (`hello`): outcome `success`, 8/8 evaluations valid; output in
   `study/results/gradbench/A1_hello.txt`, message log `A1_hello_aad.jsonl`.
+- **Forward functions (Session A2).** aad v0.x has compile-time trip counts only (DESIGN.md R5) and
+  a tapeless adjoint stores every loop-carried value (R1, R5), so an eval is split into registered
+  functions at the grain where one call's storage stays small, and the tool's driver sums the
+  calls' outputs (for a gradient: seeds every call with 1 and accumulates, the kernel-wrapper
+  reduction of DESIGN.md §8). Sizes are template parameters.
+  | Eval | Registered functions (`src/forward/gradbench/`) | Driver | Sizes |
+  |---|---|---|---|
+  | `gmm` | `gmm_beta<D,K>` (score of one point under component k; leaf), `gmm_loglik<D,K>` (one point's log-likelihood; calls `gmm_beta`), `gmm_log_wishart<D,K>` (one component's log-prior without the log-gamma normaliser; leaf) | sum over the N points and K components, plus `-K log Γ_D(n/2)` (needs `lgamma`, absent from aad's math library) | D, K compile-time; tool compiled for GradBench's default grid d ∈ {2,10,20,32,64} × k ∈ {5,10,25,50,100}, other pairs are refused |
+  | `ba` | `ba_reproj` (one observation's 2 residuals; leaf), `ba_weight` (1 − w²; leaf) | builds n cameras, m points, p observations (observation i → camera i mod n, point i mod m), evaluates all p | fixed (11, 3, 1, 2) |
+  | `ode` | `ode_rk4_step<N>` (one RK4 step; leaf; `y` is an array of in-out slots, DESIGN.md §4) | y(0) = 0, s steps of h = 2/s; for the gradient (A3) the driver keeps the s pre-step states and calls the step adjoint in reverse order, the in-out contract carrying the state adjoint between steps | N compile-time, compiled for n ∈ {1000, 10000, 100000}; s runtime |
+  | `llsq` | `llsq_term<M>` (one sample's ½ residual²; leaf) | sum over t_i = −1 + 2i/(n−1), i < n | M compile-time, compiled for m = 128; n runtime |
+  Session A3 therefore derives seven functions, not four. Primal validation
+  (`./gradbench repo run --eval <eval> --tool aad`): gmm 25/25 objectives valid, ba 14/14, ode 9/9,
+  llsq 11/11 (`study/results/gradbench/A2_*`). The `jacobian` requests fail by
+  design until A3 wires the adjoints, so GradBench's outcome line reads `failure`.
+- **Specification sources and ambiguities (Session A2).**
+  - `gmm` — fully specified by `evals/gmm/README.md`. Its log-prior formula omits the sum over k on
+    the Frobenius term; resolved as summed over components (the definition multiplies the K Wishart
+    densities). The ADBench paper's Eq. 6 has the prior sign error the README corrects; the README
+    is followed.
+  - `ba` — the README gives inputs and outputs only; the objective is ADBench paper §4.2
+    (Eqs. 8–12), the parameter layout `python/.../adbench/defs.py`. (1) The paper writes the
+    residual as w(m − project); the validator expects w(project − m), which the primal check
+    settled. (2) The paper's Rodrigues formula is undefined at θ = 0; the forward uses the
+    first-order rotation y + r × y there (no data file has θ = 0). (3) The README's
+    `BAObjectiveOutput` (`reproj_err`, `w_err` lists of length 2p and p) is not what the validator
+    accepts: it expects `{"reproj_error": {"elements": [2], "repeated": p}, "w_err": {"element",
+    "repeated": p}}`. The layout was read from the key structure of the eval image's reference
+    objective output on one input (primal values only, no derivative output). The tool evaluates
+    all p observations and replies with observation 0. (4) The observation-to-camera/point map is
+    not specified; i → (i mod n, i mod m) is used. It does not affect values, only the Jacobian's
+    column indices in A3.
+  - `ode` — README plus the cmpad `an_ode` documentation it cites as the original (RK4, final time
+    t = 2, h = 2/s). The README's system y_i' = (Σ_{j=1..i} x_j) y_{i−1} contradicts cmpad's own
+    analytic solution y_i(t) = t^{i+1}/(i+1)! Π_{j≤i} x_j, which solves y_i' = x_i y_{i−1}. The
+    printed sum was implemented first and failed from index 2; computing the candidate readings
+    offline on the logged input showed the validator's values are those of y_i' = x_i y_{i−1},
+    which the forward implements. Stated in the forward's documentation.
+  - `llsq` — README plus the cmpad `llsq_obj` documentation: sign(0) = 0. GradBench's default n are
+    all even, so t_i = 0 never occurs and that branch is unexercised. Validated on the first attempt.
+  - Both cmpad pages also print the closed-form derivatives (∂y_i/∂x_j = y_i/x_j for j ≤ i; the llsq
+    gradient). Only the experimenter saw them: derivation sessions have no web access (§6), and
+    cmpad's pages are not in the snapshot.
+  - `ht` and `lstm` — **not specifiable from the allowed sources; replaced by `ode` and `llsq`.** Their READMEs give only the
+    input/output types, and their Python evals only compare against `tools/manual`. The ADBench
+    paper describes HT's skinning pipeline but not the Euler-angle convention or the map from the
+    26 parameters to the 22 bones, and it does not cover LSTM at all (the lstm README says so). The
+    only complete definitions are implementations: GradBench's shared C++ references
+    `cpp/gradbench/evals/{ht,lstm}.hpp`, which are on the deny list and, for `ht.hpp`, also contain
+    Jacobian code, or ADBench's per-tool objectives. Replaced (Session A2 amendment).
 
 ## Amendments
 
@@ -306,3 +364,15 @@ study/results/gradbench/                                         GradBench run o
   targets (§2): its adjoint is the one-statement form DESIGN.md prints and cannot be blinded, as
   for `f_example`. It stays as GradBench's protocol smoke test (§11). The Tier A deny list covers
   GradBench's Python tools and shared C++ eval headers as well as `tools/**` (§11).
+- 2026-09-24 (Session A2, before any Tier A run): Tier A's derivation targets are the registered
+  functions of §11 (five for gmm and ba), not one per eval, because aad v0.x needs per-call storage
+  bounded by compile-time sizes. `ht` and `lstm` are suspended: no allowed source specifies their
+  objectives (§11). The options are to accept GradBench's C++ primal references as specification
+  (experimenter only; the agents stay blinded), to replace them with evals whose README states the
+  maths (`llsq`, `lse`, `ode`, `kmeans`, `particle`, `saddle`, `det`), or to report Tier A on gmm and
+  ba alone. `tools/check_stale.py` now scans `src/forward/` recursively.
+- 2026-09-24 (Session A2, experimenter's decision on the item above): `ht` and `lstm` are replaced
+  by `ode` and `llsq`, whose READMEs and cited cmpad documentation state the maths, so every Tier A
+  forward function is written from a specification. Tier A's derivation targets are the seven
+  registered functions of §11. The Tier A result reports that ADBench's `ht` and `lstm` were
+  dropped and why.

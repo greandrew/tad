@@ -2,7 +2,8 @@
 # Copy the aad GradBench tool into the pinned GradBench checkout (third_party/gradbench/tools/aad).
 # The copy is generated: edit bench/gradbench/aad/ and the library, then re-run this script.
 # include/aad/            <- the library headers (include/aad/*.hpp)
-# include/src/forward/gradbench/, include/src/adjoint/  <- from Session A3, the Tier A sources
+# include/src/forward/gradbench/  <- the Tier A forward functions (Session A2)
+# include/src/adjoint/            <- the Tier A adjoints (Session A3)
 set -euo pipefail
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 dst="$repo/third_party/gradbench/tools/aad"
@@ -11,4 +12,6 @@ rm -rf -- "$dst"
 mkdir -p "$dst/include"
 cp -r "$repo/bench/gradbench/aad/." "$dst/"
 cp -r "$repo/include/aad" "$dst/include/aad"
+mkdir -p "$dst/include/src/forward"
+cp -r "$repo/src/forward/gradbench" "$dst/include/src/forward/gradbench"
 echo "synced $dst"

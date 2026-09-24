@@ -44,7 +44,7 @@ def region_hash(path: Path, name: str):
 
 def marked_functions():
     found = {}
-    for p in (ROOT / "src" / "forward").glob("*.hpp"):
+    for p in (ROOT / "src" / "forward").rglob("*.hpp"):   # incl. src/forward/gradbench/ (Tier A)
         for m in MARK.finditer(p.read_text()):
             found[m.group(1)] = p.relative_to(ROOT).as_posix()
     return found

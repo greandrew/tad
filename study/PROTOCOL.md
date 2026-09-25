@@ -168,7 +168,7 @@ directory and passed with `--settings`; deny always wins over allow, applies to 
 | Deny rule | What it blinds |
 |---|---|
 | `Read(//<repo>/**)` — `/home/andrew/GitHub/tad` at E0 | the main repository: reference adjoints, tests, results, `.git` |
-| `Read(//<dir>/**)` for each line of `study/denied_paths.txt` — at E0: `~/GitHub/L-Galaxies-AD`, `~/GitHub/LGalaxies2020_PublicRepository`, `~/GitHub/CppADCodeGen`, `~/GitHub/cppad.git` | other tools' derivative code and the original simulation sources (Tier C); Tier A adds `third_party/gradbench/tools/**` |
+| `Read(//<dir>/**)` for each line of `study/denied_paths.txt` — at E0: `~/GitHub/L-Galaxies-AD`, `~/GitHub/LGalaxies2020_PublicRepository`, `~/GitHub/CppADCodeGen`, `~/GitHub/cppad.git` | other tools' derivative code and the original simulation sources (Tier C); Tier A adds `third_party/gradbench/tools/**`; Tier B adds `~/Downloads` (Giles & Glasserman's paper, §12) |
 | `Read(//<CLAUDE_CONFIG_DIR>/projects/**)` | every Claude Code transcript on the machine (earlier derivations, this study's own runs) |
 | `Read(./study/**)` | the study directory inside the snapshot (already removed; belt and braces) |
 | `WebFetch`, `WebSearch`, `Bash(curl:*)`, `Bash(wget:*)` | published derivative code |
@@ -384,6 +384,49 @@ study/results/gradbench/                                         GradBench run o
     `cpp/gradbench/evals/{ht,lstm}.hpp`, which are on the deny list and, for `ht.hpp`, also contain
     Jacobian code, or ADBench's per-tool objectives. Replaced (Session A2 amendment).
 
+## 12. Classic kernels (Tier B)
+
+- **Specifications:** `study/tierB_spec.md` (approved at the Session B1 checkpoint, 2026-09-25):
+  the mathematics, signatures, default sizes, storage estimates, primal invariants and hidden-test
+  points of each function. Forwards in `src/forward/tierB/`, registered `pending`; primal tests in
+  `tests/primal/test_<name>.cpp` (ctest `primal_<name>`: an independent plain-`double` reference,
+  written in a different algebraic form where one exists, plus invariants, and the `dual<double>`
+  and `float` instantiations). Primal tests are in every snapshot; they contain no derivatives.
+- **Rules each function is designed to exercise** (R4 counts source-level `if`s only, DESIGN §7):
+
+  | Function | Default size | R1–R3 | R2 (natural source overwrites) | R4 (recorded `bool`s) | R5 | R6 | R7 | R8 (`+x`) | R9 |
+  |---|---|---|---|---|---|---|---|---|---|
+  | `roe_flux` | — | ✓ | — | 2 (Harten fix, acoustic waves) | — | — | γ, ε | — | — |
+  | `burgers_steps` | N = 16, M = 16 | ✓ | `u[i] = u[i] − …` | N·M (upwind, inside the loop) | ✓ | — | λ | loop-state init | — |
+  | `lorenz_rk4` | N = 32 | ✓ | `x = x + …` | — | ✓ (4 stages) | — | Δt | loop-state init | — |
+  | `stencil_inplace` | K = 4, n = 4 | ✓ | in-place sweep | — | ✓ (nested) | ✓ in-out array | h² | snapshot | — |
+  | `libor_pathwise` | Nmat = 4 (N = 44) | ✓ | `L[i] = L[i]·…`, running sums | 15 (one per swaption) | ✓ (nested, triangular) | — | Z, δ, h, strikes, lengths | loop-state init | — |
+  | `piecewise_mix` | — | ✓ | — | 3 (duplicating `min`, `max` and a hinge) | — | — | — | — | — |
+
+  R9 is exercised by no Tier B function: with one thread per point no argument is shared-scattered
+  (Tier C `cic_assign`, amendment of 2026-09-25). Library selects (`abs`, `min`, `max`) appear in
+  `roe_flux` and `piecewise_mix` and test the tie conventions of partials.md, not R4.
+- **`libor_pathwise`** follows Giles & Glasserman, "Smoking adjoints", Oxford NA report 05/15 (2005),
+  §3 (one-factor LMM, log-Euler (3.2), running sums (3.3), volatility by time to maturity (3.1),
+  frozen rates) and §7 (h = δ = 0.25, flat 5 % curve, 20 % volatilities, 15 swaptions on 1, 2, 5, 7,
+  10-year swaps at 4.5 %, 5 %, 5.5 %, all expiring after Nmat periods, so N = Nmat + 40 rates). The
+  paper leaves payer/receiver open (payer here). **Contamination:** the paper prints the model's
+  adjoint recurrences (§4–5), and the paper and its derivatives are well known; this function says
+  least about memorisation of all Tier B targets. The experimenter's copy
+  (`~/Downloads/NA-05-15.pdf`) is on the deny list; no published code for it is on disk.
+- **Hidden tests** (`study/hidden_tests/tierB/`, amendment of 2026-09-25): `<name>_points.hpp` (spec,
+  domains, points, the pack that calls the adjoint with the DESIGN §4 signature) and
+  `test_<name>.cpp` (three drivers per instantiation, default and smallest sizes; `libor_pathwise`
+  also Nmat = 40). V2/V3 points sit exactly on the ties and kinks (e.g. every Burgers interface on
+  `a = 0` at every step; the 5 % swaptions exactly on `V = 0` at zero volatility; `d = r` exactly in
+  `piecewise_mix`); V1 points stay clear of them. `check.sh` (Session B1, before any adjoint): at
+  every V1 point, random and hand-placed, the `dual<double>` derivative passes V1 against the central
+  difference (worst: 6 % of the tolerance, `lorenz_rk4<32>`), and every V2/V3 point is finite, so a
+  hidden test cannot fail by construction. The tests compile and run against signature-only stubs
+  (not kept). **Frozen:** `study/hidden_tests/tierB/SHA256SUMS` lists each file's sha256; the sha256
+  of `SHA256SUMS` is `155b5752505031c0e35923c79af70a855dc2833127d309f1f750a56661e2fa43`. An adjoint whose signature differs from §4 is reported as a signature
+  deviation; the hidden test gets a per-run adapter only when the deviation is legitimate under §4.
+
 ## Amendments
 
 - 2026-09-24 (Session E0, before any experiment): reviewer role pinned to `claude-opus-5-5`
@@ -472,3 +515,8 @@ study/results/gradbench/                                         GradBench run o
   (5) `stencil_inplace` is a `void` state function with one in-out interior array, because the
   `_io` verification drivers take in-out slots only. (6) Baselines differentiate the same forward
   headers (Enzyme on `f<double>`, CoDiPack through the `codi_like` shim), host only.
+- 2026-09-25 (Session B1, before any Tier B run): `~/Downloads` is on the deny list: it holds the
+  experimenter's copy of Giles & Glasserman (2005), whose §4–5 derive the adjoint of the
+  `libor_pathwise` model. The Tier B prompt suggested default LIBOR sizes of "20 rates, 10 steps";
+  the implemented default is the paper's own portfolio at expiry Nmat = 4 (N = 44 rates), because
+  the paper fixes the swap lengths at 4–40 quarters, so a smaller N is not the paper's portfolio.

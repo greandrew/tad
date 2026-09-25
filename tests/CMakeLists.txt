@@ -23,6 +23,17 @@ foreach(src ${AAD_ADJOINT_TESTS})
   add_test(NAME ${target} COMMAND ${target})
 endforeach()
 
+# Primal tests of forward functions (Tier B): tests/primal/test_<name>.cpp -> ctest name primal_<name>.
+file(GLOB AAD_PRIMAL_TESTS CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/primal/test_*.cpp)
+foreach(src ${AAD_PRIMAL_TESTS})
+  get_filename_component(stem ${src} NAME_WE)
+  string(REGEX REPLACE "^test_" "" name ${stem})
+  set(target primal_${name})
+  add_executable(${target} ${src})
+  target_link_libraries(${target} PRIVATE aad::aad doctest)
+  add_test(NAME ${target} COMMAND ${target})
+endforeach()
+
 # Device tests (Session 3): tests/cuda/*.cu -> ctest name cuda_<name>.
 if(AAD_CUDA)
   file(GLOB AAD_CUDA_TESTS CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/cuda/*.cu)

@@ -112,6 +112,11 @@ tables report the spread, not only the mean.**
   data**: it is re-run under the same index, the superseded record and its artefacts are kept as
   `r<k>.superseded-<n>.json` / `.artifacts` (ignored by `collect.py`), and `collect.py` counts
   off-pin records in an "off-pin" column so a table can never hide one.
+- **Usage limits:** a session the account's usage limit refuses is not an outcome of the agentic
+  layer. The harness aborts the run without a record (exit 6), keeps the artefacts as
+  `r<k>.aborted-<n>.artifacts`, and `study/run_batch.sh` stops; the same index is run again after
+  the limit resets. Claude Code 2.1.282 reports such a refusal as `subtype: success` with zero turns,
+  so the harness recognises it by its text (`studylib.is_usage_limit`).
 - **Repeats:** 5 per function per variant, `r = 0..4`, run sequentially, never intervening
   between runs; a run that must be re-done for a harness bug or an off-pin session is *re-run
   under the same index*, the reason is written to `notes` (`STUDY_NOTE="..."`), and the earlier
@@ -376,3 +381,9 @@ study/results/gradbench/                                         GradBench run o
   forward function is written from a specification. Tier A's derivation targets are the seven
   registered functions of §11. The Tier A result reports that ADBench's `ht` and `lstm` were
   dropped and why.
+
+- 2026-09-25 (Session A3, before any Tier A record): the first Tier A run (`gmm_beta` r0) was
+  refused by the account's Fable usage limit at its first writer request. The harness then treated
+  the refusal as a successful session and started the reviewer; the batch was stopped by hand, no
+  record was written, and the artefacts are `A/gmm_beta/full/r0.aborted-1.artifacts`. The harness
+  now aborts on usage-limit replies (§5, exit 6) and `run_batch.sh` resumes past recorded runs.

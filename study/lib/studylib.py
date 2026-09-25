@@ -365,6 +365,7 @@ def run_session(claude: str, cwd: Path, prompt: str, *, model: str, effort: str 
     }
     tokens["input_total"] = tokens["input"] + tokens["cache_creation"] + tokens["cache_read"]
     return {
+        "usage_limit": is_usage_limit(result),
         "session_id": sid,
         "start_time": start,
         "end_time": end,
@@ -382,6 +383,19 @@ def run_session(claude: str, cwd: Path, prompt: str, *, model: str, effort: str 
         "raw": result,
         "stderr_tail": err[-2000:],
     }
+
+
+_USAGE_LIMIT = re.compile(r"reached your .{0,40}limit|usage limit|manage usage credits", re.I)
+
+
+def is_usage_limit(result: dict | None) -> bool:
+    """A session refused for the account's usage limit. Claude Code 2.1.282 reports it as
+    `subtype: success`, `is_error: false`, zero turns and the limit notice as the result text (seen
+    in Session A3: "You've reached your Fable limit. ..."), so neither is_error nor subtype catches it."""
+    if not result:
+        return False
+    text = str(result.get("result") or "")
+    return int(result.get("num_turns") or 0) == 0 and bool(_USAGE_LIMIT.search(text))
 
 
 # ---------------------------------------------------------------------------------------------
@@ -599,7 +613,8 @@ def scan_transcripts(cwd: Path, sid: str, deny_rules: list[str], run_dir: Path) 
         tokens["cache_read"] += int(u.get("cache_read_input_tokens") or 0)
         tokens["output"] += int(u.get("output_tokens") or 0)
     tokens["input_total"] = tokens["input"] + tokens["cache_creation"] + tokens["cache_read"]
-    return {"violations": violations, "models": sorted(models), "tool_uses": tool_uses,
+    return {
+        "usage_limit": is_usage_limit(result),"violations": violations, "models": sorted(models), "tool_uses": tool_uses,
             "files": [str(f) for f in files], "fallbacks": fallbacks, "tokens": tokens}
 
 

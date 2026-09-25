@@ -9,7 +9,9 @@ rounds), the final V1–V3 verification is the harness's own, and the transcript
 are scanned for reads of denied paths before the record is written.
 
 Exit codes: 0 verified · 1 failed · 2 error · 3 blinding violation · 4 harness/usage error ·
-5 model pin violated (the record is written; the run must be repeated under the same index).
+5 model pin violated (the record is written; the run must be repeated under the same index) ·
+6 account usage limit reached (no record: the run is aborted, its artefacts are kept as
+r<k>.aborted-<n>.artifacts, and the same index is run again once the limit has reset).
 """
 from __future__ import annotations
 
@@ -141,6 +143,23 @@ def main() -> int:
     models_seen: set[str] = set()
     fallbacks: list[str] = []
 
+    def abort_usage_limit(role: str, rnd: int, step: dict) -> None:
+        """The account's usage limit refused a session: not an outcome of the agentic layer, so no
+        record is written (PROTOCOL.md §5: the index is run again). Keep the artefacts aside."""
+        n = 1
+        while (out_json.parent / f"r{a.repeat}.aborted-{n}.artifacts").exists():
+            n += 1
+        dest = out_json.parent / f"r{a.repeat}.aborted-{n}.artifacts"
+        (artifacts / "aborted.json").write_text(json.dumps({
+            "reason": "usage_limit", "role": role, "round": rnd, "model": role_model[role],
+            "result_text": step.get("result_text", ""), "time": S.now_iso(), "git_commit": commit}, indent=2) + "\n")
+        shutil.move(str(artifacts), str(dest))
+        if not keep:
+            shutil.rmtree(run_dir, ignore_errors=True)
+        print(f"[study] {tag}: ABORTED, usage limit reached for {role_model[role]} ({role} round {rnd}): "
+              f"{step.get('result_text', '')[:120]!r}; artefacts -> {dest.relative_to(S.REPO)}", flush=True)
+        sys.exit(6)
+
     def session(role: str, rnd: int, prompt: str, agent: str | None) -> dict:
         idx = len(steps)
         st_tag = f"{idx:02d}_{role}_round{rnd}"
@@ -149,6 +168,8 @@ def main() -> int:
                              max_turns=max_turns, budget_usd=budget, timeout_s=step_timeout,
                              extra_args=variant.get("extra_cli_args") or [],
                              append_system_prompt=variant.get("append_system_prompt"), log_dir=logs, tag=st_tag)
+        if step.get("usage_limit"):
+            abort_usage_limit(role, rnd, step)
         step.update({"index": idx, "role": role, "round": rnd, "report_file": f"sessions/{st_tag}.report.md"})
         handbacks = subagent_handbacks(run_dir, step["session_id"])
         report = step["result_text"]

@@ -1,6 +1,6 @@
 # study/ — evaluation harness for the paper
 
-Read `PROTOCOL.md` first; it is normative. Quick reference:
+Read `PROTOCOL.md` first; it is normative. `HANDOFF.md` says where the study stands and what comes next. Quick reference:
 
 ```
 study/run_derivation.sh <tier> src/forward/<file>.hpp::<name> <variant> <repeat>   # one blinded run

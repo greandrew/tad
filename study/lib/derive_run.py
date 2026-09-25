@@ -187,6 +187,7 @@ def main() -> int:
             refused.append(use_model)
         else:
             abort_usage_limit(role, rnd, step, refused)
+        step.pop("usage_limit", None)   # internal flag, not a record field
         step["model"] = use_model
         step["models_refused"] = refused
         if refused:

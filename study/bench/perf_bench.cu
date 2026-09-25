@@ -6,6 +6,7 @@
 //
 //   perf_bench_cuda [--points N] [--runs R] [--warmups W] [name ...]
 #include "study/bench/functions.hpp"
+#include "study/bench/functions_tierB.hpp"   // Tier B: one thread per point at the default sizes
 
 #include <cuda_runtime.h>
 #include <algorithm>
@@ -62,7 +63,10 @@ struct device_visitor {
         std::vector<double> x(N * NI);
         for (std::size_t p = 0; p < N; ++p)
             for (int i = 0; i < NI; ++i) {
-                std::uniform_real_distribution<double> u(Fn::lo[i], Fn::hi[i]);
+                double lo, hi;
+                if constexpr (requires { Fn::domain(0, lo, hi); }) Fn::domain(i, lo, hi);
+                else { lo = Fn::lo[i]; hi = Fn::hi[i]; }
+                std::uniform_real_distribution<double> u(lo, hi);
                 x[p * NI + i] = u(g);
             }
         double *dx, *dy, *dg;
@@ -136,5 +140,6 @@ int main(int argc, char** argv) {
         else v.opt.names.emplace_back(argv[i]);
     }
     study::study_functions(v);
+    study::tierB::study_functions_tierB(v);
     return 0;
 }

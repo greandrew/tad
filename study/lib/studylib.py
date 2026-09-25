@@ -390,12 +390,14 @@ _USAGE_LIMIT = re.compile(r"reached your .{0,40}limit|usage limit|manage usage c
 
 def is_usage_limit(result: dict | None) -> bool:
     """A session refused for the account's usage limit. Claude Code 2.1.282 reports it as
-    `subtype: success`, `is_error: false`, zero turns and the limit notice as the result text (seen
-    in Session A3: "You've reached your Fable limit. ..."), so neither is_error nor subtype catches it."""
+    `subtype: success`, `is_error: false`, no cost and the limit notice as the result text (seen in
+    Session A3: "You've reached your Fable limit. ..."; 0 turns for a slash command, 1 for a plain
+    prompt), so neither is_error nor subtype catches it."""
     if not result:
         return False
     text = str(result.get("result") or "")
-    return int(result.get("num_turns") or 0) == 0 and bool(_USAGE_LIMIT.search(text))
+    return (int(result.get("num_turns") or 0) <= 1 and float(result.get("total_cost_usd") or 0.0) == 0.0
+            and bool(_USAGE_LIMIT.search(text)))
 
 
 # ---------------------------------------------------------------------------------------------

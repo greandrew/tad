@@ -219,7 +219,13 @@ code, not on the deny rules.
      `Summary for reviewer_notes:` are parsed. The harness plays the main agent's registry role:
      APPROVE → `verified` + `verified_at` + `reviewer_notes`; REJECT → `failed` + notes, next round.
 3. **Harness verification** (§3): build, run `adjoint_<name>` per protocol step, parse
-   `V1 max rel err`, `V2 max abs err`, `V3 ok|fail`; run `check_stale.py`.
+   `V1 max rel err`, `V2 max abs err`, `V3 ok|fail` (the worst over every instantiation of the
+   drivers); run `check_stale.py`. When a test does not name its cases per step (the
+   `AAD_VERIFY_ADJOINT` macros do, derive-adjoint does not require it) and a step's filter matches
+   no case, the whole executable is run once: every case must pass and the step's summary lines
+   must be present. The record's notes say when this fallback was used. `study/reverify.py`
+   re-applies this step to a finished run from its commit and artefacts, without re-running any
+   agent, when the verification step itself had a bug.
 4. **Blinding check** on every session; copy transcripts; copy the produced adjoint, test and
    registry into `r<repeat>.artifacts/`.
 5. Write and validate the record; delete the snapshot (keep with `--keep` / `STUDY_KEEP=1`).
@@ -412,3 +418,10 @@ study/results/gradbench/                                         GradBench run o
   name the adjoint in comments only are now kept (§6 Layer 1); a dry run of all seven Tier A
   snapshots keeps every forward header. The warnings list of a Tier A record therefore contains the
   target's forward header and the registry entry.
+- 2026-09-25 (Session A3, during batch 1): the harness verification selected test cases by the names
+  `V1 finite difference: *`, `V2 dot-product: *`, `V3 contract: *`. Two writers (`gmm_beta` r2,
+  `gmm_log_wishart` r4) named their cases per instantiation instead, so no case matched, and the
+  runs were recorded as failed false successes. The harness now falls back to the whole test (§7
+  step 3), and both records were re-verified with `study/reverify.py` from their commit and
+  artefacts: both pass V1–V3 and are `verified`. The originals are kept as `r<k>.superseded-1.json`.
+  No other record was affected: each printed a single summary line per step.

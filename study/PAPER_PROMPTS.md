@@ -116,59 +116,115 @@ Working rules carried over from Tier A (PROTOCOL.md §5, §7 and Amendments): bo
 tracked files while a batch runs (side work goes in a git worktree); the runner does not derive
 dependencies; sizes are template parameters (compile-time trip counts, R5).
 
-### Session B1 — forward functions
+*Revised 2026-09-25 after a review of these prompts, before any Tier B code (PROTOCOL.md
+Amendments):* the agentic layer (`.claude/`, DESIGN.md) is frozen from Tier A through Tier D; each
+function has an experimenter-written **hidden test** that no derivation session can read; R4 is
+exercised only by source-level `if`s, since library `abs`/`min`/`max` need no recorded `bool`
+(DESIGN.md §7); R9 is exercised in Tier C (`cic_assign`), not here, because with one thread per
+point no Tier B argument is shared-scattered.
+
+### Session B1 — forward functions and hidden tests
 
 > Write the following forward functions in `src/forward/tierB/`, each from the mathematical
 > specification I give here, with AAD-FORWARD markers, generic in the scalar type, sizes as
 > template parameters, registered as `pending`, and with a primal test against an independent
 > double-precision reference you also write. Record in PROTOCOL.md which rule(s) each is
-> designed to exercise, including R8 and R9 where they apply.
+> designed to exercise — R1–R3 by all; R2 wherever the natural source overwrites a variable;
+> R7 for every constant; R8 for every loop-state initialisation and snapshot (`+x`); R9 by none
+> (deferred to Tier C, say why).
+>
+> Every branch meant to exercise R4 is a source-level `if` on a comparison of values; a library
+> `aad::abs`/`min`/`max` call is a select that needs no recorded `bool` (DESIGN.md §7) and does
+> not count for R4. Keep per-point adjoint storage small enough for one GPU thread per point
+> (aim for ≤ 16 KB of `ad<double>` at the default sizes); larger sizes may be host-only.
 >
 > 1. `roe_flux` — Roe approximate Riemann solver flux for the 1-D Euler equations with the
->    Harten entropy fix. Exercises R4 (branches: entropy fix, sign of eigenvalues, `abs`).
+>    Harten entropy fix, written as a source-level `if` on `|λ_k| < δ` per wave. Say whether δ
+>    is a constant (R7) or depends on the state. Exercises R4.
 > 2. `burgers_steps` — N explicit upwind steps of 1-D inviscid Burgers on a periodic grid of
 >    M cells, returning a scalar objective (sum of squares of the final state). Fixed N and M
->    as template parameters. Exercises R5 (loop-carried state) and R4 (upwind branch).
+>    as template parameters, fixed dt and dx as R7 constants with a declared input domain that
+>    keeps the CFL number below 1. The upwind choice is a source-level `if` on the sign of the
+>    interface wave speed — not `max`/`min` — so each step and cell records a `bool` (a branch
+>    inside a loop, which the canonical forms do not show). Exercises R5 and R4.
 > 3. `lorenz_rk4` — N classical RK4 steps of Lorenz-63 with parameters σ, ρ, β as inputs,
->    objective the final z. Exercises R5 with multi-stage intermediates.
-> 4. `stencil_inplace` — K Gauss–Seidel sweeps of a 5-point Laplacian on a small fixed grid,
->    updating the array in place (in-out array slots, DESIGN.md §4), objective a weighted sum.
->    Exercises R6 (in-place external state) — the in-place update is deliberate; do not
->    rewrite it out of place.
+>    fixed dt as an R7 constant, objective the final z. Keep N·dt ≲ 1–2 time units so the
+>    gradient stays within reach of V1's central difference (the system is chaotic). Exercises
+>    R5 with multi-stage intermediates.
+> 4. `stencil_inplace` — K Gauss–Seidel sweeps of a 5-point Laplacian on a small fixed G×G
+>    grid, updating the interior in place. Signature: one in-out array `S (&u)[(G-2)*(G-2)]`
+>    (interior cells, row-major), boundary values and the right-hand side as pure-input arrays,
+>    `void` return — the `_io` drivers (`tests/adjoint/verify.hpp`) handle in-out slots only,
+>    not an in-out array plus a return value, and DESIGN.md §4 covers 1-D arrays only. There is
+>    no objective inside the function: V2's random seed over the slots is the weighted sum, and
+>    the bench seeds fixed weights. Exercises R6 and R2 — the in-place update is deliberate; do
+>    not rewrite it out of place.
 > 5. `libor_pathwise` — one Monte Carlo path of the LIBOR market model with a portfolio of
 >    swaptions, following the setting of Giles & Glasserman's "Smoking adjoints" (2006):
->    inputs initial forward rates and volatilities, output discounted payoff. Exercises R5 and
->    a long dependency chain. Do not consult any published adjoint code; the paper's
->    mathematics only. If any published code for it is on disk, add its directory to
->    `study/denied_paths.txt` first.
-> 6. `piecewise_mix` — a function combining `min`, `max`, `abs`, `atan2`, and `hypot`, with
->    test points placed exactly on every kink and tie. Exercises R4 and the tie conventions
->    in partials.md.
+>    inputs initial forward rates and volatilities, output discounted payoff. The Brownian
+>    increments, strikes, δ and the time step are R7 constants. Default sizes small enough for
+>    one thread per path (for example 20 rates, 10 steps); G&G's 80 rates and 40 steps as a
+>    host-only instantiation. Exercises R5, R7 and a long dependency chain. Do not consult any
+>    published adjoint code; the paper's mathematics only. If any published code for it is on
+>    disk, add its directory to `study/denied_paths.txt` first. The paper prints its own
+>    adjoint recurrences, so note in PROTOCOL.md that this function carries more contamination
+>    risk than the rest of Tier B.
+> 6. `piecewise_mix` — a function combining `min`, `max`, `abs`, `atan2`, and `hypot`, plus
+>    source-level `if`s that duplicate some of those selects with the same tie convention
+>    (`<=`/`>=` choosing the first argument, as partials.md does), so the recorded-`bool` form
+>    and the library select meet at the same ties. Exercises R4 and the tie conventions in
+>    partials.md. Test points sit exactly on every kink and tie except the `hypot`/`atan2`
+>    origin, where partials.md defines the partial as NaN.
 >
-> Show me the specification you implemented for each before writing code. Commit when done, so
-> B2 starts from a clean tree.
+> Then write one **hidden test** per function under `study/hidden_tests/tierB/test_<name>.cpp`,
+> using `tests/adjoint/verify.hpp` (`AAD_VERIFY_ADJOINT` or `_IO`), with V1–V3 points
+> concentrated where the rule under test bites: kinks and ties (V2/V3 exactly on them, V1 at
+> ≥ 10h), the first and last loop iteration, the element updated first in the in-place sweep,
+> the CFL and N·dt edges of the declared domains. The harness strips `study/` from every
+> snapshot, so no writer or reviewer can read these tests; they are fixed before any run and
+> are not changed after it (record their sha256 in PROTOCOL.md). They cannot link yet — there
+> is no adjoint — so check only that each spec's points evaluate the forward on `double` and
+> `dual<double>` (finite values, points inside the declared domain).
+>
+> Show me the specification you implemented for each, and the hidden test points, before
+> writing code. Commit when done, so B2 starts from a clean tree.
 
 ### Session B2 — derivation runs
 
 > Run `study/run_batch.sh B full 5 <file>::<name> ...` over the six Tier B functions (30 runs,
 > r = 0..4, sequential; it skips indices that already have a record, so the same command
 > resumes). Do not intervene between runs and do not edit tracked files while it runs.
-> Afterwards, install the lowest verified repeat of each function verbatim from its artefacts
-> (as in Tier A), then add V1–V3 test points concentrated where the rule under test bites
-> (kinks, ties, the first and last loop iteration, the element updated first in the in-place
-> sweep) and re-run verify-adjoint on the installed adjoints. For performance, add Tier B
-> entries to `study/bench` for host **and** device (Tier B kernels fit one thread per point),
-> time every repeat's adjoint, and compare against the same functions differentiated with
-> Enzyme and with CoDiPack (or another operator-overloading tool available here). Write those
-> baseline versions yourself, outside the blinded runs, under `study/baselines/tierB/` — the
-> harness strips `study/` from every snapshot, so the Tier D runs on these functions cannot read
-> them — and record that in PROTOCOL.md. Produce `study/results/tierB.md` (generated by a
-> script, as `study/tierA_report.py` does) with a table: function × rule exercised ×
-> first-attempt pass rate × most common reviewer finding × runtime ratio versus each baseline,
-> plus the spread over the five repeats.
+>
+> Afterwards:
+>
+> 1. **Hidden tests.** Write `study/hidden_verify.py` on the pattern of `study/reverify.py`:
+>    for each record, rebuild the snapshot from the record's commit, put the run's adjoint in
+>    place, build the B1 hidden test in place of the writer's test, and record V1–V3 results
+>    in a separate file per run (`r<k>.hidden.json`) — the run record itself is not changed.
+>    Run it on all 30 repeats. A repeat that is `verified` by its own test but fails the hidden
+>    test is a post-hoc failure: report it, do not re-run it.
+> 2. **Install** the lowest verified repeat of each function verbatim from its artefacts (as in
+>    Tier A), add the hidden test's points to its test, and re-run verify-adjoint. Add V4 device
+>    tests for the installed adjoints (`tests/cuda/`), so `v4_pass` is not null for Tier B.
+> 3. **Performance.** Add Tier B entries to `study/bench` for host **and** device (one thread
+>    per point at the default sizes) and time every repeat's adjoint. Baselines differentiate
+>    the *same forward headers*, not re-implementations: Enzyme on `f<double>` (the GradBench
+>    Enzyme image, clang 19 + plugin; there is no host plugin) and CoDiPack through the
+>    `codi_like` shim in `bench/adjoint_bench.cpp` (add `atan2`, `hypot`, `abs` and whatever
+>    else Tier B calls). Only the drivers and the shim go under `study/baselines/tierB/` — the
+>    harness strips `study/` from every snapshot, so the Tier D runs on these functions cannot
+>    read them — and record that in PROTOCOL.md. Baselines are host-only (Enzyme's device
+>    route is not set up here, CoDiPack has no device mode); device results are `aad` primal
+>    vs adjoint only, and the table says so.
+> 4. **Report.** Produce `study/results/tierB.md` (generated by a script, as
+>    `study/tierA_report.py` does) with a table: function × rules exercised × first-attempt
+>    pass rate × pass rate on the writer's test × pass rate on the hidden test × most common
+>    reviewer finding × runtime ratio versus each baseline (host) × adjoint/primal ratio
+>    (host, device), plus the spread over the five repeats.
 
-**Gate B:** every rule R1–R9 is exercised by at least one function, or the table says why not;
-for each rule you can point to at least one reviewer finding or explain why none occurred.
+**Gate B:** each rule R1–R8 is exercised by at least one function, and the table says that R9 is
+exercised in Tier C (`cic_assign`) and why not here; for each rule you can point to at least one
+reviewer finding or explain why none occurred; every repeat has a hidden-test result.
 
 ---
 

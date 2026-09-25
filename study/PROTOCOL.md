@@ -26,7 +26,7 @@ under study is the agentic layer in `.claude/` (agents `adjoint-writer`, `adjoin
 | Tier | Functions | Purpose | Blinding beyond the standard rules |
 |---|---|---|---|
 | **A** GradBench | forward functions for the evals `gmm` (`gmm_beta`, `gmm_loglik`, `gmm_log_wishart`), `ba` (`ba_reproj`, `ba_weight`), `ode` (`ode_rk4_step`) and `llsq` (`llsq_term`) written from the eval specifications into `src/forward/gradbench/`; `ode` and `llsq` replace `ht` and `lstm`, which no allowed source specifies (§11); `hello` is the protocol smoke test only | comparability with published tools on known problems | GradBench's `tools/`, `python/gradbench/gradbench/tools/`, `cpp/gradbench/evals/` and `cpp/adbench/` are in `study/denied_paths.txt` (Session A1, §11) |
-| **B** classic kernels, one per rule | `roe_flux` (R4), `burgers_steps` (R5+R4), `lorenz_rk4` (R5), `stencil_inplace` (R6), `libor_pathwise` (R5, long chain), `piecewise_mix` (R4, tie conventions) in `src/forward/tierB/` | every DESIGN.md §5 rule exercised on problems the AD community knows | written from specifications; baseline Enzyme/CoDiPack versions are written by the experimenter *outside* blinded runs and recorded here |
+| **B** classic kernels, one per rule | `roe_flux` (R4), `burgers_steps` (R5+R4), `lorenz_rk4` (R5), `stencil_inplace` (R6+R2), `libor_pathwise` (R5+R7, long chain), `piecewise_mix` (R4, tie conventions) in `src/forward/tierB/` | every DESIGN.md §5 rule exercised on problems the AD community knows (R1–R8 here; R9 needs a shared-scattered argument and is exercised by Tier C's `cic_assign`) | written from specifications; each function has an experimenter-written hidden test under `study/hidden_tests/tierB/`, fixed before the first run and unreadable by every session (`study/` is stripped); baselines differentiate the same forward headers with Enzyme and CoDiPack, drivers written by the experimenter *outside* blinded runs and recorded here |
 | **C** unpublished domain code | MLAPM: `pair_force_softened`, `cic_assign`, `mg_smooth`, `leapfrog_kdk`; L-Galaxies (Yates 2023): `cooling_recipe`, `star_formation_recipe`, `sn_feedback_recipe`, `galaxy_step` in `src/forward/tierC/` | contamination-free headline result: no adjoint of these functions exists anywhere | the original simulation sources and their AD ports are in `study/denied_paths.txt` |
 | **D-maint** | 10 functions drawn across A–C × 8 mutation classes M1–M8 × 3 repeats (`study/mutate.py`, Session D1) | RQ3 | as the function's own tier |
 | **D-ablation** | all Tier B and C functions × variants `no-reviewer`, `no-tbr`, `no-rules`, `no-skills`, `bare` (Session D2) | RQ4 | as the function's own tier |
@@ -454,3 +454,21 @@ study/results/gradbench/                                         GradBench run o
   writers silently. Timing and memory results depend on the adjoint code, not on the model that
   wrote it; pass rates, findings and cost are reported for Opus 5.5 only. A Fable writer, if run, is
   a separate robustness variant, not part of `full`.
+- 2026-09-25 (after Tier A, before any Tier B code; experimenter's decision after a review of the
+  Tier B prompts): (1) **The agentic layer is frozen** from Tier A through Tier D: `.claude/` and
+  DESIGN.md do not change between tiers. The `gmm_beta` reviewers that approved (r0) and rejected
+  (r2) the same zero-initialised `ad<T>` accumulator under R7 are reported as reviewer variance,
+  not fixed with a new canonical-form example, so that no tier runs on a layer tuned on an earlier
+  tier's results. (2) **Hidden tests.** The harness's V1–V3 check runs the writer's own test, at
+  points the writer chose. Each Tier B function therefore also gets an experimenter-written test
+  under `study/hidden_tests/tierB/`, written in Session B1 before the first run and not changed
+  afterwards (sha256 recorded here), with points where the rule under test bites. B2 runs it on
+  every repeat's adjoint (`study/hidden_verify.py`, results in `r<k>.hidden.json`; the run record
+  is unchanged); a repeat verified by its own test that fails the hidden test is reported as a
+  post-hoc failure. (3) **R4** counts only source-level `if`s: library `abs`/`min`/`max` are selects
+  that need no recorded `bool` (DESIGN.md §7), so the Tier B specifications write the branches
+  meant to exercise R4 as `if`s. (4) **R9** is not exercised in Tier B: with one thread per point no
+  argument is shared-scattered; Tier C's `cic_assign` exercises it, and Gate B covers R1–R8.
+  (5) `stencil_inplace` is a `void` state function with one in-out interior array, because the
+  `_io` verification drivers take in-out slots only. (6) Baselines differentiate the same forward
+  headers (Enzyme on `f<double>`, CoDiPack through the `codi_like` shim), host only.

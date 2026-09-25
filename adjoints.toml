@@ -142,71 +142,71 @@ reviewer_notes = "Independent SSA/TBR agree; R1\u2013R9 ok (triangular inner loo
 [[function]]
 name           = "gmm_loglik"
 forward        = "src/forward/gradbench/gmm_loglik.hpp"
-forward_sha256 = ""
+forward_sha256 = "cd38dac2c2ef61632dea5261dc3a4d98122c0561b722950c8581c9ff3175d561"
 adjoint        = "src/adjoint/gmm_loglik_adj.hpp"
 test           = "tests/adjoint/test_gmm_loglik.cpp"
 depends_on     = ["gmm_beta"]
 shared         = []
-status         = "pending"
-verified_at    = ""
-reviewer_notes = ""
+status         = "verified"
+verified_at    = "2026-09-25"
+reviewer_notes = "Independent SSA/TBR agree; R1\u2013R9 ok (composite gmm_beta via plain-T value views, max/sum loops mirrored, T(0) inits mirrored); V1 \u22643.6e-10, V2 \u22641.4e-15, V3 ok on 2 cases incl. exact and near max ties; one TBR-line format finding (grouped item + trailing prose at line 14). [installed from study run A/gmm_loglik/full/r0]"
 
 [[function]]
 name           = "gmm_log_wishart"
 forward        = "src/forward/gradbench/gmm_log_wishart.hpp"
-forward_sha256 = ""
+forward_sha256 = "071c55cbbd0a22c5c2b02f4ff63e2e9043dcc0513a914f932d08828e8db039a4"
 adjoint        = "src/adjoint/gmm_log_wishart_adj.hpp"
 test           = "tests/adjoint/test_gmm_log_wishart.cpp"
 depends_on     = []
 shared         = []
-status         = "pending"
-verified_at    = ""
-reviewer_notes = ""
+status         = "verified"
+verified_at    = "2026-09-25"
+reviewer_notes = "Independent SSA/TBR match; exact mirror with per-iteration fr/sq/e storage, gamma/k/m R7, q/l private, no shared; V1 \u22643.0e-10, V2 \u22641.8e-15, V3 ok for (k=1,\u03b3=1.5,m=2) and (k=0,\u03b3=0.7,m=0). [installed from study run A/gmm_log_wishart/full/r0]"
 
 [[function]]
 name           = "ba_reproj"
 forward        = "src/forward/gradbench/ba_reproj.hpp"
-forward_sha256 = ""
+forward_sha256 = "254380cea42c21b81c1c15b010f6d82a22fd074144ad6f34ac19f3f4f764a58c"
 adjoint        = "src/adjoint/ba_reproj_adj.hpp"
 test           = "tests/adjoint/test_ba_reproj.cpp"
 depends_on     = []
-shared         = []
-status         = "pending"
-verified_at    = ""
-reviewer_notes = ""
+shared         = ["cam", "X"]
+status         = "verified"
+verified_at    = "2026-09-25"
+reviewer_notes = "Mirror and SSA exact, cam/X wrapped in aad::shared at every use, b1 recorded; V1 2.1e-10, V2 6.7e-16, V3 ok; minor TBR format finding (the err output is listed on the TBR line). [installed from study run A/ba_reproj/full/r0]"
 
 [[function]]
 name           = "ba_weight"
 forward        = "src/forward/gradbench/ba_weight.hpp"
-forward_sha256 = ""
+forward_sha256 = "c850bfaadf5e0970ac134df5950f17686be69061ae1527501111dfcf6c2fe86c"
 adjoint        = "src/adjoint/ba_weight_adj.hpp"
 test           = "tests/adjoint/test_ba_weight.cpp"
 depends_on     = []
 shared         = []
-status         = "pending"
-verified_at    = ""
-reviewer_notes = ""
+status         = "verified"
+verified_at    = "2026-09-25"
+reviewer_notes = "Single-statement mirror of 1 - ww; independent SSA/TBR/ARGS agree (TBR none, w private); R1-R9 and TBR format clean; V1 4.9e-12, V2 5.6e-17, V3 ok. [installed from study run A/ba_weight/full/r0]"
 
 [[function]]
 name           = "ode_rk4_step"
 forward        = "src/forward/gradbench/ode_rk4_step.hpp"
-forward_sha256 = ""
+forward_sha256 = "d1cbd660c52cfbdeaaeee14f8c9583bfa3b5cd425b1214c1e6e64b2fb8382677"
 adjoint        = "src/adjoint/ode_rk4_step_adj.hpp"
 test           = "tests/adjoint/test_ode_rk4_step.cpp"
 depends_on     = []
 shared         = []
-status         = "pending"
-verified_at    = ""
-reviewer_notes = ""
+status         = "verified"
+verified_at    = "2026-09-25"
+reviewer_notes = "SSA/TBR match an independent derivation, R1\u2013R9 clean, V1 1.8e-11 / V2 4.4e-16 / V3 ok; minor TBR format finding (k1..k4 grouped into one item, repeated y[i] item). [installed from study run A/ode_rk4_step/full/r0]"
 
 [[function]]
 name           = "llsq_term"
 forward        = "src/forward/gradbench/llsq_term.hpp"
-forward_sha256 = ""
+forward_sha256 = "c799aa453cd1e0475535be772c74eac7b11c3145d04105472cc3348d3268c150"
 adjoint        = "src/adjoint/llsq_term_adj.hpp"
 test           = "tests/adjoint/test_llsq_term.cpp"
 depends_on     = []
 shared         = []
-status         = "pending"
-verified_at    = ""
-reviewer_notes = ""
+status         = "verified"
+verified_at    = "2026-09-25"
+reviewer_notes = "APPROVE: re-review after the R7 fix; peeling the first iteration removes the constant ad<T>, R1\u2013R9 hold, and V1 \u2264 6.1e-11, V2 \u2264 8.9e-16, V3 ok for t<0, t=0 and t>0 with M=5 and M=1. [installed from study run A/llsq_term/full/r0]"

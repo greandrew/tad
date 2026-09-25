@@ -261,6 +261,8 @@ keeps its dependencies' verified adjoints, which the writer needs for `g_adj` ca
 
 ```
 study/PROTOCOL.md                      this file
+study/PAPER_PROMPTS.md                 the session prompts (under study/, stripped from every snapshot)
+study/HANDOFF.md                       where the study stands, what comes next
 study/schema/run.schema.json           run record schema (draft 2020-12)
 study/run_derivation.sh                one blinded run  → study/lib/derive_run.py
 study/lib/studylib.py                  snapshot, settings, session runner, parsers, transcript scan

@@ -128,4 +128,4 @@ None of these blocks Tier B, but each changes what the paper can claim.
 | `study/bench/functions_tierA.hpp` | Tier A timing wrappers |
 | `study/results/gradbench/*.csv` | Timing and memory summaries for `aad` and 8 baselines |
 | `third_party/gradbench` | GradBench submodule at `40a3e1a` |
-| `~/Downloads/PAPER_PROMPTS.md` | The session prompts (Tier B from line 99) |
+| `study/PAPER_PROMPTS.md` | The session prompts, Tiers B–D revised after Tier A (kept under `study/` so snapshots never contain them) |

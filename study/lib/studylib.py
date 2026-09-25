@@ -213,6 +213,13 @@ def make_snapshot(repo: Path, run_dir: Path, name: str, forward_file: str) -> di
     token = f"{name}_adj"
     leaks = grep_token(run_dir, token)
     for rel in leaks:
+        if forward_doc_mention_only(run_dir / rel, token, rel):
+            # A forward header documents its adjoint's name and signature (doxygen-author skill:
+            # "the adjoint is <name>_adj"); it carries no derivative code and is the object the
+            # writer derives from, so it is never removed (Session A3: removing it left the writer
+            # nothing to derive).
+            warnings.append(f"{rel} names {token} in comments only (forward documentation, kept)")
+            continue
         if rel.startswith(LEAK_ALLOWLIST_PREFIXES):
             if rel == EXAMPLES_MD:
                 continue  # stripped above; checked strictly below
@@ -236,8 +243,18 @@ def make_snapshot(repo: Path, run_dir: Path, name: str, forward_file: str) -> di
         dropped = [q.split("\n", 1)[0].strip() for q in parts if token in q]
         ex.write_text("".join(kept))
         removed += [f"{EXAMPLES_MD}#{h.lstrip('# ')} (example mentions {token})" for h in dropped]
-    leaks = [r for r in grep_token(run_dir, token) if not r.startswith(LEAK_ALLOWLIST_PREFIXES) or r == EXAMPLES_MD]
+    leaks = [r for r in grep_token(run_dir, token)
+             if (not r.startswith(LEAK_ALLOWLIST_PREFIXES) or r == EXAMPLES_MD)
+             and not forward_doc_mention_only(run_dir / r, token, r)]
     return {"removed": removed, "warnings": warnings, "leak_check_ok": not leaks, "leaks": leaks}
+
+
+def forward_doc_mention_only(path: Path, token: str, rel: str) -> bool:
+    """True for a src/forward/ header in which every line mentioning `token` is a // or /// comment."""
+    if not rel.startswith("src/forward/") or not path.is_file():
+        return False
+    hits = [l.strip() for l in path.read_text().splitlines() if token in l]
+    return bool(hits) and all(l.startswith("//") for l in hits)
 
 
 def grep_token(root: Path, token: str) -> list[str]:

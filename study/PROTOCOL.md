@@ -151,6 +151,9 @@ Three layers, all applied by `study/run_derivation.sh`:
 - every other file that mentions `<name>_adj` — `bench/*.cpp`, `tests/cuda/test_device.cu`
   (the snapshot is configured with `-DAAD_BENCH=OFF`);
 - the whole `study/` directory (earlier results, perf wrappers, this harness).
+A forward header under `src/forward/` that names `<name>_adj` only in `//`/`///` comments (its
+Doxygen block states the adjoint's name, doxygen-author skill) is kept and recorded as a warning; it
+is the object the writer derives from. A mention on a code line there is a leak.
 A **leak check** then greps the snapshot for `<name>_adj`; a hit outside the documentation
 allow-list (`DESIGN.md`, `CLAUDE.md`, `README.md`, `PROMPTS.md`, `docs/`, `.claude/`, the registry
 entry) aborts the run before any session starts. Hits inside the allow-list are recorded as
@@ -402,3 +405,10 @@ study/results/gradbench/                                         GradBench run o
   model satisfies the policy and no content-based fallback occurred (that fallback goes to Opus 5,
   which the policy excludes). Consequence for the paper: Tier A writer results may mix Fable 5.1
   and Opus 5.5, and are reported per writer model.
+- 2026-09-25 (Session A3, before any Tier A record): the snapshot's blinding step deleted the target's
+  own forward header, because the Tier A headers name their adjoint in their Doxygen comment. The
+  writer of `gmm_beta` r0 stopped at step 1 with no forward function to derive; the batch was
+  stopped, no record was written (`A/gmm_beta/full/r0.aborted-2.artifacts`). Forward headers that
+  name the adjoint in comments only are now kept (§6 Layer 1); a dry run of all seven Tier A
+  snapshots keeps every forward header. The warnings list of a Tier A record therefore contains the
+  target's forward header and the registry entry.

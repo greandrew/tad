@@ -497,24 +497,30 @@ def parse_writer(text: str) -> dict:
 
 
 def parse_verify_output(text: str) -> dict:
-    def num(pat):
-        m = re.search(pat, text)
-        try:
-            return float(m.group(1)) if m else None
-        except ValueError:
-            return None
-    v3 = re.search(r"V3 (ok|fail)", text)
-    return {"v1_max_rel_err": num(r"V1 max rel err ([0-9.eE+-]+)"),
-            "v2_max_abs_err": num(r"V2 max abs err ([0-9.eE+-]+)"),
-            "v3": v3.group(1) if v3 else None}
+    """verify.hpp's summary lines; a test that instantiates the drivers several times prints one line
+    per instantiation, so the errors are the maximum over all of them and V3 is 'fail' if any failed."""
+    def worst(pat):
+        vals = []
+        for m in re.finditer(pat, text):
+            try:
+                vals.append(float(m.group(1)))
+            except ValueError:
+                pass
+        return max(vals) if vals else None
+    v3s = re.findall(r"V3 (ok|fail)", text)
+    return {"v1_max_rel_err": worst(r"V1 max rel err ([0-9.eE+-]+)"),
+            "v2_max_abs_err": worst(r"V2 max abs err ([0-9.eE+-]+)"),
+            "v3": ("fail" if "fail" in v3s else "ok") if v3s else None}
 
 
 # ---------------------------------------------------------------------------------------------
 # harness verification in the snapshot (the study's own verify-adjoint, independent of the agents)
 def harness_verify(run_dir: Path, name: str, timeout_s: int = 1800) -> dict:
     out = {"build_ok": None, "v1_pass": None, "v2_pass": None, "v3_pass": None,
-           "v1_max_rel_err": None, "v2_max_abs_err": None, "check_stale_ok": None, "log": ""}
+           "v1_max_rel_err": None, "v2_max_abs_err": None, "check_stale_ok": None, "log": "",
+           "mode": "per-step filters"}
     log = []
+    unmatched: list[str] = []
     b = run(["cmake", "--build", "build", "-j"], cwd=run_dir, timeout=timeout_s)
     log.append("$ cmake --build build -j\n" + b.stdout[-4000:] + b.stderr[-4000:])
     out["build_ok"] = b.returncode == 0
@@ -525,11 +531,32 @@ def harness_verify(run_dir: Path, name: str, timeout_s: int = 1800) -> dict:
             log.append(f"$ {exe.name} -tc={tc!r}\n" + r.stdout[-6000:])
             ran = re.search(r"test cases:\s+(\d+)\s+\|\s+(\d+) passed\s+\|\s+(\d+) failed", r.stdout)
             out[f"{key}_pass"] = (r.returncode == 0 and ran is not None and int(ran.group(1)) >= 1 and int(ran.group(3)) == 0)
+            if ran is not None and int(ran.group(1)) == 0:
+                unmatched.append(key)
             p = parse_verify_output(r.stdout)
             if key == "v1":
                 out["v1_max_rel_err"] = p["v1_max_rel_err"]
             if key == "v2":
                 out["v2_max_abs_err"] = p["v2_max_abs_err"]
+        if unmatched:
+            # The test does not name its cases "V1 finite difference: ..." etc. (the AAD_VERIFY_ADJOINT
+            # macros do; derive-adjoint does not require them), so a protocol step matched no case. Run
+            # the whole executable once: it passes only if every case passes, and the step's value is
+            # the worst over the drivers' summary lines, which must be present.
+            r = run([str(exe), "-s"], cwd=run_dir, timeout=1800)
+            log.append(f"$ {exe.name}   (fallback: no test case matched the filter for {unmatched})\n" + r.stdout[-12000:])
+            ran = re.search(r"test cases:\s+(\d+)\s+\|\s+(\d+) passed\s+\|\s+(\d+) failed", r.stdout)
+            whole_ok = r.returncode == 0 and ran is not None and int(ran.group(1)) >= 1 and int(ran.group(3)) == 0
+            p = parse_verify_output(r.stdout)
+            present = {"v1": p["v1_max_rel_err"] is not None, "v2": p["v2_max_abs_err"] is not None,
+                       "v3": p["v3"] is not None}
+            for key in unmatched:
+                out[f"{key}_pass"] = whole_ok and present[key] and (key != "v3" or p["v3"] == "ok")
+            if "v1" in unmatched:
+                out["v1_max_rel_err"] = p["v1_max_rel_err"]
+            if "v2" in unmatched:
+                out["v2_max_abs_err"] = p["v2_max_abs_err"]
+            out["mode"] = f"fallback: whole test executable for {', '.join(unmatched)}"
     elif out["build_ok"]:
         log.append(f"no test executable {exe} (the writer wrote no tests/adjoint/test_{name}.cpp)")
         out["v1_pass"] = out["v2_pass"] = out["v3_pass"] = False

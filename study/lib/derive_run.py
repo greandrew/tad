@@ -300,6 +300,8 @@ def main() -> int:
     if status == "verified" and not harness_pass:
         status = "failed"
         notes.append("false success: agents reported success but the harness's V1-V3 did not pass")
+    if hv.get("mode", "").startswith("fallback"):
+        notes.append(f"harness verification {hv['mode']} (test cases not named per protocol step)")
     if not hv["build_ok"]:
         notes.append("snapshot did not build after the run")
     if not hv["check_stale_ok"]:

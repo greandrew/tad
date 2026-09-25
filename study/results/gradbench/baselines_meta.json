@@ -1,0 +1,11 @@
+{
+  "date": "2026-09-25",
+  "gradbench_commit": "40a3e1ac6598c75ab70846b77ad15093ac633f19",
+  "cpu": "AMD Ryzen Threadripper 1920X 12-Core Processor",
+  "cpu_governor": "schedutil",
+  "docker": "Docker version 29.5.2, build 79eb04c",
+  "command": "./gradbench repo run -e gmm -e ba -e ode -e llsq -t manual -t enzyme -t codipack -t adept -t adol-c -t cppad -t ad-hpp -t tapenade --timeout 600",
+  "eval_defaults": "GradBench eval defaults: min_runs 1, min_seconds 1; single-threaded tools (MULTITHREADED=no)",
+  "outcome": "all 30 supported (eval, tool) pairs: outcome success, every evaluation valid; tapenade undefined for ode and llsq",
+  "note": "Timings under the schedutil governor (no passwordless sudo to set performance); not pinned to a core. Raw logs (1.1 GB) in study/results/gradbench/logs/baselines (git-ignored)."
+}

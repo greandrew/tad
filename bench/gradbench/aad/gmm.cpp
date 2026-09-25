@@ -4,12 +4,18 @@
 // sums and the constant log-gamma normaliser (which needs lgamma, absent from aad's math library).
 // aad v0.x needs compile-time trip counts (DESIGN.md R5), so D and K are template parameters and the
 // driver dispatches the runtime (d, k) onto GradBench's default grid d in {2,10,20,32,64},
-// k in {5,10,25,50,100}; any other pair is reported as unsupported. The jacobian is wired in Session A3.
+// k in {5,10,25,50,100}; any other pair is reported as unsupported.
+// jacobian: every call of gmm_loglik_adj (one per point) and gmm_log_wishart_adj (one per component)
+// is seeded with 1 and accumulates into the same parameter adjoints (DESIGN.md §4 contract); the
+// log-gamma constant has no derivative.
 #include "gradbench/main.hpp"
 #include "json.hpp"
 #include <aad/aad.hpp>
 #include "src/forward/gradbench/gmm_loglik.hpp"
 #include "src/forward/gradbench/gmm_log_wishart.hpp"
+#include "src/adjoint/gmm_loglik_adj.hpp"
+#include "src/adjoint/gmm_log_wishart_adj.hpp"
+#include "aad_tool.hpp"
 
 #include <cmath>
 #include <functional>
@@ -47,18 +53,28 @@ inline double log_mvgamma(int D, double a) {
   return r;
 }
 
+struct JacOutput {
+  std::vector<double> alpha;
+  std::vector<std::vector<double>> mu, q, l;
+};
+
+void to_json(nlohmann::json& j, const JacOutput& o) {
+  j = nlohmann::json{{"alpha", o.alpha}, {"mu", o.mu}, {"q", o.q}, {"l", o.l}};
+}
+
 template <int D, int K>
 struct Data {
   static constexpr int L = D * (D - 1) / 2;
   struct Point { double v[D]; };
   double alpha[K], mu[K * D], q[K * D], l[K * L];
+  aad::ad<double> a_alpha[K], a_mu[K * D], a_q[K * D], a_l[K * L];   // jacobian leaves
   std::vector<Point> x;
   double gamma;
   int    m;
 };
 
 template <int D, int K>
-std::function<double()> make_objective(const Input& in) {
+std::shared_ptr<Data<D, K>> load(const Input& in) {
   auto p = std::make_shared<Data<D, K>>();
   constexpr int L = Data<D, K>::L;
   for (int k = 0; k < K; ++k) {
@@ -71,6 +87,12 @@ std::function<double()> make_objective(const Input& in) {
     for (int j = 0; j < D; ++j) p->x[i].v[j] = in.x[i][j];
   p->gamma = in.gamma;
   p->m     = in.m;
+  return p;
+}
+
+template <int D, int K>
+std::function<double()> make_objective(const Input& in) {
+  auto p = load<D, K>(in);
   const double log_norm = -K * log_mvgamma(D, 0.5 * (D + in.m + 1));
   return [p, log_norm]() {
     double s = 0;
@@ -80,16 +102,52 @@ std::function<double()> make_objective(const Input& in) {
   };
 }
 
-template <int D, int... Ks>
-std::function<double()> dispatch_k(const Input& in) {
-  std::function<double()> f;
-  ((in.k == Ks ? (void)(f = make_objective<D, Ks>(in)) : (void)0), ...);
+template <int D, int K>
+std::function<void(JacOutput&)> make_jacobian(const Input& in) {
+  auto p = load<D, K>(in);
+  constexpr int L = Data<D, K>::L;
+  return [p](JacOutput& out) {
+    auto set = [](aad::ad<double>* a, const double* v, int n) { for (int i = 0; i < n; ++i) { a[i].v = v[i]; a[i].a = 0.0; } };
+    set(p->a_alpha, p->alpha, K);
+    set(p->a_mu, p->mu, K * D);
+    set(p->a_q, p->q, K * D);
+    set(p->a_l, p->l, K * L);
+    for (const auto& xi : p->x) {
+      aad::ad<double> y;
+      y.a = 1.0;
+      gmm_loglik_adj<D, K>(p->a_alpha, p->a_mu, p->a_q, p->a_l, xi.v, y);
+    }
+    for (int k = 0; k < K; ++k) {
+      aad::ad<double> w;
+      w.a = 1.0;
+      gmm_log_wishart_adj<D, K>(k, p->a_q, p->a_l, p->gamma, p->m, w);
+    }
+    out.alpha.resize(K);
+    out.mu.assign(K, std::vector<double>(D));
+    out.q.assign(K, std::vector<double>(D));
+    out.l.assign(K, std::vector<double>(L));
+    for (int k = 0; k < K; ++k) {
+      out.alpha[k] = p->a_alpha[k].a;
+      for (int j = 0; j < D; ++j) { out.mu[k][j] = p->a_mu[k * D + j].a; out.q[k][j] = p->a_q[k * D + j].a; }
+      for (int t = 0; t < L; ++t) out.l[k][t] = p->a_l[k * L + t].a;
+    }
+  };
+}
+
+template <class F, template <int, int> class Make, int D, int... Ks>
+F dispatch_k(const Input& in) {
+  F f;
+  ((in.k == Ks ? (void)(f = Make<D, Ks>::make(in)) : (void)0), ...);
   return f;
 }
 
-inline std::function<double()> dispatch(const Input& in) {
-  std::function<double()> f;
-#define AAD_GMM_D(DD) if (in.d == DD) f = dispatch_k<DD, 5, 10, 25, 50, 100>(in);
+template <int D, int K> struct MakeObjective { static std::function<double()> make(const Input& in) { return make_objective<D, K>(in); } };
+template <int D, int K> struct MakeJacobian { static std::function<void(JacOutput&)> make(const Input& in) { return make_jacobian<D, K>(in); } };
+
+template <class F, template <int, int> class Make>
+F dispatch(const Input& in) {
+  F f;
+#define AAD_GMM_D(DD) if (in.d == DD) f = dispatch_k<F, Make, DD, 5, 10, 25, 50, 100>(in);
   AAD_GMM_D(2) AAD_GMM_D(10) AAD_GMM_D(20) AAD_GMM_D(32) AAD_GMM_D(64)
 #undef AAD_GMM_D
   if (!f)
@@ -101,12 +159,24 @@ inline std::function<double()> dispatch(const Input& in) {
 class Objective : public Function<Input, double> {
   std::function<double()> _f;
 public:
-  Objective(Input& input) : Function(input), _f(dispatch(input)) {}
+  Objective(Input& input) : Function(input), _f(dispatch<std::function<double()>, MakeObjective>(input)) {}
   void compute(double& output) { output = _f(); }
+};
+
+class Jacobian : public Function<Input, JacOutput> {
+  std::function<void(JacOutput&)> _f;
+public:
+  Jacobian(Input& input) : Function(input), _f(dispatch<std::function<void(JacOutput&)>, MakeJacobian>(input)) {}
+  void compute(JacOutput& output) { _f(output); }
 };
 
 }  // namespace gmm_aad
 
 int main(int argc, char* argv[]) {
-  return generic_main(argc, argv, {{"objective", function_main<gmm_aad::Objective>}});
+  int rc = 1;
+  run_with_stack(aad_tool_stack, [&] {
+    rc = generic_main(argc, argv, {{"objective", function_main<gmm_aad::Objective>},
+                                   {"jacobian", function_main<gmm_aad::Jacobian>}});
+  });
+  return rc;
 }

@@ -7,3 +7,4 @@ include ../../cpp/common.mk
 
 # aad is C++20 (DESIGN.md §1); the later -std wins over common.mk's -std=c++17.
 CXXFLAGS+=-std=c++20 -Iinclude
+LDFLAGS+=-pthread

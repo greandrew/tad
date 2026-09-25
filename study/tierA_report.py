@@ -141,6 +141,7 @@ def main():
     w("## Runtime versus the GradBench baselines\n")
     w("Ratio = `aad` median time / tool median time for the same evaluation (> 1: `aad` slower). "
       "Geometric mean over the eval's default workloads, and the ratio at its largest workload. "
+      "Reading example: 0.16 means `aad` needs 16 % of the tool's time, i.e. it is 6.2× faster. "
       "Per-workload medians: `study/results/gradbench/*_timings.csv`.\n")
     for kind, FN in (("Derivative (jacobian / gradient)", GRAD), ("Primal (objective)", PRIM)):
         w(f"### {kind}\n")
@@ -176,6 +177,73 @@ def main():
       "jacobian, so the gmm derivative ratios include it.")
     w("- Baselines ran on 2026-09-25 before the derivation runs, `aad` after them, on the same machine with the "
       "same images, settings and governor.\n")
+
+    # ---------------- derivative / primal
+    w("## Derivative time relative to the primal\n")
+    w("Derivative median time / the same tool's primal median time on the same workload (GradBench timings): "
+      "geometric mean over the eval's default workloads, and the value at its largest workload in brackets. "
+      "The last column divides `aad`'s derivative by the fastest primal of any tool, which removes the effect "
+      "of `aad`'s slower gmm primal.\n")
+    alltools = ["aad"] + TOOLS
+    rows_all = aad + base
+    w("| Eval | " + " | ".join(f"`{t}`" if t == "aad" else t for t in alltools) + " | `aad` / fastest primal |")
+    w("|---|" + "---|" * (len(alltools) + 1))
+    for ev in GRAD:
+        order = [r["workload"] for r in aad if r["eval"] == ev and r["function"] == GRAD[ev]]
+        last = order[-1]
+        cells = []
+        for t in alltools:
+            P, D = med(rows_all, ev, t, PRIM[ev]), med(rows_all, ev, t, GRAD[ev])
+            if not D:
+                cells.append("n/a¹"); continue
+            rs = [D[k] / P[k] for k in order if k in P and k in D]
+            cells.append(f"{geo(rs):.2f} ({D[last] / P[last]:.2f})")
+        best = {k: min(med(rows_all, ev, t, PRIM[ev]).get(k, float('inf')) for t in alltools) for k in order}
+        A = med(aad, ev, "aad", GRAD[ev])
+        vb = [A[k] / best[k] for k in order]
+        w(f"| {ev} | " + " | ".join(cells) + f" | {geo(vb):.2f} ({A[last] / best[last]:.2f}) |")
+    w("\nThe ba jacobian needs two reverse sweeps per observation plus the weight row and assembles a sparse "
+      "matrix of 31 entries per observation, so every tool's ratio is high there. `manual`'s ode ratio is below "
+      "1, consistent with a closed-form derivative (an inference, see the note above).\n")
+
+    # ---------------- memory
+    w("## Peak memory\n")
+    w("Peak resident memory (`ru_maxrss`, MB) of one tool process running the primal, then the derivative, once "
+      "(`min_runs` 1) on identical inputs taken from the GradBench logs, inside each tool's GradBench image "
+      "(`study/gradbench_memory.sh` → `study/results/gradbench/memory_peak.csv`, three sizes per eval). Shown: "
+      "the largest workload, as primal → **derivative**.\n")
+    mem = list(csv.DictReader(open(R / "gradbench/memory_peak.csv")))
+    def mb(ev, t, wl, fn):
+        for r in mem:
+            if r["eval"] == ev and r["tool"] == t and r["workload"] == wl and r["function"] == fn and r["peak_kib"]:
+                return int(r["peak_kib"]) / 1024
+        return None
+    w("| Eval, largest workload | " + " | ".join(f"`{t}`" if t == "aad" else t for t in alltools) + " |")
+    w("|---|" + "---|" * len(alltools))
+    for ev in GRAD:
+        wls = [r["workload"] for r in mem if r["eval"] == ev and r["tool"] == "aad" and r["function"] == GRAD[ev]]
+        wl = wls[-1]
+        cells = []
+        for t in alltools:
+            a_, b_ = mb(ev, t, wl, PRIM[ev]), mb(ev, t, wl, GRAD[ev])
+            cells.append("n/a¹" if b_ is None else f"{a_:,.0f} → **{b_:,.0f}**")
+        w(f"| {ev} {wl} | " + " | ".join(cells) + " |")
+    w("")
+    for s in [
+        "About 10 MB of every figure is the process and its parsed input; CoDiPack's processes start at about 45 MB "
+        "even for the primal.",
+        "**gmm:** the tapeless adjoint recomputes each point instead of recording it, so the derivative adds a few MB "
+        "whatever the size; taping tools record the whole objective (CoDiPack 9.3 GB at d = 64, k = 100).",
+        "**ba:** dominated by the output, a sparse Jacobian of 39 million entries at ba14, which every tool builds.",
+        "**ode:** `aad`'s figure is the experimenter's driver, not the adjoint: it keeps the pre-step state of all "
+        "s steps to run the step adjoint backwards (100 × 100 000 doubles = 80 MB at the largest workload). The "
+        "step adjoint's own storage is on the stack (five arrays of N `ad<double>`, about 8 MB at n = 100 000). A checkpointing driver (storing "
+        "every √s-th state and recomputing the others) would cut the stored states at the price of extra forward "
+        "steps; not implemented.",
+        "Single runs; peak RSS includes JSON parsing and output assembly, which are the same for every tool.",
+    ]:
+        w(f"- {s}")
+    w("")
 
     # ---------------- study/bench
     w("## Adjoint cost per call (`study/bench`, host)\n")

@@ -265,6 +265,35 @@ def main():
       "not fit device per-thread local memory, and Tier A has no device driver (`v4_pass` is null in every "
       "record). Governor `schedutil` (recorded in each perf JSON).\n")
 
+    # ---------------- spread over repeats
+    rep = {}
+    for f in sorted(glob.glob(str(R / "perf/A-repeats/r[0-9]/*.json"))):
+        d = json.load(open(f))
+        rep.setdefault(d["function"], {})[int(Path(f).parent.name[1:])] = d
+    if rep:
+        w("## Adjoint cost across the five repeats (`study/bench`, host)\n")
+        w("Every repeat's adjoint timed in one session (`study/bench/run_repeats.sh`), same protocol as above; "
+          "each repeat's primal is re-timed in the same process. Adjoint time and adjoint/primal ratio: min – "
+          "median – max over the repeats, and the repeat with the fastest adjoint. `gmm_loglik` repeats all call "
+          "the installed `gmm_beta` r0 adjoint, the dependency they were derived against.\n")
+        w("| Entry | Repeats | Adjoint ns min – med – max | Ratio min – med – max | Fastest | Spread (max/min) |")
+        w("|---|---|---|---|---|---|")
+        keyf = lambda e: (order.get(next(iter(rep[e].values())).get("base_function", e), 99), next(iter(rep[e].values()))["host"]["n_in"])
+        for e in sorted(rep, key=keyf):
+            ks = sorted(rep[e])
+            an = [rep[e][k]["host"]["adjoint_ns"] for k in ks]
+            ra = [rep[e][k]["host"]["ratio"] for k in ks]
+            fastest = ks[an.index(min(an))]
+            w(f"| {e} | {len(ks)} | {min(an):,.1f} – {statistics.median(an):,.1f} – {max(an):,.1f} | "
+              f"{min(ra):.2f} – {statistics.median(ra):.2f} – {max(ra):.2f} | r{fastest} | {max(an) / min(an):.2f} |")
+        w("")
+        w("Most entries vary by 2–7 % between repeats, about the run-to-run noise (r0 re-timed within 2 % of the "
+          "records above). Two differences are larger and reproducible: `gmm_beta` r2 is 26 % faster at d = 2, k = 5 "
+          "(1–3 % elsewhere) — it is the repeat the reviewer rejected under R7, and its re-derivation starts the "
+          "accumulators from the first term instead of an `ad<T>` zero, one iteration fewer; `llsq_term` r0, the "
+          "installed adjoint timed in GradBench, is 15–18 % slower than the other four repeats, so the GradBench "
+          "`llsq` figures come from the slowest repeat.\n")
+
     # ---------------- caveats
     w("## Caveats and deviations\n")
     for s in [

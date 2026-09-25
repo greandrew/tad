@@ -85,10 +85,11 @@ for name, h in host.items():
         "schema": "study/bench perf record v1", "function": name, "tier": tier,
         "date": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
         "git_commit": commit, "git_dirty": dirty,
-        "adjoint_file": f"src/adjoint/{name}_adj.hpp", "adjoint_sha256": sha(f"src/adjoint/{name}_adj.hpp"),
+        "base_function": h.get("base", name),
+        "adjoint_file": f"src/adjoint/{h.get('base', name)}_adj.hpp", "adjoint_sha256": sha(f"src/adjoint/{h.get('base', name)}_adj.hpp"),
         "protocol": {"warmups": h["warmups"], "runs": h["runs"], "statistic": "median", "pinned_core": int(core),
                      "cpu_governor": gov, "governor_set_by_harness": gov_set == "yes", "optimisation": "-O2"},
-        "host": {k: v for k, v in h.items() if k not in ("function", "backend")},
+        "host": {k: v for k, v in h.items() if k not in ("function", "backend", "base")},
         "device": ({k: v for k, v in dev[name].items() if k not in ("function", "backend")} if name in dev else None),
         "environment": {"hostname": platform.node(), "cpu": cpu, "compiler": cxx,
                         "gpu": (dev[name]["gpu"] if name in dev else None),   # the device the kernel ran on

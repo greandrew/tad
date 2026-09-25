@@ -6,6 +6,9 @@
 add_executable(perf_bench perf_bench.cpp)
 target_link_libraries(perf_bench PRIVATE aad::aad)
 target_compile_options(perf_bench PRIVATE -O2)
+target_include_directories(perf_bench PRIVATE ${PROJECT_SOURCE_DIR})   # study/bench/, bench/gradbench/aad/
+find_package(Threads REQUIRED)
+target_link_libraries(perf_bench PRIVATE Threads::Threads)
 
 if(AAD_CUDA)
   add_executable(perf_bench_cuda perf_bench.cu)

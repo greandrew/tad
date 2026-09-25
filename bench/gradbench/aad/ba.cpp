@@ -2,12 +2,21 @@
 // feature plus the counts n, m, p; the tool builds the full problem (n cameras, m points, p
 // observations, observation i -> camera i % n, point i % m) and evaluates every observation, without
 // exploiting the duplication. Per-observation forward functions ba_reproj and ba_weight live in
-// src/forward/gradbench/. The jacobian is wired in Session A3.
+// src/forward/gradbench/.
+// jacobian: per observation two reverse sweeps of ba_reproj_adj (seed err[0], then err[1]) give the
+// 2 x 15 block over the observation's camera (11), point (3) and weight (1), and one ba_weight_adj
+// call gives the weight row; the blocks are assembled into the compressed-row layout of ADBench's
+// BASparseMat (python/gradbench/gradbench/adbench/ba_sparse_mat.py) for all p observations. The reply
+// carries, as GradBench's validator expects, the first 30 entries and the last entry of rows, cols
+// and vals.
 #include "gradbench/main.hpp"
 #include "json.hpp"
 #include <aad/aad.hpp>
 #include "src/forward/gradbench/ba_reproj.hpp"
 #include "src/forward/gradbench/ba_weight.hpp"
+#include "src/adjoint/ba_reproj_adj.hpp"
+#include "src/adjoint/ba_weight_adj.hpp"
+#include "aad_tool.hpp"
 
 #include <vector>
 
@@ -81,8 +90,69 @@ public:
   }
 };
 
+struct JacOutput {
+  std::vector<int> rows, cols;
+  std::vector<double> vals;
+};
+
+void to_json(nlohmann::json& j, const JacOutput& o) {
+  auto cut = [](const auto& v) {
+    std::vector<std::decay_t<decltype(v[0])>> r(v.begin(), v.begin() + std::min<std::size_t>(30, v.size()));
+    r.push_back(v.back());
+    return r;
+  };
+  j = nlohmann::json{{"rows", cut(o.rows)}, {"cols", cut(o.cols)}, {"vals", cut(o.vals)}};
+}
+
+class Jacobian : public Function<Input, JacOutput> {
+  Problem _pb;
+public:
+  Jacobian(Input& input) : Function(input), _pb(input) {}
+  void compute(JacOutput& out) {
+    const int n = _pb.n, m = _pb.m, p = _pb.p;
+    const std::size_t nnz = std::size_t(15) * 2 * p + p;
+    out.rows.clear(); out.cols.clear(); out.vals.clear();
+    out.rows.reserve(3 * std::size_t(p) + 1); out.cols.reserve(nnz); out.vals.reserve(nnz);
+    out.rows.push_back(0);
+    for (int i = 0; i < p; ++i) {
+      const int ci = _pb.obs[2 * i], pi = _pb.obs[2 * i + 1];
+      double J[2][15];
+      for (int r = 0; r < 2; ++r) {
+        aad::ad<double> cam[11], X[3], w, err[2];
+        for (int j = 0; j < 11; ++j) cam[j] = aad::ad<double>(_pb.cams[ci].v[j]);
+        for (int j = 0; j < 3; ++j) X[j] = aad::ad<double>(_pb.X[pi].v[j]);
+        w = aad::ad<double>(_pb.w[i]);
+        err[r].a = 1.0;
+        ba_reproj_adj(cam, X, w, _pb.feats[i].v, err);
+        for (int j = 0; j < 11; ++j) J[r][j] = cam[j].a;
+        for (int j = 0; j < 3; ++j) J[r][11 + j] = X[j].a;
+        J[r][14] = w.a;
+      }
+      for (int r = 0; r < 2; ++r) {
+        out.rows.push_back(out.rows.back() + 15);
+        for (int j = 0; j < 11; ++j) { out.cols.push_back(11 * ci + j); out.vals.push_back(J[r][j]); }
+        for (int j = 0; j < 3; ++j) { out.cols.push_back(11 * n + 3 * pi + j); out.vals.push_back(J[r][11 + j]); }
+        out.cols.push_back(11 * n + 3 * m + i); out.vals.push_back(J[r][14]);
+      }
+    }
+    for (int i = 0; i < p; ++i) {
+      aad::ad<double> w(_pb.w[i]), e;
+      e.a = 1.0;
+      ba_weight_adj(w, e);
+      out.rows.push_back(out.rows.back() + 1);
+      out.cols.push_back(11 * n + 3 * m + i);
+      out.vals.push_back(w.a);
+    }
+  }
+};
+
 }  // namespace ba_aad
 
 int main(int argc, char* argv[]) {
-  return generic_main(argc, argv, {{"objective", function_main<ba_aad::Objective>}});
+  int rc = 1;
+  run_with_stack(aad_tool_stack, [&] {
+    rc = generic_main(argc, argv, {{"objective", function_main<ba_aad::Objective>},
+                                   {"jacobian", function_main<ba_aad::Jacobian>}});
+  });
+  return rc;
 }

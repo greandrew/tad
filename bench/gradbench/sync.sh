@@ -14,4 +14,9 @@ cp -r "$repo/bench/gradbench/aad/." "$dst/"
 cp -r "$repo/include/aad" "$dst/include/aad"
 mkdir -p "$dst/include/src/forward"
 cp -r "$repo/src/forward/gradbench" "$dst/include/src/forward/gradbench"
+mkdir -p "$dst/include/src/adjoint"
+for f in "$repo"/src/forward/gradbench/*.hpp; do       # the Tier A adjoints that exist
+  a="$repo/src/adjoint/$(basename "$f" .hpp)_adj.hpp"
+  if [ -e "$a" ]; then cp "$a" "$dst/include/src/adjoint/"; fi
+done
 echo "synced $dst"

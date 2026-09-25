@@ -1,0 +1,364 @@
+$ cmake --build build -j
+[  8%] Built target test_math
+[ 16%] Built target adjoint_attenuate
+[ 41%] Built target adjoint_exponential_tail
+[ 45%] Built target adjoint_chain
+[ 45%] Built target adjoint_clamp_pow
+[ 50%] Built target test_core
+[ 58%] Built target adjoint_f_example
+[ 70%] Built target adjoint_ring_fractions
+[ 75%] Built target adjoint_gmm_beta
+[ 83%] Built target adjoint_sf_substeps
+[ 91%] Built target adjoint_rational
+[100%] Built target adjoint_poly
+
+$ adjoint_gmm_beta -tc='V1 finite difference: *'
+0.5 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 3.42151e-10 <= 3.95407e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 10 component 23 x=0.5 fd=-3.95407 ad=-3.95407
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 8.70532e-10 <= 7.44392e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 10 component 24 x=0.5 fd=-7.44392 ad=-7.44392
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.59617e-09 <= 2.13133e-05 )
+  logged: V1 gmm_beta D4 K3 k2 point 10 component 25 x=0.5 fd=-21.3133 ad=-21.3133
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.11578e-10 <= 2.99297e-05 )
+  logged: V1 gmm_beta D4 K3 k2 point 10 component 26 x=0.5 fd=-29.9297 ad=-29.9297
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 10 component 27 x=1 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 10 component 28 x=1 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 10 component 29 x=1 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 10 component 30 x=1 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 10 component 31 x=1 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 10 component 32 x=1 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 10 component 33 x=1 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 10 component 34 x=1 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 10 component 35 x=1 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 10 component 36 x=1 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 10 component 37 x=1 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 10 component 38 x=1 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 6.12017e-11 <= 4.93858e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 10 component 39 x=1 fd=-4.93858 ad=-4.93858
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.95842e-10 <= 8.49791e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 10 component 40 x=1 fd=-8.49791 ad=-8.49791
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.57794e-10 <= 1.15117e-05 )
+  logged: V1 gmm_beta D4 K3 k2 point 10 component 41 x=1 fd=-11.5117 ad=-11.5117
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.04043e-09 <= 8.81265e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 10 component 42 x=1 fd=-8.81265 ad=-8.81265
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 7.32213e-10 <= 1.19381e-05 )
+  logged: V1 gmm_beta D4 K3 k2 point 10 component 43 x=1 fd=-11.9381 ad=-11.9381
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 8.45155e-10 <= 1.83335e-05 )
+  logged: V1 gmm_beta D4 K3 k2 point 10 component 44 x=1 fd=-18.3335 ad=-18.3335
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:118: MESSAGE: V1 max rel err 5.59195e-10 (gmm_beta D4 K3 k2, 11 points)
+
+===============================================================================
+[doctest] test cases:   3 |   3 passed | 0 failed | 6 skipped
+[doctest] assertions: 913 | 913 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_gmm_beta -tc='V2 dot-product: *'
+a D3 K2 k0
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.66533e-16 <= 1e-12 )
+  logged: V2 gmm_beta D3 K2 k0 point 0 <ybar,ydot>=0.48099 <xbar,xdot>=0.48099
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 gmm_beta D3 K2 k0 point 1 <ybar,ydot>=-0.106042 <xbar,xdot>=-0.106042
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.1901e-12 )
+  logged: V2 gmm_beta D3 K2 k0 point 2 <ybar,ydot>=1.1901 <xbar,xdot>=1.1901
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 gmm_beta D3 K2 k0 point 3 <ybar,ydot>=-0.387062 <xbar,xdot>=-0.387062
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.38778e-17 <= 1e-12 )
+  logged: V2 gmm_beta D3 K2 k0 point 4 <ybar,ydot>=0.0751926 <xbar,xdot>=0.0751926
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.77556e-17 <= 1e-12 )
+  logged: V2 gmm_beta D3 K2 k0 point 5 <ybar,ydot>=0.195954 <xbar,xdot>=0.195954
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.77556e-17 <= 1e-12 )
+  logged: V2 gmm_beta D3 K2 k0 point 6 <ybar,ydot>=-0.13745 <xbar,xdot>=-0.13745
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 gmm_beta D3 K2 k0 point 7 <ybar,ydot>=0.379329 <xbar,xdot>=0.379329
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 gmm_beta D3 K2 k0 point 8 <ybar,ydot>=0.055439 <xbar,xdot>=0.055439
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 gmm_beta D3 K2 k0 point 9 <ybar,ydot>=-0.159452 <xbar,xdot>=-0.159452
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.22045e-15 <= 3.79656e-12 )
+  logged: V2 gmm_beta D3 K2 k0 point 10 <ybar,ydot>=3.79656 <xbar,xdot>=3.79656
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:145: MESSAGE: V2 max abs err 2.22045e-15 (gmm_beta D3 K2 k0)
+
+===============================================================================
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/test_gmm_beta.cpp:110:
+TEST CASE:  V2 dot-product: gmm_beta D4 K3 k2
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.77556e-17 <= 1e-12 )
+  logged: V2 gmm_beta D4 K3 k2 point 0 <ybar,ydot>=-0.0642662 <xbar,xdot>=-0.0642662
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 gmm_beta D4 K3 k2 point 1 <ybar,ydot>=-0.57896 <xbar,xdot>=-0.57896
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 gmm_beta D4 K3 k2 point 2 <ybar,ydot>=-0.373398 <xbar,xdot>=-0.373398
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 2.06603e-12 )
+  logged: V2 gmm_beta D4 K3 k2 point 3 <ybar,ydot>=-2.06603 <xbar,xdot>=-2.06603
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.038e-12 )
+  logged: V2 gmm_beta D4 K3 k2 point 4 <ybar,ydot>=1.038 <xbar,xdot>=1.038
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1e-12 )
+  logged: V2 gmm_beta D4 K3 k2 point 5 <ybar,ydot>=-0.49883 <xbar,xdot>=-0.49883
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 2.19179e-12 )
+  logged: V2 gmm_beta D4 K3 k2 point 6 <ybar,ydot>=2.19179 <xbar,xdot>=2.19179
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1e-12 )
+  logged: V2 gmm_beta D4 K3 k2 point 7 <ybar,ydot>=0.695059 <xbar,xdot>=0.695059
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 gmm_beta D4 K3 k2 point 8 <ybar,ydot>=-0.54947 <xbar,xdot>=-0.54947
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 gmm_beta D4 K3 k2 point 9 <ybar,ydot>=0.00344279 <xbar,xdot>=0.00344279
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.77636e-15 <= 9.68982e-12 )
+  logged: V2 gmm_beta D4 K3 k2 point 10 <ybar,ydot>=9.68982 <xbar,xdot>=9.68982
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:145: MESSAGE: V2 max abs err 1.77636e-15 (gmm_beta D4 K3 k2)
+
+===============================================================================
+[doctest] test cases:  3 |  3 passed | 0 failed | 6 skipped
+[doctest] assertions: 33 | 33 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_gmm_beta -tc='V3 contract: *'
+3/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 10 ybar=-0.698131
+          y.v=-62.3367 f(x)=-62.3367
+          input 23 xbar1=2.76046 xbar2=5.52091
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 10 ybar=-0.698131
+          y.v=-62.3367 f(x)=-62.3367
+          input 24 xbar1=5.19683 xbar2=10.3937
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 10 ybar=-0.698131
+          y.v=-62.3367 f(x)=-62.3367
+          input 25 xbar1=14.8795 xbar2=29.759
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 10 ybar=-0.698131
+          y.v=-62.3367 f(x)=-62.3367
+          input 26 xbar1=20.8948 xbar2=41.7897
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 10 ybar=-0.698131
+          y.v=-62.3367 f(x)=-62.3367
+          input 27 xbar1=0 xbar2=0
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 10 ybar=-0.698131
+          y.v=-62.3367 f(x)=-62.3367
+          input 28 xbar1=0 xbar2=0
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 10 ybar=-0.698131
+          y.v=-62.3367 f(x)=-62.3367
+          input 29 xbar1=0 xbar2=0
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 10 ybar=-0.698131
+          y.v=-62.3367 f(x)=-62.3367
+          input 30 xbar1=0 xbar2=0
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 10 ybar=-0.698131
+          y.v=-62.3367 f(x)=-62.3367
+          input 31 xbar1=0 xbar2=0
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 10 ybar=-0.698131
+          y.v=-62.3367 f(x)=-62.3367
+          input 32 xbar1=0 xbar2=0
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 10 ybar=-0.698131
+          y.v=-62.3367 f(x)=-62.3367
+          input 33 xbar1=0 xbar2=0
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 10 ybar=-0.698131
+          y.v=-62.3367 f(x)=-62.3367
+          input 34 xbar1=0 xbar2=0
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 10 ybar=-0.698131
+          y.v=-62.3367 f(x)=-62.3367
+          input 35 xbar1=0 xbar2=0
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 10 ybar=-0.698131
+          y.v=-62.3367 f(x)=-62.3367
+          input 36 xbar1=0 xbar2=0
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 10 ybar=-0.698131
+          y.v=-62.3367 f(x)=-62.3367
+          input 37 xbar1=0 xbar2=0
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 10 ybar=-0.698131
+          y.v=-62.3367 f(x)=-62.3367
+          input 38 xbar1=0 xbar2=0
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 10 ybar=-0.698131
+          y.v=-62.3367 f(x)=-62.3367
+          input 39 xbar1=3.44778 xbar2=6.89555
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 10 ybar=-0.698131
+          y.v=-62.3367 f(x)=-62.3367
+          input 40 xbar1=5.93266 xbar2=11.8653
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 10 ybar=-0.698131
+          y.v=-62.3367 f(x)=-62.3367
+          input 41 xbar1=8.03667 xbar2=16.0733
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 10 ybar=-0.698131
+          y.v=-62.3367 f(x)=-62.3367
+          input 42 xbar1=6.15238 xbar2=12.3048
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 10 ybar=-0.698131
+          y.v=-62.3367 f(x)=-62.3367
+          input 43 xbar1=8.33433 xbar2=16.6687
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 10 ybar=-0.698131
+          y.v=-62.3367 f(x)=-62.3367
+          input 44 xbar1=12.7991 xbar2=25.5983
+
+/tmp/aad-study/A-gmm_beta-full-r3/tests/adjoint/verify.hpp:195: MESSAGE: V3 ok (gmm_beta D4 K3 k2)
+
+===============================================================================
+[doctest] test cases:    3 |    3 passed | 0 failed | 6 skipped
+[doctest] assertions: 1925 | 1925 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: gmm_loglik (adjoint not derived yet)
+PENDING: gmm_log_wishart (adjoint not derived yet)
+PENDING: ba_reproj (adjoint not derived yet)
+PENDING: ba_weight (adjoint not derived yet)
+PENDING: ode_rk4_step (adjoint not derived yet)
+PENDING: llsq_term (adjoint not derived yet)
+registry OK

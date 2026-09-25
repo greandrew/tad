@@ -425,3 +425,15 @@ study/results/gradbench/                                         GradBench run o
   step 3), and both records were re-verified with `study/reverify.py` from their commit and
   artefacts: both pass V1–V3 and are `verified`. The originals are kept as `r<k>.superseded-1.json`.
   No other record was affected: each printed a single summary line per step.
+- 2026-09-25 (Session A3, batch 1): Claude Code stores a long tool output under the session's own
+  transcript directory (`<projects>/<cwd>/<sid>/tool-results/`) and tells the model to Read it back.
+  The `Read(<projects>/**)` deny rule blocks that read, and the transcript check counted it as a
+  violation, so `ode_rk4_step` r2 and r4 were recorded as blinding violations. Such a read is the
+  session's own output, not another session's data: the transcript check (Layer 3) now exempts reads
+  under the current session's own `tool-results/` directory only; reads of any other session's files,
+  of transcripts, and of every other denied path still count. The deny rule is unchanged, so agents
+  still cannot read back a long tool output (a limitation that costs them turns, not blinding).
+  `check_blinding.py` also attributed every copied subagent transcript to every session of a run; it
+  now uses each file's `sessionId`. Both records were re-scanned (`check_blinding.py --update`): 0
+  violations, APPROVE and harness V1–V3 pass, status `verified`; originals kept as
+  `r<k>.superseded-1.json`. All other Tier A and E0 records re-scan with 0 violations.

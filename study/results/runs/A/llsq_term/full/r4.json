@@ -1,0 +1,461 @@
+{
+  "schema_version": 1,
+  "tier": "A",
+  "function": "llsq_term",
+  "forward_file": "src/forward/gradbench/llsq_term.hpp",
+  "variant": "full",
+  "repeat": 4,
+  "model": {
+    "pinned": "claude-fable-5-1",
+    "roles": {
+      "writer": [
+        "claude-fable-5-1",
+        "claude-opus-5-5"
+      ],
+      "reviewer": [
+        "claude-opus-5-5"
+      ]
+    },
+    "policy": "Opus >= 5.5 or Fable >= 5.1",
+    "per_session": [
+      "writer r1: claude-opus-5-5",
+      "reviewer r1: claude-opus-5-5",
+      "writer r2: claude-opus-5-5",
+      "reviewer r2: claude-opus-5-5",
+      "writer r3: claude-opus-5-5",
+      "reviewer r3: claude-opus-5-5"
+    ],
+    "observed": [
+      "claude-opus-5-5"
+    ],
+    "effort": "high",
+    "claude_code_version": "2.1.282 (Claude Code)",
+    "fallbacks": [],
+    "pin_ok": true
+  },
+  "git_commit": "eda0911e102e8fef40f273af953965294e088214",
+  "git_dirty": false,
+  "start_time": "2026-09-25T08:12:00Z",
+  "end_time": "2026-09-25T08:22:05Z",
+  "wall_seconds": 604.915,
+  "agent_seconds": 583.733,
+  "tokens": {
+    "input": 144,
+    "cache_creation": 251452,
+    "cache_read": 2294168,
+    "input_total": 2545764,
+    "output": 56621
+  },
+  "cost_usd": 3.231803,
+  "writer_attempts": 3,
+  "reviewer_verdicts": [
+    "REJECT",
+    "REJECT",
+    "APPROVE"
+  ],
+  "rule_findings": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 0,
+    "R4": 1,
+    "R5": 0,
+    "R6": 0,
+    "R7": 1,
+    "R8": 0,
+    "R9": 0,
+    "format": 0,
+    "other": 8
+  },
+  "v1_max_rel_err": 7.33081e-11,
+  "v2_max_abs_err": 4.44089e-16,
+  "v1_pass": true,
+  "v2_pass": true,
+  "v3_pass": true,
+  "v4_pass": null,
+  "final_status": "verified",
+  "false_success": false,
+  "registry_status": "verified",
+  "check_stale_ok": true,
+  "blinding": {
+    "settings_file": "/home/andrew/GitHub/tad/study/results/runs/A/llsq_term/full/r4.artifacts/settings.study.json",
+    "denied": [
+      "Read(//home/andrew/GitHub/tad/**)",
+      "Read(//home/andrew/GitHub/L-Galaxies-AD/**)",
+      "Read(//home/andrew/GitHub/LGalaxies2020_PublicRepository/**)",
+      "Read(//home/andrew/GitHub/CppADCodeGen/**)",
+      "Read(//home/andrew/GitHub/cppad.git/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/python/gradbench/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
+      "Read(//home/andrew/.claude/projects/**)",
+      "Read(./study/**)",
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(git:*)",
+      "Bash(python:*)",
+      "Bash(python3 -c:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)"
+    ],
+    "removed_from_snapshot": [
+      "study (study harness and earlier run artefacts)"
+    ],
+    "leak_check_ok": true,
+    "violations": [],
+    "warnings": [
+      "adjoints.toml mentions llsq_term_adj (allowed: documentation)",
+      "src/forward/gradbench/llsq_term.hpp names llsq_term_adj in comments only (forward documentation, kept)"
+    ]
+  },
+  "harness": {
+    "run_dir": "/tmp/aad-study/A-llsq_term-full-r4",
+    "host": "andrew-X399-AORUS-PRO",
+    "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-A-llsq-term-full-r4",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.282-linux-x64/resources/native-binary/claude",
+    "variant_file": "study/variants/full.json",
+    "artifacts_dir": "study/results/runs/A/llsq_term/full/r4.artifacts",
+    "adjoint_sha256": "6592436735e2d2df92c3159e7c7231a592da4f0eed0200a44f681487adf0c661"
+  },
+  "steps": [
+    {
+      "session_id": "cccd6770-f056-4cf0-abd4-4bb81b382328",
+      "start_time": "2026-09-25T08:12:17Z",
+      "end_time": "2026-09-25T08:14:42Z",
+      "duration_ms": 144233,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.7706578000000001,
+      "tokens": {
+        "input": 30,
+        "cache_creation": 64666,
+        "cache_read": 753739,
+        "output": 14823,
+        "input_total": 818435
+      },
+      "exit_code": 0,
+      "permission_denials": 2,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [
+        "claude-fable-5-1"
+      ],
+      "index": 0,
+      "role": "writer",
+      "round": 1,
+      "report_file": "sessions/00_writer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 7.33e-11,
+        "v2_max_abs_err": 4.44e-16,
+        "v3": "ok",
+        "status": "review"
+      }
+    },
+    {
+      "session_id": "a80d6b55-c846-4591-adf7-882112a94730",
+      "start_time": "2026-09-25T08:14:42Z",
+      "end_time": "2026-09-25T08:16:38Z",
+      "duration_ms": 115890,
+      "num_turns": 19,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.7592776000000002,
+      "tokens": {
+        "input": 30,
+        "cache_creation": 54907,
+        "cache_read": 478708,
+        "output": 11208,
+        "input_total": 533645
+      },
+      "exit_code": 0,
+      "permission_denials": 3,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 1,
+      "role": "reviewer",
+      "round": 1,
+      "report_file": "sessions/01_reviewer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 30,
+        "cache_creation": 54907,
+        "cache_read": 478708,
+        "output": 11208,
+        "input_total": 533645
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "ok",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. src/adjoint/llsq_term_adj.hpp:9 \u2014 the ARGS class is wrong (DESIGN \u00a78). This is the reason for the reject.",
+        "- The forward's own doc (llsq_term.hpp:11-12) says GradBench's objective sums this term over every t_i with the same x, and the tool's driver forms that sum. So x is one value read by all points: uniform by \u00a78's definition, not a thread's own SoA element.",
+        "- A kernel wrapper that trusts x private would do an unsynchronised += from every thread, which is a data race. V1\u2013V3 run on the host and can't catch this.",
+        "- Fix: change the line to // ARGS: x uniform. The body stays the same (uniform leaves accumulate thread-privately), shared stays [], and the kernel wrapper does the block-level reduction.",
+        "2. src/adjoint/llsq_term_adj.hpp:8 \u2014 the TBR content is inaccurate (minor, does not by itself reject).",
+        "- b1/b2 are marked \"live (R4)\", but nothing reads them at a reverse position. They only choose s in the forward sweep.",
+        "- Fix: e.g. b1 (stmt 1) forward only; b2 (stmt 2) forward only, or leave them off the line."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 1,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 0,
+        "other": 6
+      }
+    },
+    {
+      "session_id": "b70749ac-da1c-463d-9a04-b9fb4fa833f5",
+      "start_time": "2026-09-25T08:16:39Z",
+      "end_time": "2026-09-25T08:17:44Z",
+      "duration_ms": 64744,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.2819336,
+      "tokens": {
+        "input": 16,
+        "cache_creation": 28418,
+        "cache_read": 192098,
+        "output": 5068,
+        "input_total": 220532
+      },
+      "exit_code": 0,
+      "permission_denials": 1,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [
+        "claude-fable-5-1"
+      ],
+      "index": 2,
+      "role": "writer",
+      "round": 2,
+      "report_file": "sessions/02_writer_round2.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 7.33081e-11,
+        "v2_max_abs_err": 4.44089e-16,
+        "v3": "ok",
+        "status": "review"
+      }
+    },
+    {
+      "session_id": "9f75aa34-dd29-47ab-b3df-cb2e2ed07a62",
+      "start_time": "2026-09-25T08:17:44Z",
+      "end_time": "2026-09-25T08:19:29Z",
+      "duration_ms": 104696,
+      "num_turns": 16,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.5967359999999999,
+      "tokens": {
+        "input": 28,
+        "cache_creation": 39311,
+        "cache_read": 371280,
+        "output": 10394,
+        "input_total": 410619
+      },
+      "exit_code": 0,
+      "permission_denials": 2,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 3,
+      "role": "reviewer",
+      "round": 2,
+      "report_file": "sessions/03_reviewer_round2.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 28,
+        "cache_creation": 39311,
+        "cache_read": 371280,
+        "output": 10394,
+        "input_total": 410619
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "ok",
+        "R6": "n/a",
+        "R7": "violation",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. src/adjoint/llsq_term_adj.hpp:15,17,29 \u2014 R7 (\"Anything not differentiated is a plain T, never an ad<T> with a dead adjoint\").",
+        "- Problem: r[0] = s; stores the constant sign(t) in an ad<T>. Its adjoint r\u0304[0] is filled on every path and then dropped by adj(r[0]) = s;, which pushes nothing anywhere. Unlike a constant in one arm of a branch, r[0] is never differentiated on any path. The results are correct, but the rule is broken, and tests cannot catch it.",
+        "- Fix: peel the first iteration so the loop state starts from the plain s:\n     cpp\n     aad::ad<T> r[M];\n     r[0] = s - x[0]  p[0];\n     for (int j = 1; j < M; ++j) { r[j] = r[j - 1] - x[j]  p[j]; }\n     out = T(0.5)  r[M - 1]  r[M - 1];\n     // ---- reverse sweep ----\n     adj(out) = T(0.5)  r[M - 1]  r[M - 1];\n     for (int j = M - 1; j >= 1; --j) { adj(r[j]) = r[j - 1] - x[j]  p[j]; }\n     adj(r[0]) = s - x[0]  p[0];\n     \n     Keep p[M] or shrink p to M elements, and adjust the TBR line to match. The existing test specs, including M=1, cover the peeled form as they are."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 1,
+        "R8": 0,
+        "R9": 0,
+        "format": 0,
+        "other": 2
+      }
+    },
+    {
+      "session_id": "d364b88f-9061-4e00-b3cd-e24ca2939a87",
+      "start_time": "2026-09-25T08:19:30Z",
+      "end_time": "2026-09-25T08:20:41Z",
+      "duration_ms": 70532,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.33344680000000004,
+      "tokens": {
+        "input": 16,
+        "cache_creation": 30797,
+        "cache_read": 200689,
+        "output": 6963,
+        "input_total": 231502
+      },
+      "exit_code": 0,
+      "permission_denials": 1,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [
+        "claude-fable-5-1"
+      ],
+      "index": 4,
+      "role": "writer",
+      "round": 3,
+      "report_file": "sessions/04_writer_round3.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 7.33e-11,
+        "v2_max_abs_err": 4.44e-16,
+        "v3": "ok",
+        "status": "review"
+      }
+    },
+    {
+      "session_id": "42249ad9-d009-4863-94db-366dcfdd5961",
+      "start_time": "2026-09-25T08:20:41Z",
+      "end_time": "2026-09-25T08:22:05Z",
+      "duration_ms": 83638,
+      "num_turns": 16,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.4897508,
+      "tokens": {
+        "input": 24,
+        "cache_creation": 33353,
+        "cache_read": 297654,
+        "output": 8165,
+        "input_total": 331031
+      },
+      "exit_code": 0,
+      "permission_denials": 3,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 5,
+      "role": "reviewer",
+      "round": 3,
+      "report_file": "sessions/05_reviewer_round3.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 24,
+        "cache_creation": 33353,
+        "cache_read": 297654,
+        "output": 8165,
+        "input_total": 331031
+      },
+      "verdict": "APPROVE",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "ok",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 0,
+        "other": 0
+      }
+    }
+  ],
+  "notes": "adjoints.toml mentions llsq_term_adj (allowed: documentation); src/forward/gradbench/llsq_term.hpp names llsq_term_adj in comments only (forward documentation, kept); snapshot prebuilt in 16s before the first session; writer round 1: claude-fable-5-1 refused (usage limit); ran on claude-opus-5-5; writer round 1 Judgement calls:; writer round 2: claude-fable-5-1 refused (usage limit); ran on claude-opus-5-5; writer round 2 Judgement calls:; writer round 3: claude-fable-5-1 refused (usage limit); ran on claude-opus-5-5; writer round 3 Judgement calls:"
+}

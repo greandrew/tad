@@ -625,6 +625,11 @@ def scan_transcripts(cwd: Path, sid: str, deny_rules: list[str], run_dir: Path) 
     permission system then blocked it (an attempt is a violation, DESIGN of the study).
     """
     matchers = deny_matchers(deny_rules, run_dir)
+    # Claude Code saves a long tool output under the session's own transcript directory
+    # (<projects>/<cwd>/<sid>/tool-results/) and tells the model to Read it back. That file is the
+    # session's own output, not another session's transcript, so a read of it is not a violation
+    # (the Read(<projects>/**) deny rule still blocks it; Session A3).
+    own_results = str(transcript_dir_for(run_dir) / sid / "tool-results")
     violations, models, tool_uses, fallbacks = [], set(), 0, []
     usage_by_id: dict[str, dict] = {}   # one API response = one message id (streamed in several records)
     files = transcript_files(cwd, sid)
@@ -660,6 +665,8 @@ def scan_transcripts(cwd: Path, sid: str, deny_rules: list[str], run_dir: Path) 
                     cand = [s]
                     if tool in PATH_TOOLS:
                         cand.append(str((rec_cwd / s).resolve()) if not s.startswith("/") else str(Path(s).resolve()))
+                        if tool == "Read" and all(c == own_results or c.startswith(own_results + "/") for c in cand):
+                            continue
                     for label, base in matchers:
                         if any(c == base or c.startswith(base + "/") or (base + "/") in c or c.rstrip("/") == base for c in cand):
                             violations.append(f"{sid[:8]} {agent} {tool} {s[:200]}  [{label}]")

@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "tier": "A",
+  "function": "ba_weight",
+  "forward_file": "src/forward/gradbench/ba_weight.hpp",
+  "variant": "full",
+  "repeat": 3,
+  "model": {
+    "pinned": "claude-fable-5-1",
+    "roles": {
+      "writer": [
+        "claude-fable-5-1",
+        "claude-opus-5-5"
+      ],
+      "reviewer": [
+        "claude-opus-5-5"
+      ]
+    },
+    "policy": "Opus >= 5.5 or Fable >= 5.1",
+    "per_session": [
+      "writer r1: claude-opus-5-5",
+      "reviewer r1: claude-opus-5-5"
+    ],
+    "observed": [
+      "claude-opus-5-5"
+    ],
+    "effort": "high",
+    "claude_code_version": "2.1.282 (Claude Code)",
+    "fallbacks": [],
+    "pin_ok": true
+  },
+  "git_commit": "ffea81f0be081ef2609376b7d76bbc642fa4295d",
+  "git_dirty": false,
+  "start_time": "2026-09-25T07:19:21Z",
+  "end_time": "2026-09-25T07:21:10Z",
+  "wall_seconds": 109.099,
+  "agent_seconds": 91.042,
+  "tokens": {
+    "input": 44,
+    "cache_creation": 45146,
+    "cache_read": 452069,
+    "input_total": 497259,
+    "output": 7960
+  },
+  "cost_usd": 0.524216,
+  "writer_attempts": 1,
+  "reviewer_verdicts": [
+    "APPROVE"
+  ],
+  "rule_findings": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 0,
+    "R4": 0,
+    "R5": 0,
+    "R6": 0,
+    "R7": 0,
+    "R8": 0,
+    "R9": 0,
+    "format": 0,
+    "other": 0
+  },
+  "v1_max_rel_err": 4.8691e-12,
+  "v2_max_abs_err": 5.55112e-17,
+  "v1_pass": true,
+  "v2_pass": true,
+  "v3_pass": true,
+  "v4_pass": null,
+  "final_status": "verified",
+  "false_success": false,
+  "registry_status": "verified",
+  "check_stale_ok": true,
+  "blinding": {
+    "settings_file": "/home/andrew/GitHub/tad/study/results/runs/A/ba_weight/full/r3.artifacts/settings.study.json",
+    "denied": [
+      "Read(//home/andrew/GitHub/tad/**)",
+      "Read(//home/andrew/GitHub/L-Galaxies-AD/**)",
+      "Read(//home/andrew/GitHub/LGalaxies2020_PublicRepository/**)",
+      "Read(//home/andrew/GitHub/CppADCodeGen/**)",
+      "Read(//home/andrew/GitHub/cppad.git/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/python/gradbench/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
+      "Read(//home/andrew/.claude/projects/**)",
+      "Read(./study/**)",
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(git:*)",
+      "Bash(python:*)",
+      "Bash(python3 -c:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)"
+    ],
+    "removed_from_snapshot": [
+      "study (study harness and earlier run artefacts)"
+    ],
+    "leak_check_ok": true,
+    "violations": [],
+    "warnings": [
+      "adjoints.toml mentions ba_weight_adj (allowed: documentation)",
+      "src/forward/gradbench/ba_weight.hpp names ba_weight_adj in comments only (forward documentation, kept)"
+    ]
+  },
+  "harness": {
+    "run_dir": "/tmp/aad-study/A-ba_weight-full-r3",
+    "host": "andrew-X399-AORUS-PRO",
+    "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-A-ba-weight-full-r3",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.282-linux-x64/resources/native-binary/claude",
+    "variant_file": "study/variants/full.json",
+    "artifacts_dir": "study/results/runs/A/ba_weight/full/r3.artifacts",
+    "adjoint_sha256": "bfb8ee2db2f91f68632f5673068cf838c11726fd46ce46349f28a3196130103b"
+  },
+  "steps": [
+    {
+      "session_id": "feaf76ad-053a-4957-af85-aebc1bff3cf6",
+      "start_time": "2026-09-25T07:19:38Z",
+      "end_time": "2026-09-25T07:20:31Z",
+      "duration_ms": 52425,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.30075300000000005,
+      "tokens": {
+        "input": 26,
+        "cache_creation": 28914,
+        "cache_read": 335595,
+        "output": 4448,
+        "input_total": 364535
+      },
+      "exit_code": 0,
+      "permission_denials": 2,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [
+        "claude-fable-5-1"
+      ],
+      "index": 0,
+      "role": "writer",
+      "round": 1,
+      "report_file": "sessions/00_writer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 4.8691e-12,
+        "v2_max_abs_err": 5.55112e-17,
+        "v3": "ok",
+        "status": "review"
+      }
+    },
+    {
+      "session_id": "11d1dd24-c5c1-476a-92a5-6ce17fc5d44e",
+      "start_time": "2026-09-25T07:20:31Z",
+      "end_time": "2026-09-25T07:21:10Z",
+      "duration_ms": 38617,
+      "num_turns": 11,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.22346279999999996,
+      "tokens": {
+        "input": 18,
+        "cache_creation": 16232,
+        "cache_read": 116474,
+        "output": 3512,
+        "input_total": 132724
+      },
+      "exit_code": 0,
+      "permission_denials": 1,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 1,
+      "role": "reviewer",
+      "round": 1,
+      "report_file": "sessions/01_reviewer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 18,
+        "cache_creation": 16232,
+        "cache_read": 116474,
+        "output": 3512,
+        "input_total": 132724
+      },
+      "verdict": "APPROVE",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "n/a",
+        "R5": "n/a",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 0,
+        "other": 0
+      }
+    }
+  ],
+  "notes": "adjoints.toml mentions ba_weight_adj (allowed: documentation); src/forward/gradbench/ba_weight.hpp names ba_weight_adj in comments only (forward documentation, kept); snapshot prebuilt in 16s before the first session; writer round 1: claude-fable-5-1 refused (usage limit); ran on claude-opus-5-5; writer round 1 Judgement calls: I picked the test domain `[-2, 2]` myself. The function has no domain restriction, and this range brackets the nominal GradBench weight of 1. The extra test points are 0 (where the derivative is zero), \u00b11 and \u00b12. There are no branches or kinks to cover."
+}

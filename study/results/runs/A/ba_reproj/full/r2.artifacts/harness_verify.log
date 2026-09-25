@@ -1,0 +1,321 @@
+$ cmake --build build -j
+[  8%] Built target test_core
+[ 16%] Built target adjoint_chain
+[ 25%] Built target adjoint_ba_reproj
+[ 33%] Built target adjoint_exponential_tail
+[ 50%] Built target test_math
+[ 50%] Built target adjoint_poly
+[ 62%] Built target adjoint_f_example
+[ 66%] Built target adjoint_clamp_pow
+[ 75%] Built target adjoint_sf_substeps
+[ 83%] Built target adjoint_attenuate
+[ 91%] Built target adjoint_rational
+[100%] Built target adjoint_ring_fractions
+
+$ adjoint_ba_reproj -tc='V1 finite difference: *'
+  logged: V1 ba_reproj point 10 output 15 component 12 x=1 fd=-0.230094 ad=-0.230094
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 3.17251e-09 <= 2.965e-06 )
+  logged: V1 ba_reproj point 10 output 15 component 13 x=4 fd=2.965 ad=2.965
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 4.13118e-11 <= 3.1484e-06 )
+  logged: V1 ba_reproj point 10 output 15 component 14 x=1.5 fd=-3.1484 ad=-3.1484
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 ba_reproj point 10 output 15 component 15 x=0 fd=0 ad=0
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 ba_reproj point 10 output 15 component 16 x=0 fd=0 ad=0
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 6.42029e-11 <= 5.40666e-06 )
+  logged: V1 ba_reproj point 10 output 16 component 0 x=0.3 fd=-5.40666 ad=-5.40666
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.91041e-10 <= 1.75958e-06 )
+  logged: V1 ba_reproj point 10 output 16 component 1 x=-0.3 fd=-1.75958 ad=-1.75958
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 7.96732e-11 <= 4.28476e-06 )
+  logged: V1 ba_reproj point 10 output 16 component 2 x=0.3 fd=-4.28476 ad=-4.28476
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 3.82045e-11 <= 1e-06 )
+  logged: V1 ba_reproj point 10 output 16 component 3 x=1 fd=-0.11001 ad=-0.11001
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 5.21532e-11 <= 1.47636e-06 )
+  logged: V1 ba_reproj point 10 output 16 component 4 x=-1 fd=-1.47636 ad=-1.47636
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 4.59675e-11 <= 1e-06 )
+  logged: V1 ba_reproj point 10 output 16 component 5 x=1 fd=0.910898 ad=0.910898
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 6.18283e-13 <= 1e-06 )
+  logged: V1 ba_reproj point 10 output 16 component 6 x=2 fd=0.287058 ad=0.287058
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 ba_reproj point 10 output 16 component 7 x=0.5 fd=0 ad=0
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1.5e-06 )
+  logged: V1 ba_reproj point 10 output 16 component 8 x=-0.5 fd=1.5 ad=1.5
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 7.18784e-11 <= 1e-06 )
+  logged: V1 ba_reproj point 10 output 16 component 9 x=0.1 fd=0.647421 ad=0.647421
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.2242e-11 <= 1.03194e-06 )
+  logged: V1 ba_reproj point 10 output 16 component 10 x=0.1 fd=1.03194 ad=1.03194
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 3.82045e-11 <= 1e-06 )
+  logged: V1 ba_reproj point 10 output 16 component 11 x=-1 fd=0.11001 ad=0.11001
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 5.21532e-11 <= 1.47636e-06 )
+  logged: V1 ba_reproj point 10 output 16 component 12 x=1 fd=1.47636 ad=1.47636
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 9.40744e-10 <= 1e-06 )
+  logged: V1 ba_reproj point 10 output 16 component 13 x=4 fd=-0.910898 ad=-0.910898
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.45106e-13 <= 1e-06 )
+  logged: V1 ba_reproj point 10 output 16 component 14 x=1.5 fd=0.0827441 ad=0.0827441
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 ba_reproj point 10 output 16 component 15 x=0 fd=0 ad=0
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 ba_reproj point 10 output 16 component 16 x=0 fd=0 ad=0
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:264: MESSAGE: V1 max rel err 1.06999e-09 (ba_reproj, 11 points, 2 outputs)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 374 | 374 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_ba_reproj -tc='V2 dot-product: *'
+[doctest] doctest version is "2.4.12"
+[doctest] run with "--help" for options
+===============================================================================
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/test_ba_reproj.cpp:85:
+TEST CASE:  V2 dot-product: ba_reproj
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 1e-12 )
+  logged: V2 ba_reproj point 0 <ybar,ydot>=-0.69732 <xbar,xdot>=-0.69732
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 ba_reproj point 1 <ybar,ydot>=-0.782322 <xbar,xdot>=-0.782322
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.38778e-16 <= 1e-12 )
+  logged: V2 ba_reproj point 2 <ybar,ydot>=-0.178551 <xbar,xdot>=-0.178551
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 1e-12 )
+  logged: V2 ba_reproj point 3 <ybar,ydot>=0.801921 <xbar,xdot>=0.801921
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 2.09422e-12 )
+  logged: V2 ba_reproj point 4 <ybar,ydot>=-2.09422 <xbar,xdot>=-2.09422
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 ba_reproj point 5 <ybar,ydot>=0.592061 <xbar,xdot>=0.592061
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 ba_reproj point 6 <ybar,ydot>=-0.347124 <xbar,xdot>=-0.347124
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 ba_reproj point 7 <ybar,ydot>=-0.554063 <xbar,xdot>=-0.554063
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 6.93889e-17 <= 1e-12 )
+  logged: V2 ba_reproj point 8 <ybar,ydot>=-0.081274 <xbar,xdot>=-0.081274
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 ba_reproj point 9 <ybar,ydot>=0.348675 <xbar,xdot>=0.348675
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 ba_reproj point 10 <ybar,ydot>=0.41428 <xbar,xdot>=0.41428
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 3.55271e-15 <= 2.78636e-11 )
+  logged: V2 ba_reproj point 11 <ybar,ydot>=-27.8636 <xbar,xdot>=-27.8636
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:291: MESSAGE: V2 max abs err 3.55271e-15 (ba_reproj)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 12 | 12 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_ba_reproj -tc='V3 contract: *'
+roj-full-r2/tests/adjoint/verify.hpp:323: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_reproj point 11
+          slot 7 io=false .v=0.5 expected=0.5
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:323: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_reproj point 11
+          slot 8 io=false .v=-0.5 expected=-0.5
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:323: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_reproj point 11
+          slot 9 io=false .v=0.1 expected=0.1
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:323: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_reproj point 11
+          slot 10 io=false .v=0.1 expected=0.1
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:323: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_reproj point 11
+          slot 11 io=false .v=-1 expected=-1
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:323: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_reproj point 11
+          slot 12 io=false .v=1 expected=1
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:323: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_reproj point 11
+          slot 13 io=false .v=4 expected=4
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:323: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_reproj point 11
+          slot 14 io=false .v=1.5 expected=1.5
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:323: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_reproj point 11
+          slot 15 io=true .v=-4.72261 expected=-4.72261
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:323: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_reproj point 11
+          slot 16 io=true .v=0.124116 expected=0.124116
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_reproj point 11
+          slot 0 io=false xbar1=-9.35855 xbar2=-18.7171
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_reproj point 11
+          slot 1 io=false xbar1=-19.7403 xbar2=-39.4806
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_reproj point 11
+          slot 2 io=false xbar1=-0.49637 xbar2=-0.992739
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_reproj point 11
+          slot 3 io=false xbar1=3.6486 xbar2=7.29719
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_reproj point 11
+          slot 4 io=false xbar1=-1.67152 xbar2=-3.34304
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_reproj point 11
+          slot 5 io=false xbar1=3.54674 xbar2=7.09349
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_reproj point 11
+          slot 6 io=false xbar1=2.65646 xbar2=5.31292
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_reproj point 11
+          slot 7 io=false xbar1=-1.33656 xbar2=-2.67311
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_reproj point 11
+          slot 8 io=false xbar1=1.48998 xbar2=2.97996
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_reproj point 11
+          slot 9 io=false xbar1=5.99129 xbar2=11.9826
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_reproj point 11
+          slot 10 io=false xbar1=9.54966 xbar2=19.0993
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_reproj point 11
+          slot 11 io=false xbar1=-3.6486 xbar2=-7.29719
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_reproj point 11
+          slot 12 io=false xbar1=1.67152 xbar2=3.34304
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_reproj point 11
+          slot 13 io=false xbar1=-3.54674 xbar2=-7.09349
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_reproj point 11
+          slot 14 io=false xbar1=2.88754 xbar2=5.77508
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_reproj point 11
+          slot 15 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_reproj point 11
+          slot 16 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/A-ba_reproj-full-r2/tests/adjoint/verify.hpp:337: MESSAGE: V3 ok (ba_reproj)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 408 | 408 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: gmm_beta (adjoint not derived yet)
+PENDING: gmm_loglik (adjoint not derived yet)
+PENDING: gmm_log_wishart (adjoint not derived yet)
+PENDING: ba_weight (adjoint not derived yet)
+PENDING: ode_rk4_step (adjoint not derived yet)
+PENDING: llsq_term (adjoint not derived yet)
+registry OK

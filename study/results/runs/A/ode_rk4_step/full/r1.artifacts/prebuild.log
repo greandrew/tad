@@ -1,0 +1,45 @@
+$ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DAAD_BENCH=OFF
+-- The CXX compiler identification is GNU 13.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.4s)
+-- Generating done (0.1s)
+-- Build files have been written to: /tmp/aad-study/A-ode_rk4_step-full-r1/build
+
+$ cmake --build build -j
+[  4%] Building CXX object tests/CMakeFiles/adjoint_attenuate.dir/adjoint/test_attenuate.cpp.o
+[ 13%] Building CXX object tests/CMakeFiles/adjoint_clamp_pow.dir/adjoint/test_clamp_pow.cpp.o
+[ 13%] Building CXX object tests/CMakeFiles/test_math.dir/test_math.cpp.o
+[ 18%] Building CXX object tests/CMakeFiles/adjoint_exponential_tail.dir/adjoint/test_exponential_tail.cpp.o
+[ 22%] Building CXX object tests/CMakeFiles/test_core.dir/test_core.cpp.o
+[ 31%] Building CXX object tests/CMakeFiles/adjoint_poly.dir/adjoint/test_poly.cpp.o
+[ 31%] Building CXX object tests/CMakeFiles/adjoint_chain.dir/adjoint/test_chain.cpp.o
+[ 36%] Building CXX object tests/CMakeFiles/adjoint_f_example.dir/adjoint/test_f_example.cpp.o
+[ 40%] Building CXX object tests/CMakeFiles/adjoint_sf_substeps.dir/adjoint/test_sf_substeps.cpp.o
+[ 45%] Building CXX object tests/CMakeFiles/adjoint_ring_fractions.dir/adjoint/test_ring_fractions.cpp.o
+[ 50%] Building CXX object tests/CMakeFiles/adjoint_rational.dir/adjoint/test_rational.cpp.o
+[ 54%] Linking CXX executable adjoint_clamp_pow
+[ 59%] Linking CXX executable adjoint_poly
+[ 63%] Linking CXX executable adjoint_exponential_tail
+[ 68%] Linking CXX executable adjoint_f_example
+[ 68%] Built target adjoint_clamp_pow
+[ 72%] Linking CXX executable adjoint_rational
+[ 72%] Built target adjoint_poly
+[ 72%] Built target adjoint_exponential_tail
+[ 72%] Built target adjoint_f_example
+[ 77%] Linking CXX executable adjoint_chain
+[ 81%] Linking CXX executable adjoint_attenuate
+[ 81%] Built target adjoint_rational
+[ 81%] Built target adjoint_chain
+[ 81%] Built target adjoint_attenuate
+[ 86%] Linking CXX executable adjoint_sf_substeps
+[ 90%] Linking CXX executable adjoint_ring_fractions
+[ 90%] Built target adjoint_sf_substeps
+[ 90%] Built target adjoint_ring_fractions
+[ 95%] Linking CXX executable test_core
+[ 95%] Built target test_core
+[100%] Linking CXX executable test_math
+[100%] Built target test_math

@@ -1,0 +1,346 @@
+$ cmake --build build -j
+[  8%] Built target test_math
+[ 16%] Built target adjoint_attenuate
+[ 25%] Built target adjoint_clamp_pow
+[ 33%] Built target test_core
+[ 41%] Built target adjoint_f_example
+[ 50%] Built target adjoint_ode_rk4_step
+[ 66%] Built target adjoint_exponential_tail
+[ 66%] Built target adjoint_chain
+[ 83%] Built target adjoint_ring_fractions
+[ 83%] Built target adjoint_rational
+[ 91%] Built target adjoint_sf_substeps
+[100%] Built target adjoint_poly
+
+$ adjoint_ode_rk4_step -tc='V1 finite difference: *'
+ep h=0.02 point 10 output 2 component 9 x=0.3 fd=0 ad=0
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 6.90738e-14 <= 1e-06 )
+  logged: V1 ode_rk4_step h=0.02 point 10 output 3 component 0 x=0.7 fd=1.224e-06 ad=1.224e-06
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.06723e-12 <= 1e-06 )
+  logged: V1 ode_rk4_step h=0.02 point 10 output 3 component 1 x=-0.4 fd=-0.000306 ad=-0.000306
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 7.33372e-14 <= 1e-06 )
+  logged: V1 ode_rk4_step h=0.02 point 10 output 3 component 2 x=1.3 fd=-0.034 ad=-0.034
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 ode_rk4_step h=0.02 point 10 output 3 component 3 x=0.2 fd=1 ad=1
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 ode_rk4_step h=0.02 point 10 output 3 component 4 x=-0.8 fd=0 ad=0
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 9.39286e-13 <= 1e-06 )
+  logged: V1 ode_rk4_step h=0.02 point 10 output 3 component 5 x=1.5 fd=6.11906e-09 ad=6.12e-09
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 7.88083e-13 <= 1e-06 )
+  logged: V1 ode_rk4_step h=0.02 point 10 output 3 component 6 x=-0.6 fd=-1.4433e-06 ad=-1.4433e-06
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 3.06331e-13 <= 1e-06 )
+  logged: V1 ode_rk4_step h=0.02 point 10 output 3 component 7 x=0.9 fd=0.000136962 ad=0.000136962
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 8.27845e-14 <= 1e-06 )
+  logged: V1 ode_rk4_step h=0.02 point 10 output 3 component 8 x=-1.7 fd=0.0259275 ad=0.0259275
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 ode_rk4_step h=0.02 point 10 output 3 component 9 x=0.3 fd=0 ad=0
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.01e-12 <= 1e-06 )
+  logged: V1 ode_rk4_step h=0.02 point 10 output 4 component 0 x=0.7 fd=1.83801e-09 ad=1.836e-09
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.32632e-12 <= 1e-06 )
+  logged: V1 ode_rk4_step h=0.02 point 10 output 4 component 1 x=-0.4 fd=-6.12002e-07 ad=-6.12e-07
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.88407e-12 <= 1e-06 )
+  logged: V1 ode_rk4_step h=0.02 point 10 output 4 component 2 x=1.3 fd=-0.000102 ad=-0.000102
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.84181e-13 <= 1e-06 )
+  logged: V1 ode_rk4_step h=0.02 point 10 output 4 component 3 x=0.2 fd=0.006 ad=0.006
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 ode_rk4_step h=0.02 point 10 output 4 component 4 x=-0.8 fd=1 ad=1
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 ode_rk4_step h=0.02 point 10 output 4 component 5 x=1.5 fd=0 ad=0
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.47464e-12 <= 1e-06 )
+  logged: V1 ode_rk4_step h=0.02 point 10 output 4 component 6 x=-0.6 fd=-2.14053e-09 ad=-2.142e-09
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 5.08256e-14 <= 1e-06 )
+  logged: V1 ode_rk4_step h=0.02 point 10 output 4 component 7 x=0.9 fd=2.73428e-07 ad=2.73428e-07
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 6.58798e-13 <= 1e-06 )
+  logged: V1 ode_rk4_step h=0.02 point 10 output 4 component 8 x=-1.7 fd=7.78552e-05 ad=7.78552e-05
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.39276e-12 <= 1e-06 )
+  logged: V1 ode_rk4_step h=0.02 point 10 output 4 component 9 x=0.3 fd=0.00355882 ad=0.00355882
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:264: MESSAGE: V1 max rel err 7.57094e-12 (ode_rk4_step h=0.02, 11 points, 5 outputs)
+
+===============================================================================
+[doctest] test cases:    2 |    2 passed | 0 failed | 4 skipped
+[doctest] assertions: 1100 | 1100 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_ode_rk4_step -tc='V2 dot-product: *'
+HECK( 2.22045e-16 <= 1.28649e-12 )
+  logged: V2 ode_rk4_step h=0.5 point 0 <ybar,ydot>=1.28649 <xbar,xdot>=1.28649
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1e-12 )
+  logged: V2 ode_rk4_step h=0.5 point 1 <ybar,ydot>=-0.963604 <xbar,xdot>=-0.963604
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1.12679e-12 )
+  logged: V2 ode_rk4_step h=0.5 point 2 <ybar,ydot>=1.12679 <xbar,xdot>=1.12679
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 ode_rk4_step h=0.5 point 3 <ybar,ydot>=0.263851 <xbar,xdot>=0.263851
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 2.00322e-12 )
+  logged: V2 ode_rk4_step h=0.5 point 4 <ybar,ydot>=2.00322 <xbar,xdot>=2.00322
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1e-12 )
+  logged: V2 ode_rk4_step h=0.5 point 5 <ybar,ydot>=-0.821101 <xbar,xdot>=-0.821101
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 ode_rk4_step h=0.5 point 6 <ybar,ydot>=-0.176201 <xbar,xdot>=-0.176201
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 ode_rk4_step h=0.5 point 7 <ybar,ydot>=-0.380998 <xbar,xdot>=-0.380998
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1e-12 )
+  logged: V2 ode_rk4_step h=0.5 point 8 <ybar,ydot>=0.575946 <xbar,xdot>=0.575946
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.5786e-16 <= 1e-12 )
+  logged: V2 ode_rk4_step h=0.5 point 9 <ybar,ydot>=-0.0103132 <xbar,xdot>=-0.0103132
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 ode_rk4_step h=0.5 point 10 <ybar,ydot>=-0.133309 <xbar,xdot>=-0.133309
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:291: MESSAGE: V2 max abs err 2.22045e-16 (ode_rk4_step h=0.5)
+
+===============================================================================
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/test_ode_rk4_step.cpp:84:
+TEST CASE:  V2 dot-product: ode_rk4_step h=0.02
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 ode_rk4_step h=0.02 point 0 <ybar,ydot>=-0.678925 <xbar,xdot>=-0.678925
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.53513e-12 )
+  logged: V2 ode_rk4_step h=0.02 point 1 <ybar,ydot>=-1.53513 <xbar,xdot>=-1.53513
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1e-12 )
+  logged: V2 ode_rk4_step h=0.02 point 2 <ybar,ydot>=0.649123 <xbar,xdot>=0.649123
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.38778e-17 <= 1e-12 )
+  logged: V2 ode_rk4_step h=0.02 point 3 <ybar,ydot>=-0.106304 <xbar,xdot>=-0.106304
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 ode_rk4_step h=0.02 point 4 <ybar,ydot>=-0.144741 <xbar,xdot>=-0.144741
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 ode_rk4_step h=0.02 point 5 <ybar,ydot>=-0.812488 <xbar,xdot>=-0.812488
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 ode_rk4_step h=0.02 point 6 <ybar,ydot>=0.478688 <xbar,xdot>=0.478688
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 ode_rk4_step h=0.02 point 7 <ybar,ydot>=-0.996378 <xbar,xdot>=-0.996378
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.38778e-17 <= 1e-12 )
+  logged: V2 ode_rk4_step h=0.02 point 8 <ybar,ydot>=0.0901206 <xbar,xdot>=0.0901206
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.77556e-17 <= 1e-12 )
+  logged: V2 ode_rk4_step h=0.02 point 9 <ybar,ydot>=-0.0986852 <xbar,xdot>=-0.0986852
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1.0408e-12 )
+  logged: V2 ode_rk4_step h=0.02 point 10 <ybar,ydot>=-1.0408 <xbar,xdot>=-1.0408
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:291: MESSAGE: V2 max abs err 2.22045e-16 (ode_rk4_step h=0.02)
+
+===============================================================================
+[doctest] test cases:  2 |  2 passed | 0 failed | 4 skipped
+[doctest] assertions: 22 | 22 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_ode_rk4_step -tc='V3 contract: *'
+-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step h=0.02 point 9
+          slot 5 io=false xbar1=0.0168869 xbar2=0.0337737
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step h=0.02 point 9
+          slot 6 io=false xbar1=0.015679 xbar2=0.0313581
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step h=0.02 point 9
+          slot 7 io=false xbar1=-0.00865532 xbar2=-0.0173106
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step h=0.02 point 9
+          slot 8 io=false xbar1=-0.00211487 xbar2=-0.00422974
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step h=0.02 point 9
+          slot 9 io=false xbar1=0.000723324 xbar2=0.00144665
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:323: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step h=0.02 point 10
+          slot 0 io=true .v=0.73 expected=0.73
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:323: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step h=0.02 point 10
+          slot 1 io=true .v=-0.40858 expected=-0.40858
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:323: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step h=0.02 point 10
+          slot 2 io=true .v=1.29272 expected=1.29272
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:323: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step h=0.02 point 10
+          slot 3 io=true .v=0.155923 expected=0.155923
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:323: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step h=0.02 point 10
+          slot 4 io=true .v=-0.798932 expected=-0.798932
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:323: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step h=0.02 point 10
+          slot 5 io=false .v=1.5 expected=1.5
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:323: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step h=0.02 point 10
+          slot 6 io=false .v=-0.6 expected=-0.6
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:323: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step h=0.02 point 10
+          slot 7 io=false .v=0.9 expected=0.9
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:323: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step h=0.02 point 10
+          slot 8 io=false .v=-1.7 expected=-1.7
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:323: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step h=0.02 point 10
+          slot 9 io=false .v=0.3 expected=0.3
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step h=0.02 point 10
+          slot 0 io=true xbar1=-0.97827 xbar2=-0.97827
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step h=0.02 point 10
+          slot 1 io=true xbar1=-0.745003 xbar2=-0.745003
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step h=0.02 point 10
+          slot 2 io=true xbar1=-0.61328 xbar2=-0.61328
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step h=0.02 point 10
+          slot 3 io=true xbar1=-0.764192 xbar2=-0.764192
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step h=0.02 point 10
+          slot 4 io=true xbar1=-0.808211 xbar2=-0.808211
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step h=0.02 point 10
+          slot 5 io=false xbar1=-0.0196544 xbar2=-0.0393087
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step h=0.02 point 10
+          slot 6 io=false xbar1=-0.0105729 xbar2=-0.0211459
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step h=0.02 point 10
+          slot 7 io=false xbar1=0.00506367 xbar2=0.0101273
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step h=0.02 point 10
+          slot 8 io=false xbar1=-0.0197508 xbar2=-0.0395015
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step h=0.02 point 10
+          slot 9 io=false xbar1=-0.00287628 xbar2=-0.00575256
+
+/tmp/aad-study/A-ode_rk4_step-full-r4/tests/adjoint/verify.hpp:337: MESSAGE: V3 ok (ode_rk4_step h=0.02)
+
+===============================================================================
+[doctest] test cases:   2 |   2 passed | 0 failed | 4 skipped
+[doctest] assertions: 440 | 440 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: gmm_beta (adjoint not derived yet)
+PENDING: gmm_loglik (adjoint not derived yet)
+PENDING: gmm_log_wishart (adjoint not derived yet)
+PENDING: ba_reproj (adjoint not derived yet)
+PENDING: ba_weight (adjoint not derived yet)
+PENDING: llsq_term (adjoint not derived yet)
+registry OK

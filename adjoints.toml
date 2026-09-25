@@ -130,14 +130,14 @@ reviewer_notes = "Array-output composite over exponential_tail, re-derived after
 [[function]]
 name           = "gmm_beta"
 forward        = "src/forward/gradbench/gmm_beta.hpp"
-forward_sha256 = ""
+forward_sha256 = "d1d04babd052e15bc1877d1ba0b2e9f8515f49986e727f0a6376b8019db5fea6"
 adjoint        = "src/adjoint/gmm_beta_adj.hpp"
 test           = "tests/adjoint/test_gmm_beta.cpp"
 depends_on     = []
 shared         = []
-status         = "pending"
-verified_at    = ""
-reviewer_notes = ""
+status         = "verified"
+verified_at    = "2026-09-25"
+reviewer_notes = "Independent SSA/TBR agree; R1\u2013R9 ok (triangular inner loop mirrored, T(0) init mirrored per precedent); V1 \u22644.1e-10, V2 \u22648.9e-16, V3 ok on 3 cases; one TBR-line format finding (trailing prose item at line 10). [installed from study run A/gmm_beta/full/r0]"
 
 [[function]]
 name           = "gmm_loglik"

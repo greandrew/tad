@@ -12,9 +12,8 @@
   "append_system_prompt": null,
   "snapshot_patch": null,
   "effort": "high",
-  "model_note": "Model policy (PROTOCOL.md §5, amendment 2026-09-25): sessions may run on Opus >= 5.5 or Fable >= 5.1. Writer: Fable 5.1 first, Opus 5.5 when Fable is refused for the account usage limit. Reviewer: Opus 5.5 only, because Fable 5.1's safeguards refuse the adjoint-reviewer agent's first request ([reasoning_extraction], 3/3 in Session E0).",
+  "model_note": "Model policy (PROTOCOL.md §5): Opus >= 5.5 or Fable >= 5.1 allowed. From 2026-09-25 (after Tier A) both roles are pinned to Opus 5.5 so every tier runs on one model: all Tier A writers already ran on Opus 5.5 (Fable 5.1 was refused by the account usage limit), and Fable 5.1's safeguards refuse the adjoint-reviewer prompt ([reasoning_extraction], 3/3 in Session E0). A Fable writer is an optional robustness check in a separate variant.",
   "writer_models": [
-    "claude-fable-5-1",
     "claude-opus-5-5"
   ],
   "reviewer_models": [

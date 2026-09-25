@@ -87,7 +87,8 @@ tables report the spread, not only the mean.**
   list in the variant file (`writer_models`, `reviewer_models`); a session refused for the account's
   usage limit (no work done, zero cost) is repeated on the role's next model, and the record lists
   the model every session ran on (`model.per_session`, `steps[].model`, `steps[].models_refused`).
-  `full`: writer Fable 5.1 then Opus 5.5; reviewer Opus 5.5 only (below). Tables report the models
+  `full`: writer and reviewer both Opus 5.5 (pinned after Tier A, amendment of 2026-09-25; until then
+  the writer list was Fable 5.1 then Opus 5.5, and every Tier A writer ran on Opus 5.5). Tables report the models
   per run, so results can be split by writer model. The paragraph that follows describes the
   single-model pin that applied until then.
 - **Model:** the study pin is `claude-fable-5-1` (`STUDY_MODEL`), used for the writer role: the
@@ -444,3 +445,10 @@ study/results/gradbench/                                         GradBench run o
   now uses each file's `sessionId`. Both records were re-scanned (`check_blinding.py --update`): 0
   violations, APPROVE and harness V1–V3 pass, status `verified`; originals kept as
   `r<k>.superseded-1.json`. All other Tier A and E0 records re-scan with 0 violations.
+- 2026-09-25 (after Session A3, experimenter's decision): the `full` variant pins both roles to
+  `claude-opus-5-5` (`writer_models`, `reviewer_models`). Reason: every tier must run on one model so
+  that tiers are comparable; all 35 Tier A writers and reviewers already ran on Opus 5.5, and with
+  Fable 5.1 first in the list a reset of the Fable usage limit would have switched later tiers'
+  writers silently. Timing and memory results depend on the adjoint code, not on the model that
+  wrote it; pass rates, findings and cost are reported for Opus 5.5 only. A Fable writer, if run, is
+  a separate robustness variant, not part of `full`.

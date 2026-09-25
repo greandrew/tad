@@ -1,0 +1,355 @@
+$ cmake --build build -j
+[  7%] Built target test_core
+[ 15%] Built target adjoint_chain
+[ 23%] Built target adjoint_gmm_loglik
+[ 30%] Built target adjoint_clamp_pow
+[ 42%] Built target adjoint_attenuate
+[ 46%] Built target adjoint_exponential_tail
+[ 53%] Built target adjoint_gmm_beta
+[ 61%] Built target adjoint_poly
+[ 69%] Built target adjoint_sf_substeps
+[ 76%] Built target adjoint_ring_fractions
+[ 84%] Built target adjoint_rational
+[ 92%] Built target adjoint_f_example
+[100%] Built target test_math
+
+$ adjoint_gmm_loglik -tc='V1 finite difference: *'
+06 )
+  logged: V1 gmm_loglik D4 K3 point 9 component 23 x=0.25 fd=0.0203547 ad=0.0203547
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.85267e-11 <= 1e-06 )
+  logged: V1 gmm_loglik D4 K3 point 9 component 24 x=0.25 fd=-0.00934348 ad=-0.00934348
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.39719e-11 <= 1e-06 )
+  logged: V1 gmm_loglik D4 K3 point 9 component 25 x=0.25 fd=-0.0132023 ad=-0.0132023
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.26375e-11 <= 1e-06 )
+  logged: V1 gmm_loglik D4 K3 point 9 component 26 x=0.25 fd=-0.0874273 ad=-0.0874273
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_loglik D4 K3 point 9 component 27 x=0.25 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_loglik D4 K3 point 9 component 28 x=0.25 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_loglik D4 K3 point 9 component 29 x=0.25 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_loglik D4 K3 point 9 component 30 x=0.25 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_loglik D4 K3 point 9 component 31 x=0.25 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_loglik D4 K3 point 9 component 32 x=0.25 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 5.46623e-12 <= 1e-06 )
+  logged: V1 gmm_loglik D4 K3 point 9 component 33 x=0.25 fd=0.00655926 ad=0.00655926
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 4.00626e-11 <= 1e-06 )
+  logged: V1 gmm_loglik D4 K3 point 9 component 34 x=0.25 fd=-0.00664939 ad=-0.00664939
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 3.41199e-12 <= 1e-06 )
+  logged: V1 gmm_loglik D4 K3 point 9 component 35 x=0.25 fd=0.0122395 ad=0.0122395
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.64373e-11 <= 1e-06 )
+  logged: V1 gmm_loglik D4 K3 point 9 component 36 x=0.25 fd=0.0252677 ad=0.0252677
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.02993e-11 <= 1e-06 )
+  logged: V1 gmm_loglik D4 K3 point 9 component 37 x=0.25 fd=-0.0465099 ad=-0.0465099
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 6.99663e-12 <= 1e-06 )
+  logged: V1 gmm_loglik D4 K3 point 9 component 38 x=0.25 fd=0.0514057 ad=0.0514057
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 5.53703e-11 <= 1e-06 )
+  logged: V1 gmm_loglik D4 K3 point 9 component 39 x=0.25 fd=0.00656582 ad=0.00656582
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.09932e-11 <= 1e-06 )
+  logged: V1 gmm_loglik D4 K3 point 9 component 40 x=0.25 fd=-0.00665604 ad=-0.00665604
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 8.67918e-12 <= 1e-06 )
+  logged: V1 gmm_loglik D4 K3 point 9 component 41 x=0.25 fd=0.0122517 ad=0.0122517
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 6.4371e-12 <= 1e-06 )
+  logged: V1 gmm_loglik D4 K3 point 9 component 42 x=0.25 fd=0.025293 ad=0.025293
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 3.64606e-12 <= 1e-06 )
+  logged: V1 gmm_loglik D4 K3 point 9 component 43 x=0.25 fd=-0.0465565 ad=-0.0465565
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 7.54968e-12 <= 1e-06 )
+  logged: V1 gmm_loglik D4 K3 point 9 component 44 x=0.25 fd=0.0514571 ad=0.0514571
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:118: MESSAGE: V1 max rel err 1.88161e-10 (gmm_loglik D4 K3, 10 points)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 870 | 870 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_gmm_loglik -tc='V2 dot-product: *'
+.279747 <xbar,xdot>=-0.279747
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 6.66134e-16 <= 1e-12 )
+  logged: V2 gmm_loglik D2 K2 point 5 <ybar,ydot>=-0.0970826 <xbar,xdot>=-0.0970826
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 gmm_loglik D2 K2 point 6 <ybar,ydot>=0.223178 <xbar,xdot>=0.223178
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1.21682e-12 )
+  logged: V2 gmm_loglik D2 K2 point 7 <ybar,ydot>=1.21682 <xbar,xdot>=1.21682
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 3.46945e-17 <= 1e-12 )
+  logged: V2 gmm_loglik D2 K2 point 8 <ybar,ydot>=0.0173031 <xbar,xdot>=0.0173031
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:145: MESSAGE: V2 max abs err 6.66134e-16 (gmm_loglik D2 K2)
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 6.93889e-18 <= 1e-12 )
+  logged: V2 gmm_loglik D3 K3 point 0 <ybar,ydot>=0.0309068 <xbar,xdot>=0.0309068
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.30291e-12 )
+  logged: V2 gmm_loglik D3 K3 point 1 <ybar,ydot>=-1.30291 <xbar,xdot>=-1.30291
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 gmm_loglik D3 K3 point 2 <ybar,ydot>=-0.28255 <xbar,xdot>=-0.28255
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 1e-12 )
+  logged: V2 gmm_loglik D3 K3 point 3 <ybar,ydot>=0.960716 <xbar,xdot>=0.960716
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 gmm_loglik D3 K3 point 4 <ybar,ydot>=0.443043 <xbar,xdot>=0.443043
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 gmm_loglik D3 K3 point 5 <ybar,ydot>=-0.956268 <xbar,xdot>=-0.956268
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 5.55112e-16 <= 1e-12 )
+  logged: V2 gmm_loglik D3 K3 point 6 <ybar,ydot>=-0.660509 <xbar,xdot>=-0.660509
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 gmm_loglik D3 K3 point 7 <ybar,ydot>=-0.171008 <xbar,xdot>=-0.171008
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1e-12 )
+  logged: V2 gmm_loglik D3 K3 point 8 <ybar,ydot>=-0.151551 <xbar,xdot>=-0.151551
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:145: MESSAGE: V2 max abs err 5.55112e-16 (gmm_loglik D3 K3)
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 gmm_loglik D4 K3 point 0 <ybar,ydot>=0.381861 <xbar,xdot>=0.381861
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 5.55112e-16 <= 1e-12 )
+  logged: V2 gmm_loglik D4 K3 point 1 <ybar,ydot>=-0.795087 <xbar,xdot>=-0.795087
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 8.67362e-18 <= 1e-12 )
+  logged: V2 gmm_loglik D4 K3 point 2 <ybar,ydot>=-0.0147755 <xbar,xdot>=-0.0147755
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 2.05029e-12 )
+  logged: V2 gmm_loglik D4 K3 point 3 <ybar,ydot>=-2.05029 <xbar,xdot>=-2.05029
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.07694e-12 )
+  logged: V2 gmm_loglik D4 K3 point 4 <ybar,ydot>=-1.07694 <xbar,xdot>=-1.07694
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 gmm_loglik D4 K3 point 5 <ybar,ydot>=-0.36069 <xbar,xdot>=-0.36069
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 2.70652e-12 )
+  logged: V2 gmm_loglik D4 K3 point 6 <ybar,ydot>=-2.70652 <xbar,xdot>=-2.70652
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.33227e-15 <= 2.56628e-12 )
+  logged: V2 gmm_loglik D4 K3 point 7 <ybar,ydot>=-2.56628 <xbar,xdot>=-2.56628
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 3.53884e-16 <= 1e-12 )
+  logged: V2 gmm_loglik D4 K3 point 8 <ybar,ydot>=0.0484488 <xbar,xdot>=0.0484488
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:145: MESSAGE: V2 max abs err 1.33227e-15 (gmm_loglik D4 K3)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 27 | 27 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_gmm_loglik -tc='V3 contract: *'
+61 xbar2=-0.38722
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_loglik D4 K3 point 8 ybar=-0.647558
+          y.v=-6.41702 f(x)=-6.41702
+          input 24 xbar1=0.0888735 xbar2=0.177747
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_loglik D4 K3 point 8 ybar=-0.647558
+          y.v=-6.41702 f(x)=-6.41702
+          input 25 xbar1=0.125578 xbar2=0.251156
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_loglik D4 K3 point 8 ybar=-0.647558
+          y.v=-6.41702 f(x)=-6.41702
+          input 26 xbar1=0.831593 xbar2=1.66319
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_loglik D4 K3 point 8 ybar=-0.647558
+          y.v=-6.41702 f(x)=-6.41702
+          input 27 xbar1=-0.0624529 xbar2=-0.124906
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_loglik D4 K3 point 8 ybar=-0.647558
+          y.v=-6.41702 f(x)=-6.41702
+          input 28 xbar1=0.063311 xbar2=0.126622
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_loglik D4 K3 point 8 ybar=-0.647558
+          y.v=-6.41702 f(x)=-6.41702
+          input 29 xbar1=-0.116536 xbar2=-0.233072
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_loglik D4 K3 point 8 ybar=-0.647558
+          y.v=-6.41702 f(x)=-6.41702
+          input 30 xbar1=-0.240582 xbar2=-0.481164
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_loglik D4 K3 point 8 ybar=-0.647558
+          y.v=-6.41702 f(x)=-6.41702
+          input 31 xbar1=0.442836 xbar2=0.885673
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_loglik D4 K3 point 8 ybar=-0.647558
+          y.v=-6.41702 f(x)=-6.41702
+          input 32 xbar1=-0.489451 xbar2=-0.978902
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_loglik D4 K3 point 8 ybar=-0.647558
+          y.v=-6.41702 f(x)=-6.41702
+          input 33 xbar1=-0.0624529 xbar2=-0.124906
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_loglik D4 K3 point 8 ybar=-0.647558
+          y.v=-6.41702 f(x)=-6.41702
+          input 34 xbar1=0.063311 xbar2=0.126622
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_loglik D4 K3 point 8 ybar=-0.647558
+          y.v=-6.41702 f(x)=-6.41702
+          input 35 xbar1=-0.116536 xbar2=-0.233072
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_loglik D4 K3 point 8 ybar=-0.647558
+          y.v=-6.41702 f(x)=-6.41702
+          input 36 xbar1=-0.240582 xbar2=-0.481164
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_loglik D4 K3 point 8 ybar=-0.647558
+          y.v=-6.41702 f(x)=-6.41702
+          input 37 xbar1=0.442836 xbar2=0.885673
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_loglik D4 K3 point 8 ybar=-0.647558
+          y.v=-6.41702 f(x)=-6.41702
+          input 38 xbar1=-0.489451 xbar2=-0.978902
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_loglik D4 K3 point 8 ybar=-0.647558
+          y.v=-6.41702 f(x)=-6.41702
+          input 39 xbar1=-0.0624529 xbar2=-0.124906
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_loglik D4 K3 point 8 ybar=-0.647558
+          y.v=-6.41702 f(x)=-6.41702
+          input 40 xbar1=0.063311 xbar2=0.126622
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_loglik D4 K3 point 8 ybar=-0.647558
+          y.v=-6.41702 f(x)=-6.41702
+          input 41 xbar1=-0.116536 xbar2=-0.233072
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_loglik D4 K3 point 8 ybar=-0.647558
+          y.v=-6.41702 f(x)=-6.41702
+          input 42 xbar1=-0.240582 xbar2=-0.481164
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_loglik D4 K3 point 8 ybar=-0.647558
+          y.v=-6.41702 f(x)=-6.41702
+          input 43 xbar1=0.442836 xbar2=0.885673
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_loglik D4 K3 point 8 ybar=-0.647558
+          y.v=-6.41702 f(x)=-6.41702
+          input 44 xbar1=-0.489451 xbar2=-0.978902
+
+/tmp/aad-study/A-gmm_loglik-full-r2/tests/adjoint/verify.hpp:195: MESSAGE: V3 ok (gmm_loglik D4 K3)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 1647 | 1647 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: gmm_log_wishart (adjoint not derived yet)
+PENDING: ba_reproj (adjoint not derived yet)
+PENDING: ba_weight (adjoint not derived yet)
+PENDING: ode_rk4_step (adjoint not derived yet)
+PENDING: llsq_term (adjoint not derived yet)
+registry OK

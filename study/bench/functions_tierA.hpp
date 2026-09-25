@@ -63,12 +63,19 @@ struct gmm_beta_fn : gmm_layout<D, K> {
         y[0] = gmm_beta<D, K>(K / 2, arr<K>(x + Lay::oa), arr<K * D>(x + Lay::om), arr<K * D>(x + Lay::oq),
                               arr<K * Lay::L>(x + Lay::ol), arr<D>(x + Lay::ox));
     }
+    // gmm_beta reads row k only; the wrapper loads and reads back row k only, as a caller that keeps
+    // the parameter leaves across calls does (a full-array copy per call would time the copy).
     static void adjoint(const double* x, double* g, double* y) {
-        static ad<double> a[K], m[K * D], q[K * D], l[K * Lay::L];
-        load(a, x + Lay::oa); load(m, x + Lay::om); load(q, x + Lay::oq); load(l, x + Lay::ol);
+        constexpr int k = K / 2, L = Lay::L;
+        static ad<double> a[K], m[K * D], q[K * D], l[K * L];
+        a[k] = ad<double>(x[Lay::oa + k]);
+        for (int j = 0; j < D; ++j) { m[k * D + j] = ad<double>(x[Lay::om + k * D + j]); q[k * D + j] = ad<double>(x[Lay::oq + k * D + j]); }
+        for (int t = 0; t < L; ++t) l[k * L + t] = ad<double>(x[Lay::ol + k * L + t]);
         ad<double> out; out.a = 1.0;
-        gmm_beta_adj<D, K>(K / 2, a, m, q, l, arr<D>(x + Lay::ox), out);
-        store(a, g + Lay::oa); store(m, g + Lay::om); store(q, g + Lay::oq); store(l, g + Lay::ol);
+        gmm_beta_adj<D, K>(k, a, m, q, l, arr<D>(x + Lay::ox), out);
+        g[Lay::oa + k] = a[k].a;
+        for (int j = 0; j < D; ++j) { g[Lay::om + k * D + j] = m[k * D + j].a; g[Lay::oq + k * D + j] = q[k * D + j].a; }
+        for (int t = 0; t < L; ++t) g[Lay::ol + k * L + t] = l[k * L + t].a;
         y[0] = out.v;
     }
 };
@@ -100,12 +107,16 @@ struct gmm_log_wishart_fn : gmm_layout<D, K> {
     static void primal(const double* x, double* y) {
         y[0] = gmm_log_wishart<D, K>(K / 2, arr<K * D>(x + Lay::oq), arr<K * Lay::L>(x + Lay::ol), 1.0, 0);
     }
+    // row k only, as for gmm_beta_fn
     static void adjoint(const double* x, double* g, double* y) {
-        static ad<double> q[K * D], l[K * Lay::L];
-        load(q, x + Lay::oq); load(l, x + Lay::ol);
+        constexpr int k = K / 2, L = Lay::L;
+        static ad<double> q[K * D], l[K * L];
+        for (int j = 0; j < D; ++j) q[k * D + j] = ad<double>(x[Lay::oq + k * D + j]);
+        for (int t = 0; t < L; ++t) l[k * L + t] = ad<double>(x[Lay::ol + k * L + t]);
         ad<double> out; out.a = 1.0;
-        gmm_log_wishart_adj<D, K>(K / 2, q, l, 1.0, 0, out);
-        store(q, g + Lay::oq); store(l, g + Lay::ol);
+        gmm_log_wishart_adj<D, K>(k, q, l, 1.0, 0, out);
+        for (int j = 0; j < D; ++j) g[Lay::oq + k * D + j] = q[k * D + j].a;
+        for (int t = 0; t < L; ++t) g[Lay::ol + k * L + t] = l[k * L + t].a;
         y[0] = out.v;
     }
 };

@@ -73,7 +73,7 @@ def row_of(r: dict) -> dict:
         **{k: rf.get(k, 0) for k in S.RULES},
         "format_findings": rf.get("format", 0), "other_findings": rf.get("other", 0),
         "blinding_violations": len(r["blinding"]["violations"]),
-        "model_pinned": f"writer={r['model']['roles']['writer']}|reviewer={r['model']['roles']['reviewer']}", "model_observed": "|".join(r["model"]["observed"]),
+        "model_pinned": "|".join(f"{k}=" + (">".join(v) if isinstance(v, list) else v) for k, v in r["model"]["roles"].items()), "model_observed": "|".join(r["model"]["observed"]),
         "model_pin_ok": r["model"]["pin_ok"], "model_fallbacks": "|".join(r["model"]["fallbacks"]),
         "claude_code_version": r["model"]["claude_code_version"], "git_commit": r["git_commit"][:12],
         "start_time": r["start_time"], "end_time": r["end_time"], "record": r["_path"], "notes": r["notes"],

@@ -12,7 +12,12 @@
   "append_system_prompt": null,
   "snapshot_patch": null,
   "effort": "high",
-  "writer_model": null,
-  "reviewer_model": "claude-opus-5-5",
-  "model_note": "reviewer_model: Fable 5.1's safeguards refuse the adjoint-reviewer agent's first request ([reasoning_extraction]) or move it to Opus by content-based fallback, reproducibly (3/3 in Session E0, via --agent and via the Agent tool); the reviewer role is therefore pinned to claude-opus-5-5 (PROTOCOL.md \u00a75). null = the study default pin."
+  "model_note": "Model policy (PROTOCOL.md §5, amendment 2026-09-25): sessions may run on Opus >= 5.5 or Fable >= 5.1. Writer: Fable 5.1 first, Opus 5.5 when Fable is refused for the account usage limit. Reviewer: Opus 5.5 only, because Fable 5.1's safeguards refuse the adjoint-reviewer agent's first request ([reasoning_extraction], 3/3 in Session E0).",
+  "writer_models": [
+    "claude-fable-5-1",
+    "claude-opus-5-5"
+  ],
+  "reviewer_models": [
+    "claude-opus-5-5"
+  ]
 }

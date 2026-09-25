@@ -30,13 +30,17 @@
       "properties": {
         "pinned": { "type": "string", "description": "The study's default model pin (STUDY_MODEL)." },
         "roles": { "type": "object", "additionalProperties": false, "required": ["writer", "reviewer"],
-                   "properties": { "writer": { "type": "string" }, "reviewer": { "type": "string" } },
-                   "description": "Model passed with --model to every session of each role (variant writer_model / reviewer_model, else the default pin)." },
+                   "properties": {
+                     "writer": { "anyOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" }, "minItems": 1 }] },
+                     "reviewer": { "anyOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" }, "minItems": 1 }] } },
+                   "description": "Model(s) for each role: a string (records before 2026-09-25) or the ordered list tried per session; a usage-limit refusal moves to the next (variant writer_models / reviewer_models)." },
+        "policy": { "type": "string", "description": "Model policy in force (PROTOCOL.md §5)." },
+        "per_session": { "type": "array", "items": { "type": "string" }, "description": "Model each session ran on, '<role> r<round>: <model>'." },
         "observed": { "type": "array", "items": { "type": "string" }, "description": "Distinct model ids seen in the transcripts' assistant messages (main + subagents)." },
         "effort": { "type": ["string", "null"], "description": "Effort level passed with --effort." },
         "claude_code_version": { "type": "string" },
         "fallbacks": { "type": "array", "items": { "type": "string" }, "description": "Automatic model fallbacks seen in the transcripts ('<role> round <k> <agent>: <from> -> <to>')." },
-        "pin_ok": { "type": "boolean", "description": "Every assistant message of every session was produced by its role's pinned model and no fallback occurred. A false value invalidates the run for the paper; it is re-run under the same index." }
+        "pin_ok": { "type": "boolean", "description": "Every assistant message of every session came from a model the policy allows (since 2026-09-25: Opus >= 5.5 or Fable >= 5.1; before: the role's pin) and no automatic fallback occurred. A false value invalidates the run for the paper; it is re-run under the same index." }
       }
     },
     "git_commit": { "type": "string", "pattern": "^[0-9a-f]{7,40}$", "description": "HEAD of the repository when the snapshot (of the working tree) was taken." },
@@ -130,6 +134,7 @@
           "role": { "type": "string", "enum": ["writer", "reviewer"] },
           "model": { "type": "string", "description": "Model passed with --model for this session." },
           "models_observed": { "type": "array", "items": { "type": "string" } },
+          "models_refused": { "type": "array", "items": { "type": "string" }, "description": "Models tried first and refused for the usage limit." },
           "pin_ok": { "type": "boolean" },
           "round": { "type": "integer", "minimum": 1 },
           "session_id": { "type": "string" },

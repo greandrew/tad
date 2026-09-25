@@ -385,6 +385,18 @@ def run_session(claude: str, cwd: Path, prompt: str, *, model: str, effort: str 
     }
 
 
+# Model policy (PROTOCOL.md §5, amendment 2026-09-25): a session may run on Claude Opus 5.5 or later
+# or Claude Fable 5.1 or later. Ids look like claude-opus-5-5 / claude-fable-5-1 (a context suffix
+# such as "[1m]" is ignored).
+MODEL_MIN = {"opus": (5, 5), "fable": (5, 1)}
+_MODEL_ID = re.compile(r"^claude-(opus|fable)-(\d+)-(\d+)(?:\[[^\]]*\])?$")
+
+
+def model_allowed(model_id: str) -> bool:
+    m = _MODEL_ID.match(str(model_id))
+    return bool(m) and (int(m.group(2)), int(m.group(3))) >= MODEL_MIN[m.group(1)]
+
+
 _USAGE_LIMIT = re.compile(r"reached your .{0,40}limit|usage limit|manage usage credits", re.I)
 
 

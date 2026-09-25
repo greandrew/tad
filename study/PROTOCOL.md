@@ -82,6 +82,14 @@ tables report the spread, not only the mean.**
 
 ## 5. Pins and repeats
 
+- **Model policy (from 2026-09-25, amendment below):** every session runs on **Claude Opus 5.5 or
+  later, or Claude Fable 5.1 or later** (`studylib.model_allowed`). Each role has an ordered model
+  list in the variant file (`writer_models`, `reviewer_models`); a session refused for the account's
+  usage limit (no work done, zero cost) is repeated on the role's next model, and the record lists
+  the model every session ran on (`model.per_session`, `steps[].model`, `steps[].models_refused`).
+  `full`: writer Fable 5.1 then Opus 5.5; reviewer Opus 5.5 only (below). Tables report the models
+  per run, so results can be split by writer model. The paragraph that follows describes the
+  single-model pin that applied until then.
 - **Model:** the study pin is `claude-fable-5-1` (`STUDY_MODEL`), used for the writer role: the
   top-level session that dispatches `/derive-adjoint` and the `adjoint-writer` fork it creates
   (`.claude/agents/*.md` use `model: inherit`). **The reviewer role is pinned to `claude-opus-5-5`**
@@ -387,3 +395,10 @@ study/results/gradbench/                                         GradBench run o
   the refusal as a successful session and started the reviewer; the batch was stopped by hand, no
   record was written, and the artefacts are `A/gmm_beta/full/r0.aborted-1.artifacts`. The harness
   now aborts on usage-limit replies (§5, exit 6) and `run_batch.sh` resumes past recorded runs.
+- 2026-09-25 (Session A3, experimenter's decision, before any Tier A record): the single-model pins
+  are replaced by the model policy "Opus >= 5.5 or Fable >= 5.1" (§5). Reason: the account's Fable
+  usage limit refused every writer session. The writer tries Fable 5.1 first and falls back to Opus
+  5.5 on a usage-limit refusal; the reviewer stays on Opus 5.5. `pin_ok` now means every observed
+  model satisfies the policy and no content-based fallback occurred (that fallback goes to Opus 5,
+  which the policy excludes). Consequence for the paper: Tier A writer results may mix Fable 5.1
+  and Opus 5.5, and are reported per writer model.

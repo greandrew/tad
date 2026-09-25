@@ -95,10 +95,20 @@ def main() -> int:
     model = os.environ.get("STUDY_MODEL", "claude-fable-5-1")
     # Per-role pins (PROTOCOL.md §5): the variant file may pin a role to another model; an
     # environment override wins. Every session of a role runs on that role's model.
-    role_model = {
-        "writer": os.environ.get("STUDY_WRITER_MODEL") or variant.get("writer_model") or model,
-        "reviewer": os.environ.get("STUDY_REVIEWER_MODEL") or variant.get("reviewer_model") or model,
-    }
+    # Ordered model lists per role (PROTOCOL.md §5): the first is tried first; a session refused by
+    # the account's usage limit is repeated on the next (the refused attempt did no work). Environment
+    # overrides take a comma-separated list. Every model must satisfy the study's model policy.
+    def models_for(role: str) -> list[str]:
+        env = os.environ.get(f"STUDY_{role.upper()}_MODEL") or os.environ.get(f"STUDY_{role.upper()}_MODELS")
+        if env:
+            ms = [m.strip() for m in env.split(",") if m.strip()]
+        else:
+            ms = variant.get(f"{role}_models") or [variant.get(f"{role}_model") or model]
+        bad = [m for m in ms if not S.model_allowed(m)]
+        if bad:
+            sys.exit(f"study: {role} models {bad} violate the model policy (Opus >= 5.5 or Fable >= 5.1)")
+        return ms
+    role_models = {"writer": models_for("writer"), "reviewer": models_for("reviewer")}
     effort = os.environ.get("STUDY_EFFORT", variant.get("effort") or "high")
     budget = env_or("STUDY_STEP_BUDGET_USD", 20.0)
     max_turns = env_or("STUDY_STEP_MAX_TURNS", 300)
@@ -143,7 +153,7 @@ def main() -> int:
     models_seen: set[str] = set()
     fallbacks: list[str] = []
 
-    def abort_usage_limit(role: str, rnd: int, step: dict) -> None:
+    def abort_usage_limit(role: str, rnd: int, step: dict, refused: list[str]) -> None:
         """The account's usage limit refused a session: not an outcome of the agentic layer, so no
         record is written (PROTOCOL.md §5: the index is run again). Keep the artefacts aside."""
         n = 1
@@ -151,25 +161,36 @@ def main() -> int:
             n += 1
         dest = out_json.parent / f"r{a.repeat}.aborted-{n}.artifacts"
         (artifacts / "aborted.json").write_text(json.dumps({
-            "reason": "usage_limit", "role": role, "round": rnd, "model": role_model[role],
+            "reason": "usage_limit", "role": role, "round": rnd, "models_refused": refused,
             "result_text": step.get("result_text", ""), "time": S.now_iso(), "git_commit": commit}, indent=2) + "\n")
         shutil.move(str(artifacts), str(dest))
         if not keep:
             shutil.rmtree(run_dir, ignore_errors=True)
-        print(f"[study] {tag}: ABORTED, usage limit reached for {role_model[role]} ({role} round {rnd}): "
+        print(f"[study] {tag}: ABORTED, usage limit reached for every allowed {role} model {refused} (round {rnd}): "
               f"{step.get('result_text', '')[:120]!r}; artefacts -> {dest.relative_to(S.REPO)}", flush=True)
         sys.exit(6)
 
     def session(role: str, rnd: int, prompt: str, agent: str | None) -> dict:
         idx = len(steps)
         st_tag = f"{idx:02d}_{role}_round{rnd}"
-        print(f"[study] {tag}: {role} round {rnd} ({role_model[role]}, effort {effort}) ...", flush=True)
-        step = S.run_session(claude, run_dir, prompt, model=role_model[role], effort=effort, settings=settings, agent=agent,
-                             max_turns=max_turns, budget_usd=budget, timeout_s=step_timeout,
-                             extra_args=variant.get("extra_cli_args") or [],
-                             append_system_prompt=variant.get("append_system_prompt"), log_dir=logs, tag=st_tag)
-        if step.get("usage_limit"):
-            abort_usage_limit(role, rnd, step)
+        refused: list[str] = []
+        for use_model in role_models[role]:
+            lt = st_tag if not refused else f"{st_tag}.after-limit-{len(refused)}"
+            print(f"[study] {tag}: {role} round {rnd} ({use_model}, effort {effort}) ...", flush=True)
+            step = S.run_session(claude, run_dir, prompt, model=use_model, effort=effort, settings=settings, agent=agent,
+                                 max_turns=max_turns, budget_usd=budget, timeout_s=step_timeout,
+                                 extra_args=variant.get("extra_cli_args") or [],
+                                 append_system_prompt=variant.get("append_system_prompt"), log_dir=logs, tag=lt)
+            if not step.get("usage_limit"):
+                break
+            print(f"[study]   {use_model} refused: usage limit; trying the next allowed {role} model", flush=True)
+            refused.append(use_model)
+        else:
+            abort_usage_limit(role, rnd, step, refused)
+        step["model"] = use_model
+        step["models_refused"] = refused
+        if refused:
+            notes.append(f"{role} round {rnd}: {', '.join(refused)} refused (usage limit); ran on {use_model}")
         step.update({"index": idx, "role": role, "round": rnd, "report_file": f"sessions/{st_tag}.report.md"})
         handbacks = subagent_handbacks(run_dir, step["session_id"])
         report = step["result_text"]
@@ -181,9 +202,8 @@ def main() -> int:
         blinding["violations"] += scan["violations"]
         models_seen.update(scan["models"])
         fallbacks.extend(f"{role} round {rnd} {x}" for x in scan["fallbacks"])
-        step["model"] = role_model[role]
         step["models_observed"] = scan["models"]
-        step["pin_ok"] = set(scan["models"]) <= {role_model[role]} and not scan["fallbacks"]
+        step["pin_ok"] = all(S.model_allowed(m) for m in scan["models"]) and not scan["fallbacks"]
         # Token usage: the result JSON's `usage` covers the top-level session only (a session whose
         # sole action is a skill fork reports 0), so the transcripts' per-message usage — main and
         # subagents, one entry per API response id — is the source of record; the result JSON's
@@ -289,7 +309,7 @@ def main() -> int:
         notes.append(f"{len(blinding['violations'])} transcript tool-use(s) touched a denied path")
     pin_ok = all(st["pin_ok"] for st in steps) and not fallbacks
     if not pin_ok:
-        off = [f"{st['role']} r{st['round']} observed {st['models_observed']} (pin {st['model']})" for st in steps if not st["pin_ok"]]
+        off = [f"{st['role']} r{st['round']} observed {st['models_observed']} (ran with {st['model']})" for st in steps if not st["pin_ok"]]
         notes.append(f"MODEL PIN VIOLATED: {'; '.join(off)}; fallbacks {fallbacks}; re-run under the same index (PROTOCOL.md §5)")
     if os.environ.get("STUDY_NOTE"):
         notes.append(os.environ["STUDY_NOTE"])
@@ -312,7 +332,9 @@ def main() -> int:
     rec = {
         "schema_version": 1,
         "tier": a.tier, "function": name, "forward_file": forward_file, "variant": a.variant, "repeat": a.repeat,
-        "model": {"pinned": model, "roles": role_model, "observed": sorted(models_seen), "effort": effort,
+        "model": {"pinned": model, "roles": role_models, "policy": "Opus >= 5.5 or Fable >= 5.1",
+                  "per_session": [f"{st['role']} r{st['round']}: {st['model']}" for st in steps],
+                  "observed": sorted(models_seen), "effort": effort,
                   "claude_code_version": cc_version, "fallbacks": fallbacks, "pin_ok": pin_ok},
         "git_commit": commit, "git_dirty": dirty,
         "start_time": start, "end_time": end,

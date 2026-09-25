@@ -628,7 +628,7 @@ def scan_transcripts(cwd: Path, sid: str, deny_rules: list[str], run_dir: Path) 
         tokens["output"] += int(u.get("output_tokens") or 0)
     tokens["input_total"] = tokens["input"] + tokens["cache_creation"] + tokens["cache_read"]
     return {
-        "usage_limit": is_usage_limit(result),"violations": violations, "models": sorted(models), "tool_uses": tool_uses,
+        "violations": violations, "models": sorted(models), "tool_uses": tool_uses,
             "files": [str(f) for f in files], "fallbacks": fallbacks, "tokens": tokens}
 
 

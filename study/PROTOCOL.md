@@ -338,6 +338,13 @@ study/results/gradbench/                                         GradBench run o
   (`./gradbench repo run --eval <eval> --tool aad`): gmm 25/25 objectives valid, ba 14/14, ode 9/9,
   llsq 11/11 (`study/results/gradbench/A2_*`). The `jacobian` requests fail by
   design until A3 wires the adjoints, so GradBench's outcome line reads `failure`.
+- **Session A3.** 35 runs (7 functions × r0–r4, variant `full`), leaves first; `gmm_loglik` ran after
+  `gmm_beta` r0's adjoint was installed as its dependency. The r0 adjoint of every function is
+  installed in `src/adjoint/` and wired into the GradBench tool (gmm/ba jacobian, ode/llsq gradient;
+  every tool `main` on a 512 MiB stack, `bench/gradbench/aad/aad_tool.hpp`) and into `study/bench`
+  (`functions_tierA.hpp`, host only, GradBench sizes). Timings: `study/gradbench_timings.py` →
+  `study/results/gradbench/{aad,baselines}_timings.csv`; report: `study/tierA_report.py` →
+  `study/results/tierA.md`.
 - **Specification sources and ambiguities (Session A2).**
   - `gmm` — fully specified by `evals/gmm/README.md`. Its log-prior formula omits the sum over k on
     the Frobenius term; resolved as summed over components (the definition multiplies the K Wishart

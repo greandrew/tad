@@ -86,8 +86,8 @@ below it (the intervening `//` marker is an ordinary comment). After editing a f
 
 - Avoid promises stronger than DESIGN.md, the implementation and the tests support. "Bitwise
   identical on device" holds only where §9 says it does.
-- Do not document v0.x-deferred features (variable trip counts, composite calls with in-out
-  arguments, …) as available.
+- Do not document v0.x-deferred features (composite calls with in-out arguments, …) as available.
+  A host-only (`AAD_HOST`) forward says so in its block: it never runs on device.
 - Architectural rationale belongs in `DESIGN.md` / `docs/decisions.md`, not in long comments.
 - Never change executable code to accommodate prose. If a signature change would make the
   documentation clearer, report it instead.

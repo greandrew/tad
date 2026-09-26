@@ -11,6 +11,7 @@ Tiers A and B are finished and Gates A and B are met. All work is on branch `Pap
 | A1–A3 GradBench | done | 7 forward functions for gmm, ba, ode, llsq; 35/35 runs verified; `study/results/tierA.md` |
 | B1 Tier B forwards | done | 6 forwards in `src/forward/tierB/`, primal tests `tests/primal/`, frozen hidden tests `study/hidden_tests/tierB/`, spec `study/tierB_spec.md`, PROTOCOL §12 |
 | B2 Tier B runs | done | 30/30 verified, 30/30 first-attempt APPROVE, 30/30 pass the hidden tests; $47; r0 installed; V4; bench; baseline matrix; `study/results/tierB.md` |
+| B3 Tier B `full` rerun on layer 2 | next | 30 runs so Tier D-ablation pairs against `full` on one layer |
 | D1, D2, W | open | |
 
 ## Tier A and B results in brief
@@ -30,7 +31,7 @@ Findings the paper must discuss: the reviewer approved the `T(0)`-initialised `a
 Each is recorded as an amendment in `study/PROTOCOL.md`; do not undo one without a new amendment.
 
 1. **Model pin.** The `full` variant pins writer and reviewer to `claude-opus-5-5`; a Fable writer is only ever a separate variant.
-2. **Frozen agentic layer.** `.claude/` and DESIGN.md do not change between tiers. The one exception so far: V4 under FMA contraction is condition-aware (DESIGN.md §9, 2026-09-26), a device check no derivation session runs.
+2. **Frozen agentic layer.** `.claude/` and DESIGN.md do not change between tiers. Two exceptions so far: V4 under FMA contraction is condition-aware (DESIGN.md §9, 2026-09-26), a device check no derivation session runs; and **layer 2** (2026-09-26): R5 allows bounded loops (run-time count under a cap `NMAX`, recorded in an `int`) and host-only functions (`AAD_HOST`, uncapped loops, `std::deque` storage). Tiers A and B ran on layer 1; Tier B `full` is rerun on layer 2 (layer-1 records in `study/results/layer1/`).
 3. **Hidden tests.** Each tier's functions get experimenter-written hidden tests under `study/hidden_tests/tier<X>/`, frozen by `SHA256SUMS` (hash in PROTOCOL) before the first run; `study/hidden_verify.py` runs them on every repeat.
 4. **Dependencies.** The harness does not derive dependencies: leaves first, install the lowest verified repeat verbatim, commit, then the composite.
 5. **Clean tree; side work under a denied directory.** Never edit tracked files while a batch runs. Side work goes in a git worktree **under `~/Downloads`** (denied); a sibling of the repository is *not* denied (Tier B blinding incident, PROTOCOL amendment of 2026-09-26).

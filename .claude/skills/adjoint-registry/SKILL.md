@@ -19,6 +19,7 @@ adjoint        = "src/adjoint/f_example_adj.hpp"
 test           = "tests/adjoint/test_f_example.cpp"
 depends_on     = ["g"]           # other registered functions called by this one
 shared         = []              # arguments accessed via aad::shared(...) (DESIGN §8, R9)
+profile        = "host"          # only for AAD_HOST (host-only) functions, DESIGN R5; omitted otherwise
 status         = "verified"      # pending | review | verified | failed
 verified_at    = "2026-09-22"
 reviewer_notes = ""

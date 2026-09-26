@@ -14,9 +14,12 @@ Goals
   `adjoint-writer` agent) consisting of a forward sweep followed by a reverse sweep.
 - Zero abstraction overhead in the forward sweep: expression templates, everything inlinable.
 - One source compiles for host (C++20; GCC 13+ / Clang 17+) and device (CUDA 13+, nvcc,
-  `-std=c++20 --expt-relaxed-constexpr`).
-- No dynamic allocation, virtual functions, exceptions, RTTI, `thread_local`, or global mutable state.
-  `ad<T>` is trivially copyable and standard-layout so it can live in SoA/AoS device arrays.
+  `-std=c++20 --expt-relaxed-constexpr`). A function whose loops have no compile-time bound may
+  instead be declared **host-only** (R5): it is plain C++ on the CPU and never runs on device.
+- No dynamic allocation, virtual functions, exceptions, RTTI, `thread_local`, or global mutable state
+  in the library and in host-and-device functions; a host-only adjoint may keep its per-iteration
+  storage in a `std::deque` (R5). `ad<T>` is trivially copyable and standard-layout so it can live
+  in SoA/AoS device arrays.
 
 Non-goals for v0.x
 - Tapes, checkpoint schedulers, automatic TBR analysis in C++, higher-order derivatives, vector mode.
@@ -34,6 +37,7 @@ Non-goals for v0.x
 | `Expr<Derived>` | CRTP base for expression nodes. |
 | nodes | `binary<L,R,Op>`, `unary<X,Op>` (Op tables `op_add, op_mul, op_sin, op_exp, …`), identity `pos<X>`, leaf wrapper `shared_leaf<T>` (§3); each has `value()` and `propagate(bar)`. |
 | `AAD_HD` | Expands to `__host__ __device__` under nvcc, empty otherwise. |
+| `AAD_HOST` | Expands to `__host__` under nvcc, empty otherwise: marks a host-only function (R5) and its adjoint. |
 
 **Why the mode lives on the assignment, not on the storage.** Kernels and SoA arrays want one
 storage type. Putting the mode on a proxy means forward and reverse sweeps are written with
@@ -102,6 +106,7 @@ AAD_HD S f_example(S x1, S x2) {
 // AAD-FORWARD-END f_example
 ```
 Math is called as `aad::sin`, `aad::exp`, … (§7). The marker comments delimit what the registry hashes.
+A host-only function (R5) is marked `AAD_HOST` instead of `AAD_HD`, and so is its adjoint.
 
 **Adjoint function** — named `<name>_adj`, `void`, `AAD_HD`. Signature mapping from the forward
 function: each differentiated parameter becomes `ad<T>&` in the same position; each
@@ -169,9 +174,22 @@ parameter is flattened into the driver's argument list by the test.
   call: `g(...)` → `g_adj(...)`). Nothing else appears in the reverse sweep.
 - **R4 Branches.** Record the branch decision in a `bool` in the forward sweep; the reverse sweep
   takes the same branch. At a kink the derivative is that of the branch taken.
-- **R5 Loops.** Fixed trip count only in v0.x. Loop-carried state is stored per iteration in a
-  local array (`ad<T> s[N+1]`); the reverse loop runs `i = N-1 … 0`. Constant-index loops over
-  independent elements need no storage.
+- **R5 Loops.** The reverse loop runs the iterations the forward loop executed, backwards
+  (`i = n-1 … 0`). Loop-carried state is stored per iteration; constant-index loops over
+  independent elements need no storage. Three forms (canonical forms in `aad-semantics`):
+  - *fixed* — the trip count `N` is `constexpr` or a template parameter; storage `ad<T> s[N+1]`.
+  - *bounded* — the trip count is decided at run time (`break`, `while`, iterate to a tolerance, an
+    adaptive number of steps) under a compile-time cap `NMAX` that the forward function states
+    (template parameter or `constexpr`). The forward sweep records the executed count in a plain
+    `int n`, decided on `.v` and never re-evaluated — the loop's counterpart of R4's recorded
+    `bool`; storage `ad<T> s[NMAX+1]`, elements past `n` never assigned or read. Host and device.
+  - *host-only* — a function declared `AAD_HOST` instead of `AAD_HD` (registry `profile = "host"`)
+    may loop with no cap. Its adjoint keeps per-iteration state in `std::deque<ad<T>>` (element
+    references stay valid while it grows), appends one value-initialised element per iteration
+    (`s.emplace_back();`) before assigning it (`s[i + 1] = …;`), and records `n` as in the bounded
+    form. It never runs on device.
+  Loop indices and the recorded count are control integers, outside R1. Where the recorded count
+  changes with the inputs, the derivative is that of the iterations executed, as at a branch (R4).
 - **R6 Snapshots.** If R1/R2 cannot be satisfied for external state (in-place array updates), the
   forward sweep copies the pre-update values into locals before the update, and the reverse sweep
   reads the copies. This is the only form of "recording" allowed.
@@ -243,7 +261,8 @@ recorded `bool` (R4) for a library `abs`/`min`/`max` call, only for a source-lev
 
 ## 8. CUDA
 
-- `AAD_HD` on every function. Headers must compile with plain `g++` and with `nvcc -x cu`.
+- `AAD_HD` on every function except host-only ones (R5), which carry `AAD_HOST` and are never
+  called from device code. Headers must compile with plain `g++` and with `nvcc -x cu`.
 - No `std::function`, no `<iostream>` in headers, no `throw`. Asserts via `AAD_ASSERT` (host only).
 - Device tests: one kernel that runs `f` and `f_adj` per thread on an SoA array, results copied back
   and compared with the host run. nvcc contracts FMA by default; device tests compile with
@@ -289,11 +308,13 @@ atomics on shared-scattered leaves dominate).
 | V3 contract | seed `y.a = ȳ`, call: `y.a == 0`, `y.v` matches `f<double>`, input `.v` unchanged; **reseed** `ȳ`, call again: `x̄` doubled (§3 consequence 3: without the reseed the second call pushes zero) | `y.a` exact; value `≤ 1e-14·max(1,|y|)`; doubling `≤ 1e-14·max(1,|x̄|)` |
 | V4 device | V2 and V3 repeated inside a kernel | thread-private leaves of **arithmetic-only** functions: bitwise with `--fmad=false`, ≤ 1e-14·c with defaults; functions calling §7 math: ≤ 1e-14 with `--fmad=false`, ≤ 1e-14·c with defaults (CUDA device math is not glibc: observed ≤ 5e-16 relative with 4–30 % of values differing in the last bit); shared / reduced leaves: ≤ 1e-12·scale·√(contributors)·c against the host serial run (atomic order is not reproducible). With defaults the in-kernel V2 and V3 bounds are also multiplied by c. **c = max(1, 10·d/1e-14)**, d the largest relative device-vs-host deviation of the forward-mode tangent `f<dual>` on the same points and tangents: under FMA contraction the adjoint may deviate no more than ten times the function's own tangent does (c = 1 for well-conditioned functions) |
 
-V1–V3 run on host in CI. V4 runs where a GPU is available. Test inputs: 8 random points from a
+V1–V3 run on host in CI. V4 runs where a GPU is available; host-only functions (R5) have no V4. Test inputs: 8 random points from a
 seeded generator, drawn from a per-argument domain the test declares (so `log`, `sqrt`, `pow` get
 valid inputs), plus hand-chosen points near branches/kinks. V1 kink points sit at distance ≥ 10h
 from the kink on each side (a central difference straddling a kink fails by construction); V2/V3
-may sit exactly on it. Error definitions: V1 `|fd − ad| ≤ 1e-6·max(1,|fd|)`; V2
+may sit exactly on it. A change of a loop's recorded count (R5) is treated as a kink: V1 points
+keep the count the same at `x ± h`, unless the change moves the value by less than V1 resolves
+(an iteration converged to a tolerance far below it). Error definitions: V1 `|fd − ad| ≤ 1e-6·max(1,|fd|)`; V2
 `scale = max(1, |⟨ȳ,ẏ⟩|, |⟨x̄,ẋ⟩|)`; V3 doubling `|x̄₂ − 2x̄₁| ≤ 1e-14·max(1,|x̄₁|)`. The doubling is
 a tolerance, not a bitwise check: the second call adds every leaf contribution onto the nonzero
 running sum left by the first, so a leaf receiving ≥ 2 contributions (e.g. `x*x`) rounds
@@ -342,3 +363,4 @@ DESIGN.md           this file (the spec); docs/decisions.md is the log
 - 2026-09-23 In-out parameters (state functions) specified for leaf adjoints: seed in, pre-state adjoint out, slot replaced not accumulated; composite calls with in-out arguments still open (§4, §9).
 - 2026-09-24 `// ARGS:` line lists inputs, in-out slots and array output slots in signature order, never the scalar return output (seeded, not accumulated); an omission or an output on the line is a reviewer format finding (§8, skills).
 - 2026-09-23 §6 nodes landed (Session 2): child storage is a constraint on the node templates; scalar children never have their partial evaluated; math partials live once, in the op tables, shared by the `dual<T>` forms (§6, §7).
+- 2026-09-26 R5 relaxed: besides fixed trip counts, *bounded* loops (run-time count under a compile-time cap `NMAX`, recorded in an `int n` as R4 records a `bool`; host and device) and *host-only* functions (`AAD_HOST`, registry `profile = "host"`, uncapped loops with per-iteration state in `std::deque<ad<T>>`; no V4). Fixed-count loops are the bounded form with `n = N`, so existing adjoints are unaffected (§1, §4, §5, §8, §9).

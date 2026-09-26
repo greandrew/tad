@@ -282,3 +282,28 @@ shared         = []
 status         = "verified"
 verified_at    = "2026-09-26"
 reviewer_notes = "Independent SSA/TBR match; R1\u2013R9 clean (recorded b1/b2/b3, +x copies, constant arm adj(e)=T(0)); kinks x=y, y=z, z=x, d=r tested both sides at \u226560h plus exact ties; V1 4.5e-11, V2 2.2e-16, V3 ok. [installed from study run B/piecewise_mix/full/r0]"
+
+[[function]]
+name           = "lambert_w"
+forward        = "src/forward/lambert_w.hpp"
+forward_sha256 = "ed3eb3375691c9433aa2d7baebd24cfd65f69a693f10a92e4c983823b9e995e2"
+adjoint        = "src/adjoint/lambert_w_adj.hpp"
+test           = "tests/adjoint/test_lambert_w.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-26"
+reviewer_notes = "Independent SSA/TBR agree; bounded-loop R5 form exact (n recorded from .v, reverse n-1..0, w/ew/dw stored per iteration); R1-R9 clean; V1 2.2e-8, V2 4.2e-17, V3 ok for NMAX=32 and the NMAX=2 cap case."
+
+[[function]]
+name           = "lambert_w_host"
+forward        = "src/forward/lambert_w_host.hpp"
+forward_sha256 = "59d462a6d42493be225b6a1ef21f13bfa80b99bf6a1204be4a8e28f376346237"
+adjoint        = "src/adjoint/lambert_w_host_adj.hpp"
+test           = "tests/adjoint/test_lambert_w_host.cpp"
+depends_on     = []
+shared         = []
+profile        = "host"
+status         = "verified"
+verified_at    = "2026-09-26"
+reviewer_notes = "Host-only Newton loop (deque storage, recorded n) mirrors canonically; R1-R9 and TBR/ARGS format clean; V1 2.2e-8, V2 6.9e-18, V3 ok."

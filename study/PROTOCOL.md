@@ -33,7 +33,9 @@ under study is the agentic layer in `.claude/` (agents `adjoint-writer`, `adjoin
 
 The functions already in the repository (`poly`, `rational`, `chain`, `attenuate`, `clamp_pow`,
 `exponential_tail`, `ring_fractions`, `sf_substeps`) were derived while the agentic layer was being
-built and their worked examples are part of the `derive-adjoint` skill. They are development
+built and their worked examples are part of the `derive-adjoint` skill; `lambert_w` (bounded loop)
+and `lambert_w_host` (host-only loop) were added with layer 2 (amendment of 2026-09-26) and have no
+worked example. They are development
 fixtures, not study targets; if a tier reuses one, its worked example and every dependent's are
 stripped from the snapshot by the harness (§6), and the record's `blinding.removed_from_snapshot`
 says so.
@@ -560,3 +562,22 @@ study/results/gradbench/                                         GradBench run o
 - 2026-09-26 (experimenter's decision): **per-session caps removed.** Sessions no longer run with
   `--max-turns 300`, `--max-budget-usd 20` or a one-hour wall clock. Tiers A and B ran under them;
   no run reached one.
+- 2026-09-26 (experimenter's decision, before any Tier C work): **layer 2 — R5 relaxed.** Besides
+  fixed trip counts, DESIGN.md R5 now allows *bounded* loops (a run-time count under a compile-time
+  cap `NMAX`, recorded in an `int` as R4 records a `bool`; host and device) and *host-only* functions
+  (`AAD_HOST`, registry `profile = "host"`: uncapped loops with per-iteration state in
+  `std::deque<ad<T>>`, no V4). Changed in the same commit: DESIGN.md §1, §2, §4, §5, §8, §9 and the
+  decision log; `aad-semantics`, `derive-adjoint`, `verify-adjoint`, `adjoint-registry`,
+  `doxygen-author`, `adjoint-reviewer`; CLAUDE.md; `AAD_HOST` in `include/aad/cuda.hpp`. Reason:
+  fixed trip counts excluded ordinary CPU code (adaptive steps, iteration to a tolerance) for a
+  restriction only the device imposes, and only for uncapped loops. This changes the frozen layer
+  between tiers (amendment of 2026-09-25): Tiers A and B ran on layer 1, every run from here on
+  layer 2. A fixed loop is the bounded form with `n = N`, so every installed adjoint stays valid and
+  nothing is re-derived for correctness. Development fixtures `lambert_w` (bounded) and
+  `lambert_w_host` (host-only) exercise the new forms (§2). **Tier B `full` is rerun on layer 2**
+  (6 functions × 5 repeats) so that Tier D-ablation's paired comparisons against `full` share one
+  layer. The layer-1 records with their hidden-test results and artefacts, the per-repeat timings
+  (`perf/B-repeats`) and the layer-1 report move to `study/results/layer1/`; paths inside those
+  records keep their old `study/results/runs/B/…` prefix. The installed Tier B adjoints (layer-1 r0)
+  stay installed, so the Tier B performance results (`perf/B`, `perf/B-baselines`) are unchanged.
+  Tier A is not rerun: nothing pairs against it, and it is reported as layer 1.

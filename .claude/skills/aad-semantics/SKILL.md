@@ -44,14 +44,16 @@ post-state, `.a` = adjoint w.r.t. the pre-state (replaced, not accumulated). Com
 in-out arguments are not yet specified: reject them. A fixed-size array parameter `S (&a)[N]`
 is N slots (pure output when every element is written before any read; in-out otherwise), `ad<T>
 (&a)[N]` in the adjoint, each element assigned once; the test flattens it for the `_io` drivers.
-Forward functions are templates on the scalar `S`, use `aad::` math, and are instantiated on
+Forward functions are templates on the scalar `S`, use `aad::` math, carry `AAD_HD` (or
+`AAD_HOST` when host-only, R5 — the adjoint then carries `AAD_HOST` too), and are instantiated on
 `double`, `float`, `dual<T>` (never `ad<T>`). `dual<T>` has comparison operators (on `.v`) so
 forward branches compile for V2; `ad<T>` does not — adjoint bodies compare `.v` explicitly.
 
 ## Rules R1–R9 (short form; full text in DESIGN.md §5)
 R1 single assignment per control path (inputs never assigned, outputs once, in-out only via R6) ·
 R2 LHS never on RHS · R3 reverse sweep is the exact mirror incl. control flow (canonical forms) ·
-R4 branches recorded in a bool · R5 loops fixed-count, per-iteration state in local arrays ·
+R4 branches recorded in a bool · R5 loops fixed, bounded (run-time count under a cap `NMAX`,
+recorded in an `int n`) or host-only (uncapped, `std::deque` storage); reverse loop `n-1 … 0` ·
 R6 in-place external state snapshotted into locals · R7 non-differentiated quantities are plain
 `T`/`int`/`bool`, literals `T(2)` · R8 no `ad<T>` object copies, value copies are `+x` ·
 R9 no atomics/warp intrinsics/`#ifdef` in bodies; shared leaves only via `aad::shared(...)`.
@@ -74,7 +76,7 @@ if (b1) { adj(t) = aad::log(x); } else { adj(t) = -x; }   // reverse: same b1, a
 ```
 R1 means "assigned once on every path". The predicate is never re-evaluated in the reverse sweep.
 
-**Loop (R5).** Trip count is `constexpr` or a template parameter; the index is `int`.
+**Fixed loop (R5).** Trip count is `constexpr` or a template parameter; the index is `int`.
 ```cpp
 ad<T> s[N + 1];
 s[0] = +x0;                                                    // R8: value copy via identity node
@@ -84,6 +86,51 @@ for (int i = N - 1; i >= 0; --i) { adj(s[i + 1]) = s[i] * k + c; }   // reverse:
 adj(s[0]) = +x0;
 ```
 Each array element is a distinct SSA local. Reverse loops always run backwards, storage or not.
+
+**Bounded loop (R5).** The trip count is decided at run time (`break`, `while`, a tolerance) under
+the compile-time cap `NMAX` the forward states. The executed count is recorded once in a plain
+`int n` from `.v` and never re-evaluated — the loop's counterpart of a recorded `bool`. Loop
+indices and `n` are control integers, outside R1. Elements past `n` are never assigned or read.
+```cpp
+ad<T> s[NMAX + 1];
+ad<T> d[NMAX];
+s[0] = +x0;
+int n = NMAX;                                                  // recorded trip count
+for (int i = 0; i < NMAX; ++i) {
+    d[i] = f(s[i]) / g(s[i]);
+    s[i + 1] = s[i] - d[i];
+    if (aad::abs(d[i].v) < T(1e-13)) { n = i + 1; break; }     // exit decided on .v
+}
+y = +s[n];
+...
+adj(y) = +s[n];
+for (int i = n - 1; i >= 0; --i) {                             // reverse: n-1 … 0, no exit test
+    adj(s[i + 1]) = s[i] - d[i];
+    adj(d[i]) = f(s[i]) / g(s[i]);
+}
+adj(s[0]) = +x0;
+```
+A fixed loop is this form with `n = N`; the TBR line reads `s[i], d[i] stored per iteration,
+n recorded (R5)`.
+
+**Host-only loop (R5).** Only in a function the forward marks `AAD_HOST` (registry
+`profile = "host"`); the adjoint is `AAD_HOST` too, includes `<deque>`, and never runs on device.
+The loop has no cap: storage is `std::deque<ad<T>>` (references stay valid as it grows), one
+value-initialised element appended per iteration before it is assigned; `n` is recorded as above.
+```cpp
+std::deque<ad<T>> s(1);
+std::deque<ad<T>> d;
+s[0] = +x0;
+int n = 0;
+for (int i = 0; ; ++i) {
+    d.emplace_back();  d[i] = f(s[i]) / g(s[i]);
+    s.emplace_back();  s[i + 1] = s[i] - d[i];
+    if (aad::abs(d[i].v) < T(1e-13)) { n = i + 1; break; }
+}
+y = +s[n];
+...  // reverse sweep exactly as in the bounded form
+```
+`emplace_back()` is storage management, not a statement: it has no mirror.
 
 **In-out slot (R6 + R5).** An in-out parameter is external state: snapshot it first, compute on
 locals, write it once at the end; the mirror of the snapshot is what delivers the pre-state adjoint.
@@ -138,7 +185,7 @@ in-out slots, array output slots (`frac private`) — in signature order; **a sc
 ## Verification protocol (DESIGN §9, drivers in `tests/adjoint/verify.hpp`)
 V1 central FD `|fd − ad| ≤ 1e-6·max(1,|fd|)` with `h_i = ε^{1/3}·max(|x_i|, max(|lo_i|,|hi_i|))`, kink points ≥ 10h from the kink · V2 dot-product
 `≤ 1e-12·scale` · V3 seed, call, check `y.a == 0`, `y.v`, inputs unchanged; **reseed**, call,
-check `|x̄₂ − 2x̄₁| ≤ 1e-14·max(1,|x̄₁|)` (not bitwise) · V4 device: bitwise (`--fmad=false`) for private leaves of arithmetic-only functions, `≤ 1e-14` for functions using §7 math (CUDA math ≠ glibc), `≤ 1e-12·scale·√contributors` for shared / reduced leaves; with default FMA contraction every V4 bound × c = max(1, 10·d/1e-14), d the device-vs-host deviation of the `f<dual>` tangent (condition-aware). Constants in forward/adjoint code: literals, `constexpr` scalars or `AAD_HD constexpr` functions, never namespace-scope arrays (§8).
+check `|x̄₂ − 2x̄₁| ≤ 1e-14·max(1,|x̄₁|)` (not bitwise); a change of a loop's recorded count is a kink for V1 unless it moves the value below V1's resolution · V4 device (none for host-only functions): bitwise (`--fmad=false`) for private leaves of arithmetic-only functions, `≤ 1e-14` for functions using §7 math (CUDA math ≠ glibc), `≤ 1e-12·scale·√contributors` for shared / reduced leaves; with default FMA contraction every V4 bound × c = max(1, 10·d/1e-14), d the device-vs-host deviation of the `f<dual>` tangent (condition-aware). Constants in forward/adjoint code: literals, `constexpr` scalars or `AAD_HD constexpr` functions, never namespace-scope arrays (§8).
 State functions: `AAD_VERIFY_ADJOINT_IO(NAME, SPEC)` with `io_spec<N>` (in-out mask + domain);
 outputs are the in-out post-states; V3 restores the in-out `.v` before the second call and expects
 in-out adjoints *equal* to the first call, pure-input adjoints doubled.

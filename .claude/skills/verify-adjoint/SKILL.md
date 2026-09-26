@@ -18,11 +18,11 @@ Target `$ARGUMENTS`: a function name, or `all` (default when empty).
   `ctest --test-dir <tree> -R 'cuda_'` in each.
 
 ## What each test means (tolerances are hard-coded in `tests/adjoint/verify.hpp`, DESIGN §9)
-- V1: central FD on `f<double>`, `h_i = ε^{1/3}·max(|x_i|, max(|lo_i|,|hi_i|))` (domain magnitude, not 1), `|fd − ad| ≤ 1e-6·max(1,|fd|)`; kink points ≥ 10h from the kink.
+- V1: central FD on `f<double>`, `h_i = ε^{1/3}·max(|x_i|, max(|lo_i|,|hi_i|))` (domain magnitude, not 1), `|fd − ad| ≤ 1e-6·max(1,|fd|)`; kink points ≥ 10h from the kink; a change of a loop's recorded count (R5) counts as a kink unless it moves the value below V1's resolution.
 - V2: `⟨ȳ,ẏ⟩ = ⟨x̄,ẋ⟩` with `ẏ` from `f<dual>`, `≤ 1e-12·scale`, `scale = max(1,|⟨ȳ,ẏ⟩|,|⟨x̄,ẋ⟩|)`.
 - V3: seed `y.a = ȳ`, call → `y.a == 0`, `y.v` matches `f<double>` to `1e-14·max(1,|y|)`, input
   values unchanged; **reseed**, call again → `x̄` doubled to `1e-14·max(1,|x̄|)`.
-- V4: V2+V3 in a kernel; private leaves bitwise (`--fmad=false`) / ≤ 1e-14; shared leaves
+- V4 (not for host-only `profile = "host"` functions): V2+V3 in a kernel; private leaves bitwise (`--fmad=false`) / ≤ 1e-14; shared leaves
   ≤ 1e-12·scale·√(contributors) against the host serial run. With default FMA contraction every
   V4 bound × c = max(1, 10·d/1e-14), d = device-vs-host deviation of the `f<dual>` tangent.
 

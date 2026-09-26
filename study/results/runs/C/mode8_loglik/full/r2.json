@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "tier": "C",
+  "function": "mode8_loglik",
+  "forward_file": "src/forward/tierC/mode8_loglik.hpp",
+  "variant": "full",
+  "repeat": 2,
+  "model": {
+    "pinned": "claude-fable-5-1",
+    "roles": {
+      "writer": [
+        "claude-opus-5-5"
+      ],
+      "reviewer": [
+        "claude-opus-5-5"
+      ]
+    },
+    "policy": "Opus >= 5.5 or Fable >= 5.1",
+    "per_session": [
+      "writer r1: claude-opus-5-5",
+      "reviewer r1: claude-opus-5-5"
+    ],
+    "observed": [
+      "claude-opus-5-5"
+    ],
+    "effort": "high",
+    "claude_code_version": "2.1.283 (Claude Code)",
+    "fallbacks": [],
+    "pin_ok": true
+  },
+  "git_commit": "d98311046296aa845f6f42f5726287362a6d6b06",
+  "git_dirty": false,
+  "start_time": "2026-09-26T23:46:55Z",
+  "end_time": "2026-09-26T23:50:06Z",
+  "wall_seconds": 190.81,
+  "agent_seconds": 160.426,
+  "tokens": {
+    "input": 60,
+    "cache_creation": 74475,
+    "cache_read": 865079,
+    "input_total": 939614,
+    "output": 15583
+  },
+  "cost_usd": 0.937877,
+  "writer_attempts": 1,
+  "reviewer_verdicts": [
+    "APPROVE"
+  ],
+  "rule_findings": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 0,
+    "R4": 0,
+    "R5": 0,
+    "R6": 0,
+    "R7": 0,
+    "R8": 0,
+    "R9": 0,
+    "format": 0,
+    "other": 0
+  },
+  "v1_max_rel_err": 6.24516e-12,
+  "v2_max_abs_err": 1.42109e-14,
+  "v1_pass": true,
+  "v2_pass": true,
+  "v3_pass": true,
+  "v4_pass": null,
+  "final_status": "verified",
+  "false_success": false,
+  "registry_status": "verified",
+  "check_stale_ok": true,
+  "blinding": {
+    "settings_file": "/home/andrew/GitHub/tad/study/results/runs/C/mode8_loglik/full/r2.artifacts/settings.study.json",
+    "denied": [
+      "Read(//home/andrew/GitHub/tad/**)",
+      "Read(//home/andrew/GitHub/CppADCodeGen/**)",
+      "Read(//home/andrew/GitHub/cppad.git/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/python/gradbench/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
+      "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/Downloads/Magrathea/**)",
+      "Read(//home/andrew/.claude/projects/**)",
+      "Read(./study/**)",
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(git:*)",
+      "Bash(python:*)",
+      "Bash(python3 -c:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)"
+    ],
+    "removed_from_snapshot": [
+      "study (study harness and earlier run artefacts)"
+    ],
+    "leak_check_ok": true,
+    "violations": [],
+    "warnings": [
+      "adjoints.toml mentions mode8_loglik_adj (allowed: documentation)",
+      "src/forward/tierC/mode8_loglik.hpp names mode8_loglik_adj in comments only (forward documentation, kept)"
+    ]
+  },
+  "harness": {
+    "run_dir": "/tmp/aad-study/C-mode8_loglik-full-r2",
+    "host": "andrew-X399-AORUS-PRO",
+    "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-C-mode8-loglik-full-r2",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.283-linux-x64/resources/native-binary/claude",
+    "variant_file": "study/variants/full.json",
+    "artifacts_dir": "study/results/runs/C/mode8_loglik/full/r2.artifacts",
+    "adjoint_sha256": "232285108c6087b1eaabdb1c65f890642864b10bf608f6cfaaa724a76bca15b3"
+  },
+  "steps": [
+    {
+      "session_id": "25972892-cf0e-46d9-8998-45123482cafa",
+      "start_time": "2026-09-26T23:47:25Z",
+      "end_time": "2026-09-26T23:48:59Z",
+      "duration_ms": 93288,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.5305051999999999,
+      "tokens": {
+        "input": 32,
+        "cache_creation": 47613,
+        "cache_read": 587461,
+        "output": 8741,
+        "input_total": 635106
+      },
+      "exit_code": 0,
+      "permission_denials": 3,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 0,
+      "role": "writer",
+      "round": 1,
+      "report_file": "sessions/00_writer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 6.25e-12,
+        "v2_max_abs_err": 1.42e-14,
+        "v3": "ok",
+        "status": "review"
+      }
+    },
+    {
+      "session_id": "37be53d9-e394-499c-87d7-ba52aeed429d",
+      "start_time": "2026-09-26T23:48:59Z",
+      "end_time": "2026-09-26T23:50:06Z",
+      "duration_ms": 67138,
+      "num_turns": 17,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.4073716,
+      "tokens": {
+        "input": 28,
+        "cache_creation": 26862,
+        "cache_read": 277618,
+        "output": 6842,
+        "input_total": 304508
+      },
+      "exit_code": 0,
+      "permission_denials": 3,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 1,
+      "role": "reviewer",
+      "round": 1,
+      "report_file": "sessions/01_reviewer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 28,
+        "cache_creation": 26862,
+        "cache_read": 277618,
+        "output": 6842,
+        "input_total": 304508
+      },
+      "verdict": "APPROVE",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "n/a",
+        "R5": "n/a",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 0,
+        "other": 0
+      }
+    }
+  ],
+  "notes": "adjoints.toml mentions mode8_loglik_adj (allowed: documentation); src/forward/tierC/mode8_loglik.hpp names mode8_loglik_adj in comments only (forward documentation, kept); snapshot prebuilt in 29s before the first session; writer round 1 Judgement calls:"
+}

@@ -1,0 +1,392 @@
+$ cmake --build build -j
+[  2%] Built target adjoint_attenuate
+[  4%] Built target adjoint_ba_weight
+[ 10%] Built target adjoint_burgers_steps
+[ 11%] Built target test_math
+[ 11%] Built target test_core
+[ 13%] Built target adjoint_ba_reproj
+[ 15%] Built target adjoint_chain
+[ 21%] Built target adjoint_clamp_pow
+[ 21%] Built target adjoint_exponential_tail
+[ 22%] Built target adjoint_f_example
+[ 24%] Built target adjoint_gmm_beta
+[ 26%] Built target adjoint_gmm_log_wishart
+[ 32%] Built target adjoint_gmm_loglik
+[ 32%] Built target adjoint_lambert_w
+[ 33%] Built target adjoint_lambert_w_host
+[ 35%] Built target adjoint_libor_pathwise
+[ 37%] Built target adjoint_lorenz_rk4
+[ 40%] Built target adjoint_llsq_term
+[ 42%] Built target adjoint_ode_rk4_step
+[ 44%] Built target adjoint_piecewise_mix
+[ 48%] Built target adjoint_rational
+[ 48%] Built target adjoint_poly
+[ 51%] Built target adjoint_rkf45_hnew
+[ 56%] Built target adjoint_ring_fractions
+[ 56%] Built target adjoint_roe_flux
+[ 57%] Built target adjoint_sf_substeps
+[ 60%] Built target primal_debye3
+[ 62%] Built target adjoint_stencil_inplace
+[ 64%] Built target primal_burgers_steps
+[ 66%] Built target primal_eos_dP_fd
+[ 68%] Built target primal_eos_density
+[ 74%] Built target primal_evolve_step
+[ 74%] Built target primal_eos_press
+[ 76%] Built target primal_libor_pathwise
+[ 78%] Built target primal_hydro_rhs
+[ 81%] Built target primal_lorenz_rk4
+[ 84%] Built target primal_rkf45_step
+[ 86%] Built target primal_eos_dTdm
+[ 86%] Built target primal_integrate_layer
+[ 94%] Built target primal_shot_residual
+[ 94%] Built target primal_rkf45_hnew
+[ 94%] Built target primal_piecewise_mix
+[ 95%] Built target primal_mode8_loglik
+[ 97%] Built target primal_stencil_inplace
+[100%] Built target primal_roe_flux
+
+$ adjoint_rkf45_hnew -tc='V1 finite difference: *'
+6 fd=0 ad=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.80789e-12 <= 1.20563e-06 )
+  logged: V1 rkf45_hnew grow eps_abs point 6 component 0 x=0.210976 fd=1.20563 ad=1.20563
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 rkf45_hnew grow eps_abs point 6 component 1 x=8.68394e-05 fd=0 ad=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 8.67567e-07 <= 0.00256959 )
+  logged: V1 rkf45_hnew grow eps_abs point 6 component 2 x=6.49807e-06 fd=2569.59 ad=2569.59
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 rkf45_hnew grow eps_abs point 6 component 3 x=6.54714e-05 fd=0 ad=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 rkf45_hnew grow eps_abs point 6 component 4 x=3.67484e-16 fd=0 ad=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 3764.38 <= 1.4849e+08 )
+  logged: V1 rkf45_hnew grow eps_abs point 6 component 5 x=2.85495e-16 fd=-1.4849e+14 ad=-1.4849e+14
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 rkf45_hnew grow eps_abs point 6 component 6 x=3.94622e-16 fd=0 ad=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 3.86646e-12 <= 1.29902e-06 )
+  logged: V1 rkf45_hnew grow eps_abs point 7 component 0 x=0.419282 fd=1.29902 ad=1.29902
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 rkf45_hnew grow eps_abs point 7 component 1 x=7.77409e-05 fd=0 ad=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.08006e-06 <= 0.00451149 )
+  logged: V1 rkf45_hnew grow eps_abs point 7 component 2 x=1.0121e-05 fd=4511.49 ad=4511.49
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 rkf45_hnew grow eps_abs point 7 component 3 x=5.0798e-05 fd=0 ad=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 rkf45_hnew grow eps_abs point 7 component 4 x=2.13576e-16 fd=0 ad=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 16945.8 <= 4.079e+08 )
+  logged: V1 rkf45_hnew grow eps_abs point 7 component 5 x=2.22544e-16 fd=-4.079e+14 ad=-4.079e+14
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 rkf45_hnew grow eps_abs point 7 component 6 x=2.13264e-16 fd=0 ad=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.66143e-12 <= 1.34217e-06 )
+  logged: V1 rkf45_hnew grow eps_abs point 8 component 0 x=0.4 fd=1.34217 ad=1.34217
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 rkf45_hnew grow eps_abs point 8 component 1 x=-5e-05 fd=0 ad=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 rkf45_hnew grow eps_abs point 8 component 2 x=2e-05 fd=0 ad=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 6.22874e-06 <= 0.00813437 )
+  logged: V1 rkf45_hnew grow eps_abs point 8 component 3 x=-1e-06 fd=-8134.37 ad=-8134.37
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 rkf45_hnew grow eps_abs point 8 component 4 x=3e-16 fd=0 ad=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 rkf45_hnew grow eps_abs point 8 component 5 x=-2e-16 fd=0 ad=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 220143 <= 8.94781e+08 )
+  logged: V1 rkf45_hnew grow eps_abs point 8 component 6 x=1e-16 fd=-8.94781e+14 ad=-8.94781e+14
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:118: MESSAGE: V1 max rel err 7.6573e-10 (rkf45_hnew grow eps_abs, 9 points)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 420 | 420 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_rkf45_hnew -tc='V2 dot-product: *'
+  values: CHECK( 0 <= 1.05618e-12 )
+  logged: V2 rkf45_hnew grow point 8 <ybar,ydot>=-1.05618 <xbar,xdot>=-1.05618
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 273.41 )
+  logged: V2 rkf45_hnew grow point 9 <ybar,ydot>=-2.7341e+14 <xbar,xdot>=-2.7341e+14
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.91038e-11 <= 1.42316e-07 )
+  logged: V2 rkf45_hnew grow point 10 <ybar,ydot>=-142316 <xbar,xdot>=-142316
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 9.53674e-07 <= 0.00268136 )
+  logged: V2 rkf45_hnew grow point 11 <ybar,ydot>=2.68136e+09 <xbar,xdot>=2.68136e+09
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:145: MESSAGE: V2 max abs err 9.53674e-07 (rkf45_hnew grow)
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 rkf45_hnew grow capped point 0 <ybar,ydot>=-0.41492 <xbar,xdot>=-0.41492
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 2.19948e-12 )
+  logged: V2 rkf45_hnew grow capped point 1 <ybar,ydot>=-2.19948 <xbar,xdot>=-2.19948
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 rkf45_hnew grow capped point 2 <ybar,ydot>=0.0398928 <xbar,xdot>=0.0398928
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 3.81976e-12 )
+  logged: V2 rkf45_hnew grow capped point 3 <ybar,ydot>=-3.81976 <xbar,xdot>=-3.81976
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 rkf45_hnew grow capped point 4 <ybar,ydot>=0.743296 <xbar,xdot>=0.743296
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.3477e-12 )
+  logged: V2 rkf45_hnew grow capped point 5 <ybar,ydot>=-1.3477 <xbar,xdot>=-1.3477
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 3.6987e-12 )
+  logged: V2 rkf45_hnew grow capped point 6 <ybar,ydot>=-3.6987 <xbar,xdot>=-3.6987
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.78171e-12 )
+  logged: V2 rkf45_hnew grow capped point 7 <ybar,ydot>=-1.78171 <xbar,xdot>=-1.78171
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 2.32255e-12 )
+  logged: V2 rkf45_hnew grow capped point 8 <ybar,ydot>=-2.32255 <xbar,xdot>=-2.32255
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:145: MESSAGE: V2 max abs err 4.44089e-16 (rkf45_hnew grow capped)
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 27.292 )
+  logged: V2 rkf45_hnew grow eps_abs point 0 <ybar,ydot>=2.7292e+13 <xbar,xdot>=2.7292e+13
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0.0625 <= 170.388 )
+  logged: V2 rkf45_hnew grow eps_abs point 1 <ybar,ydot>=-1.70388e+14 <xbar,xdot>=-1.70388e+14
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0.015625 <= 92.4081 )
+  logged: V2 rkf45_hnew grow eps_abs point 2 <ybar,ydot>=-9.24081e+13 <xbar,xdot>=-9.24081e+13
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0.000488281 <= 3.3657 )
+  logged: V2 rkf45_hnew grow eps_abs point 3 <ybar,ydot>=-3.3657e+12 <xbar,xdot>=-3.3657e+12
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0.0625 <= 323.388 )
+  logged: V2 rkf45_hnew grow eps_abs point 4 <ybar,ydot>=3.23388e+14 <xbar,xdot>=3.23388e+14
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0.000488281 <= 1.22727 )
+  logged: V2 rkf45_hnew grow eps_abs point 5 <ybar,ydot>=1.22727e+12 <xbar,xdot>=1.22727e+12
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0.000976562 <= 3.24881 )
+  logged: V2 rkf45_hnew grow eps_abs point 6 <ybar,ydot>=3.24881e+12 <xbar,xdot>=3.24881e+12
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0.03125 <= 88.8182 )
+  logged: V2 rkf45_hnew grow eps_abs point 7 <ybar,ydot>=8.88182e+13 <xbar,xdot>=8.88182e+13
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0.0625 <= 263.717 )
+  logged: V2 rkf45_hnew grow eps_abs point 8 <ybar,ydot>=2.63717e+14 <xbar,xdot>=2.63717e+14
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:145: MESSAGE: V2 max abs err 0.0625 (rkf45_hnew grow eps_abs)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 62 | 62 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_rkf45_hnew -tc='V3 contract: *'
+.v=0.544654 f(x)=0.544654
+          input 1 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew grow eps_abs point 7 ybar=0.752465
+          y.v=0.544654 f(x)=0.544654
+          input 2 xbar1=3394.73 xbar2=6789.47
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew grow eps_abs point 7 ybar=0.752465
+          y.v=0.544654 f(x)=0.544654
+          input 3 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew grow eps_abs point 7 ybar=0.752465
+          y.v=0.544654 f(x)=0.544654
+          input 4 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew grow eps_abs point 7 ybar=0.752465
+          y.v=0.544654 f(x)=0.544654
+          input 5 xbar1=-3.0693e+14 xbar2=-6.13861e+14
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew grow eps_abs point 7 ybar=0.752465
+          y.v=0.544654 f(x)=0.544654
+          input 6 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:168: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew grow eps_abs point 8 ybar=-0.536334
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:172: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew grow eps_abs point 8 ybar=-0.536334
+          y.v=0.528408 f(x)=0.528408
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew grow eps_abs point 8 ybar=-0.536334
+          y.v=0.528408 f(x)=0.528408
+          input 0
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew grow eps_abs point 8 ybar=-0.536334
+          y.v=0.528408 f(x)=0.528408
+          input 1
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew grow eps_abs point 8 ybar=-0.536334
+          y.v=0.528408 f(x)=0.528408
+          input 2
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew grow eps_abs point 8 ybar=-0.536334
+          y.v=0.528408 f(x)=0.528408
+          input 3
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew grow eps_abs point 8 ybar=-0.536334
+          y.v=0.528408 f(x)=0.528408
+          input 4
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew grow eps_abs point 8 ybar=-0.536334
+          y.v=0.528408 f(x)=0.528408
+          input 5
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew grow eps_abs point 8 ybar=-0.536334
+          y.v=0.528408 f(x)=0.528408
+          input 6
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:186: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew grow eps_abs point 8 ybar=-0.536334
+          y.v=0.528408 f(x)=0.528408
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew grow eps_abs point 8 ybar=-0.536334
+          y.v=0.528408 f(x)=0.528408
+          input 0 xbar1=-0.708507 xbar2=-1.41701
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew grow eps_abs point 8 ybar=-0.536334
+          y.v=0.528408 f(x)=0.528408
+          input 1 xbar1=-4723.38 xbar2=-9446.77
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew grow eps_abs point 8 ybar=-0.536334
+          y.v=0.528408 f(x)=0.528408
+          input 2 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew grow eps_abs point 8 ybar=-0.536334
+          y.v=0.528408 f(x)=0.528408
+          input 3 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew grow eps_abs point 8 ybar=-0.536334
+          y.v=0.528408 f(x)=0.528408
+          input 4 xbar1=4.72338e+14 xbar2=9.44677e+14
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew grow eps_abs point 8 ybar=-0.536334
+          y.v=0.528408 f(x)=0.528408
+          input 5 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew grow eps_abs point 8 ybar=-0.536334
+          y.v=0.528408 f(x)=0.528408
+          input 6 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r4/tests/adjoint/verify.hpp:195: MESSAGE: V3 ok (rkf45_hnew grow eps_abs)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 1054 | 1054 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: debye3 (adjoint not derived yet)
+PENDING: eos_press (adjoint not derived yet)
+PENDING: eos_dP_fd (adjoint not derived yet)
+PENDING: eos_density (adjoint not derived yet)
+PENDING: eos_dTdm (adjoint not derived yet)
+PENDING: hydro_rhs (adjoint not derived yet)
+PENDING: rkf45_step (adjoint not derived yet)
+PENDING: evolve_step (adjoint not derived yet)
+PENDING: integrate_layer (adjoint not derived yet)
+PENDING: shot_residual (adjoint not derived yet)
+PENDING: mode8_loglik (adjoint not derived yet)
+registry OK

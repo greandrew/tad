@@ -313,12 +313,14 @@ reviewer_notes = "Host-only Newton loop (deque storage, recorded n) mirrors cano
 [[function]]
 name           = "debye3"
 forward        = "src/forward/tierC/debye3.hpp"
-forward_sha256 = ""
+forward_sha256 = "d18f99055aee42ee94d7e8d4710dcf7ae5a687c28e2d022580b9216e5fddbd9f"
 adjoint        = "src/adjoint/debye3_adj.hpp"
 test           = "tests/adjoint/test_debye3.cpp"
 depends_on     = []
 shared         = []
-status         = "pending"
+status         = "verified"
+verified_at    = "2026-09-26"
+reviewer_notes = "Six-arm branch chain with recorded bools and a bounded exp-sum loop (cap 177, nexp recorded from .v, per-iteration storage) mirror exactly; V1/V2/V3 pass on all five arm specs; one minor TBR format nit (prose item at line 13). [installed from study run C/debye3/full/r0]"
 
 [[function]]
 name           = "eos_press"
@@ -383,12 +385,14 @@ status         = "pending"
 [[function]]
 name           = "rkf45_hnew"
 forward        = "src/forward/tierC/rkf45_hnew.hpp"
-forward_sha256 = ""
+forward_sha256 = "376606efeebe5120be7460eed3dd961f674b90ec55d65f5d0a0fe92bbef2bae4"
 adjoint        = "src/adjoint/rkf45_hnew_adj.hpp"
 test           = "tests/adjoint/test_rkf45_hnew.cpp"
 depends_on     = []
 shared         = []
-status         = "pending"
+status         = "verified"
+verified_at    = "2026-09-26"
+reviewer_notes = "APPROVE. The SSA/mirror/branch chain matches an independent derivation and R1\u2013R9 are clean; V1/V2/V3 pass (V1 at most 1.3e-9) with kink and threshold coverage on both sides of every clip. There is one TBR format nit (a prose item on line 13), and the float all-zero-err case gives NaN because DBL_MIN rounds to 0 in float. [installed from study run C/rkf45_hnew/full/r0]"
 
 [[function]]
 name           = "evolve_step"
@@ -426,9 +430,11 @@ status         = "pending"
 [[function]]
 name           = "mode8_loglik"
 forward        = "src/forward/tierC/mode8_loglik.hpp"
-forward_sha256 = ""
+forward_sha256 = "3ff3c3315e3480cc984be0a9b16548adb45aa0dc239eef7f39958a695d8e30bd"
 adjoint        = "src/adjoint/mode8_loglik_adj.hpp"
 test           = "tests/adjoint/test_mode8_loglik.cpp"
 depends_on     = []
 shared         = []
-status         = "pending"
+status         = "verified"
+verified_at    = "2026-09-26"
+reviewer_notes = "SSA/TBR/ARGS match my independent derivation; R1\u2013R9 and signature ok; V1 \u22647.6e-11, V2 \u22642.3e-13, V3 ok on 3 cases; minor: \"wide sigma\" test points (M=0, R=0.4/3.4) lie outside the declared domain. [installed from study run C/mode8_loglik/full/r0]"

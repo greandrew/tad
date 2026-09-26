@@ -1,7 +1,8 @@
 # Tier C specification — MAGRATHEA, Stage A (Session C1, draft for the checkpoint)
 
-2026-09-26 · **Status: draft.** The decisions in §3 wait for the experimenter's approval at the C1 checkpoint,
-and no code is extracted before that. Lives under `study/`, so no derivation session can read it; the
+2026-09-26 · **Status: checkpoint passed (2026-09-26).** The experimenter approved D1 (11 functions), D4 (a),
+D5 (differentiate through) and D7 (keep) as recommended; D2, D3, D6 and D8 stand as drafted. §2's pending
+answers and §4's values are filled in on the extracted code before the hidden tests are frozen. Lives under `study/`, so no derivation session can read it; the
 writer sees only the forward header and its Doxygen block.
 
 Sources: the brief `study/tierC_brief.md`, the assessment `study/tierC_assessment.md` (cited as A§n), and

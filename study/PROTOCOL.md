@@ -462,11 +462,15 @@ study/results/gradbench/                                         GradBench run o
   proposed from its prior and accepted on the full likelihood ratio); the MAP–MCMC comparison states
   it and uses a corrected copy for the comparison. No Rice et al. (2025) configuration is in the
   repository.
-- **Decisions at the C1 checkpoint** (recorded here when made): decomposition (the assessment's
-  12-function proposal is the starting point); in-out arguments through composite calls (the
-  proposal passes layer state as outputs into the next call's inputs, avoiding them); recording a
-  phase choice (an `int` where R4 names a `bool`); extraction changes; nominal points and iteration
-  counts; fixture overlap.
+- **C1 checkpoint (2026-09-26, experimenter's decisions; `study/tierC_spec.md` §3):** D1 eleven registered
+  functions (`debye3`, `eos_press`, `eos_dP_fd`, `eos_density`, `eos_dTdm`, `hydro_rhs`, `rkf45_step`,
+  `rkf45_hnew`, `integrate_layer`, `shot_residual`, `mode8_loglik`); Brent, hybrids and the implicit
+  gradient are the experimenter's driver. D2 no in-out argument crosses a composite call (layer state as
+  outputs into the next call's inputs). D3 extraction changes as listed, latent bugs kept for primal
+  equivalence. D4 the phase choice is an R7 `int` computed from `.v` (no DESIGN change). D5 the step-size
+  controller is differentiated through. D6 nominal points Earth-like and TRAPPIST-1 f-like with a 3×3
+  neighbourhood, counts recorded at θ ± h. D7 `lambert_w` fixtures stay visible (no reuse). D8 functions
+  1–8 and 11 `AAD_HD` with V4, 9–10 host-only, R9 not planned. Tier D-ablation covers 6 + 11 functions.
 
 ## Amendments
 

@@ -1,15 +1,18 @@
 #!/usr/bin/env bash
 # study/baselines/tierB/run_baselines.sh [name ...]
 #
-# Tier B derivative baselines (study/PROTOCOL.md §12): builds baseline_bench twice against the
-# installed adjoints in src/adjoint/ and times primal, aad and the baseline tool on the same points:
-#   gcc     host g++ -O2 with CoDiPack (CODIPACK_DIR, default the copy fetched by L-Galaxies-AD's build;
-#           the library headers only)                                      -> primal, aad, codi
-#   clang   clang 19 -O2 with the Enzyme plugin inside GradBench's tool-enzyme image -> primal, aad, enzyme
-# Pinned to STUDY_PERF_CORE (default 2) with taskset / docker --cpuset-cpus; the governor is recorded
-# as found. Writes study/results/perf/B-baselines/<entry>.<gcc|clang>.json with the environment and
-# the sha256 of every adjoint timed. Environment: STUDY_PERF_POINTS (65536), STUDY_PERF_RUNS (20),
-# STUDY_PERF_WARMUPS (3), ENZYME_IMAGE (ghcr.io/gradbench/tool-enzyme:latest).
+# Tier B derivative baselines (study/PROTOCOL.md §12): builds baseline_bench against the installed
+# adjoints in src/adjoint/ as a matrix of compiler × optimisation level and times primal, aad and the
+# baseline tools on the same points in every build:
+#   gcc-O2, gcc-O3       host g++ with CoDiPack (CODIPACK_DIR; the library headers only)  -> primal, aad, codi
+#   clang-O2, clang-O3   clang 19 inside GradBench's tool-enzyme image, with CoDiPack (headers mounted)
+#                        and the Enzyme plugin                                            -> primal, aad, codi, enzyme
+# Ratios are formed only within one build. Pinned to STUDY_PERF_CORE (default 2) with taskset /
+# docker --cpuset-cpus; the governor is recorded as found. Writes
+# study/results/perf/B-baselines/<entry>.<compiler>-<opt>.json with the environment and the sha256 of
+# every adjoint timed. Environment: STUDY_PERF_POINTS (65536), STUDY_PERF_RUNS (20),
+# STUDY_PERF_WARMUPS (3), ENZYME_IMAGE (ghcr.io/gradbench/tool-enzyme:latest), BUILDS (default
+# "gcc-O2 gcc-O3 clang-O2 clang-O3").
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo="$(cd "$here/../../.." && pwd)"
@@ -21,15 +24,20 @@ out="$repo/study/results/perf/B-baselines"; mkdir -p "$out"
 tmp="$(mktemp -d)"
 cd "$repo"
 
-g++ -std=c++20 -O2 -DSTUDY_HAVE_CODIPACK -Iinclude -I. -isystem "$codi" \
-    study/baselines/tierB/baseline_bench.cpp -o "$tmp/bb-gcc" -pthread
-taskset -c "$core" "$tmp/bb-gcc" --points "$points" --runs "$runs" --warmups "$warm" "$@" > "$tmp/gcc.jsonl"
-
-docker run --rm --cpuset-cpus "$core" -v "$repo":/src:ro -v "$tmp":/out --entrypoint sh "$image" -c \
-  "cd /src && clang++ -std=c++20 -O2 -DSTUDY_HAVE_ENZYME -fplugin=/gradbench/enzyme-build/Enzyme/ClangEnzyme-19.so \
-     -Iinclude -I. study/baselines/tierB/baseline_bench.cpp -o /out/bb-clang -pthread \
-   && /out/bb-clang --points $points --runs $runs --warmups $warm $* > /out/clang.jsonl \
-   && clang++ --version | head -1 > /out/clang.version"
+for b in ${BUILDS:-gcc-O2 gcc-O3 clang-O2 clang-O3}; do
+  comp=${b%-*}; opt=-${b##*-}
+  if [ "$comp" = gcc ]; then
+    g++ -std=c++20 "$opt" -DSTUDY_HAVE_CODIPACK -Iinclude -I. -isystem "$codi" \
+        study/baselines/tierB/baseline_bench.cpp -o "$tmp/bb-$b" -pthread
+    taskset -c "$core" "$tmp/bb-$b" --points "$points" --runs "$runs" --warmups "$warm" "$@" > "$tmp/$b.jsonl"
+  else
+    docker run --rm --cpuset-cpus "$core" -v "$repo":/src:ro -v "$codi":/codi:ro -v "$tmp":/out --entrypoint sh "$image" -c \
+      "cd /src && clang++ -std=c++20 $opt -DSTUDY_HAVE_CODIPACK -DSTUDY_HAVE_ENZYME -isystem /codi \
+         -fplugin=/gradbench/enzyme-build/Enzyme/ClangEnzyme-19.so -Iinclude -I. study/baselines/tierB/baseline_bench.cpp \
+         -o /out/bb-$b -pthread && /out/bb-$b --points $points --runs $runs --warmups $warm $* > /out/$b.jsonl"
+  fi
+  echo "[baselines] $b done" >&2
+done
 
 python3 - "$tmp" "$out" "$core" "$image" "$codi" <<'PY'
 import json, sys, subprocess, hashlib, datetime, platform
@@ -40,24 +48,24 @@ gov = sh(f"cat /sys/devices/system/cpu/cpu{core}/cpufreq/scaling_governor") or "
 commit = sh("git rev-parse HEAD"); dirty = bool(sh("git status --porcelain --untracked-files=no"))
 def sha(p):
     p = Path(p); return hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else None
-for build, tool in (("gcc", "codi"), ("clang", "enzyme")):
-    f = Path(tmp, f"{build}.jsonl")
-    for line in (f.read_text().splitlines() if f.exists() else []):
+for f in sorted(Path(tmp).glob("*.jsonl")):
+    build = f.stem
+    for line in f.read_text().splitlines():
         d = json.loads(line)
+        tools = [t for t in ("codi", "enzyme") if d.get(f"{t}_ns") is not None]
         rec = {"schema": "study/baselines tierB record v1", "function": d["function"], "base_function": d["base"],
-               "build": build, "baseline_tool": tool, "date": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+               "build": build, "baseline_tools": tools, "date": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
                "git_commit": commit, "git_dirty": dirty,
                "adjoint_file": f"src/adjoint/{d['base']}_adj.hpp", "adjoint_sha256": sha(f"src/adjoint/{d['base']}_adj.hpp"),
                "protocol": {"warmups": d["warmups"], "runs": d["runs"], "statistic": "median", "pinned_core": int(core),
                             "cpu_governor": gov, "optimisation": "-O2", "points": d["points"]},
                "result": d,
                "environment": {"hostname": platform.node(), "cpu": sh("lscpu | sed -n 's/^Model name: *//p'"),
-                               "compiler": d["compiler"], "enzyme_image": image if build == "clang" else None,
-                               "codipack_dir": codi if build == "gcc" else None, "kernel": platform.release()}}
+                               "compiler": d["compiler"], "enzyme_image": image if build.startswith("clang") else None,
+                               "codipack_dir": codi, "kernel": platform.release()}}
         Path(out, f"{d['function']}.{build}.json").write_text(json.dumps(rec, indent=2) + "\n")
-        t = d.get(f"{tool}_ns")
-        print(f"  {d['function']:<24} {build:<5} primal {d['primal_ns']:10.1f}  aad {d['aad_ns']:10.1f}  {tool} {t:10.1f}  "
-              f"aad/primal {d['aad_ns']/d['primal_ns']:5.2f}  {tool}/aad {t/d['aad_ns']:6.2f}  grad maxrel {d.get(f'grad_maxrel_{tool}_vs_aad')}")
+        cols = "  ".join(f"{t} {d[t + '_ns']:10.1f} ({d[t + '_ns'] / d['aad_ns']:5.2f}x aad, grad {d.get('grad_maxrel_' + t + '_vs_aad')})" for t in tools)
+        print(f"  {d['function']:<24} {build:<9} primal {d['primal_ns']:10.1f}  aad {d['aad_ns']:10.1f} ({d['aad_ns']/d['primal_ns']:4.2f}x)  {cols}")
 print(f"[baselines] -> {out}  (governor {gov}; core {core})")
 PY
 rm -r "$tmp"

@@ -21,6 +21,7 @@ DESIGNED = {"roe_flux": ["R1", "R2", "R3", "R4", "R7"], "burgers_steps": ["R1", 
             "lorenz_rk4": ["R1", "R2", "R3", "R5", "R7", "R8"], "stencil_inplace": ["R1", "R2", "R3", "R5", "R6", "R7", "R8"],
             "libor_pathwise": ["R1", "R2", "R3", "R4", "R5", "R7", "R8"], "piecewise_mix": ["R1", "R2", "R3", "R4"]}
 RULES = [f"R{i}" for i in range(1, 10)] + ["format", "other"]
+BUILDS = ["gcc-O2", "gcc-O3", "clang-O2", "clang-O3"]
 
 
 def recs(name):
@@ -103,7 +104,7 @@ def main():
     # ---------------- the main table
     w("## Summary per function\n")
     w("| Function | Rules exercised | First-attempt APPROVE | Verified (own test) | Passes hidden test | Most common reviewer finding | "
-      "CoDiPack / `aad` (host) | Enzyme / `aad` (host) | Adjoint / primal (host; device) | Spread over repeats (adjoint, max/min) |")
+      "CoDiPack / `aad` (g++ O2, O3 · clang O2, O3) | Enzyme / `aad` (clang O2, O3) | Adjoint / primal (host g++ -O2; device) | Spread over repeats (adjoint, max/min) |")
     w("|---|---|---|---|---|---|---|---|---|---|")
     base = {}
     for f in glob.glob(str(R / "perf/B-baselines/*.json")):
@@ -123,9 +124,13 @@ def main():
         cells_c, cells_e, cells_r, cells_s = [], [], [], []
         for e in ENTRIES[n]:
             b = base.get(e, {})
-            g, c = b.get("gcc"), b.get("clang")
-            cells_c.append(("✗ wrong gradient" if bad_grad(g, "codi") else f"{g['codi_ns'] / g['aad_ns']:.1f}") if g and g.get("codi_ns") else "–")
-            cells_e.append(("✗ wrong gradient" if bad_grad(c, "enzyme") else f"{c['enzyme_ns'] / c['aad_ns']:.1f}") if c and c.get("enzyme_ns") else "–")
+            def ratio(build, tool):
+                r = b.get(build)
+                if not r or r.get(f"{tool}_ns") is None:
+                    return "–"
+                return "✗" if bad_grad(r, tool) else f"{r[f'{tool}_ns'] / r['aad_ns']:.1f}"
+            cells_c.append(f"{ratio('gcc-O2', 'codi')}, {ratio('gcc-O3', 'codi')} · {ratio('clang-O2', 'codi')}, {ratio('clang-O3', 'codi')}")
+            cells_e.append(f"{ratio('clang-O2', 'enzyme')}, {ratio('clang-O3', 'enzyme')}")
             p = perf.get(e)
             if p:
                 d = p.get("device")
@@ -141,8 +146,9 @@ def main():
         w(f"| `{n}` | {', '.join(DESIGNED[n])} | {first}/{len(rs)} | {ver}/{len(rs)} | {hp}/{len(hs) if hs else len(rs)} | {common} | "
           f"{lab(cells_c)} | {lab(cells_e)} | {lab(cells_r)} | {lab(cells_s)} |")
     w("\nRatios > 1 mean the baseline is slower than the agent-written adjoint. Where a function has two entries "
-      "(`libor_pathwise`: Nmat = 4 / 40) the cells show both, separated by `/`. Baselines are host only "
-      "(CoDiPack has no device mode; Enzyme's device route is not set up here).\n")
+      "(`libor_pathwise`: Nmat = 4 / 40) the cells show both, separated by `/`. ✗: the tool's gradient disagrees with "
+      "aad's (and CoDiPack's) by more than 1e-8, so no timing comparison. Baselines are host only (CoDiPack has no "
+      "device mode; Enzyme's device route is not set up here). Ratios are formed within one build.\n")
 
     # ---------------- pass rates in detail
     w("## Correctness in detail\n")
@@ -229,23 +235,26 @@ def main():
     w(f"\nCPU governor `{gov}` (recorded per record).\n")
 
     # ---------------- baselines
-    w("## Baselines (host)\n")
-    w("Same forward headers, same points (`study/baselines/tierB/`): the gcc build times primal, `aad` and CoDiPack "
-      "(reverse, Jacobi tape, one record + evaluate + reset per point); the clang 19 build (GradBench's Enzyme "
-      "image) times primal, `aad` and Enzyme. The gradient columns compare each tool with `aad` on 16 points "
-      "(max relative difference).\n")
-    w("| Entry | gcc: primal | gcc: `aad` | CoDiPack | CoDiPack / `aad` | clang: primal | clang: `aad` | Enzyme | Enzyme / `aad` | grad max rel (CoDiPack, Enzyme) |")
-    w("|---|---|---|---|---|---|---|---|---|---|")
+    w("## Baselines (host): compiler × optimisation level\n")
+    w("Same forward headers, same points (`study/baselines/tierB/run_baselines.sh`): four builds, g++ 13 and clang 19 "
+      "(GradBench's Enzyme image) at `-O2` and `-O3`. Every build times the primal, `aad` and CoDiPack (reverse, Jacobi "
+      "tape, one record + evaluate + reset per point); the clang builds also time Enzyme. Times in ns per point; "
+      "ratios within the build. ✗: gradient disagrees with `aad`'s by more than 1e-8 (max relative difference on "
+      "16 points in brackets).\n")
+    w("| Entry | Build | Primal | `aad` | `aad` / primal | CoDiPack | CoDiPack / `aad` | Enzyme | Enzyme / `aad` |")
+    w("|---|---|---|---|---|---|---|---|---|")
     for n in FUNCS:
         for e in ENTRIES[n]:
-            b = base.get(e, {})
-            g, c = b.get("gcc"), b.get("clang")
-            gc = (f"{g['primal_ns']:,.1f} | {g['aad_ns']:,.1f} | {g['codi_ns']:,.1f} | "
-                  + ("✗ wrong gradient" if bad_grad(g, "codi") else f"{g['codi_ns'] / g['aad_ns']:.1f}")) if g else "– | – | – | –"
-            cc = (f"{c['primal_ns']:,.1f} | {c['aad_ns']:,.1f} | {c['enzyme_ns']:,.1f} | "
-                  + ("✗ wrong gradient" if bad_grad(c, "enzyme") else f"{c['enzyme_ns'] / c['aad_ns']:.1f}")) if c else "– | – | – | –"
-            gr = f"{fmt_e(g.get('grad_maxrel_codi_vs_aad') if g else None)}, {fmt_e(c.get('grad_maxrel_enzyme_vs_aad') if c else None)}"
-            w(f"| {e} | {gc} | {cc} | {gr} |")
+            for bld in BUILDS:
+                r = base.get(e, {}).get(bld)
+                if not r:
+                    continue
+                def cell(tool):
+                    if r.get(f"{tool}_ns") is None:
+                        return "– | –"
+                    q = "✗ (" + fmt_e(r.get(f"grad_maxrel_{tool}_vs_aad")) + ")" if bad_grad(r, tool) else f"{r[f'{tool}_ns'] / r['aad_ns']:.2f}"
+                    return f"{r[f'{tool}_ns']:,.1f} | {q}"
+                w(f"| {e} | {bld} | {r['primal_ns']:,.1f} | {r['aad_ns']:,.1f} | {r['aad_ns'] / r['primal_ns']:.2f} | {cell('codi')} | {cell('enzyme')} |")
     w("")
     if prose.get("performance"):
         w(prose["performance"] + "\n")

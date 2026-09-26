@@ -550,3 +550,11 @@ study/results/gradbench/                                         GradBench run o
   session runs (the harness verifies V1–V3 on host); Tier C sessions will read the new §9 row.
   `tests/cuda/test_device_tierB.cu` applies it (`lorenz_rk4`: c ≈ 4 700, all six pass in both
   configurations); the Session 3 device test is unaffected (its functions are well-conditioned).
+- 2026-09-26 (after Session B2, experimenter's decision): **host baselines are timed as a compiler ×
+  optimisation matrix**, g++ 13 and clang 19 at `-O2` and `-O3`, ratios formed only within one build
+  (`study/baselines/tierB/run_baselines.sh`; the earlier two-build Tier B records are replaced). Reason:
+  g++ `-O2` declines to inline one deep expression-template node in `libor_pathwise_adj` (measured:
+  forward sweep 1.1× primal, reverse sweep the rest; raising the inlining limit halves the adjoint), so
+  aad vs CoDiPack at Nmat = 40 is 0.71 at g++ `-O2` and 1.3–2.6 in the other three builds. Tiers C and
+  D use the matrix from the start; Tier A is re-timed across it after Tiers C and D. `study/bench`
+  (adjoint/primal, repeat spread, device) stays at `-O2` as §8 specifies.

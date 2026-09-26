@@ -27,8 +27,9 @@ under study is the agentic layer in `.claude/` (agents `adjoint-writer`, `adjoin
 |---|---|---|---|
 | **A** GradBench | forward functions for the evals `gmm` (`gmm_beta`, `gmm_loglik`, `gmm_log_wishart`), `ba` (`ba_reproj`, `ba_weight`), `ode` (`ode_rk4_step`) and `llsq` (`llsq_term`) written from the eval specifications into `src/forward/gradbench/`; `ode` and `llsq` replace `ht` and `lstm`, which no allowed source specifies (§11); `hello` is the protocol smoke test only | comparability with published tools on known problems | GradBench's `tools/`, `python/gradbench/gradbench/tools/`, `cpp/gradbench/evals/` and `cpp/adbench/` are in `study/denied_paths.txt` (Session A1, §11) |
 | **B** classic kernels, one per rule | `roe_flux` (R4), `burgers_steps` (R5+R4), `lorenz_rk4` (R5), `stencil_inplace` (R6+R2), `libor_pathwise` (R5+R7, long chain), `piecewise_mix` (R4, tie conventions) in `src/forward/tierB/` | every DESIGN.md §5 rule exercised on problems the AD community knows (R1–R8 by design; R9 exercised unplanned by `roe_flux`) | written from specifications; each function has an experimenter-written hidden test under `study/hidden_tests/tierB/`, fixed before the first run and unreadable by every session (`study/` is stripped); baselines differentiate the same forward headers with Enzyme and CoDiPack, drivers written by the experimenter *outside* blinded runs and recorded here |
-| **D-maint** | 10 functions drawn across A–B × 8 mutation classes M1–M8 × 3 repeats (`study/mutate.py`, Session D1) | RQ3 | as the function's own tier |
-| **D-ablation** | all Tier B functions × variants `no-reviewer`, `no-tbr`, `no-rules`, `no-skills`, `bare` (Session D2) | RQ4 | as the function's own tier |
+| **C** MAGRATHEA (2026-09-26) | Stage A of MAGRATHEA's planet-radius likelihood (two-layer core/mantle, θ = (M, f_core)), decomposed at C1 into registered functions extracted into `src/forward/tierC/`; Stage B (three layers, TRAPPIST-1 f) after Gate C | contamination-free headline result on an existing published C++ code: no parameter derivative of MAGRATHEA exists (checked at C1); domain level: primal equivalence with unmodified MAGRATHEA, finite-difference h-sweep and directional checks of ∇ log 𝓛, MAP by L-BFGS against Mode 8's Metropolis–Hastings (§13) | MAGRATHEA lives under `~/Downloads` (denied); hidden tests under `study/hidden_tests/tierC/` |
+| **D-maint** | 10 functions drawn across A–C × 8 mutation classes M1–M8 × 3 repeats (`study/mutate.py`, Session D1) | RQ3 | as the function's own tier |
+| **D-ablation** | all Tier B and C functions × variants `no-reviewer`, `no-tbr`, `no-rules`, `no-skills`, `bare` (Session D2) | RQ4 | as the function's own tier |
 | **E0** | `f_example` only | harness smoke test (this session) | **excluded from the paper**: `f_example_adj` is printed in DESIGN.md §4, which every session reads, so it cannot be blinded |
 
 The functions already in the repository (`poly`, `rational`, `chain`, `attenuate`, `clamp_pow`,
@@ -428,6 +429,45 @@ study/results/gradbench/                                         GradBench run o
   of `SHA256SUMS` is `155b5752505031c0e35923c79af70a855dc2833127d309f1f750a56661e2fa43`. An adjoint whose signature differs from §4 is reported as a signature
   deviation; the hidden test gets a per-run adapter only when the deviation is legitimate under §4.
 
+## 13. MAGRATHEA (Tier C)
+
+- **Source:** `Huang-CL/Magrathea` at `4c560f36d2734f6b63ae5118d4074e0c255b59f0` (2026-09-15), MIT
+  licence, cloned by the experimenter to `~/Downloads/Magrathea` (denied to every derivation
+  session). Methods: Huang, Rice & Steffen (2022), MNRAS 513, 5256; v2: Rice et al. (2026), JOSS 11,
+  10692; science case: Rice et al. (2025), ApJ 986, 2 (TRAPPIST-1 f).
+- **Brief:** `study/tierC_brief.md`, the experimenter's text verbatim; `study/PAPER_PROMPTS.md`
+  (Tier C) maps it onto the harness. The brief's V1–V3 (primal equivalence, finite differences,
+  directional derivative) are domain-level checks; DESIGN.md §9's V1–V4 apply per function as in
+  every tier.
+- **Extraction, not specification:** unlike Tiers A and B, the forward functions are MAGRATHEA's own
+  code templated on the scalar type with the least change; GSL calls on the differentiated path are
+  replaced by templated equivalents of the same algorithm; every change is listed in
+  `study/tierC_spec.md` and checked by the primal regression tests against unmodified MAGRATHEA.
+- **Layer:** layer 2 (amendment of 2026-09-26): MAGRATHEA's adaptive loops are bounded or host-only
+  under R5.
+- **Shooting solve (experimenter's decision, 2026-09-26, before C1):** the radius is a component of
+  the converged root of MAGRATHEA's 3-unknown shooting problem F(Rp, Pc, Tc; θ) = 0 (GSL `hybrids`,
+  finite-difference Jacobian, Broyden updates, 1–3 iterations). It is differentiated by the
+  implicit-function rule in the experimenter's assembly code, not through the iterations: the agents
+  derive the shot residual F and everything below it; the driver solves the 3×3 system with Jᵀ at
+  the solution (J from the residual's tangent or adjoint) and pulls the result back through F's
+  adjoint. No DESIGN change; the study reports it as the driver's step, as Tier A reports its
+  GradBench drivers. The radius-bracketing Brent search (`Rloop`) only supplies the starting guess
+  and is not differentiated.
+- **Assessment** (`study/tierC_assessment.md`, 2026-09-26): Stage A active path ≈ 1,050 lines
+  (≈ 600 unique); only the per-layer ODE loop is uncapped (host-only); Brent, hybrids, the density
+  Newton solve and step halving are capped (bounded). At MAGRATHEA's default tolerances R is noisy at
+  ≈ 3e-9 relative, so the nominal configuration tightens them (fit 1e-9, ODE 1e-12; Stage B 1e-12 /
+  1e-14), a configuration change only. Mode 8's sampler counts the mass constraint twice (mass is
+  proposed from its prior and accepted on the full likelihood ratio); the MAP–MCMC comparison states
+  it and uses a corrected copy for the comparison. No Rice et al. (2025) configuration is in the
+  repository.
+- **Decisions at the C1 checkpoint** (recorded here when made): decomposition (the assessment's
+  12-function proposal is the starting point); in-out arguments through composite calls (the
+  proposal passes layer state as outputs into the next call's inputs, avoiding them); recording a
+  phase choice (an `int` where R4 names a `bool`); extraction changes; nominal points and iteration
+  counts; fixture overlap.
+
 ## Amendments
 
 - 2026-09-24 (Session E0, before any experiment): reviewer role pinned to `claude-opus-5-5`
@@ -581,3 +621,9 @@ study/results/gradbench/                                         GradBench run o
   records keep their old `study/results/runs/B/…` prefix. The installed Tier B adjoints (layer-1 r0)
   stay installed, so the Tier B performance results (`perf/B`, `perf/B-baselines`) are unchanged.
   Tier A is not rerun: nothing pairs against it, and it is reported as layer 1.
+- 2026-09-26 (experimenter's decision, before any Tier C work): **Tier C is MAGRATHEA** (§2, §13),
+  from the experimenter's brief `study/tierC_brief.md`: Stage A (two-layer planet radius and Mode 8
+  log-likelihood) is the derivation target, Stage B (three layers, TRAPPIST-1 f) follows Gate C.
+  Unlike Tiers A and B the functions are extracted from the existing code, not written from a
+  specification. Pinned at `4c560f36d2734f6b63ae5118d4074e0c255b59f0`; the clone is under the denied
+  `~/Downloads`. Tier D-ablation covers the Tier B and Tier C functions.

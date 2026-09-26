@@ -471,6 +471,18 @@ study/results/gradbench/                                         GradBench run o
   controller is differentiated through. D6 nominal points Earth-like and TRAPPIST-1 f-like with a 3×3
   neighbourhood, counts recorded at θ ± h. D7 `lambert_w` fixtures stay visible (no reuse). D8 functions
   1–8 and 11 `AAD_HD` with V4, 9–10 host-only, R9 not planned. Tier D-ablation covers 6 + 11 functions.
+- **After the extraction (2026-09-26, experimenter's decisions; `study/tierC_spec.md` §6):** the faithful
+  port (`58b9137`, bitwise equal to MAGRATHEA) shows that the derivative of the executed program misses
+  phase-boundary motion — MAGRATHEA snaps each switch to its step-halving grid, so R(θ) is a fine staircase
+  (dR/dM 2.1 %, dR/dfc 1.0 % off central differences at h = 1e-4…1e-6). (1) **Boundaries are located
+  exactly:** after the step halving, a bounded secant/Newton solve places each switch at the phase boundary,
+  so its position is differentiated; primal equal to MAGRATHEA to ≈ ε, and the unmodified error is reported
+  as a finding (a modification the brief asks to document). (2) The GSL-derived ports are marked
+  GPL-3.0-or-later. (3) `integrate_layer` is split: `evolve_step` (one adaptive attempt with its retries)
+  becomes a twelfth registered function; Tier D-ablation covers 6 + 12. (4) Tier C V4 gates on the
+  `--fmad=false` tree; the default-FMA tree is run and reported (condition factors of the functions whose
+  tangents pass through `eos_dP_fd`'s step choice) but does not gate. The Newton starting density is a
+  differentiated argument (V2 needs the tangent and the adjoint to see the same program).
 
 ## Amendments
 

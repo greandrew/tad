@@ -227,6 +227,119 @@ reviewer finding or explain why none occurred; every repeat has a hidden-test re
 
 ---
 
+## Tier C — MAGRATHEA (existing published code, contamination-free)
+
+Purpose: the headline result. Tier C takes an existing, published astrophysical C++ application —
+MAGRATHEA, the planetary interior structure code (Huang, Rice & Steffen 2022; v2: Rice et al.
+2026; MIT licence), pinned at `Huang-CL/Magrathea@4c560f36d2734f6b63ae5118d4074e0c255b59f0` — and
+makes its likelihood differentiable with agent-written adjoints: θ → EOS → root solves → adaptive
+RKF integration → shooting → R_planet → log 𝓛 → ∇θ log 𝓛. The experimenter's brief is
+`study/tierC_brief.md` (verbatim); this section maps it onto the study harness. No parameter
+derivative of MAGRATHEA exists (confirmed in C1), so the agents cannot be reproducing derivative
+code. Unlike Tiers A and B, the forward functions are *extracted* from an existing code, not
+written from a specification: the claim is that a conventional scientific code acquires correct
+derivatives with limited intervention.
+
+**How the brief maps onto the study.**
+- *AD technology.* The study's derivative is the `aad` adjoint, written per registered function by
+  `adjoint-writer` and approved by `adjoint-reviewer` (layer 2, `full`), five repeats each. CoDiPack
+  and Enzyme, applied by the experimenter to the same extracted headers, are the baselines — the
+  brief's "keep the AD technology replaceable".
+- *Validation names.* The brief's V1–V3 are not DESIGN.md's. Brief V1 (primal equivalence) is the
+  **primal regression test** against unmodified MAGRATHEA; brief V2 (finite differences with an
+  h-sweep) is DESIGN V1 per function plus the domain-level h-sweep; brief V3 (directional
+  derivative) is the domain-level directional check. DESIGN V2 (dot product against `dual<T>`) and
+  V3 (contract) apply to every function as usual. The report uses DESIGN's names and says which
+  brief item each covers.
+- *Loops.* MAGRATHEA's loops are adaptive: RKF step control, EOS inversions, the shooting
+  iteration, phase-boundary searches. Layer 2's R5 (amendment of 2026-09-26) is what makes them
+  expressible: *bounded* where MAGRATHEA has a cap, *host-only* (`AAD_HOST`, `std::deque` storage)
+  where it has none. Tier C is host-only unless C1 finds a function that fits the device; V4 then
+  applies to that function only, and R9 is "not planned" unless C1 finds a shared-scattered argument.
+- *GSL.* GSL routines on the differentiated path (ODE driver, root finders, interpolation) take
+  `double*` callbacks and are opaque to a templated adjoint. Each is replaced by a templated
+  function implementing **the same algorithm** (coefficients, step control, tolerances, iteration
+  order), checked against GSL in the primal regression; GSL stays in the reference build.
+- *Stages.* Stage A (two-layer core/mantle, θ = (M, f_core)) is the Tier C derivation target.
+  Stage B (three layers, θ = (M, f_core, f_mantle), TRAPPIST-1 f after Rice et al. 2025) reuses the
+  Stage A functions plus the hydrosphere EOS; it is a C3 extension, run only if Stage A passes Gate C.
+- *Science demonstration* (MAP by L-BFGS against Mode 8's Metropolis–Hastings; TRAPPIST-1 f) is the
+  experimenter's domain-level work after the runs, not part of any blinded session.
+
+### Session C1 — assessment, extraction and hidden tests
+
+> Tier C is MAGRATHEA at `~/Downloads/Magrathea` (commit `4c560f36d2734f6b63ae5118d4074e0c255b59f0`,
+> recorded in PROTOCOL.md §13); the brief is `study/tierC_brief.md`. `~/Downloads` is denied to
+> every derivation session; you, the experimenter, read MAGRATHEA to extract the functions. The
+> repository assessment is in `study/tierC_assessment.md` — check it against the code before relying
+> on it.
+>
+> Answer the brief's §18 questions 1–13 from the code and from experiments, and produce its
+> deliverables 1–3 (assessment, scientific definition, differentiability audit) in
+> `study/tierC_spec.md`, in the pattern of `study/tierB_spec.md`. Five decisions come before any
+> code, and I approve them:
+> - **Decomposition.** The Stage A path split into 4–8 registered forward functions plus composites
+>   (e.g. EOS density inversion, the ODE right-hand side, one RKF step with its error estimate, a
+>   layer integration, the shooting/fit, radius, log-likelihood), each small enough for one
+>   derivation run. Say which loops are fixed, bounded or host-only (R5) and why.
+> - **In-out arguments through composite calls.** DESIGN.md §4 leaves them unspecified and the
+>   reviewer rejects them; ODE state passed through step calls is the natural case. Propose either
+>   the DESIGN.md change (with the `aad-semantics` update and a test) or a shape that avoids it
+>   (e.g. a step returning a new state array).
+> - **Extraction rule.** Each forward function is MAGRATHEA's code templated on the scalar type
+>   with the least change: no reformulation, same operation order where possible, GSL calls on the
+>   path replaced by templated equivalents of the same algorithm. List every change.
+> - **Nominal points and branches.** The nominal parameter points (Earth-like, and a neighbourhood)
+>   stay on one phase branch and one set of iteration counts under V1 perturbations; record
+>   N_iterations, N_ODE steps and N_EOS evaluations at nominal and perturbed points (brief §8).
+>   Where a count changes inside the V1 stencil, say whether the change is below V1's resolution
+>   (DESIGN §9) or move the point.
+> - **Overlap with development fixtures.** Say whether any function reuses a fixture
+>   (`lambert_w` is a Newton solve); a reused fixture's worked example is stripped (PROTOCOL §2).
+>
+> Then extract the functions into `src/forward/tierC/` (AAD markers, `AAD_HOST` or `AAD_HD`, sizes
+> and caps as template parameters, MAGRATHEA's MIT notice kept), registered `pending`. Each
+> forward's Doxygen block states its device use (or "host-only"). Write the primal regression test
+> `tests/primal/test_magrathea_<name>.cpp` against unmodified MAGRATHEA built with GSL: bitwise for
+> `double` where the operation order is preserved, otherwise the max relative difference and why;
+> plus the whole Stage A radius against MAGRATHEA's own run (R_planet, R_core, P(r), ρ(r)) at the
+> nominal points. Write a hidden test per function under `study/hidden_tests/tierC/`, as in Tier B
+> (default and smallest instantiations; V2/V3 on branch and count changes; V1 only where the
+> iteration counts are stable), check that the `dual<double>` derivative passes each hidden V1
+> point, and freeze them (sha256 in PROTOCOL.md) before the first run. Show me the decisions and
+> the hidden-test points before extracting code. Commit when done.
+
+### Session C2 — derivation runs, domain checks and performance
+
+> Run the leaf functions with `study/run_batch.sh C full 5 ...`, install the lowest verified repeat
+> of each dependency verbatim, commit, then the composites, leaves first (PROTOCOL §7). Do not
+> intervene between runs and do not edit tracked files while a batch runs. Run
+> `study/hidden_verify.py --tier C` on every repeat.
+>
+> Domain level, with the installed adjoints assembled into `log_likelihood_gradient(θ)` returning
+> the objective and the gradient (brief §6):
+> (1) primal: the assembled forward equals unmodified MAGRATHEA at the nominal points;
+> (2) finite differences: per parameter an h-sweep over h = 1e-2 … 1e-10 (relative), showing the
+> truncation and cancellation regimes and the AD gradient at the plateau (figure), plus a robust
+> relative error; (3) directional derivatives along ≥ 5 random directions; (4) N_iterations,
+> N_ODE steps and N_EOS evaluations at every point used; (5) MAP by L-BFGS from ≥ 3 starts,
+> compared with Mode 8's Metropolis–Hastings run (fixed seed) on the same data.
+>
+> Performance: T_grad / T_primal for one evaluation, against a centred-difference gradient
+> (2 N_p primal calls); peak memory (the `std::deque` storage of the host-only loops); CoDiPack and
+> Enzyme on the same headers where they differentiate correctly (gradient checked first), on the
+> g++/clang × `-O2`/`-O3` matrix. Produce `study/results/tierC.md` from a script with the Tier B
+> columns plus the domain checks, the counts and the performance table, and flag every judgement
+> call the writer or reviewer reported.
+
+**Gate C:** every Stage A function verified; every repeat passes its hidden test; the assembled
+forward matches MAGRATHEA at the nominal points; the AD gradient sits on the finite-difference
+plateau for every parameter and every directional check agrees; L-BFGS reaches the region Mode 8's
+chain finds; judgement calls reviewed by you. Stage B (C3: three layers, TRAPPIST-1 f) only after
+Gate C.
+
+---
+
 ## Tier D — maintenance and ablation
 
 Purpose: RQ3 and RQ4. This is what distinguishes an agentic system from a one-shot code
@@ -250,7 +363,7 @@ generator, and what reviewers will probe hardest.
 > registered function;
 > (M8) a comment-only or whitespace-only change (control: must NOT be reported stale).
 >
-> For 10 functions drawn across Tiers A–B and all 8 mutation classes, for 3 repeats each:
+> For 10 functions drawn across Tiers A–C and all 8 mutation classes, for 3 repeats each:
 > apply the mutation, record whether the PostToolUse hook and check_stale.py flag it
 > (and transitive dependents), then run `study/run_derivation.sh D-maint <file>::<name> <maint
 > variant> <r>` and record the outcome. Also record whether the *old* adjoint fails V1/V2
@@ -272,7 +385,8 @@ generator, and what reviewers will probe hardest.
 >   function using the aad library" and access to the headers.
 >
 > Show me the diff between each variant and `full`, and a cost and time estimate, before running
-> anything (at Tier A–B rates, about $1.30 per run: 5 variants × 5 repeats = 25 runs per function). Then, for all Tier B functions, run every
+> anything (at Tier A–B rates, about $1.30 per run: 5 variants × 5 repeats = 25 runs per function; Tier C's
+> composites cost more). Then, for all Tier B and Tier C functions, run every
 > variant for r = 0..4 with `study/run_batch.sh`, composites after their dependencies. In
 > ablation runs, the final verification is always done by the harness with the `full`
 > verify-adjoint, independent of what the variant's agents report, so false claims of success

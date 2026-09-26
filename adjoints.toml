@@ -214,71 +214,71 @@ reviewer_notes = "APPROVE: re-review after the R7 fix; peeling the first iterati
 [[function]]
 name           = "roe_flux"
 forward        = "src/forward/tierB/roe_flux.hpp"
-forward_sha256 = ""
+forward_sha256 = "a036d713d23521eb0bd3e0731d58f83ef91c960fbf7d2bc95496fcd771e449c4"
 adjoint        = "src/adjoint/roe_flux_adj.hpp"
 test           = "tests/adjoint/test_roe_flux.cpp"
 depends_on     = []
-shared         = []
-status         = "pending"
-verified_at    = ""
-reviewer_notes = ""
+shared         = ["qL", "qR"]
+status         = "verified"
+verified_at    = "2026-09-25"
+reviewer_notes = "SSA/TBR match an independent derivation and R1\u2013R9 hold (the reverse sweep mirrors the forward text exactly, and qL/qR are wrapped in aad::shared everywhere). V1 1.4e-9, V2 1.8e-15, V3 ok, with both Harten arms and both sides of the |ut| kink covered. One non-blocking format finding: the TBR line lists the F output slots and has extra prose. [installed from study run B/roe_flux/full/r0]"
 
 [[function]]
 name           = "burgers_steps"
 forward        = "src/forward/tierB/burgers_steps.hpp"
-forward_sha256 = ""
+forward_sha256 = "cd5f936f67215bfc2a7bcd9cdc41cf4aed5cd8e2d322fc5652d28d43c62216ad"
 adjoint        = "src/adjoint/burgers_steps_adj.hpp"
 test           = "tests/adjoint/test_burgers_steps.cpp"
 depends_on     = []
 shared         = []
-status         = "pending"
-verified_at    = ""
-reviewer_notes = ""
+status         = "verified"
+verified_at    = "2026-09-25"
+reviewer_notes = "APPROVE \u2014 SSA/mirror/R4 recorded upwind select agree with independent derivation; V1 7e-11, V2 4e-16, V3 ok on both arms + mixed shock/rarefaction points; minor TBR-line format finding (constant and prose item listed); verify.hpp integrity not hash-checked (permission blocked). [installed from study run B/burgers_steps/full/r0]"
 
 [[function]]
 name           = "lorenz_rk4"
 forward        = "src/forward/tierB/lorenz_rk4.hpp"
-forward_sha256 = ""
+forward_sha256 = "6eda1b438f72c236e79e105051af0e8f7c300976e21e5dbff1ea4eb2b239f868"
 adjoint        = "src/adjoint/lorenz_rk4_adj.hpp"
 test           = "tests/adjoint/test_lorenz_rk4.cpp"
 depends_on     = []
 shared         = []
-status         = "pending"
-verified_at    = ""
-reviewer_notes = ""
+status         = "verified"
+verified_at    = "2026-09-25"
+reviewer_notes = "Independent SSA/TBR match; mirror verified line by line (per-iteration storage for x/y/z and all 21 RK4 stage locals, R7 h); R1\u2013R9 clean; V1 6.7e-7 (N=32, FD-limited), V2 2.2e-15, V3 ok for N=32 and N=1. [installed from study run B/lorenz_rk4/full/r0]"
 
 [[function]]
 name           = "stencil_inplace"
 forward        = "src/forward/tierB/stencil_inplace.hpp"
-forward_sha256 = ""
+forward_sha256 = "e1a137fd2a6430c93716ce49004d462a1d88280ee3536ee79e36fec5be88452f"
 adjoint        = "src/adjoint/stencil_inplace_adj.hpp"
 test           = "tests/adjoint/test_stencil_inplace.cpp"
 depends_on     = []
 shared         = []
-status         = "pending"
-verified_at    = ""
-reviewer_notes = ""
+status         = "verified"
+verified_at    = "2026-09-25"
+reviewer_notes = "Gauss\u2013Seidel in-place grid stored per sweep in U[K+1][n\u00b2] with the u snapshot mirrored (R6), R1\u2013R9 clean; V1 2.3e-11, V2 2.2e-16, V3 ok (K=3, n=3, every index arm covered); one format finding: prose item on the TBR line (line 11). [installed from study run B/stencil_inplace/full/r0]"
 
 [[function]]
 name           = "libor_pathwise"
 forward        = "src/forward/tierB/libor_pathwise.hpp"
-forward_sha256 = ""
+forward_sha256 = "f83bcf0fd9b3ed1c83dc0ac4133b0b59dacfd5eb7a36e74234be057cd546b373"
 adjoint        = "src/adjoint/libor_pathwise_adj.hpp"
 test           = "tests/adjoint/test_libor_pathwise.cpp"
 depends_on     = []
 shared         = []
-status         = "pending"
-verified_at    = ""
-reviewer_notes = ""
+status         = "verified"
+verified_at    = "2026-09-25"
+reviewer_notes = "Independent SSA/TBR agree; R1\u2013R9 clean (per-step Lr/sm storage, recorded b[k], mirrored reverse); V1 5.5e-9 / 7.7e-10, V2 \u22643.6e-15, V3 ok on Nmat 40 and Nmat 4; one format finding: the TBR line (adj.hpp:13) has a prose item and grouped locals. [installed from study run B/libor_pathwise/full/r0]"
 
 [[function]]
 name           = "piecewise_mix"
 forward        = "src/forward/tierB/piecewise_mix.hpp"
-forward_sha256 = ""
+forward_sha256 = "dd4cd5760067170859dd0e2de17762273176c43eba957a1da792177dc441c9f3"
 adjoint        = "src/adjoint/piecewise_mix_adj.hpp"
 test           = "tests/adjoint/test_piecewise_mix.cpp"
 depends_on     = []
 shared         = []
-status         = "pending"
-verified_at    = ""
-reviewer_notes = ""
+status         = "verified"
+verified_at    = "2026-09-26"
+reviewer_notes = "Independent SSA/TBR match; R1\u2013R9 clean (recorded b1/b2/b3, +x copies, constant arm adj(e)=T(0)); kinks x=y, y=z, z=x, d=r tested both sides at \u226560h plus exact ties; V1 4.5e-11, V2 2.2e-16, V3 ok. [installed from study run B/piecewise_mix/full/r0]"

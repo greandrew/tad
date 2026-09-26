@@ -33,7 +33,9 @@
 /// 2 `GSL_EBADFUNC` (a right-hand side is not finite: @p y = @p y0, @p th = (@p t0, @p h)).
 /// Host-only (`AAD_HOST`, registry `profile = "host"`): it never runs on device. The adjoint is
 /// `evolve_step_adj` (DESIGN.md §4: @p y, @p dydt_out, @p th are arrays of output slots, the density the
-/// trailing output).
+/// trailing output; @p reuse, @p eps_rel, @p dir, @p phase and @p status are not differentiated and keep
+/// their forward type and position, so the adjoint takes `int& status` in the same place and sets it as
+/// the forward does).
 /// @tparam S scalar type (`double`, `dual<T>`)
 /// @param t0 mass coordinate at the start, g (differentiated)
 /// @param y0 state at the start: r in cm, P in microbar, T in K (differentiated)

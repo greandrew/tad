@@ -398,27 +398,70 @@ separately (A§6: 14).
   the difference-quotient ones; tangents through `eos_dP_fd` O(1) apart at some points).
 - **R9 is not planned.** No argument is shared-scattered.
 
-## 4. Hidden tests (design; values fixed on the extracted code, then frozen)
+## 4. Hidden tests — frozen (2026-09-26)
 
-The pattern follows Tier B: default and smallest instantiations, V2/V3 exactly on branches and count
-changes, V1 at least 10h clear of them. `check.sh` confirms that `dual<double>` passes every hidden V1
-point before the tests are frozen. Revised after the extraction (items the checkpoint draft could not
-realise are marked *revised*).
+`study/hidden_tests/tierC/`: `hidden_common.hpp`, `<name>_points.hpp` + `test_<name>.cpp` for the 12
+functions, `check_points.cpp`, `check.sh`, `SHA256SUMS`; the sha256 of `SHA256SUMS` is
+`909b8e28d8e3271b4113aac2bcfb1c69afcf2e82d9e730b8fdc81f9d6fdf509f` (recorded in PROTOCOL §13). Pattern of Tier B: `tests/adjoint/verify.hpp` unchanged (V1/V2/V3 drivers, `_io` drivers for array
+outputs, 8 random points per spec added by the drivers to both point lists), one spec per instantiation,
+packs that call the adjoint with the DESIGN §4 signature (template parameters as in the forward; R7 `S`
+constants as `double`, `int`s in place, `evolve_step`'s `int& status` in place). No function has a
+template size or cap, so there is no "smallest" instantiation (the checkpoint's "cap 1" for
+`eos_density` does not exist: its cap is MAGRATHEA's constant 100 and non-convergence returns NaN).
 
-| function | V2/V3 points on | V1 points | smallest instantiation |
-|---|---|---|---|
-| `debye3` | each region boundary (x = 4.2·10⁻⁸, 4, 35.35, 708.396); *revised:* exp-sum count changes at x = 708.396/k, e.g. k = 177 (x just above 4), 100, 20; x = 0 | interior of each region, ≥ 10h from the count changes | — |
-| `eos_press` | every phase used (0–6, incl. Fe liquid's electronic term); T at the Debye reference T₀ | each phase at mid (ρ, T) | — |
-| `eos_dP_fd` | the `round < trunc` switch taken and not taken; both `wrt`; P = 0 and P ≠ 0 | both arms, clear of the switch | — |
-| `eos_density` | a step clamp active (±5 %); convergence in 1 iteration; the guess reset (guess −1, guess < 0.5, negative slope); P below the phase minimum (Fe liquid, P₀ = 10⁻⁴ GPa: constant residual, zero slope); *revised:* the cap is MAGRATHEA's constant 100 and a non-converged solve returns NaN, so no "cap reached" point and no cap-1 instantiation (a V2/V3 point needs a finite value) | typical (P, T) per phase | — (*revised*) |
-| `eos_dTdm` | r < 1 (centre branch) | interior | — |
-| `hydro_rhs` | both directions; a phase near its boundary | interior per phase | — |
-| `rkf45_step` | h at the final-step clip; a failed stage (NaN propagation) | typical steps per layer | — |
-| `rkf45_hnew` | r = 1.1 and r = 0.5 exactly; the min/max limits (r ≫ 1, r ≪ 1) | clear of both thresholds | — |
-| `evolve_step` (new) | `reuse` 0 and 1; the final-step clip; one and several rejected attempts (an 8× step); `GSL_FAILURE` (tolerance unreachable); `GSL_EBADFUNC` (non-finite state) | an accepted first attempt; a step with a retry whose count stays fixed at x ± h | — |
-| `integrate_layer` | a mantle layer with its switches (chord only, at ode_tol 10⁻¹²); *revised:* a switch with Newton iterations (ode_tol 10⁻⁶: one per switch); a rejected step; the final-step clip; a refinement that restores and one that pushes | *revised:* a core layer (no switch) and a mantle layer with switches — the boundary motion is now differentiated, so a switching layer is a valid V1 point if its step counts stay fixed at θ ± h | one step (m_end − m0 < h0) |
-| `shot_residual` | M_fit next to the core–mantle boundary (the shift branch, fc = 0.2: inside-out mantle layer, the hydro.cpp:808 start temperature); an extrapolation branch (Pc × 0.2) | nominal x* (switches included) and a perturbed x | — |
-| `mode8_loglik` | — | random | — |
+**Dimensionless slots (a Tier C addition to the pattern).** In MAGRATHEA's cgs units the §9 V1
+criterion `|fd − ad| ≤ 1e-6·max(1, |fd|)` is void for most components (derivatives ~1e-19 pass any
+adjoint) and swamped by rounding for others (outputs ~1e12 differenced over steps ~1e-3). Each slot holds
+its argument divided by a fixed unit (P in GPa, T in 10³ K, r in 10⁸ cm, m in 10²⁷ g, …); the pack scales
+inputs before the call, divides outputs after it, and on `ad<double>` passes fresh arguments, seeds
+outputs with `slot.a/unit` and adds `unit·arg.a` to inputs (chain rule of a diagonal map); the adjoint
+sees MAGRATHEA's units. Where a quantity is limited by construction, its unit is chosen coarse so that V1
+(absolute branch) and V2 (absolute 1e-12) resolve exactly what the arithmetic resolves, and the header
+says so:
+- values that are themselves central differences or depend on one: `eos_dP_fd` (outputs in 10⁵ GPa·cm³/g
+  and 10² GPa/K), every dT/dm (10⁻²⁰ K/g in `eos_dTdm`, `hydro_rhs`, `rkf45_step`, `evolve_step`);
+- the RKF error estimate (in the state's units: V1-void), the control's suggested step and the previous
+  grid point of `integrate_layer` (V1-void units);
+- inputs whose effect is at the ODE-tolerance level (`integrate_layer`'s first step h0, start density
+  rho0, and m0, P0, T0 of a surface start: V1-void units);
+- the long integrations, whose tangent is linear in the seed only to ~1e-11 relative (a correct adjoint
+  and `f<dual>` differ by that): `integrate_layer` end-state units ×10⁵ (whole mantle) and ×10⁴
+  (Fo→Wds→Rwd, two switches 10²⁵ g apart), `shot_residual` F in units of 10³, so that |⟨ȳ, ẏ⟩| ≪ 1.
+All unit choices were checked against forward-mode reference adjoints (one `dual` sweep per input, i.e.
+correct up to rounding): every spec keeps ≥ 10× margin in V2 (worst 0.068 of the tolerance,
+`shot_residual`) and ≥ 3.7× in V1 (worst 0.27, below).
+Three further constraints found while checking: an `evolve_step` with a rejected attempt inherits the
+error estimate's cancellation in its retried step (tangent vs adjoint ~1e-11), so retries are V2/V3 points
+of `integrate_layer` (7 retries in the whole-mantle point), not of `evolve_step`; with `reuse = 1` the V1
+perturbation of `dydt_in` is itself a first-order step error, so those instantiations use eps_rel 1e-8
+with steps of Δy/y ≈ 10⁻³; and `shot_residual`'s extrapolation branches (a trial point whose branch stops
+short of M_fit as P → P₀ or r → 0) have a tangent linear in the seed only to ~1e-7, so they are not V2/V3
+points (the primal regression covers them; the checkpoint design listed them).
+
+**Instantiations and points** (V1 / V2–V3 points per function, incl. 8 random per spec):
+
+| function | specs (R7 constants) | V1 | V2/V3 | V2/V3 points on |
+|---|---|---|---|---|
+| `debye3` | 1 | 15 | 17 | x = 0, 1e-9, 2√2√ε (series/Chebyshev), 4 (Chebyshev/exp-sum), 708.396/177 (largest count), 708.396/100 (count change), 35.35 (exp-sum/asymptote), 708.396 (asymptote/power); V1 in every region but the series (FD-limited there) |
+| `eos_press` | 7 phases | 77 | 84 | T = T₀ (E_th(T) − E_th(T₀) = 0), ρ = m_mol/V₀ (η = 1), both, every phase incl. Fe liquid's electronic term |
+| `eos_dP_fd` | (phase, wrt) = (0,ρ) (0,T) (2,ρ) (2,T) (5,ρ) (6,T) | 63 | 74 | both arms of the second-pass branch in every spec (identified by a replica of the first-pass test); P = 0 and P ≠ 0 |
+| `eos_density` | phases 0, 1, 2, 5, 6 | 53 | 57 | guess = solution (one iteration); first steps clamped (+5 %, −5 %); resets: guess −1, 0.3, negative slope (3.0 for Fe, 2.0 for Fo); P below the phase minimum (Fe liquid: constant residual, zero slope); the surface state |
+| `eos_dTdm` | phases 0, 5, 6 | 33 | 36 | r = 0.5 cm (centre branch), r = 1 cm exactly (regular) |
+| `hydro_rhs` | (dir, phase) = (−1,5) (−1,2) (+1,0) | 30 | 31 | both directions; 0.02 GPa below the Brg/PPv curve; 0.6 GPa below Fo/Wds; guess reset; the surface (x = 0); the central ball |
+| `rkf45_step` | (−1,5) (+1,0) | 21 | 22 | typical steps, an 8× step (error estimate large), a 10⁻³ step |
+| `rkf45_hnew` | eps 1e-12 (scaled), eps 0.5 (unscaled, exact) | 24 | 24 | r = 1.1 exactly, r = 0.5 exactly, r = 1.1 tied in all three components, r just above 1.1 / below 0.5, r = 0 (DBL_MIN, limit 5), near tie; V1 in every branch and limit, clear of thresholds, limits and ties |
+| `evolve_step` | (reuse, eps, dir, phase) = (0, 1e-12, −1, 5), (1, 1e-8, +1, 0), (1, 1e-8, −1, 2) | 31 | 35 | final-step clip, t1 = t0 + h exactly (the clip test), reused and computed start derivative, the suggested step; no retries (see above) |
+| `integrate_layer` | whole mantle from the surface (1e-12), Fo→Wds→Rwd, Rwd→Brg, Brg→PPv (1e-12), Brg→PPv at 1e-6, core outside-in (1e-14), core inside-out (1e-12) | 65 | 66 | the whole mantle (4 located switches, 7 retries, refinements with restores and pushes, the final-step clip); one final step (m_end < h0); Brg→PPv at ode_tol 1e-6 (one boundary-Newton iteration); the inside-out core from the central ball (1200 steps); V1 across located boundaries (now valid) |
+| `shot_residual` | Tsurf 300, P0 1e5, ode_tol 1e-12 | 11 | 11 | x* of both planets (four located mantle switches each), M_fit shift (fc = 0.2: inside-out mantle layer, hydro.cpp:808 start temperature); V1 at both x* and a perturbed x |
+| `mode8_loglik` | TRAPPIST-1 f priors | 10 | 11 | zero residuals |
+
+**check.sh** (before any adjoint): at every V1 point, random and hand-placed, the `dual<double>` derivative
+passes V1 against the central difference — worst margin 0.27 of the tolerance (`evolve_step`,
+reuse 0; then `integrate_layer` core outside-in 0.25, Brg→PPv 0.20) — and every V2/V3 point is finite;
+all 12 tests compile and link against signature-only stubs (not kept). In addition (not part of the
+frozen files; experimenter check in `build/`), every hidden test was run against reference adjoints
+computed by forward mode (one `dual` sweep per input), i.e. correct adjoints up to rounding: all 12 pass
+V1, V2 and V3, with worst V2 at 0.068 of its tolerance.
 
 ## 5. What happens after approval
 

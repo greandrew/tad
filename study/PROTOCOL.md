@@ -483,6 +483,27 @@ study/results/gradbench/                                         GradBench run o
   `--fmad=false` tree; the default-FMA tree is run and reported (condition factors of the functions whose
   tangents pass through `eos_dP_fd`'s step choice) but does not gate. The Newton starting density is a
   differentiated argument (V2 needs the tangent and the adjoint to see the same program).
+- **Hidden tests** (`study/hidden_tests/tierC/`, Session C1): `<name>_points.hpp` (specs, domains,
+  points, the pack that calls the adjoint with the DESIGN §4 signature: R7 `S` constants as `double`,
+  `int`s and `evolve_step`'s `int& status` in place) and `test_<name>.cpp` (the three
+  `tests/adjoint/verify.hpp` drivers per instantiation, `_io` drivers for array outputs) for the 12
+  functions; design and point lists in `study/tierC_spec.md` §4. Slots are dimensionless (P in GPa, T in
+  10³ K, r in 10⁸ cm, m in 10²⁷ g, …; the pack applies the units and maps adjoints back), and quantities
+  limited by construction (values that are central differences or depend on one, the RKF error estimate,
+  the control's suggested step, inputs acting at the ODE-tolerance level, the whole-mantle and whole-shot
+  tangents that are linear in the seed only to ~1e-11) get coarse units in which V1 and V2 resolve what
+  the arithmetic resolves. V2/V3 points sit on the Debye region boundaries and count changes,
+  `rkf45_hnew`'s r = 1.1 and 0.5 exactly, the final-step clip, located phase switches (the whole mantle:
+  four switches and seven retried steps; a boundary-Newton iteration at ode_tol 1e-6) and the M_fit shift;
+  retried steps are not `evolve_step` points and `shot_residual`'s extrapolation branches are not V2/V3
+  points (tangents linear in the seed only to ~1e-11 / ~1e-7). V1 points stay clear of branches and count
+  changes and include layers across located boundaries. `check.sh` (before any adjoint): at every V1
+  point, random and hand-placed, the `dual<double>` derivative passes V1 (worst: 27 % of the tolerance,
+  `evolve_step`), every V2/V3 point is finite, and every test compiles against signature-only stubs (not
+  kept); every test also passes V1-V3 against forward-mode reference adjoints (worst V2 6.8 % of its
+  tolerance; experimenter check). `study/hidden_verify.py` finds each
+  tier's hash in its own paragraph (Tier B unchanged). **Frozen:** `study/hidden_tests/tierC/SHA256SUMS`
+  lists each file's sha256; the sha256 of `SHA256SUMS` is `909b8e28d8e3271b4113aac2bcfb1c69afcf2e82d9e730b8fdc81f9d6fdf509f`.
 
 ## Amendments
 

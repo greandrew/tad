@@ -39,6 +39,14 @@ def fmt_e(x):
     return "–" if x is None else f"{x:.1e}"
 
 
+GRAD_TOL = 1e-8   # a baseline whose gradient differs from aad's by more is not a valid timing comparison
+
+
+def bad_grad(r, tool):
+    v = r.get(f"grad_maxrel_{tool}_vs_aad") if r else None
+    return v is not None and v > GRAD_TOL
+
+
 def geo(xs):
     xs = [x for x in xs if x and x > 0]
     return math.exp(sum(map(math.log, xs)) / len(xs)) if xs else None
@@ -86,7 +94,10 @@ def main():
         cnt = sum(r["rule_findings"].get(rule, 0) for r in runs)
         ccnt = sum(1 for n in cls for k in cls[n] for f in cls[n][k] if f.get("rule") == rule)
         expl = prose.get(f"gate_{rule}", "")
-        w(f"| {rule} | {', '.join(f'`{n}`' for n in by) if by else '— (Tier C `cic_assign`)'} | {cnt} | {ccnt} | {expl} |")
+        extra = notes.get("exercised_extra", {}).get(rule)
+        ex = ", ".join(f"`{n}`" for n in by) if by else ""
+        ex = f"{ex}; {extra}" if ex and extra else (ex or extra or "—")
+        w(f"| {rule} | {ex} | {cnt} | {ccnt} | {expl} |")
     w("")
 
     # ---------------- the main table
@@ -113,8 +124,8 @@ def main():
         for e in ENTRIES[n]:
             b = base.get(e, {})
             g, c = b.get("gcc"), b.get("clang")
-            cells_c.append(f"{g['codi_ns'] / g['aad_ns']:.1f}" if g and g.get("codi_ns") else "–")
-            cells_e.append(f"{c['enzyme_ns'] / c['aad_ns']:.1f}" if c and c.get("enzyme_ns") else "–")
+            cells_c.append(("✗ wrong gradient" if bad_grad(g, "codi") else f"{g['codi_ns'] / g['aad_ns']:.1f}") if g and g.get("codi_ns") else "–")
+            cells_e.append(("✗ wrong gradient" if bad_grad(c, "enzyme") else f"{c['enzyme_ns'] / c['aad_ns']:.1f}") if c and c.get("enzyme_ns") else "–")
             p = perf.get(e)
             if p:
                 d = p.get("device")
@@ -229,8 +240,10 @@ def main():
         for e in ENTRIES[n]:
             b = base.get(e, {})
             g, c = b.get("gcc"), b.get("clang")
-            gc = f"{g['primal_ns']:,.1f} | {g['aad_ns']:,.1f} | {g['codi_ns']:,.1f} | {g['codi_ns'] / g['aad_ns']:.1f}" if g else "– | – | – | –"
-            cc = f"{c['primal_ns']:,.1f} | {c['aad_ns']:,.1f} | {c['enzyme_ns']:,.1f} | {c['enzyme_ns'] / c['aad_ns']:.1f}" if c else "– | – | – | –"
+            gc = (f"{g['primal_ns']:,.1f} | {g['aad_ns']:,.1f} | {g['codi_ns']:,.1f} | "
+                  + ("✗ wrong gradient" if bad_grad(g, "codi") else f"{g['codi_ns'] / g['aad_ns']:.1f}")) if g else "– | – | – | –"
+            cc = (f"{c['primal_ns']:,.1f} | {c['aad_ns']:,.1f} | {c['enzyme_ns']:,.1f} | "
+                  + ("✗ wrong gradient" if bad_grad(c, "enzyme") else f"{c['enzyme_ns'] / c['aad_ns']:.1f}")) if c else "– | – | – | –"
             gr = f"{fmt_e(g.get('grad_maxrel_codi_vs_aad') if g else None)}, {fmt_e(c.get('grad_maxrel_enzyme_vs_aad') if c else None)}"
             w(f"| {e} | {gc} | {cc} | {gr} |")
     w("")

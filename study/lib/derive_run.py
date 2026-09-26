@@ -36,9 +36,9 @@ def load_variant(name: str) -> tuple[dict, Path]:
     return json.loads(p.read_text()), p
 
 
-def env_or(key: str, default):
+def env_or(key: str, default, cast=None):
     v = os.environ.get(key)
-    return type(default)(v) if v not in (None, "") else default
+    return (cast or type(default))(v) if v not in (None, "") else default
 
 
 def subagent_handbacks(cwd: Path, sid: str) -> list[str]:
@@ -110,9 +110,10 @@ def main() -> int:
         return ms
     role_models = {"writer": models_for("writer"), "reviewer": models_for("reviewer")}
     effort = os.environ.get("STUDY_EFFORT", variant.get("effort") or "high")
-    budget = env_or("STUDY_STEP_BUDGET_USD", 20.0)
-    max_turns = env_or("STUDY_STEP_MAX_TURNS", 300)
-    step_timeout = env_or("STUDY_STEP_TIMEOUT_S", 3600)
+    # No per-session caps by default (PROTOCOL.md §5); the variables set one for smoke tests.
+    budget = env_or("STUDY_STEP_BUDGET_USD", None, float)
+    max_turns = env_or("STUDY_STEP_MAX_TURNS", None, int)
+    step_timeout = env_or("STUDY_STEP_TIMEOUT_S", None, int)
     work = Path(os.environ.get("STUDY_WORK", "/tmp/aad-study"))
     keep = a.keep or os.environ.get("STUDY_KEEP") == "1"
 

@@ -67,8 +67,7 @@ seven registered functions.*
 
 Purpose: comparability. Reviewers will expect numbers on known problems against known tools.
 Weakness to state in the paper: these problems and their hand-written derivatives are public,
-so strong results here are necessary but not sufficient. Tier C carries the contamination-free
-claim.
+so strong results here are necessary but not sufficient.
 
 ### Session A1 — integrate with GradBench
 
@@ -120,8 +119,8 @@ dependencies; sizes are template parameters (compile-time trip counts, R5).
 Amendments):* the agentic layer (`.claude/`, DESIGN.md) is frozen from Tier A through Tier D; each
 function has an experimenter-written **hidden test** that no derivation session can read; R4 is
 exercised only by source-level `if`s, since library `abs`/`min`/`max` need no recorded `bool`
-(DESIGN.md §7); R9 is exercised in Tier C (`cic_assign`), not here, because with one thread per
-point no Tier B argument is shared-scattered.
+(DESIGN.md §7); R9 is not exercised by design, because with one thread per point no Tier B
+argument is shared-scattered.
 
 ### Session B1 — forward functions and hidden tests
 
@@ -131,7 +130,7 @@ point no Tier B argument is shared-scattered.
 > double-precision reference you also write. Record in PROTOCOL.md which rule(s) each is
 > designed to exercise — R1–R3 by all; R2 wherever the natural source overwrites a variable;
 > R7 for every constant; R8 for every loop-state initialisation and snapshot (`+x`); R9 by none
-> (deferred to Tier C, say why).
+> (say why).
 >
 > Every branch meant to exercise R4 is a source-level `if` on a comparison of values; a library
 > `aad::abs`/`min`/`max` call is a select that needs no recorded `bool` (DESIGN.md §7) and does
@@ -222,130 +221,9 @@ point no Tier B argument is shared-scattered.
 >    reviewer finding × runtime ratio versus each baseline (host) × adjoint/primal ratio
 >    (host, device), plus the spread over the five repeats.
 
-**Gate B:** each rule R1–R8 is exercised by at least one function, and the table says that R9 is
-exercised in Tier C (`cic_assign`) and why not here; for each rule you can point to at least one
+**Gate B:** each rule R1–R8 is exercised by at least one function, and the table says why R9 is
+not exercised here; for each rule you can point to at least one
 reviewer finding or explain why none occurred; every repeat has a hidden-test result.
-
----
-
-## Tier C — L-Galaxies-AD (contamination-free)
-
-**Superseded (2026-09-26, later the same day): L-Galaxies-AD is dropped as well. The Tier C example is
-chosen in a planning session (study/HANDOFF.md, "Next: choose the Tier C example"); the text below is
-not in force and will be rewritten.**
-
-*Re-scoped 2026-09-26 (PROTOCOL.md Amendments): MLAPM and the original L-Galaxies C sources are
-dropped; every Tier C function is extracted from L-Galaxies-AD.*
-
-Purpose: the headline result. The forward functions come from L-Galaxies-AD
-(`~/GitHub/L-Galaxies-AD`, `greandrew/L-Galaxies-AD`), a C++ port of the L-Galaxies semi-analytic
-model. Its derivatives come only from tools: CoDiPack taping at run time, and a partial,
-not fully implemented Enzyme path (compile-time transformation of LLVM IR for the merger-free
-substep chain, the ejecta kernel and the dust kernel). No adjoint *source* of these functions exists, hand-written or generated,
-so the agent cannot be reproducing memorised derivative code. State in the paper that the forward
-model (L-Galaxies) is public, what L-Galaxies-AD is and whether it is public, and that the agents
-cannot read it (deny list): the claim is about the adjoint code, not about differentiability.
-
-**Validation without finite differences.** The recipes are full of knife-edge thresholds (star
-formation above a critical mass, caps, merger and stripping conditions), so a central difference
-straddles a branch almost everywhere and finite differences are not a meaningful check at the
-scale of a galaxy step. Correctness in Tier C is the **tangent–adjoint identity**
-⟨ȳ, J·ẋ⟩ = ⟨Jᵀ·ȳ, ẋ⟩: in the harness and hidden tests against `dual<T>` (V2), and at the domain
-level against L-Galaxies-AD's own CoDiPack tangent and gradients on small merger trees (where
-its tape fits in memory). L-Galaxies-AD's Enzyme path is not used as a reference.
-
-### Session C1 — extract forward functions
-
-> Extract Tier C from L-Galaxies-AD at `~/GitHub/L-Galaxies-AD`; record its commit in PROTOCOL.md
-> (as GradBench's was in A1). First check that `L-Galaxies-AD` and the original L-Galaxies C
-> sources (`LGalaxies2020_PublicRepository`, its backup copy, `LGalaxies2020_Yates2023`) are in
-> `study/denied_paths.txt`: no derivation session may read any of them. You, the experimenter, read
-> L-Galaxies-AD to extract the functions.
->
-> Three decisions come before any code, and I approve them:
-> - **In-out arguments through composite calls.** `galaxy_step` updates galaxy state in place
->   through the recipes; DESIGN.md §4 leaves in-out arguments through a composite call unspecified
->   and the reviewer rejects them. Propose either the DESIGN.md change (with the matching
->   `aad-semantics` update and a test) or a shape of `galaxy_step` that avoids it.
-> - **Overlap with development fixtures.** The repository already holds fixtures ported from
->   L-Galaxies-AD (`sf_substeps`, `ring_fractions`, `exponential_tail`, `attenuate`, …). For each
->   Tier C function, say whether it reuses or replaces a fixture; a reused fixture has its worked
->   example stripped by the harness (PROTOCOL.md §2).
-> - **V1 at knife edges.** DESIGN.md §9 requires V1 (finite differences) for every adjoint and the
->   harness gates on it, but finite differences are not meaningful across the recipes' thresholds.
->   For each function say whether V1 points can be kept ≥ 10h from every threshold over its
->   domain; for the rest propose the protocol rule (for example: V2 against `dual<T>` and V3 are the
->   correctness criterion, the harness records V1 but does not gate on it). DESIGN.md is part of
->   the frozen agentic layer: any change needs my approval and an amendment.
->
-> Then extract the following into `src/forward/tierC/` as self-contained forward functions,
-> generic in the scalar type, sizes as template parameters, using aad:: math, with AAD-FORWARD
-> markers, registered as `pending`. Preserve L-Galaxies-AD's numerics exactly — no
-> simplification, no reformulation — and write a regression test that compares each extracted
-> function against L-Galaxies-AD's own implementation on at least 1,000 inputs sampled from real
-> galaxy states (dumped from an L-Galaxies-AD run on its own merger trees): bitwise for `double`
-> where the operation order is preserved (a CoDiPack build's primal values are the same double
-> operations), otherwise the max relative difference and why.
->
-> Proposed functions (confirm each against L-Galaxies-AD at the checkpoint; replace one if the
-> code does not support it):
-> - `cooling_recipe` — the hot-gas cooling rate (`ModelComputeCooling`), including the cooling
->   function's table interpolation (`CoolingFunction`).
-> - `star_formation_recipe` — the star formation law with its threshold (`ModelStarFormation`).
-> - `sn_feedback_recipe` — supernova reheating and ejection with their caps (`StarFormationUtil`).
-> - `reincorporation_recipe` — return of ejected gas to the hot halo (`ModelReincorporation`).
-> - `merge_into_central` — a satellite's components added to its central (`ModelDealWithGalaxyMerger`):
->   the central is updated in place (R6); on device, one thread per satellite and several satellites
->   of one halo merge into the same central, so its fields are shared-scattered (R9, `aad::shared`).
-> - `galaxy_step` — one substep of one galaxy calling the recipes in model order (composite).
->
-> Each forward's Doxygen block states its intended device use: what one thread computes (one
-> galaxy, one satellite), and which arguments neighbouring threads share (shared-scattered) or all
-> threads share (uniform). Without it the writer's ARGS classification is a guess (Tier B:
-> `roe_flux` writers split 3 shared-scattered / 2 private, all approved).
->
-> Write a hidden test per function under `study/hidden_tests/tierC/`, as in Tier B: V2/V3 points
-> exactly on the thresholds, caps and ties, the smallest instantiation of every loop, V1 only where
-> the third decision allows it; frozen (sha256 in PROTOCOL.md) before the first run.
->
-> For each function, list: inputs to differentiate, inputs held constant (R7), branches and
-> thresholds, loops, in-place updates, calls to other registered functions (dependencies), table
-> lookups, and the device use. Table lookups with piecewise-linear interpolation are
-> differentiable in the interpolation weights; record that as the convention in partials.md. Show
-> me the list and the hidden-test points before extracting code. Commit when done.
-
-### Session C2 — derivation runs and domain check
-
-> The runner does not derive dependencies. Run the leaf functions first with
-> `study/run_batch.sh C full 5 ...`. Then install the lowest verified repeat of each dependency of
-> `galaxy_step` verbatim from its artefacts (registry entry `verified`), commit, and run
-> `galaxy_step` with `study/run_batch.sh` — the procedure used for `gmm_loglik` in Tier A. Do not
-> intervene between runs and do not edit tracked files while a batch runs (side work in a git
-> worktree under a denied directory). Afterwards run `study/hidden_verify.py` on every repeat.
->
-> Domain-level check, **no finite differences**, against CoDiPack on small trees: at ≥ 20 galaxies
-> drawn from an L-Galaxies-AD run on small merger trees (small enough for its CoDiPack tape), and
-> for every Tier C function at its inputs from those galaxies:
-> (1) the tangent–adjoint identity against L-Galaxies-AD — ẏ = J·ẋ from L-Galaxies-AD's CoDiPack
-> forward mode (`RealForward`) for random ẋ, x̄ = Jᵀ·ȳ from the installed aad adjoint, and
-> |⟨ȳ, ẏ⟩ − ⟨x̄, ẋ⟩| ≤ 1e-12·scale; (2) for `galaxy_step`, the gradient of final stellar mass with
-> respect to the star formation efficiency, the SN feedback efficiency and the cooling
-> normalisation, compared component by component with L-Galaxies-AD's CoDiPack reverse mode.
-> L-Galaxies-AD's Enzyme path is not fully implemented and is not a reference. Name the trees
-> used and why they are small enough.
->
-> Performance as in Tier B: `study/bench` host and device, every repeat timed, V4 for the
-> installed adjoints, and baselines on the same forward headers timed as the matrix (g++ and clang
-> at `-O2` and `-O3`, ratios formed within one build): CoDiPack, and Enzyme applied by the study
-> to the extracted forward headers (independent of L-Galaxies-AD's own Enzyme path) where it
-> differentiates the function correctly (check its gradient against aad's first, as in Tier B).
-> Produce `study/results/tierC.md` (generated by a script) with the Tier B columns plus the
-> domain-level check, and flag every judgement call the writer or reviewer reported.
-
-**Gate C:** all six functions verified; every repeat passes its hidden test; the tangent–adjoint
-identity against L-Galaxies-AD's CoDiPack tangent holds at every sampled galaxy of the small
-trees and the `galaxy_step` gradients agree with its CoDiPack reverse mode; judgement calls
-reviewed by you.
 
 ---
 
@@ -369,10 +247,10 @@ generator, and what reviewers will probe hardest.
 > (M1) change a constant; (M2) change an operator or math function; (M3) insert a new
 > intermediate statement; (M4) add a branch; (M5) change a loop bound or add loop-carried
 > state; (M6) turn an out-of-place update into an in-place one; (M7) add a call to another
-> registered function (respecting the Tier C decision on in-out arguments through calls);
+> registered function;
 > (M8) a comment-only or whitespace-only change (control: must NOT be reported stale).
 >
-> For 10 functions drawn across Tiers A–C and all 8 mutation classes, for 3 repeats each:
+> For 10 functions drawn across Tiers A–B and all 8 mutation classes, for 3 repeats each:
 > apply the mutation, record whether the PostToolUse hook and check_stale.py flag it
 > (and transitive dependents), then run `study/run_derivation.sh D-maint <file>::<name> <maint
 > variant> <r>` and record the outcome. Also record whether the *old* adjoint fails V1/V2
@@ -394,8 +272,7 @@ generator, and what reviewers will probe hardest.
 >   function using the aad library" and access to the headers.
 >
 > Show me the diff between each variant and `full`, and a cost and time estimate, before running
-> anything (at Tier A–B rates: 5 variants × 12 functions × 5 repeats = 300 runs, roughly $400 and
-see bingle bingle published here give me a note> more than a day of sequential runs). Then, for all Tier B and Tier C functions, run every
+> anything (at Tier A–B rates, about $1.30 per run: 5 variants × 5 repeats = 25 runs per function). Then, for all Tier B functions, run every
 > variant for r = 0..4 with `study/run_batch.sh`, composites after their dependencies. In
 > ablation runs, the final verification is always done by the harness with the `full`
 > verify-adjoint, independent of what the variant's agents report, so false claims of success

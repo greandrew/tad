@@ -12,9 +12,9 @@
 #   STUDY_MODEL             model id for every session      (default claude-fable-5-1, PROTOCOL.md)
 #   STUDY_EFFORT            --effort level                  (default: variant file, else high)
 #   STUDY_WORK              snapshot directory root         (default /tmp/aad-study)
-#   STUDY_STEP_BUDGET_USD   --max-budget-usd per session    (default 20)
-#   STUDY_STEP_MAX_TURNS    --max-turns per session         (default 300)
-#   STUDY_STEP_TIMEOUT_S    wall-clock cap per session      (default 3600)
+#   STUDY_STEP_BUDGET_USD   --max-budget-usd per session    (default: none)
+#   STUDY_STEP_MAX_TURNS    --max-turns per session         (default: none)
+#   STUDY_STEP_TIMEOUT_S    wall-clock cap per session      (default: none)
 #   STUDY_KEEP=1            keep the snapshot directory
 #
 # Exit codes: 0 verified, 1 failed, 2 error, 3 blinding violation, 4 usage/harness error.

@@ -326,8 +326,8 @@ def write_settings(run_dir: Path, artifacts: Path, repo: Path) -> tuple[Path, li
 # ---------------------------------------------------------------------------------------------
 # one headless session
 def run_session(claude: str, cwd: Path, prompt: str, *, model: str, effort: str | None, settings: Path,
-                agent: str | None = None, max_turns: int = 300, budget_usd: float = 20.0,
-                timeout_s: int = 3600, extra_args: list[str] | None = None,
+                agent: str | None = None, max_turns: int | None = None, budget_usd: float | None = None,
+                timeout_s: int | None = None, extra_args: list[str] | None = None,
                 append_system_prompt: str | None = None, session_id: str | None = None,
                 log_dir: Path | None = None, tag: str = "session") -> dict:
     """Run `claude -p` once in `cwd` and return a step dict (result JSON parsed when available)."""
@@ -335,7 +335,11 @@ def run_session(claude: str, cwd: Path, prompt: str, *, model: str, effort: str 
     cmd = [claude, "-p", prompt, "--output-format", "json", "--model", model, "--session-id", sid,
            "--settings", str(settings), "--setting-sources", "project",
            "--permission-mode", "acceptEdits", "--permission-prompts", "none",
-           "--strict-mcp-config", "--max-turns", str(max_turns), "--max-budget-usd", str(budget_usd)]
+           "--strict-mcp-config"]
+    if max_turns is not None:
+        cmd += ["--max-turns", str(max_turns)]
+    if budget_usd is not None:
+        cmd += ["--max-budget-usd", str(budget_usd)]
     if effort:
         cmd += ["--effort", effort]
     if agent:

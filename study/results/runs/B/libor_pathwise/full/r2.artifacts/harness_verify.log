@@ -1,0 +1,352 @@
+$ cmake --build build -j
+[  4%] Built target test_core
+[  8%] Built target test_math
+[ 12%] Built target adjoint_ba_reproj
+[ 26%] Built target adjoint_clamp_pow
+[ 28%] Built target adjoint_attenuate
+[ 28%] Built target adjoint_ba_weight
+[ 32%] Built target adjoint_f_example
+[ 36%] Built target adjoint_exponential_tail
+[ 48%] Built target adjoint_libor_pathwise
+[ 48%] Built target adjoint_gmm_log_wishart
+[ 50%] Built target adjoint_llsq_term
+[ 54%] Built target adjoint_gmm_beta
+[ 54%] Built target adjoint_chain
+[ 56%] Built target adjoint_gmm_loglik
+[ 60%] Built target adjoint_ode_rk4_step
+[ 64%] Built target adjoint_rational
+[ 72%] Built target adjoint_poly
+[ 72%] Built target adjoint_sf_substeps
+[ 76%] Built target adjoint_ring_fractions
+[ 80%] Built target primal_libor_pathwise
+[ 84%] Built target primal_lorenz_rk4
+[ 94%] Built target primal_piecewise_mix
+[ 94%] Built target primal_roe_flux
+[ 96%] Built target primal_burgers_steps
+[100%] Built target primal_stencil_inplace
+
+$ adjoint_libor_pathwise -tc='V1 finite difference: *'
+447 ad=-0.00684447
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.29167e-12 <= 1e-06 )
+  logged: V1 libor_pathwise Nmat1 point 10 component 61 x=0 fd=-0.00448827 ad=-0.00448827
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 4.8532e-12 <= 1e-06 )
+  logged: V1 libor_pathwise Nmat1 point 10 component 62 x=0 fd=-0.00443762 ad=-0.00443762
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.33408e-12 <= 1e-06 )
+  logged: V1 libor_pathwise Nmat1 point 10 component 63 x=0 fd=-0.00438759 ad=-0.00438759
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 4.45514e-12 <= 1e-06 )
+  logged: V1 libor_pathwise Nmat1 point 10 component 64 x=0 fd=-0.00433818 ad=-0.00433818
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.09474e-12 <= 1e-06 )
+  logged: V1 libor_pathwise Nmat1 point 10 component 65 x=0 fd=-0.00428937 ad=-0.00428937
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 3.31777e-12 <= 1e-06 )
+  logged: V1 libor_pathwise Nmat1 point 10 component 66 x=0 fd=-0.00424117 ad=-0.00424117
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.66545e-12 <= 1e-06 )
+  logged: V1 libor_pathwise Nmat1 point 10 component 67 x=0 fd=-0.00419357 ad=-0.00419357
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.75406e-12 <= 1e-06 )
+  logged: V1 libor_pathwise Nmat1 point 10 component 68 x=0 fd=-0.00414655 ad=-0.00414655
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 5.10854e-13 <= 1e-06 )
+  logged: V1 libor_pathwise Nmat1 point 10 component 69 x=0 fd=-0.00203604 ad=-0.00203604
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 8.06389e-13 <= 1e-06 )
+  logged: V1 libor_pathwise Nmat1 point 10 component 70 x=0 fd=-0.00201311 ad=-0.00201311
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 5.08736e-12 <= 1e-06 )
+  logged: V1 libor_pathwise Nmat1 point 10 component 71 x=0 fd=-0.00199046 ad=-0.00199046
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.23169e-12 <= 1e-06 )
+  logged: V1 libor_pathwise Nmat1 point 10 component 72 x=0 fd=-0.00196808 ad=-0.00196808
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.73204e-13 <= 1e-06 )
+  logged: V1 libor_pathwise Nmat1 point 10 component 73 x=0 fd=-0.00194599 ad=-0.00194599
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 5.41485e-13 <= 1e-06 )
+  logged: V1 libor_pathwise Nmat1 point 10 component 74 x=0 fd=-0.00192416 ad=-0.00192416
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 3.06803e-12 <= 1e-06 )
+  logged: V1 libor_pathwise Nmat1 point 10 component 75 x=0 fd=-0.00190261 ad=-0.00190261
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 5.74678e-12 <= 1e-06 )
+  logged: V1 libor_pathwise Nmat1 point 10 component 76 x=0 fd=-0.00188131 ad=-0.00188131
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 3.84347e-12 <= 1e-06 )
+  logged: V1 libor_pathwise Nmat1 point 10 component 77 x=0 fd=-0.00186029 ad=-0.00186029
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.95747e-12 <= 1e-06 )
+  logged: V1 libor_pathwise Nmat1 point 10 component 78 x=0 fd=-0.00183952 ad=-0.00183952
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 4.5795e-12 <= 1e-06 )
+  logged: V1 libor_pathwise Nmat1 point 10 component 79 x=0 fd=-0.001819 ad=-0.001819
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.34434e-12 <= 1e-06 )
+  logged: V1 libor_pathwise Nmat1 point 10 component 80 x=0 fd=-0.00179874 ad=-0.00179874
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:118: MESSAGE: V1 max rel err 6.25621e-11 (libor_pathwise Nmat1, 11 points)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 3597 | 3597 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_libor_pathwise -tc='V2 dot-product: *'
+y.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 libor_pathwise Nmat4 point 2 <ybar,ydot>=-0.48818 <xbar,xdot>=-0.48818
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 3.55271e-15 <= 4.90685e-12 )
+  logged: V2 libor_pathwise Nmat4 point 3 <ybar,ydot>=-4.90685 <xbar,xdot>=-4.90685
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 6.93889e-18 <= 1e-12 )
+  logged: V2 libor_pathwise Nmat4 point 4 <ybar,ydot>=0.0092161 <xbar,xdot>=0.0092161
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 libor_pathwise Nmat4 point 5 <ybar,ydot>=-0.358176 <xbar,xdot>=-0.358176
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 6.66134e-16 <= 1.55958e-12 )
+  logged: V2 libor_pathwise Nmat4 point 6 <ybar,ydot>=1.55958 <xbar,xdot>=1.55958
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 libor_pathwise Nmat4 point 7 <ybar,ydot>=-0.18546 <xbar,xdot>=-0.18546
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 1.37905e-12 )
+  logged: V2 libor_pathwise Nmat4 point 8 <ybar,ydot>=-1.37905 <xbar,xdot>=-1.37905
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 libor_pathwise Nmat4 point 9 <ybar,ydot>=0.658185 <xbar,xdot>=0.658185
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 4.33681e-19 <= 1e-12 )
+  logged: V2 libor_pathwise Nmat4 point 10 <ybar,ydot>=0.00354272 <xbar,xdot>=0.00354272
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.38778e-17 <= 1e-12 )
+  logged: V2 libor_pathwise Nmat4 point 11 <ybar,ydot>=0.0647138 <xbar,xdot>=0.0647138
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:145: MESSAGE: V2 max abs err 3.55271e-15 (libor_pathwise Nmat4)
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 9.71445e-17 <= 1e-12 )
+  logged: V2 libor_pathwise Nmat1 point 0 <ybar,ydot>=0.0836743 <xbar,xdot>=0.0836743
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 libor_pathwise Nmat1 point 1 <ybar,ydot>=-0.325295 <xbar,xdot>=-0.325295
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 libor_pathwise Nmat1 point 2 <ybar,ydot>=0.148818 <xbar,xdot>=0.148818
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.66533e-16 <= 1e-12 )
+  logged: V2 libor_pathwise Nmat1 point 3 <ybar,ydot>=-0.455742 <xbar,xdot>=-0.455742
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 6.66134e-16 <= 1.18809e-12 )
+  logged: V2 libor_pathwise Nmat1 point 4 <ybar,ydot>=-1.18809 <xbar,xdot>=-1.18809
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 libor_pathwise Nmat1 point 5 <ybar,ydot>=-0.0629378 <xbar,xdot>=-0.0629378
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.41461e-12 )
+  logged: V2 libor_pathwise Nmat1 point 6 <ybar,ydot>=-1.41461 <xbar,xdot>=-1.41461
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 5.55112e-16 <= 1e-12 )
+  logged: V2 libor_pathwise Nmat1 point 7 <ybar,ydot>=0.744526 <xbar,xdot>=0.744526
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.55431e-15 <= 1.85233e-12 )
+  logged: V2 libor_pathwise Nmat1 point 8 <ybar,ydot>=1.85233 <xbar,xdot>=1.85233
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.38778e-16 <= 1e-12 )
+  logged: V2 libor_pathwise Nmat1 point 9 <ybar,ydot>=0.210813 <xbar,xdot>=0.210813
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 3.33067e-16 <= 1e-12 )
+  logged: V2 libor_pathwise Nmat1 point 10 <ybar,ydot>=0.6183 <xbar,xdot>=0.6183
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 3.36438e-12 )
+  logged: V2 libor_pathwise Nmat1 point 11 <ybar,ydot>=-3.36438 <xbar,xdot>=-3.36438
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:145: MESSAGE: V2 max abs err 1.55431e-15 (libor_pathwise Nmat1)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 36 | 36 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_libor_pathwise -tc='V3 contract: *'
+0480075 xbar2=-0.00960149
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 libor_pathwise Nmat1 point 11 ybar=0.700528
+          y.v=0.103549 f(x)=0.103549
+          input 61 xbar1=-0.00314775 xbar2=-0.0062955
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 libor_pathwise Nmat1 point 11 ybar=0.700528
+          y.v=0.103549 f(x)=0.103549
+          input 62 xbar1=-0.00311222 xbar2=-0.00622443
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 libor_pathwise Nmat1 point 11 ybar=0.700528
+          y.v=0.103549 f(x)=0.103549
+          input 63 xbar1=-0.00307712 xbar2=-0.00615424
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 libor_pathwise Nmat1 point 11 ybar=0.700528
+          y.v=0.103549 f(x)=0.103549
+          input 64 xbar1=-0.00304246 xbar2=-0.00608492
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 libor_pathwise Nmat1 point 11 ybar=0.700528
+          y.v=0.103549 f(x)=0.103549
+          input 65 xbar1=-0.00300823 xbar2=-0.00601645
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 libor_pathwise Nmat1 point 11 ybar=0.700528
+          y.v=0.103549 f(x)=0.103549
+          input 66 xbar1=-0.00297441 xbar2=-0.00594883
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 libor_pathwise Nmat1 point 11 ybar=0.700528
+          y.v=0.103549 f(x)=0.103549
+          input 67 xbar1=-0.00294102 xbar2=-0.00588204
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 libor_pathwise Nmat1 point 11 ybar=0.700528
+          y.v=0.103549 f(x)=0.103549
+          input 68 xbar1=-0.00290804 xbar2=-0.00581608
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 libor_pathwise Nmat1 point 11 ybar=0.700528
+          y.v=0.103549 f(x)=0.103549
+          input 69 xbar1=-0.00142771 xbar2=-0.00285541
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 libor_pathwise Nmat1 point 11 ybar=0.700528
+          y.v=0.103549 f(x)=0.103549
+          input 70 xbar1=-0.00141162 xbar2=-0.00282324
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 libor_pathwise Nmat1 point 11 ybar=0.700528
+          y.v=0.103549 f(x)=0.103549
+          input 71 xbar1=-0.00139573 xbar2=-0.00279147
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 libor_pathwise Nmat1 point 11 ybar=0.700528
+          y.v=0.103549 f(x)=0.103549
+          input 72 xbar1=-0.00138004 xbar2=-0.00276008
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 libor_pathwise Nmat1 point 11 ybar=0.700528
+          y.v=0.103549 f(x)=0.103549
+          input 73 xbar1=-0.00136454 xbar2=-0.00272909
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 libor_pathwise Nmat1 point 11 ybar=0.700528
+          y.v=0.103549 f(x)=0.103549
+          input 74 xbar1=-0.00134924 xbar2=-0.00269848
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 libor_pathwise Nmat1 point 11 ybar=0.700528
+          y.v=0.103549 f(x)=0.103549
+          input 75 xbar1=-0.00133412 xbar2=-0.00266824
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 libor_pathwise Nmat1 point 11 ybar=0.700528
+          y.v=0.103549 f(x)=0.103549
+          input 76 xbar1=-0.00131919 xbar2=-0.00263838
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 libor_pathwise Nmat1 point 11 ybar=0.700528
+          y.v=0.103549 f(x)=0.103549
+          input 77 xbar1=-0.00130444 xbar2=-0.00260889
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 libor_pathwise Nmat1 point 11 ybar=0.700528
+          y.v=0.103549 f(x)=0.103549
+          input 78 xbar1=-0.00128988 xbar2=-0.00257976
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 libor_pathwise Nmat1 point 11 ybar=0.700528
+          y.v=0.103549 f(x)=0.103549
+          input 79 xbar1=-0.00127549 xbar2=-0.00255099
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 libor_pathwise Nmat1 point 11 ybar=0.700528
+          y.v=0.103549 f(x)=0.103549
+          input 80 xbar1=-0.00126129 xbar2=-0.00252257
+
+/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/verify.hpp:195: MESSAGE: V3 ok (libor_pathwise Nmat1)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 7956 | 7956 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: roe_flux (adjoint not derived yet)
+PENDING: burgers_steps (adjoint not derived yet)
+PENDING: lorenz_rk4 (adjoint not derived yet)
+PENDING: stencil_inplace (adjoint not derived yet)
+PENDING: piecewise_mix (adjoint not derived yet)
+registry OK

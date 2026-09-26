@@ -7,7 +7,12 @@
 // fitting mass of fitting_method; includes trial points of the multiroot solver, points with the
 // fitting mass moved off the core-mantle boundary (core fraction 0.2), and trial points far from the
 // root where a branch stops short of the fitting mass (the extrapolation corrections).
-// Result on double: bitwise equal on every row (the operation order of the original is preserved).
+// Result on double: not bitwise. MAGRATHEA switches the equation of state at the end of the step that
+// crosses a mantle phase boundary; this function (through integrate_layer) cuts that step at the
+// boundary. F then differs at the level of the integration tolerance: observed max |dF| over 408 recorded
+// shots 3.6e-9 (a far trial point at ode_tol 1e-10); the test allows 50 * ode_tol * max(1, |F|). Trial
+// points whose outside-in branch collapses (P >= 1e15 microbar before the fitting mass, F0 < -1) stop on
+// a step that depends on the step grid: observed |dF| up to 1.2e-6, allowed 2e-6.
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "primal_common.hpp"
 #include "src/forward/tierC/shot_residual.hpp"
@@ -80,23 +85,30 @@ constexpr double kGolden[][12] = {
 };
 }  // namespace
 
-TEST_CASE("shot_residual: bitwise equal to fitting_error on double") {
+TEST_CASE("shot_residual: equal to fitting_error within the ODE tolerance") {
     for (const auto& g : kGolden) {
         double F[3];
         shot_residual(g[0], g[1], g[2], g[3], g[4], g[5], g[6], g[7], F);
-        for (int i = 0; i < 3; i++) CHECK(primal::same(F[i], g[9 + i]));
+        // the outside-in branch stopped at P >= 1e15 microbar (radius collapse): F0 < -1, F1 = -1 + O(1e-6)
+        const bool collapsed = g[9] < -1.0;
+        for (int i = 0; i < 3; i++) {
+            const double tol = collapsed ? 2e-6 : 50 * g[7] * std::max(1.0, std::fabs(g[9 + i]));
+            CHECK(std::fabs(F[i] - g[9 + i]) <= tol);
+        }
     }
 }
 
-TEST_CASE("shot_residual: dual<double> values bitwise") {
+TEST_CASE("shot_residual: dual<double> values bitwise equal to double") {
     using D = aad::dual<double>;
     for (int k : {0, 35}) {
         const auto& g = kGolden[k];
-        D F[3];
-        shot_residual(D(g[0]), D(g[1]), D(g[2]), D(g[3], 1.0), D(g[4]), D(g[5]), D(g[6]), D(g[7]), F);
+        double F[3];
+        shot_residual(g[0], g[1], g[2], g[3], g[4], g[5], g[6], g[7], F);
+        D Fd[3];
+        shot_residual(D(g[0]), D(g[1]), D(g[2]), D(g[3], 1.0), D(g[4]), D(g[5]), D(g[6]), D(g[7]), Fd);
         for (int i = 0; i < 3; i++) {
-            CHECK(primal::same(F[i].v, g[9 + i]));
-            CHECK(std::isfinite(F[i].d));
+            CHECK(primal::same(Fd[i].v, F[i]));
+            CHECK(std::isfinite(Fd[i].d));
         }
     }
 }

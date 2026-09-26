@@ -3,9 +3,14 @@
 /// @brief Tier C: MAGRATHEA's density inversion ρ(P, T) by a step-limited Newton iteration (port of
 /// `EOS::density(P, T, rho_guess)` with GSL's Newton `fdfsolver`). Registry hashes the marked region only.
 
-// Derived from MAGRATHEA (https://github.com/Huang-CL/Magrathea), src/EOS.cpp. Copyright (c) 2022
-// Huang-CL. MIT License: see LICENSE-MAGRATHEA in this directory. The iteration follows GSL 2.7.1
-// roots/newton.c and roots/convergence.c (gsl_root_test_delta; GPL-3.0-or-later).
+// SPDX-License-Identifier: GPL-3.0-or-later AND MIT
+// Derived from MAGRATHEA (https://github.com/Huang-CL/Magrathea), src/EOS.cpp (EOS::density, P_EOS),
+// Copyright (c) 2022 Huang-CL, MIT License: see LICENSE-MAGRATHEA in this directory.
+// The Newton iteration (step, zero-slope case, stopping test) is a port of GSL 2.7.1 roots/newton.c and
+// roots/convergence.c (gsl_root_fdfsolver_newton, gsl_root_test_delta; Copyright (C) 1996-2000, 2007
+// Reid Priedhorsky, Brian Gough),
+// licensed under the GNU General Public License, version 3 or (at your option) any later version,
+// WITHOUT ANY WARRANTY; see https://www.gnu.org/licenses/.
 
 #include <aad/aad.hpp>
 #include "src/forward/tierC/eos_press.hpp"

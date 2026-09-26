@@ -4,9 +4,12 @@
 /// `std_control_hadjust` as `gsl_odeiv2_control_y_new(1e-15, eps_rel)` configures it, for RKF45).
 /// Registry hashes the marked region only.
 
-// Part of the extraction of MAGRATHEA (https://github.com/Huang-CL/Magrathea), Copyright (c) 2022
-// Huang-CL, MIT License (LICENSE-MAGRATHEA in this directory). The control follows GSL 2.7.1
-// ode-initval2/cstd.c (G. Jungman; GPL-3.0-or-later).
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Port of GSL 2.7.1 ode-initval2/cstd.c (std_control_hadjust; Copyright (C) 1996-2000 Gerard Jungman),
+// licensed under the GNU General Public License, version 3 or (at your option) any later version,
+// WITHOUT ANY WARRANTY; see https://www.gnu.org/licenses/.
+// Configured as MAGRATHEA configures it (https://github.com/Huang-CL/Magrathea, src/hydro.cpp),
+// Copyright (c) 2022 Huang-CL, MIT License: see LICENSE-MAGRATHEA in this directory.
 
 #include <aad/aad.hpp>
 

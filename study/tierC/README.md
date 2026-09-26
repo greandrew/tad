@@ -13,6 +13,7 @@ functions live in `src/forward/tierC/`, their primal regression tests in `tests/
 | `golden/golden_gen.cpp`, `golden/run_golden.sh` | runs MAGRATHEA at the D6 points (tight and default tolerances) with dumps on, replays sampled evolve states through GSL's rkf45 step and standard control, calls the originals at synthetic points, and the Mode 8 likelihood at 52 points |
 | `golden/make_tests.py` | selects rows from the golden data and writes the 11 `tests/primal/test_<name>.cpp` (numbers only) |
 | `tierC_check.cpp` | `tierC_check equiv` (whole-model equivalence), `tierC_check q6` (dual through `shot_residual`, implicit dR/dθ), `tierC_counts counts` (brief §8 counts at θ, θ ± h) |
+| `faithful/` | the forward headers of commit 58b9137 (switch at the end of MAGRATHEA's crossing step); `build/tierC_check_faithful q6` reproduces the documented derivative error |
 
 ## Build and run
 
@@ -27,6 +28,7 @@ python3 golden/make_tests.py build/golden_data   # rewrites tests/primal/test_<1
 cd ~/Downloads/Magrathea       && <repo>/study/tierC/build/tierC_check equiv    # ~55 s
 cd ~/Downloads/Magrathea       && <repo>/study/tierC/build/tierC_check q6       # ~45 s
 cd ~/Downloads/magrathea_golden && <repo>/study/tierC/build/tierC_counts counts # ~30 s
+cd ~/Downloads/Magrathea       && <repo>/study/tierC/build/tierC_check_faithful q6   # faithful port, ~45 s
 # repo tests
 cmake --build build -j && ctest --test-dir build -R primal_
 cmake --build build-cuda -j && ctest --test-dir build-cuda -R cuda_test_device_tierC_primal -V
@@ -50,12 +52,13 @@ root (or the instrumented copy's root) as working directory; they only read ther
 
 ## Results (2026-09-26)
 
-- Golden comparison on double, every row of the golden data (not only the rows in the tests): debye3
-  2106/2106, eos_press 2210, eos_dP_fd 5938, eos_density 2926, eos_dTdm 2595, hydro_rhs 2175, rkf45_step
-  886, rkf45_hnew 943, integrate_layer 1232 layers, shot_residual 412 shots, mode8_loglik 52: **all
-  bitwise equal** (3 synthetic eos_dP_fd rows excluded: target below the phase minimum pressure, where
-  the clamp belongs to eos_density).
-- Whole model (`equiv`): 18/18 points bitwise identical in R, Pc, Tc, R_core between MAGRATHEA's own
-  fitting_method and Rloop + hybrids on `shot_residual<double>`; the instrumented copy gives the same
-  radii bitwise.
-- `q6` and `counts`: see `study/tierC_spec.md` §2 (questions 4, 6, 9), D6 and §6.
+- Golden comparison on double, every row of the golden data: bitwise for debye3, eos_press, eos_dP_fd,
+  eos_density, eos_dTdm, hydro_rhs, rkf45_step, rkf45_hnew, evolve_step (886 GSL `evolve_apply` replays),
+  mode8_loglik. integrate_layer: 820 of 1,232 layers bitwise (no phase change), mantle layers within
+  1.7e-12 (ode_tol 1e-12) / 9.6e-11 (1e-10). shot_residual: |dF| ≤ 3.6e-9 (≤ 1e-12 near the root at
+  1e-12); 4 collapsed far trial points up to 1.2e-6.
+- Whole model (`equiv`): faithful port 18/18 bitwise; exact boundaries max rel. difference R 1.0e-13,
+  Pc 8.4e-14, Tc 3.9e-12, R_core 5.4e-13.
+- `q6`: exact boundaries: dual vs central differences of F ≤ 9e-7 (one entry 2.4e-6 at h = 1e-6, noise),
+  implicit dR/dθ vs differences of the full solve ≤ 4.5e-7; faithful port: dR/dM 2.2 % / 2.1 %,
+  dR/dfc 1.1 % / 1.0 % off. Details in `study/tierC_spec.md` §2, D6, §6.

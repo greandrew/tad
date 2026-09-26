@@ -3,9 +3,12 @@
 /// @brief Tier C: the Debye function D₃ used by MAGRATHEA's thermal pressure (port of GSL's
 /// `gsl_sf_debye_3`). Registry hashes the marked region only.
 
-// Part of the extraction of MAGRATHEA (https://github.com/Huang-CL/Magrathea), Copyright (c) 2022
-// Huang-CL, MIT License (LICENSE-MAGRATHEA in this directory). The algorithm and its Chebyshev
-// coefficients follow GSL 2.7.1 specfunc/debye.c and cheb_eval.c (G. Jungman; GPL-3.0-or-later).
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Port of GSL 2.7.1 specfunc/debye.c and specfunc/cheb_eval.c (gsl_sf_debye_3 and its adeb3 Chebyshev
+// coefficients; Copyright (C) 1996-2000 Gerard Jungman),
+// licensed under the GNU General Public License, version 3 or (at your option) any later version,
+// WITHOUT ANY WARRANTY; see https://www.gnu.org/licenses/.
+// Called by MAGRATHEA (https://github.com/Huang-CL/Magrathea).
 
 #include <aad/aad.hpp>
 

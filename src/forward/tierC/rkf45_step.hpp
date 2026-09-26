@@ -3,9 +3,12 @@
 /// @brief Tier C: one Runge–Kutta–Fehlberg 4(5) step of MAGRATHEA's structure equations (port of GSL's
 /// `rkf45_apply` with MAGRATHEA's right-hand side). Registry hashes the marked region only.
 
-// Part of the extraction of MAGRATHEA (https://github.com/Huang-CL/Magrathea), Copyright (c) 2022
-// Huang-CL, MIT License (LICENSE-MAGRATHEA in this directory). The tableau and the stage order follow
-// GSL 2.7.1 ode-initval2/rkf45.c (B. Gough; GPL-3.0-or-later).
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Port of GSL 2.7.1 ode-initval2/rkf45.c (rkf45_apply; Copyright (C) 2001, 2004, 2007 Brian Gough),
+// licensed under the GNU General Public License, version 3 or (at your option) any later version,
+// WITHOUT ANY WARRANTY; see https://www.gnu.org/licenses/.
+// The right-hand side is MAGRATHEA's (https://github.com/Huang-CL/Magrathea, src/hydro.cpp),
+// Copyright (c) 2022 Huang-CL, MIT License: see LICENSE-MAGRATHEA in this directory.
 
 #include <aad/aad.hpp>
 #include "src/forward/tierC/hydro_rhs.hpp"

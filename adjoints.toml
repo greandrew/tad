@@ -391,12 +391,23 @@ shared         = []
 status         = "pending"
 
 [[function]]
+name           = "evolve_step"
+forward        = "src/forward/tierC/evolve_step.hpp"
+forward_sha256 = ""
+adjoint        = "src/adjoint/evolve_step_adj.hpp"
+test           = "tests/adjoint/test_evolve_step.cpp"
+depends_on     = ["hydro_rhs", "rkf45_step", "rkf45_hnew"]
+shared         = []
+profile        = "host"
+status         = "pending"
+
+[[function]]
 name           = "integrate_layer"
 forward        = "src/forward/tierC/integrate_layer.hpp"
 forward_sha256 = ""
 adjoint        = "src/adjoint/integrate_layer_adj.hpp"
 test           = "tests/adjoint/test_integrate_layer.cpp"
-depends_on     = ["hydro_rhs", "rkf45_step", "rkf45_hnew", "eos_density"]
+depends_on     = ["evolve_step", "hydro_rhs", "rkf45_step", "rkf45_hnew", "eos_density"]
 shared         = []
 profile        = "host"
 status         = "pending"

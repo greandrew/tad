@@ -126,6 +126,57 @@ int main(int argc, char** argv) {
     std::fclose(fh);
   }
 
+  // ---- 2b. replay sampled evolve states through GSL's evolve_apply (fresh evolve, and with a reused
+  //          start derivative: e->count = 1, e->dydt_out = f(t0, y0)); the hooks are silent here, so the
+  //          sampled files are those of the other sections
+  {
+    FILE* saved[16];
+    for (int i = 0; i < 16; i++) { saved[i] = gdump[i]; gdump[i] = nullptr; }
+    std::ifstream in(outdir + "/evolve.txt");
+    FILE* fe = openw("evolve_step.txt");
+    std::string line;
+    gsl_odeiv2_step* s = gsl_odeiv2_step_alloc(gsl_odeiv2_step_rkf45, 3);
+    gsl_odeiv2_evolve* e = gsl_odeiv2_evolve_alloc(3);
+    int k = 0;
+    while (std::getline(in, line)) {
+      std::istringstream is(line);
+      int dir, ph, count;
+      double m, h, y[3], guess, mmax, Mtot, tol;
+      is >> dir >> ph >> m >> h >> y[0] >> y[1] >> y[2] >> guess >> mmax >> Mtot >> tol >> count;
+      if (!is || ph < 0 || !theta_of_Mtot.count(Mtot)) continue;
+      auto th = theta_of_Mtot[Mtot];
+      const int reuse = k % 2;
+      // variants: every 10th state also with its interval ending inside the step (final-step clip), every
+      // 10th (offset 5) with an 8x step (rejections and retries)
+      const int variant = (k % 10 == 0) ? 1 : (k % 10 == 5) ? 2 : 0;
+      k++;
+      if (variant == 1) mmax = m + 0.6 * h;
+      if (variant == 2) h = 8 * h;
+      mass_params p = {{guess, 6.0}, {th.second * th.first, (1.0 - th.second) * th.first, 0, 0}, phase_ptr(ph)};
+      gsl_odeiv2_system sys = {dir > 0 ? derivs_m3 : derivs_m2, NULL, 3, &p};
+      gsl_odeiv2_control* c = gsl_odeiv2_control_y_new(1e-15, tol);
+      gsl_odeiv2_step_reset(s);
+      gsl_odeiv2_evolve_reset(e);
+      double din[3] = {0, 0, 0};
+      if (reuse) {
+        if (sys.function(m, y, din, &p) != GSL_SUCCESS) { gsl_odeiv2_control_free(c); continue; }
+        e->count = 1;
+        for (int i = 0; i < 3; i++) e->dydt_out[i] = din[i];
+      }
+      const double g_in = p.x[0];
+      double t = m, hh = h, yy[3] = {y[0], y[1], y[2]};
+      const int st = gsl_odeiv2_evolve_apply(e, c, s, &sys, &t, mmax, &hh, yy);
+      std::fprintf(fe, "%d %d %.17g %.17g %.17g %.17g %.17g %.17g %.17g %.17g %.17g %d %.17g %.17g %.17g | %d %.17g %.17g %.17g %.17g %.17g %.17g %.17g %.17g %.17g\n",
+                   dir, ph, m, h, y[0], y[1], y[2], mmax, din[0], din[1], din[2], reuse, g_in, Mtot, tol,
+                   st, t, hh, yy[0], yy[1], yy[2], e->dydt_out[0], e->dydt_out[1], e->dydt_out[2], p.x[0]);
+      gsl_odeiv2_control_free(c);
+    }
+    gsl_odeiv2_evolve_free(e);
+    gsl_odeiv2_step_free(s);
+    std::fclose(fe);
+    for (int i = 0; i < 16; i++) gdump[i] = saved[i];
+  }
+
   // ---- 3. direct calls of the originals at synthetic points (all phases, all debye3 regions)
   {
     FILE* f = openw("debye3_syn.txt");

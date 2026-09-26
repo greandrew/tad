@@ -1,16 +1,20 @@
 #pragma once
 /// @file
-/// @brief Tier C: adaptive RKF45 integration of MAGRATHEA's structure equations through one layer,
-/// with step rejection, final-step clipping and step halving at phase boundaries (port of the layer
-/// loop of MAGRATHEA's two-sided `hydro` constructor with GSL's `gsl_odeiv2_evolve_apply` and
-/// `gsl_odeiv2_evolve_apply_fixed_step`). Host only. Registry hashes the marked region only.
+/// @brief Tier C: adaptive RKF45 integration of MAGRATHEA's structure equations through one layer:
+/// MAGRATHEA's layer loop (the two-sided `hydro` constructor) with step halving at phase boundaries, the
+/// phase switch placed exactly on the phase boundary. Host only. Registry hashes the marked region only.
 
-// Derived from MAGRATHEA (https://github.com/Huang-CL/Magrathea), src/hydro.cpp. Copyright (c) 2022
-// Huang-CL. MIT License: see LICENSE-MAGRATHEA in this directory. The evolve logic follows GSL 2.7.1
-// ode-initval2/evolve.c (G. Jungman; GPL-3.0-or-later).
+// SPDX-License-Identifier: GPL-3.0-or-later AND MIT
+// Derived from MAGRATHEA (https://github.com/Huang-CL/Magrathea), src/hydro.cpp and src/phase.cpp,
+// Copyright (c) 2022 Huang-CL, MIT License: see LICENSE-MAGRATHEA in this directory.
+// The section marked "evolve_apply_fixed_step" is a port of GSL 2.7.1 ode-initval2/evolve.c
+// (gsl_odeiv2_evolve_apply_fixed_step; Copyright (C) 1996-2000 Gerard Jungman),
+// licensed under the GNU General Public License, version 3 or (at your option) any later version,
+// WITHOUT ANY WARRANTY; see https://www.gnu.org/licenses/.
 
 #include <aad/aad.hpp>
 #include "src/forward/tierC/eos_density.hpp"
+#include "src/forward/tierC/evolve_step.hpp"
 #include "src/forward/tierC/hydro_rhs.hpp"
 #include "src/forward/tierC/magrathea_params.hpp"
 #include "src/forward/tierC/rkf45_hnew.hpp"
@@ -19,26 +23,39 @@
 #include <cmath>   // NAN
 
 /// @brief Integrates radius, pressure and temperature from mass coordinate @p m0 to @p m_end through
-/// one layer of the planet, as one pass of MAGRATHEA's layer loop does (host only).
+/// one layer of the planet, as one pass of MAGRATHEA's layer loop does, with each phase switch placed on
+/// the phase boundary (host only).
 ///
 /// The loop runs while @f$m < m_{\rm end}@f$ and the pressure is above @p P_stop (inside-out) or below
-/// it (outside-in). Each pass is GSL's `evolve_apply`: an RKF45 step (`rkf45_step`), clipped to end
-/// exactly at @p m_end, rejected and retried with the smaller step while `rkf45_hnew` shrinks it; the
-/// start derivative is recomputed (`hydro_rhs`) only after a reset and otherwise reused from the last
-/// step. After an accepted step the phase is re-evaluated (`magrathea_find_phase`) and the density at
-/// the new point found (`eos_density`, started from the previous one). If the phase changed and the
-/// step was longer than @f$h_{\max} = M_\oplus\,\varepsilon@f$ (@p ode_tol), MAGRATHEA backs up to the last
-/// grid point and halves the step, taking fixed steps (`evolve_apply_fixed_step`, which fail when the
-/// control would shrink them) with the old phase until the step is at most @f$h_{\max}@f$, keeping each
-/// fixed step that stays in the old phase as a new grid point; below @f$h_{\max}/10@f$ it fails. A step
-/// whose right-hand side is not finite is retried with half the step while @f$h/M_\oplus > 10^{-13}@f$.
-/// The number of steps, rejections and halvings is decided at run time with no cap (host-only loop,
-/// DESIGN.md R5); the phase ids are control integers (R7). Two density guesses are carried as MAGRATHEA
-/// carries them (the right-hand side's and the grid point's); both are differentiated. The mass
-/// coordinate is the enclosed mass inside-out and M_tot minus it outside-in; grid masses are kept in
-/// MAGRATHEA's stored form (enclosed mass in both directions), so restores reproduce its rounding.
-/// Failures (no phase, a step that cannot meet the tolerance, a failed phase-boundary refinement,
-/// a right-hand side still not finite at the smallest step) set every output to NaN.
+/// it (outside-in). Each pass takes one adaptive step (`evolve_step`: RKF45 with rejections, retries and
+/// the final-step clip at @p m_end; the start derivative is recomputed only after a reset). After an
+/// accepted step the phase is re-evaluated (`magrathea_find_phase`) and the density at the new point
+/// found (`eos_density`, started from the previous one). A step whose right-hand side is not finite is
+/// retried with half the step while @f$h/M_\oplus > 10^{-13}@f$.
+///
+/// **Phase change.** As in MAGRATHEA, if the phase changed and the step was longer than
+/// @f$h_{\max} = M_\oplus\,\varepsilon@f$ (@p ode_tol), the integration backs up to the last grid point
+/// and halves the step, taking fixed steps (`evolve_apply_fixed_step`: fail when the control would
+/// shrink them) with the old phase until the step is at most @f$h_{\max}@f$, keeping each fixed step
+/// that stays in the old phase as a new grid point; below @f$h_{\max}/10@f$ it fails. The step that
+/// finally crosses (from the last grid point, of length @f$h_c \le h_{\max}@f$) is then cut at the phase
+/// boundary instead of switching at its end: with @f$g(P, T) = c_P P + c_T T + c_{TT} T^2 + c_0@f$ (P in GPa)
+/// the boundary curve of the phase diagram between the two phases, the fraction @f$s@f$ of the step with
+/// @f$g(y(s\,h_c)) = 0@f$ is found by a chord through the ends of the step followed by Newton iterations
+/// @f$s \leftarrow s - g/(h_c\,\nabla g\cdot y')@f$ (@f$y'@f$ the derivative at the trial point) while
+/// @f$|g| > 10^{-13}@f$ of its terms' size, at most 8 (bounded loop, DESIGN.md R5), each trial point one
+/// `rkf45_step` of length @f$s\,h_c@f$ with the old phase. The integration continues from the boundary
+/// point with the new phase, reusing the old phase's derivative there as MAGRATHEA reuses it at the end
+/// of the crossing step. So the switch position follows the boundary, and its motion is part of the
+/// derivative. If the ends of the step do not bracket the boundary, the switch stays at the end of the
+/// step, as in MAGRATHEA. The numbers of steps, rejections and halvings are decided at run time with no
+/// cap (host-only loop, DESIGN.md R5); the phase ids are control integers (R7). Two density guesses are
+/// carried as MAGRATHEA carries them (the right-hand side's and the grid point's); both are
+/// differentiated. The mass coordinate is the enclosed mass inside-out and M_tot minus it outside-in;
+/// grid masses are kept in MAGRATHEA's stored form (enclosed mass in both directions), so restores
+/// reproduce its rounding. Failures (no phase, a step that cannot meet the tolerance, a failed
+/// phase-boundary refinement, a right-hand side still not finite at the smallest step) set every output
+/// to NaN.
 /// Host-only (`AAD_HOST`, registry `profile = "host"`): it never runs on device. The adjoint is
 /// `integrate_layer_adj` (DESIGN.md §4: @p out is an array of output slots).
 /// @tparam S scalar type (`double`, `dual<T>`)
@@ -64,6 +81,8 @@ AAD_HOST void integrate_layer(S m0, const S (&y0)[3], S h0, S rho0, S m_end, S M
     constexpr int ok = 0;              // GSL_SUCCESS
     constexpr int failure = 1;         // GSL_FAILURE
     constexpr int badfunc = 2;         // GSL_EBADFUNC
+    constexpr int nb_max = 8;          // cap on the Newton iterations of the boundary solve
+    constexpr double g_rel = 1e-13;    // boundary solve: |g| below this fraction of its terms' size
     const S hmax = S(ME) * ode_tol;
     // integration state
     S m = m0;
@@ -79,63 +98,25 @@ AAD_HOST void integrate_layer(S m0, const S (&y0)[3], S h0, S rho0, S m_end, S M
     S pM = gM;
     S pP = y0[1];
     S pT = y0[2];
-    // evolve state: steps since the last reset (0: the start derivative is recomputed), last end derivative
+    // evolve state: 0 after a reset (the start derivative is recomputed), else the last end derivative is reused
     int count = 0;
     S dydt[3] = {S(0), S(0), S(0)};
     int status = ok;
     bool failed = false;
     while (m < m_end && ((dir > 0) ? (y[1] > P_stop) : (y[1] < P_stop))) {
-        // ---- gsl_odeiv2_evolve_apply(m -> at most m_end) ----
         {
-            const S t0 = m;
-            const S dt = m_end - t0;
-            S hs = h;
-            S k1[3];
-            status = ok;
-            if (count == 0) {
-                const S r = hydro_rhs(t0, y, Mtot, gx, dir, phase, k1);
-                if (magrathea_finite(r)) gx = r;
-                if (!(magrathea_finite(r) && magrathea_finite(k1[0]) && magrathea_finite(k1[1])
-                      && (dir > 0 || magrathea_finite(k1[2])))) {
-                    status = badfunc;
+            S y1[3];
+            S d1[3];
+            S th[2];
+            gx = evolve_step(m, y, h, m_end, dydt, (count > 0) ? 1 : 0, gx, Mtot, ode_tol, dir, phase, y1, d1, th, status);
+            if (status == ok) {
+                m = th[0];
+                h = th[1];
+                for (int i = 0; i < 3; i++) {
+                    y[i] = y1[i];
+                    dydt[i] = d1[i];
                 }
-            } else {
-                for (int i = 0; i < 3; i++) k1[i] = dydt[i];
-            }
-            while (status == ok) {
-                bool final_step = false;
-                if ((dt >= S(0) && hs > dt) || (dt < S(0) && hs < dt)) {
-                    hs = dt;
-                    final_step = true;
-                }
-                S y1[3];
-                S e[3];
-                S d1[3];
-                gx = rkf45_step(t0, hs, y, k1, Mtot, gx, dir, phase, y1, e, d1);
-                for (int i = 0; i < 3; i++) dydt[i] = d1[i];
-                if (!(magrathea_finite(y1[0]) && magrathea_finite(y1[1]) && magrathea_finite(y1[2])
-                      && magrathea_finite(d1[0]) && magrathea_finite(d1[1])
-                      && (dir > 0 || magrathea_finite(d1[2])))) {
-                    status = badfunc;
-                    break;
-                }
-                count++;
-                const S t1 = final_step ? m_end : t0 + hs;
-                const S hn = rkf45_hnew(hs, y1, e, ode_tol);
-                if (hn < hs) {
-                    // rejected: retry with the smaller step while it still moves t
-                    if (aad::abs(hn) < aad::abs(hs) && t1 + hn != t1) {
-                        hs = hn;
-                        continue;
-                    }
-                    h = hn;
-                    status = failure;
-                    break;
-                }
-                if (!final_step) h = hn;
-                m = t1;
-                for (int i = 0; i < 3; i++) y[i] = y1[i];
-                break;
+                count = 1;
             }
         }
         if (status != ok) {
@@ -177,7 +158,7 @@ AAD_HOST void integrate_layer(S m0, const S (&y0)[3], S h0, S rho0, S m_end, S M
                         failed = true;
                         break;
                     }
-                    // ---- gsl_odeiv2_evolve_apply_fixed_step(m, h) with the old phase ----
+                    // ---- evolve_apply_fixed_step(m, h) with the old phase (GSL port, GPL-3.0-or-later) ----
                     {
                         const S t0 = m;
                         S k1[3];
@@ -216,6 +197,71 @@ AAD_HOST void integrate_layer(S m0, const S (&y0)[3], S h0, S rho0, S m_end, S M
                     }
                 } while (h > hmax);
                 if (failed) break;
+            }
+            if (status == ok && new_phase != phase) {
+                // ---- the crossing step from the last grid point: cut it at the phase boundary ----
+                // boundary curve g = cP·P[GPa] + cT·T + cTT·T² + c0 = 0 of the higher-priority phase
+                // (MAGRATHEA's find_phase_Si_default / find_phase_Fe_default)
+                double cP = 1, cT = 0, cTT = 0, c0 = 0;
+                const int q = (phase > new_phase) ? phase : new_phase;
+                if (layer == 0) {
+                    // Fe liquid if T > 12.8 P + 2424 and T > 13.7 P + 2328: the binding line at the grid point
+                    const bool line1 = S(12.8) * (gy[1] / S(1E10)) + S(2424) >= S(13.7) * (gy[1] / S(1E10)) + S(2328);
+                    cP = line1 ? -12.8 : -13.7;
+                    cT = 1;
+                    c0 = line1 ? -2424 : -2328;
+                } else if (q == 6) {   // Si PPv: P > 112.5 + 7e-3 T
+                    c0 = -112.5;
+                    cT = -7E-3;
+                } else if (q == 5) {   // Brg: P > 24.3 - 2.12e-4 T - 3.49e-7 T^2
+                    c0 = -24.3;
+                    cT = 2.12E-4;
+                    cTT = 3.49E-7;
+                } else if (q == 4) {   // Rwd: P > 8.69 + 6.05e-3 T
+                    c0 = -8.69;
+                    cT = -6.05E-3;
+                } else {               // Wds: P > 9.45 + 2.76e-3 T
+                    c0 = -9.45;
+                    cT = -2.76E-3;
+                }
+                const S mb0 = (dir > 0) ? gM : Mtot - gM;   // start of the crossing step (restore point)
+                const S hc = m - mb0;
+                const S g0 = S(cP) * (gy[1] / S(1E10)) + S(cT) * gy[2] + S(cTT) * gy[2] * gy[2] + S(c0);
+                S kb[3];
+                S gb = grho;
+                const S rb = hydro_rhs(mb0, gy, Mtot, gb, dir, phase, kb);
+                if (magrathea_finite(rb)) gb = rb;
+                S ye[3];
+                S ee[3];
+                S de[3];
+                gb = rkf45_step(mb0, hc, gy, kb, Mtot, gb, dir, phase, ye, ee, de);
+                const S g1 = S(cP) * (ye[1] / S(1E10)) + S(cT) * ye[2] + S(cTT) * ye[2] * ye[2] + S(c0);
+                if (magrathea_finite(g1) && ((g0 < S(0) && g1 > S(0)) || (g0 > S(0) && g1 < S(0)))) {
+                    S s = g0 / (g0 - g1);   // chord through the ends of the step
+                    S yb[3];
+                    S eb[3];
+                    S db[3];
+                    gb = rkf45_step(mb0, s * hc, gy, kb, Mtot, gb, dir, phase, yb, eb, db);
+                    S gs = S(cP) * (yb[1] / S(1E10)) + S(cT) * yb[2] + S(cTT) * yb[2] * yb[2] + S(c0);
+                    for (int nb = 0; nb < nb_max; nb++) {
+                        const S size = aad::abs(S(cP) * (yb[1] / S(1E10))) + aad::abs(S(cT) * yb[2])
+                                     + aad::abs(S(cTT) * yb[2] * yb[2]) + aad::abs(S(c0));
+                        if (!(aad::abs(gs) > S(g_rel) * size)) break;
+                        const S slope = hc * (S(cP) * (db[1] / S(1E10)) + (S(cT) + S(2 * cTT) * yb[2]) * db[2]);
+                        s = aad::min(aad::max(s - gs / slope, S(0)), S(1));   // Newton on the step fraction
+                        gb = rkf45_step(mb0, s * hc, gy, kb, Mtot, gb, dir, phase, yb, eb, db);
+                        gs = S(cP) * (yb[1] / S(1E10)) + S(cT) * yb[2] + S(cTT) * yb[2] * yb[2] + S(c0);
+                    }
+                    // continue from the boundary point with the new phase; the old phase's derivative
+                    // there is the next start derivative, as MAGRATHEA reuses it at the end of the step
+                    m = mb0 + s * hc;
+                    for (int i = 0; i < 3; i++) {
+                        y[i] = yb[i];
+                        dydt[i] = db[i];
+                    }
+                    count = 1;
+                    rhot = eos_density(y[1], y[2], rhot, new_phase);
+                }
             }
             phase = new_phase;
         }

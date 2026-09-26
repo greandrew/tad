@@ -4,9 +4,14 @@
 /// `gsl_deriv_central` as `dP_EOS`, `EOS::pPprho_T` and `EOS::pPpT_rho` call it). Registry hashes the
 /// marked region only.
 
-// Derived from MAGRATHEA (https://github.com/Huang-CL/Magrathea), src/EOS.cpp. Copyright (c) 2022
-// Huang-CL. MIT License: see LICENSE-MAGRATHEA in this directory. The difference scheme follows
-// GSL 2.7.1 deriv/deriv.c (central_deriv, gsl_deriv_central; B. Gough; GPL-3.0-or-later).
+// SPDX-License-Identifier: GPL-3.0-or-later AND MIT
+// The difference scheme is a port of GSL 2.7.1 deriv/deriv.c (central_deriv, gsl_deriv_central;
+// Copyright (C) 2004, 2007 Brian Gough),
+// licensed under the GNU General Public License, version 3 or (at your option) any later version,
+// WITHOUT ANY WARRANTY; see https://www.gnu.org/licenses/.
+// Its use (functions, steps, subtracted pressure) is MAGRATHEA's (https://github.com/Huang-CL/Magrathea,
+// src/EOS.cpp),
+// Copyright (c) 2022 Huang-CL, MIT License: see LICENSE-MAGRATHEA in this directory.
 
 #include <aad/aad.hpp>
 #include "src/forward/tierC/eos_press.hpp"

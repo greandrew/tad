@@ -4,7 +4,7 @@
 
 ## Where things stand
 
-Tiers A and B are finished (Gates A and B met; Tier B write-up `study/results/tierB.md`); the next session starts Tier C at Session C1. All work is on branch `Paper_TierA` of `greandrew/tad`; the last Tier A commit is `4726d9b`. The branch is not pushed and has no pull request yet.
+Tiers A and B are finished (Gates A and B met; Tier B write-up `study/results/tierB.md`); the next session starts Tier C at Session C1. Tier C was re-scoped on 2026-09-26 to L-Galaxies-AD only (no MLAPM, no L-Galaxies C), validated by the tangent–adjoint identity against CoDiPack on small trees, no finite differences (`study/PAPER_PROMPTS.md`, PROTOCOL amendment). All work is on branch `Paper_TierA` of `greandrew/tad`; the last Tier A commit is `4726d9b`. The branch is not pushed and has no pull request yet.
 
 | Session | Status | What it produced |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ Tier B is six classic kernels, one per DESIGN.md §5 rule, written from specific
 | `libor_pathwise` | R5, R7, long chain | G&G (2006) mathematics only; Brownian increments, strikes, δ are R7 constants; small default sizes for one thread per path, G&G's 80/40 host-only; note the contamination risk |
 | `piecewise_mix` | R4, tie conventions | `min`, `max`, `abs`, `atan2`, `hypot` plus source-level `if`s duplicating selects with the same ties; points on every kink and tie except the `hypot`/`atan2` origin (NaN by convention) |
 
-R1–R3 are exercised by every function and R8 by every loop-state initialisation and snapshot. R9 is not exercised in Tier B (with one thread per point no argument is shared-scattered); it is covered by Tier C's `cic_assign`.
+R1–R3 are exercised by every function and R8 by every loop-state initialisation and snapshot. R9 was not planned in Tier B but was exercised by 3 of 5 `roe_flux` repeats; its planned test is Tier C's `merge_into_central`.
 
 Session B1:
 
@@ -119,7 +119,7 @@ None of these blocks Tier B, but each changes what the paper can claim.
 - [ ] **R7 reviewer consistency, again.** Tier B reviewers approved the `T(0)`-initialised `ad<T>` accumulator in 7 of 7 occurrences (Tier A: rejected 4 of 5). The layer is frozen; decide how the paper reports reviewer variance on this pattern, and whether a post-study layer version adds a canonical example.
 - [x] **V4 tolerance for ill-conditioned functions.** Decided 2026-09-26: V4 under FMA contraction scales with the function's own tangent deviation (DESIGN.md §9, PROTOCOL amendment); `lorenz_rk4` passes.
 - [x] **ARGS class depends on unstated device use.** Decided 2026-09-26: Tier C forwards state their device use in the Doxygen block (Session C1 prompt).
-- [ ] **Index-only conditions recorded as branches.** Every `stencil_inplace` adjoint records the grid-edge selections as `bool`s and stores the selected neighbours; correct, but it is why Enzyme is 2.8× faster there. Relevant for Tier C's `mg_smooth` and `cic_assign`.
+- [ ] **Index-only conditions recorded as branches.** Every `stencil_inplace` adjoint records the grid-edge selections as `bool`s and stores the selected neighbours; correct, but it is why Enzyme is 2.8× faster there. Relevant for Tier C wherever a loop bound or index decides a branch.
 - [x] **Enzyme `libor_pathwise` gradient wrong at -O1..-O3** (GradBench image, clang 19; correct at -O0; cause not isolated). Decided 2026-09-26: no reproducer; reported as observed in `tierB.md`.
 - [ ] **Fable robustness check.** Optional: one tier's runs repeated with a Fable writer as a separate variant, once the usage limit allows.
 - [ ] **Permission denials.** Agents cannot read back their own long tool outputs (the `projects/**` deny rule blocks it). This costs turns, not blinding; a per-session allow rule would need settings regenerated per session.

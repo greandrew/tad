@@ -26,8 +26,8 @@ under study is the agentic layer in `.claude/` (agents `adjoint-writer`, `adjoin
 | Tier | Functions | Purpose | Blinding beyond the standard rules |
 |---|---|---|---|
 | **A** GradBench | forward functions for the evals `gmm` (`gmm_beta`, `gmm_loglik`, `gmm_log_wishart`), `ba` (`ba_reproj`, `ba_weight`), `ode` (`ode_rk4_step`) and `llsq` (`llsq_term`) written from the eval specifications into `src/forward/gradbench/`; `ode` and `llsq` replace `ht` and `lstm`, which no allowed source specifies (§11); `hello` is the protocol smoke test only | comparability with published tools on known problems | GradBench's `tools/`, `python/gradbench/gradbench/tools/`, `cpp/gradbench/evals/` and `cpp/adbench/` are in `study/denied_paths.txt` (Session A1, §11) |
-| **B** classic kernels, one per rule | `roe_flux` (R4), `burgers_steps` (R5+R4), `lorenz_rk4` (R5), `stencil_inplace` (R6+R2), `libor_pathwise` (R5+R7, long chain), `piecewise_mix` (R4, tie conventions) in `src/forward/tierB/` | every DESIGN.md §5 rule exercised on problems the AD community knows (R1–R8 here; R9 needs a shared-scattered argument and is exercised by Tier C's `cic_assign`) | written from specifications; each function has an experimenter-written hidden test under `study/hidden_tests/tierB/`, fixed before the first run and unreadable by every session (`study/` is stripped); baselines differentiate the same forward headers with Enzyme and CoDiPack, drivers written by the experimenter *outside* blinded runs and recorded here |
-| **C** unpublished domain code | MLAPM: `pair_force_softened`, `cic_assign`, `mg_smooth`, `leapfrog_kdk`; L-Galaxies (Yates 2023): `cooling_recipe`, `star_formation_recipe`, `sn_feedback_recipe`, `galaxy_step` in `src/forward/tierC/` | contamination-free headline result: no adjoint of these functions exists anywhere | the original simulation sources and their AD ports are in `study/denied_paths.txt` |
+| **B** classic kernels, one per rule | `roe_flux` (R4), `burgers_steps` (R5+R4), `lorenz_rk4` (R5), `stencil_inplace` (R6+R2), `libor_pathwise` (R5+R7, long chain), `piecewise_mix` (R4, tie conventions) in `src/forward/tierB/` | every DESIGN.md §5 rule exercised on problems the AD community knows (R1–R8 by design; R9 exercised unplanned by `roe_flux`, planned in Tier C `merge_into_central`) | written from specifications; each function has an experimenter-written hidden test under `study/hidden_tests/tierB/`, fixed before the first run and unreadable by every session (`study/` is stripped); baselines differentiate the same forward headers with Enzyme and CoDiPack, drivers written by the experimenter *outside* blinded runs and recorded here |
+| **C** L-Galaxies-AD (re-scoped 2026-09-26) | proposed, confirmed at the C1 checkpoint: `cooling_recipe`, `star_formation_recipe`, `sn_feedback_recipe`, `reincorporation_recipe`, `merge_into_central` (R6, R9), `galaxy_step` (composite), extracted from L-Galaxies-AD into `src/forward/tierC/` | contamination-free headline result: L-Galaxies-AD differentiates only through CoDiPack taping and a partial Enzyme path, so no adjoint *source* of these functions exists; validated by the tangent–adjoint identity (no finite differences: knife-edge thresholds), at domain level against L-Galaxies-AD's CoDiPack on small trees | L-Galaxies-AD and the original L-Galaxies C sources are in `study/denied_paths.txt`; hidden tests under `study/hidden_tests/tierC/` |
 | **D-maint** | 10 functions drawn across A–C × 8 mutation classes M1–M8 × 3 repeats (`study/mutate.py`, Session D1) | RQ3 | as the function's own tier |
 | **D-ablation** | all Tier B and C functions × variants `no-reviewer`, `no-tbr`, `no-rules`, `no-skills`, `bare` (Session D2) | RQ4 | as the function's own tier |
 | **E0** | `f_example` only | harness smoke test (this session) | **excluded from the paper**: `f_example_adj` is printed in DESIGN.md §4, which every session reads, so it cannot be blinded |
@@ -404,7 +404,7 @@ study/results/gradbench/                                         GradBench run o
   | `piecewise_mix` | — | ✓ | — | 3 (duplicating `min`, `max` and a hinge) | — | — | — | — | — |
 
   R9 is exercised by no Tier B function: with one thread per point no argument is shared-scattered
-  (Tier C `cic_assign`, amendment of 2026-09-25). Library selects (`abs`, `min`, `max`) appear in
+  (Tier C, amendment of 2026-09-25; after the 2026-09-26 re-scope `merge_into_central`). Library selects (`abs`, `min`, `max`) appear in
   `roe_flux` and `piecewise_mix` and test the tie conventions of partials.md, not R4.
 - **`libor_pathwise`** follows Giles & Glasserman, "Smoking adjoints", Oxford NA report 05/15 (2005),
   §3 (one-factor LMM, log-Euler (3.2), running sums (3.3), volatility by time to maturity (3.1),
@@ -558,3 +558,13 @@ study/results/gradbench/                                         GradBench run o
   aad vs CoDiPack at Nmat = 40 is 0.71 at g++ `-O2` and 1.3–2.6 in the other three builds. Tiers C and
   D use the matrix from the start; Tier A is re-timed across it after Tiers C and D. `study/bench`
   (adjoint/primal, repeat spread, device) stays at `-O2` as §8 specifies.
+- 2026-09-26 (after Session B2, before any Tier C work; experimenter's decision): **Tier C is re-scoped
+  to L-Galaxies-AD** (`~/GitHub/L-Galaxies-AD`, commit to be recorded in C1). MLAPM and the original
+  L-Galaxies C sources are dropped (both stay on the deny list). L-Galaxies-AD derives its gradients
+  only through CoDiPack taping and a partial, not fully implemented Enzyme path, so no adjoint source
+  of the Tier C functions exists. Finite differences are not a meaningful check at knife-edge
+  thresholds, so Tier C is validated by the tangent–adjoint identity: V2 against `dual<T>` in the
+  harness and hidden tests, and at domain level against L-Galaxies-AD's CoDiPack forward and reverse
+  modes on small merger trees (its Enzyme path is not a reference). Whether and how V1 applies to
+  Tier C is a C1 decision. The planned R9 test moves from MLAPM's `cic_assign` to
+  `merge_into_central`. Tier D-ablation covers 12 functions (6 Tier B + 6 Tier C).

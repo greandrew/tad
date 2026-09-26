@@ -1,0 +1,306 @@
+$ cmake --build build -j
+[  8%] Built target test_core
+[ 16%] Built target adjoint_clamp_pow
+[ 25%] Built target adjoint_ba_weight
+[ 33%] Built target adjoint_attenuate
+[ 41%] Built target adjoint_chain
+[ 54%] Built target adjoint_exponential_tail
+[ 58%] Built target adjoint_rational
+[ 70%] Built target test_math
+[ 79%] Built target adjoint_sf_substeps
+[ 83%] Built target adjoint_f_example
+[ 91%] Built target adjoint_poly
+[100%] Built target adjoint_ring_fractions
+
+$ adjoint_ba_weight -tc='V1 finite difference: *'
+[doctest] doctest version is "2.4.12"
+[doctest] run with "--help" for options
+===============================================================================
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/test_ba_weight.cpp:19:
+TEST CASE:  V1 finite difference: ba_weight
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 3.60334e-12 <= 2.65288e-06 )
+  logged: V1 ba_weight point 0 component 0 x=-1.32644 fd=2.65288 ad=2.65288
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.13309e-12 <= 1.83784e-06 )
+  logged: V1 ba_weight point 1 component 0 x=0.918922 fd=-1.83784 ad=-1.83784
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 8.36775e-13 <= 1e-06 )
+  logged: V1 ba_weight point 2 component 0 x=0.253008 fd=-0.506017 ad=-0.506017
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.46767e-11 <= 3.01425e-06 )
+  logged: V1 ba_weight point 3 component 0 x=-1.50713 fd=3.01425 ad=3.01425
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 9.87876e-13 <= 1.39074e-06 )
+  logged: V1 ba_weight point 4 component 0 x=0.695372 fd=-1.39074 ad=-1.39074
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 8.45546e-13 <= 1.31275e-06 )
+  logged: V1 ba_weight point 5 component 0 x=0.656376 fd=-1.31275 ad=-1.31275
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 7.81597e-14 <= 2.47167e-06 )
+  logged: V1 ba_weight point 6 component 0 x=-1.23584 fd=2.47167 ad=2.47167
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.81264e-12 <= 1.54875e-06 )
+  logged: V1 ba_weight point 7 component 0 x=0.774374 fd=-1.54875 ad=-1.54875
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 ba_weight point 8 component 0 x=0 fd=0 ad=0
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 4.58367e-12 <= 2e-06 )
+  logged: V1 ba_weight point 9 component 0 x=1 fd=-2 ad=-2
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 4.58367e-12 <= 2e-06 )
+  logged: V1 ba_weight point 10 component 0 x=-1 fd=2 ad=2
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.83342e-11 <= 4e-06 )
+  logged: V1 ba_weight point 11 component 0 x=2 fd=-4 ad=-4
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.83342e-11 <= 4e-06 )
+  logged: V1 ba_weight point 12 component 0 x=-2 fd=4 ad=4
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:118: MESSAGE: V1 max rel err 4.8691e-12 (ba_weight, 13 points)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 13 | 13 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_ba_weight -tc='V2 dot-product: *'
+[doctest] doctest version is "2.4.12"
+[doctest] run with "--help" for options
+===============================================================================
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/test_ba_weight.cpp:19:
+TEST CASE:  V2 dot-product: ba_weight
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 ba_weight point 0 <ybar,ydot>=0.16894 <xbar,xdot>=0.16894
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 ba_weight point 1 <ybar,ydot>=0.220834 <xbar,xdot>=0.220834
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.38778e-17 <= 1e-12 )
+  logged: V2 ba_weight point 2 <ybar,ydot>=-0.0646115 <xbar,xdot>=-0.0646115
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 2.29871e-12 )
+  logged: V2 ba_weight point 3 <ybar,ydot>=-2.29871 <xbar,xdot>=-2.29871
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 ba_weight point 4 <ybar,ydot>=0.38742 <xbar,xdot>=0.38742
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 ba_weight point 5 <ybar,ydot>=-0.299737 <xbar,xdot>=-0.299737
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 ba_weight point 6 <ybar,ydot>=-0.279005 <xbar,xdot>=-0.279005
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 ba_weight point 7 <ybar,ydot>=-0.0348517 <xbar,xdot>=-0.0348517
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 ba_weight point 8 <ybar,ydot>=-0 <xbar,xdot>=0
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 ba_weight point 9 <ybar,ydot>=-0.0284673 <xbar,xdot>=-0.0284673
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 ba_weight point 10 <ybar,ydot>=-0.850359 <xbar,xdot>=-0.850359
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1.42426e-12 )
+  logged: V2 ba_weight point 11 <ybar,ydot>=1.42426 <xbar,xdot>=1.42426
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1.00205e-12 )
+  logged: V2 ba_weight point 12 <ybar,ydot>=1.00205 <xbar,xdot>=1.00205
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:145: MESSAGE: V2 max abs err 5.55112e-17 (ba_weight)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 13 | 13 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_ba_weight -tc='V3 contract: *'
+400345
+          input 0
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:186: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_weight point 7 ybar=0.695064
+          y.v=0.400345 f(x)=0.400345
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_weight point 7 ybar=0.695064
+          y.v=0.400345 f(x)=0.400345
+          input 0 xbar1=-1.07648 xbar2=-2.15296
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:168: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_weight point 8 ybar=0.911247
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:172: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_weight point 8 ybar=0.911247
+          y.v=1 f(x)=1
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_weight point 8 ybar=0.911247
+          y.v=1 f(x)=1
+          input 0
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:186: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_weight point 8 ybar=0.911247
+          y.v=1 f(x)=1
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_weight point 8 ybar=0.911247
+          y.v=1 f(x)=1
+          input 0 xbar1=0 xbar2=0
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:168: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_weight point 9 ybar=0.548995
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:172: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_weight point 9 ybar=0.548995
+          y.v=0 f(x)=0
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_weight point 9 ybar=0.548995
+          y.v=0 f(x)=0
+          input 0
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:186: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_weight point 9 ybar=0.548995
+          y.v=0 f(x)=0
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_weight point 9 ybar=0.548995
+          y.v=0 f(x)=0
+          input 0 xbar1=-1.09799 xbar2=-2.19598
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:168: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_weight point 10 ybar=-0.836951
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:172: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_weight point 10 ybar=-0.836951
+          y.v=0 f(x)=0
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_weight point 10 ybar=-0.836951
+          y.v=0 f(x)=0
+          input 0
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:186: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_weight point 10 ybar=-0.836951
+          y.v=0 f(x)=0
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_weight point 10 ybar=-0.836951
+          y.v=0 f(x)=0
+          input 0 xbar1=-1.6739 xbar2=-3.3478
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:168: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_weight point 11 ybar=0.753124
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:172: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_weight point 11 ybar=0.753124
+          y.v=-3 f(x)=-3
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_weight point 11 ybar=0.753124
+          y.v=-3 f(x)=-3
+          input 0
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:186: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_weight point 11 ybar=0.753124
+          y.v=-3 f(x)=-3
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_weight point 11 ybar=0.753124
+          y.v=-3 f(x)=-3
+          input 0 xbar1=-3.0125 xbar2=-6.02499
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:168: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_weight point 12 ybar=-0.55044
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:172: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_weight point 12 ybar=-0.55044
+          y.v=-3 f(x)=-3
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_weight point 12 ybar=-0.55044
+          y.v=-3 f(x)=-3
+          input 0
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:186: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_weight point 12 ybar=-0.55044
+          y.v=-3 f(x)=-3
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ba_weight point 12 ybar=-0.55044
+          y.v=-3 f(x)=-3
+          input 0 xbar1=-2.20176 xbar2=-4.40352
+
+/tmp/aad-study/A-ba_weight-full-r4/tests/adjoint/verify.hpp:195: MESSAGE: V3 ok (ba_weight)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 65 | 65 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: gmm_beta (adjoint not derived yet)
+PENDING: gmm_loglik (adjoint not derived yet)
+PENDING: gmm_log_wishart (adjoint not derived yet)
+PENDING: ba_reproj (adjoint not derived yet)
+PENDING: ode_rk4_step (adjoint not derived yet)
+PENDING: llsq_term (adjoint not derived yet)
+registry OK

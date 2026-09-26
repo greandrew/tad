@@ -1,0 +1,51 @@
+running eval ode
+   with tool aad
+  [0] start ode (aad)
+  [1] def   ode                                 5.668 s ✓
+  [2] eval  ode::primal     n=1000,s=1          2.789 s ~         0ms prepare,         0ms evaluate × 493951 ✓
+  [4] eval  ode::gradient   n=1000,s=1              6ms ✗
+Command 'tools/aad/bin/ode /tmp/tmpmstyz3vc gradient' terminated with return code 1 and stderr:
+Unknown function: gradient
+
+  [5] eval  ode::primal     n=1000,s=10         1.210 s ~         0ms prepare,         0ms evaluate × 60062 ✓
+  [7] eval  ode::gradient   n=1000,s=10             4ms ✗
+Command 'tools/aad/bin/ode /tmp/tmpxdn8b12l gradient' terminated with return code 1 and stderr:
+Unknown function: gradient
+
+  [8] eval  ode::primal     n=10000,s=1         1.216 s ~         0ms prepare,         0ms evaluate × 49743 ✓
+ [10] eval  ode::gradient   n=10000,s=1            18ms ✗
+Command 'tools/aad/bin/ode /tmp/tmpeqxllwzm gradient' terminated with return code 1 and stderr:
+Unknown function: gradient
+
+ [11] eval  ode::primal     n=1000,s=100        1.023 s ~         0ms prepare,         0ms evaluate × 5950 ✓
+ [13] eval  ode::gradient   n=1000,s=100            4ms ✗
+Command 'tools/aad/bin/ode /tmp/tmp8p3vsmyf gradient' terminated with return code 1 and stderr:
+Unknown function: gradient
+
+ [14] eval  ode::primal     n=10000,s=10        1.052 s ~         0ms prepare,         0ms evaluate × 5938 ✓
+ [16] eval  ode::gradient   n=10000,s=10           17ms ✗
+Command 'tools/aad/bin/ode /tmp/tmpbpwvv5c2 gradient' terminated with return code 1 and stderr:
+Unknown function: gradient
+
+ [17] eval  ode::primal     n=100000,s=1        1.311 s ~         0ms prepare,         0ms evaluate × 4995 ✓
+ [19] eval  ode::gradient   n=100000,s=1          182ms ✗
+Command 'tools/aad/bin/ode /tmp/tmphx5p86l2 gradient' terminated with return code 1 and stderr:
+Unknown function: gradient
+
+ [20] eval  ode::primal     n=10000,s=100       1.034 s ~         0ms prepare,         1ms evaluate × 590 ✓
+ [22] eval  ode::gradient   n=10000,s=100          26ms ✗
+Command 'tools/aad/bin/ode /tmp/tmpave9ioa_ gradient' terminated with return code 1 and stderr:
+Unknown function: gradient
+
+ [23] eval  ode::primal     n=100000,s=10       1.283 s ~         0ms prepare,         1ms evaluate × 579 ✓
+ [25] eval  ode::gradient   n=100000,s=10         180ms ✗
+Command 'tools/aad/bin/ode /tmp/tmpdt123u2z gradient' terminated with return code 1 and stderr:
+Unknown function: gradient
+
+ [26] eval  ode::primal     n=100000,s=100      1.290 s ~         1ms prepare,        16ms evaluate × 60 ✓
+ [28] eval  ode::gradient   n=100000,s=100        184ms ✗
+Command 'tools/aad/bin/ode /tmp/tmpzo_i95go gradient' terminated with return code 1 and stderr:
+Unknown function: gradient
+
+ outcome failure
+exit 0

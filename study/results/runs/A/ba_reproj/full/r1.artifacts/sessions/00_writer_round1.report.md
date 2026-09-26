@@ -1,0 +1,15 @@
+## ba_reproj_adj
+Files: written `/tmp/aad-study/A-ba_reproj-full-r1/src/adjoint/ba_reproj_adj.hpp` and `/tmp/aad-study/A-ba_reproj-full-r1/tests/adjoint/test_ba_reproj.cpp`; changed `/tmp/aad-study/A-ba_reproj-full-r1/adjoints.toml` (ba_reproj entry: `shared = ["cam", "X"]`, `status = "review"`, hash set by `--update`)
+SSA: 1 `p0 = X[0]-cam[3]`; 2 `p1 = X[1]-cam[4]`; 3 `p2 = X[2]-cam[5]`; 4 `theta2 = cam0²+cam1²+cam2²`; 5 `b1 = (theta2.v > T(0))`; b1 arm: 6 `theta = sqrt(theta2)`, 7 `c = cos(theta)`, 8 `s = sin(theta)`, 9 `v0 = cam[0]/theta`, 10 `v1 = cam[1]/theta`, 11 `v2 = cam[2]/theta`, 12 `vp = v0·p0+v1·p1+v2·p2`, 13 `y0`, 14 `y1`, 15 `y2` (Rodrigues); else arm: 16 `y0`, 17 `y1`, 18 `y2` (first-order `p + r×p`); 19 `u0 = y0/y2`; 20 `u1 = y1/y2`; 21 `rsq = u0²+u1²`; 22 `dist = T(1)+cam[9]·rsq+cam[10]·rsq·rsq`; 23 `err[0] = w·(u0·dist·cam[6]+cam[7]-feat[0])`; 24 `err[1] = w·(u1·dist·cam[6]+cam[8]-feat[1])`. Every `cam`/`X` use is `aad::shared(...)` in both sweeps. The reverse sweep is statements 24 to 1, with each arm mirrored as a block on the same `b1`.
+TBR: Every local (p0–p2, theta2, theta, c, s, v0–v2, vp, y0–y2, u0, u1, rsq, dist) is assigned once, so all are live at their reverse position. b1 is recorded once from `theta2.v` (R4). err[0] and err[1] are pure output slots, written once and never read, so they need no snapshot. There is no external in-place state and no loop.
+Args: cam: shared-scattered, X: shared-scattered, w: private, err: private (array output slots). feat is R7 data: it keeps `const T (&feat)[2]` and is not listed.
+Depends on: none
+Tests: V1 max rel err 1.65976e-10 (11 points, 2 outputs) | V2 max abs err 8.88178e-16 | V3 ok
+Status: review
+Judgement calls:
+1. **cam and X as shared-scattered.** In GradBench `ba`, each observation reads its camera and point by index, so several device threads accumulate into the same elements. I treated them as shared-scattered rather than uniform, and w and err as per-observation private. The registry `shared = ["cam", "X"]` follows from this.
+2. **Rotation locals declared before the branch.** theta, c, s, v0, v1, v2 and vp exist only in the forward `if` arm, but the mirrored arm has to read them. So they are declared at function scope and assigned only on the b1 path. On the else path they are neither assigned nor read. I read R1 ("once on every path") as allowing this, because no path assigns them twice or reads them unassigned.
+3. **feat fixed in the test.** Because feat is R7 data, it cannot be a slot of the flat `_io` argument list: V1 would finite-difference it against a zero adjoint. The test lambdas pass a fixed `feat = (0.3, -0.2)` to both f and f_adj.
+4. **Else arm checked by V2/V3 only.** It runs only at r == 0 exactly, so those points are in V2/V3 only, per the rule for points on a branch flip. V1 uses small-rotation points at |r| ≈ 1e-3, about 550h from the flip. The else arm's derivative is therefore checked against `f<dual>` (V2), not by finite differences.
+
+Registry check: `python3 tools/check_stale.py` reports `registry OK`, with no `STALE (transitive)` dependents. Nothing was committed.

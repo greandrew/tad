@@ -1,0 +1,61 @@
+running eval llsq
+   with tool aad
+  [0] start llsq (aad)
+  [1] def   llsq                                5.490 s ✓
+  [2] eval  llsq::primal    n=16,m=128          2.500 s ~         0ms prepare,         0ms evaluate × 418587 ✓
+  [4] eval  llsq::gradient  n=16,m=128              4ms ✗
+Command 'tools/aad/bin/llsq /tmp/tmpwau6ozpz gradient' terminated with return code 1 and stderr:
+Unknown function: gradient
+
+  [5] eval  llsq::primal    n=32,m=128          1.735 s ~         0ms prepare,         0ms evaluate × 212212 ✓
+  [7] eval  llsq::gradient  n=32,m=128              3ms ✗
+Command 'tools/aad/bin/llsq /tmp/tmpdp66kxw_ gradient' terminated with return code 1 and stderr:
+Unknown function: gradient
+
+  [8] eval  llsq::primal    n=64,m=128          1.349 s ~         0ms prepare,         0ms evaluate × 105386 ✓
+ [10] eval  llsq::gradient  n=64,m=128              3ms ✗
+Command 'tools/aad/bin/llsq /tmp/tmp07dvk5gp gradient' terminated with return code 1 and stderr:
+Unknown function: gradient
+
+ [11] eval  llsq::primal    n=128,m=128         1.195 s ~         0ms prepare,         0ms evaluate × 53554 ✓
+ [13] eval  llsq::gradient  n=128,m=128             3ms ✗
+Command 'tools/aad/bin/llsq /tmp/tmpkjko6lmc gradient' terminated with return code 1 and stderr:
+Unknown function: gradient
+
+ [14] eval  llsq::primal    n=256,m=128         1.095 s ~         0ms prepare,         0ms evaluate × 27433 ✓
+ [16] eval  llsq::gradient  n=256,m=128             3ms ✗
+Command 'tools/aad/bin/llsq /tmp/tmp25xgbhog gradient' terminated with return code 1 and stderr:
+Unknown function: gradient
+
+ [17] eval  llsq::primal    n=512,m=128         1.062 s ~         0ms prepare,         0ms evaluate × 13253 ✓
+ [19] eval  llsq::gradient  n=512,m=128             3ms ✗
+Command 'tools/aad/bin/llsq /tmp/tmp97ylew1e gradient' terminated with return code 1 and stderr:
+Unknown function: gradient
+
+ [20] eval  llsq::primal    n=1024,m=128        1.025 s ~         0ms prepare,         0ms evaluate × 6626 ✓
+ [22] eval  llsq::gradient  n=1024,m=128            4ms ✗
+Command 'tools/aad/bin/llsq /tmp/tmpn06s7vl0 gradient' terminated with return code 1 and stderr:
+Unknown function: gradient
+
+ [23] eval  llsq::primal    n=2048,m=128        1.019 s ~         0ms prepare,         0ms evaluate × 3358 ✓
+ [25] eval  llsq::gradient  n=2048,m=128            3ms ✗
+Command 'tools/aad/bin/llsq /tmp/tmpqem82p4q gradient' terminated with return code 1 and stderr:
+Unknown function: gradient
+
+ [26] eval  llsq::primal    n=4096,m=128        1.012 s ~         0ms prepare,         0ms evaluate × 1659 ✓
+ [28] eval  llsq::gradient  n=4096,m=128            3ms ✗
+Command 'tools/aad/bin/llsq /tmp/tmp4ymwpu71 gradient' terminated with return code 1 and stderr:
+Unknown function: gradient
+
+ [29] eval  llsq::primal    n=8196,m=128        1.008 s ~         0ms prepare,         1ms evaluate × 842 ✓
+ [31] eval  llsq::gradient  n=8196,m=128            3ms ✗
+Command 'tools/aad/bin/llsq /tmp/tmpu_cksz47 gradient' terminated with return code 1 and stderr:
+Unknown function: gradient
+
+ [32] eval  llsq::primal    n=16392,m=128       1.006 s ~         0ms prepare,         2ms evaluate × 434 ✓
+ [34] eval  llsq::gradient  n=16392,m=128           3ms ✗
+Command 'tools/aad/bin/llsq /tmp/tmp43kr_hr9 gradient' terminated with return code 1 and stderr:
+Unknown function: gradient
+
+ outcome failure
+exit 0

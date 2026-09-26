@@ -1,0 +1,358 @@
+$ cmake --build build -j
+[  8%] Built target adjoint_exponential_tail
+[ 16%] Built target adjoint_clamp_pow
+[ 25%] Built target adjoint_chain
+[ 50%] Built target test_core
+[ 54%] Built target adjoint_f_example
+[ 54%] Built target adjoint_poly
+[ 62%] Built target adjoint_ring_fractions
+[ 75%] Built target adjoint_llsq_term
+[ 75%] Built target test_math
+[ 83%] Built target adjoint_attenuate
+[ 91%] Built target adjoint_sf_substeps
+[100%] Built target adjoint_rational
+
+$ adjoint_llsq_term -tc='V1 finite difference: *'
+oint/verify.hpp:118: MESSAGE: V1 max rel err 1.72026e-11 (llsq_term M=1 t=-0.5, 10 points)
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.83751e-12 <= 1.92746e-06 )
+  logged: V1 llsq_term M=1 t=0 point 0 component 0 x=-1.92746 fd=-1.92746 ad=-1.92746
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 5.74318e-13 <= 1e-06 )
+  logged: V1 llsq_term M=1 t=0 point 1 component 0 x=-0.53854 fd=-0.53854 ad=-0.53854
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.09024e-13 <= 1e-06 )
+  logged: V1 llsq_term M=1 t=0 point 2 component 0 x=-0.799919 fd=-0.799919 ad=-0.799919
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.70003e-15 <= 1e-06 )
+  logged: V1 llsq_term M=1 t=0 point 3 component 0 x=0.0551422 fd=0.0551422 ad=0.0551422
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 9.15379e-13 <= 1e-06 )
+  logged: V1 llsq_term M=1 t=0 point 4 component 0 x=0.873194 fd=0.873194 ad=0.873194
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 7.61147e-12 <= 1.8906e-06 )
+  logged: V1 llsq_term M=1 t=0 point 5 component 0 x=1.8906 fd=1.8906 ad=1.8906
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 6.0757e-14 <= 1e-06 )
+  logged: V1 llsq_term M=1 t=0 point 6 component 0 x=0.227015 fd=0.227015 ad=0.227015
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 6.4404e-13 <= 1e-06 )
+  logged: V1 llsq_term M=1 t=0 point 7 component 0 x=-0.84824 fd=-0.84824 ad=-0.84824
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 llsq_term M=1 t=0 point 8 component 0 x=0 fd=0 ad=0
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.29183e-12 <= 1e-06 )
+  logged: V1 llsq_term M=1 t=0 point 9 component 0 x=1 fd=1 ad=1
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:118: MESSAGE: V1 max rel err 4.02595e-12 (llsq_term M=1 t=0, 10 points)
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.69322e-11 <= 2.09869e-06 )
+  logged: V1 llsq_term M=1 t=0.5 point 0 component 0 x=-1.09869 fd=-2.09869 ad=-2.09869
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 5.97544e-11 <= 2.89944e-06 )
+  logged: V1 llsq_term M=1 t=0.5 point 1 component 0 x=-1.89944 fd=-2.89944 ad=-2.89944
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.49312e-12 <= 1e-06 )
+  logged: V1 llsq_term M=1 t=0.5 point 2 component 0 x=0.436414 fd=-0.563586 ad=-0.563586
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.04103e-12 <= 1e-06 )
+  logged: V1 llsq_term M=1 t=0.5 point 3 component 0 x=0.417795 fd=-0.582205 ad=-0.582205
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.80953e-11 <= 1.94025e-06 )
+  logged: V1 llsq_term M=1 t=0.5 point 4 component 0 x=-0.940251 fd=-1.94025 ad=-1.94025
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 6.1541e-11 <= 2.8699e-06 )
+  logged: V1 llsq_term M=1 t=0.5 point 5 component 0 x=-1.8699 fd=-2.8699 ad=-2.8699
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.84199e-11 <= 1.92745e-06 )
+  logged: V1 llsq_term M=1 t=0.5 point 6 component 0 x=-0.927454 fd=-1.92745 ad=-1.92745
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.01228e-16 <= 1e-06 )
+  logged: V1 llsq_term M=1 t=0.5 point 7 component 0 x=1.01281 fd=0.0128074 ad=0.0128074
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.65579e-12 <= 1e-06 )
+  logged: V1 llsq_term M=1 t=0.5 point 8 component 0 x=0 fd=-1 ad=-1
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-06 )
+  logged: V1 llsq_term M=1 t=0.5 point 9 component 0 x=1 fd=5.55112e-17 ad=0
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:118: MESSAGE: V1 max rel err 2.14436e-11 (llsq_term M=1 t=0.5, 10 points)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 280 | 280 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_llsq_term -tc='V2 dot-product: *'
+values: CHECK( 0 <= 1e-12 )
+  logged: V2 llsq_term M=1 t=-0.5 point 7 <ybar,ydot>=0.0598928 <xbar,xdot>=0.0598928
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 llsq_term M=1 t=-0.5 point 8 <ybar,ydot>=0.15406 <xbar,xdot>=0.15406
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 llsq_term M=1 t=-0.5 point 9 <ybar,ydot>=-0.0119318 <xbar,xdot>=-0.0119318
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:145: MESSAGE: V2 max abs err 2.22045e-16 (llsq_term M=1 t=-0.5)
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 llsq_term M=1 t=0 point 0 <ybar,ydot>=0.334953 <xbar,xdot>=0.334953
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 6.93889e-18 <= 1e-12 )
+  logged: V2 llsq_term M=1 t=0 point 1 <ybar,ydot>=-0.0413396 <xbar,xdot>=-0.0413396
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.77556e-17 <= 1e-12 )
+  logged: V2 llsq_term M=1 t=0 point 2 <ybar,ydot>=0.168912 <xbar,xdot>=0.168912
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 llsq_term M=1 t=0 point 3 <ybar,ydot>=1.37565e-05 <xbar,xdot>=1.37565e-05
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.38778e-17 <= 1e-12 )
+  logged: V2 llsq_term M=1 t=0 point 4 <ybar,ydot>=-0.0716749 <xbar,xdot>=-0.0716749
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 llsq_term M=1 t=0 point 5 <ybar,ydot>=0.704869 <xbar,xdot>=0.704869
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 llsq_term M=1 t=0 point 6 <ybar,ydot>=0.0299139 <xbar,xdot>=0.0299139
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.77556e-17 <= 1e-12 )
+  logged: V2 llsq_term M=1 t=0 point 7 <ybar,ydot>=-0.248015 <xbar,xdot>=-0.248015
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 llsq_term M=1 t=0 point 8 <ybar,ydot>=0 <xbar,xdot>=0
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 llsq_term M=1 t=0 point 9 <ybar,ydot>=0.0789028 <xbar,xdot>=0.0789028
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:145: MESSAGE: V2 max abs err 1.11022e-16 (llsq_term M=1 t=0)
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 6.93889e-18 <= 1e-12 )
+  logged: V2 llsq_term M=1 t=0.5 point 0 <ybar,ydot>=-0.0412923 <xbar,xdot>=-0.0412923
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 llsq_term M=1 t=0.5 point 1 <ybar,ydot>=0.608359 <xbar,xdot>=0.608359
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 llsq_term M=1 t=0.5 point 2 <ybar,ydot>=0.401466 <xbar,xdot>=0.401466
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.77556e-17 <= 1e-12 )
+  logged: V2 llsq_term M=1 t=0.5 point 3 <ybar,ydot>=-0.176834 <xbar,xdot>=-0.176834
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 llsq_term M=1 t=0.5 point 4 <ybar,ydot>=0.671745 <xbar,xdot>=0.671745
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 llsq_term M=1 t=0.5 point 5 <ybar,ydot>=-0.00555571 <xbar,xdot>=-0.00555571
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.38778e-17 <= 1e-12 )
+  logged: V2 llsq_term M=1 t=0.5 point 6 <ybar,ydot>=0.0905848 <xbar,xdot>=0.0905848
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 4.33681e-19 <= 1e-12 )
+  logged: V2 llsq_term M=1 t=0.5 point 7 <ybar,ydot>=0.00389583 <xbar,xdot>=0.00389583
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 llsq_term M=1 t=0.5 point 8 <ybar,ydot>=0.543053 <xbar,xdot>=0.543053
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 llsq_term M=1 t=0.5 point 9 <ybar,ydot>=-0 <xbar,xdot>=0
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:145: MESSAGE: V2 max abs err 1.11022e-16 (llsq_term M=1 t=0.5)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 80 | 80 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_llsq_term -tc='V3 contract: *'
+x)=1.88229
+          input 0 xbar1=-1.71653 xbar2=-3.43307
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:168: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 llsq_term M=1 t=0.5 point 5 ybar=-0.706891
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:172: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 llsq_term M=1 t=0.5 point 5 ybar=-0.706891
+          y.v=4.11816 f(x)=4.11816
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 llsq_term M=1 t=0.5 point 5 ybar=-0.706891
+          y.v=4.11816 f(x)=4.11816
+          input 0
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:186: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 llsq_term M=1 t=0.5 point 5 ybar=-0.706891
+          y.v=4.11816 f(x)=4.11816
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 llsq_term M=1 t=0.5 point 5 ybar=-0.706891
+          y.v=4.11816 f(x)=4.11816
+          input 0 xbar1=2.02871 xbar2=4.05741
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:168: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 llsq_term M=1 t=0.5 point 6 ybar=0.942033
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:172: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 llsq_term M=1 t=0.5 point 6 ybar=0.942033
+          y.v=1.85754 f(x)=1.85754
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 llsq_term M=1 t=0.5 point 6 ybar=0.942033
+          y.v=1.85754 f(x)=1.85754
+          input 0
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:186: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 llsq_term M=1 t=0.5 point 6 ybar=0.942033
+          y.v=1.85754 f(x)=1.85754
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 llsq_term M=1 t=0.5 point 6 ybar=0.942033
+          y.v=1.85754 f(x)=1.85754
+          input 0 xbar1=-1.81572 xbar2=-3.63145
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:168: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 llsq_term M=1 t=0.5 point 7 ybar=-0.994013
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:172: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 llsq_term M=1 t=0.5 point 7 ybar=-0.994013
+          y.v=8.20151e-05 f(x)=8.20151e-05
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 llsq_term M=1 t=0.5 point 7 ybar=-0.994013
+          y.v=8.20151e-05 f(x)=8.20151e-05
+          input 0
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:186: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 llsq_term M=1 t=0.5 point 7 ybar=-0.994013
+          y.v=8.20151e-05 f(x)=8.20151e-05
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 llsq_term M=1 t=0.5 point 7 ybar=-0.994013
+          y.v=8.20151e-05 f(x)=8.20151e-05
+          input 0 xbar1=-0.0127307 xbar2=-0.0254615
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:168: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 llsq_term M=1 t=0.5 point 8 ybar=0.728196
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:172: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 llsq_term M=1 t=0.5 point 8 ybar=0.728196
+          y.v=0.5 f(x)=0.5
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 llsq_term M=1 t=0.5 point 8 ybar=0.728196
+          y.v=0.5 f(x)=0.5
+          input 0
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:186: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 llsq_term M=1 t=0.5 point 8 ybar=0.728196
+          y.v=0.5 f(x)=0.5
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 llsq_term M=1 t=0.5 point 8 ybar=0.728196
+          y.v=0.5 f(x)=0.5
+          input 0 xbar1=-0.728196 xbar2=-1.45639
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:168: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 llsq_term M=1 t=0.5 point 9 ybar=0.759379
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:172: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 llsq_term M=1 t=0.5 point 9 ybar=0.759379
+          y.v=0 f(x)=0
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 llsq_term M=1 t=0.5 point 9 ybar=0.759379
+          y.v=0 f(x)=0
+          input 0
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:186: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 llsq_term M=1 t=0.5 point 9 ybar=0.759379
+          y.v=0 f(x)=0
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 llsq_term M=1 t=0.5 point 9 ybar=0.759379
+          y.v=0 f(x)=0
+          input 0 xbar1=0 xbar2=0
+
+/tmp/aad-study/A-llsq_term-full-r0/tests/adjoint/verify.hpp:195: MESSAGE: V3 ok (llsq_term M=1 t=0.5)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 800 | 800 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: gmm_beta (adjoint not derived yet)
+PENDING: gmm_loglik (adjoint not derived yet)
+PENDING: gmm_log_wishart (adjoint not derived yet)
+PENDING: ba_reproj (adjoint not derived yet)
+PENDING: ba_weight (adjoint not derived yet)
+PENDING: ode_rk4_step (adjoint not derived yet)
+registry OK

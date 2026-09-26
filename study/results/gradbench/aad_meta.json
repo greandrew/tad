@@ -1,0 +1,9 @@
+{
+  "date": "2026-09-25",
+  "tool": "aad",
+  "git_commit": "a92c8ec88fd304af91524d069f970eef13717a69",
+  "adjoints": "src/adjoint/<name>_adj.hpp installed from study runs A/<name>/full/r0",
+  "command": "./gradbench repo run -e gmm -e ba -e ode -e llsq -t aad --timeout 600",
+  "cpu_governor": "schedutil",
+  "note": "Same machine, Docker, defaults and governor as baselines_meta.json; not pinned (GradBench runs the tool in a container). Raw logs in study/results/gradbench/logs/aad (git-ignored)."
+}

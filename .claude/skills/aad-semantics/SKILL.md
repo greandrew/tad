@@ -138,7 +138,7 @@ in-out slots, array output slots (`frac private`) — in signature order; **a sc
 ## Verification protocol (DESIGN §9, drivers in `tests/adjoint/verify.hpp`)
 V1 central FD `|fd − ad| ≤ 1e-6·max(1,|fd|)` with `h_i = ε^{1/3}·max(|x_i|, max(|lo_i|,|hi_i|))`, kink points ≥ 10h from the kink · V2 dot-product
 `≤ 1e-12·scale` · V3 seed, call, check `y.a == 0`, `y.v`, inputs unchanged; **reseed**, call,
-check `|x̄₂ − 2x̄₁| ≤ 1e-14·max(1,|x̄₁|)` (not bitwise) · V4 device: bitwise (`--fmad=false`) for private leaves of arithmetic-only functions, `≤ 1e-14` for functions using §7 math (CUDA math ≠ glibc), `≤ 1e-12·scale·√contributors` for shared / reduced leaves. Constants in forward/adjoint code: literals, `constexpr` scalars or `AAD_HD constexpr` functions, never namespace-scope arrays (§8).
+check `|x̄₂ − 2x̄₁| ≤ 1e-14·max(1,|x̄₁|)` (not bitwise) · V4 device: bitwise (`--fmad=false`) for private leaves of arithmetic-only functions, `≤ 1e-14` for functions using §7 math (CUDA math ≠ glibc), `≤ 1e-12·scale·√contributors` for shared / reduced leaves; with default FMA contraction every V4 bound × c = max(1, 10·d/1e-14), d the device-vs-host deviation of the `f<dual>` tangent (condition-aware). Constants in forward/adjoint code: literals, `constexpr` scalars or `AAD_HD constexpr` functions, never namespace-scope arrays (§8).
 State functions: `AAD_VERIFY_ADJOINT_IO(NAME, SPEC)` with `io_spec<N>` (in-out mask + domain);
 outputs are the in-out post-states; V3 restores the in-out `.v` before the second call and expects
 in-out adjoints *equal* to the first call, pure-input adjoints doubled.

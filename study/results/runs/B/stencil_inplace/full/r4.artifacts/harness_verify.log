@@ -1,0 +1,350 @@
+$ cmake --build build -j
+[  8%] Built target test_core
+[  8%] Built target adjoint_chain
+[ 12%] Built target test_math
+[ 16%] Built target adjoint_ba_weight
+[ 20%] Built target adjoint_ba_reproj
+[ 28%] Built target adjoint_exponential_tail
+[ 28%] Built target adjoint_attenuate
+[ 32%] Built target adjoint_clamp_pow
+[ 36%] Built target adjoint_gmm_beta
+[ 40%] Built target adjoint_gmm_loglik
+[ 48%] Built target adjoint_gmm_log_wishart
+[ 48%] Built target adjoint_f_example
+[ 54%] Built target adjoint_ode_rk4_step
+[ 60%] Built target adjoint_llsq_term
+[ 64%] Built target adjoint_poly
+[ 64%] Built target adjoint_rational
+[ 68%] Built target adjoint_sf_substeps
+[ 72%] Built target adjoint_ring_fractions
+[ 76%] Built target adjoint_stencil_inplace
+[ 80%] Built target primal_libor_pathwise
+[ 86%] Built target primal_lorenz_rk4
+[ 88%] Built target primal_burgers_steps
+[ 92%] Built target primal_roe_flux
+[100%] Built target primal_piecewise_mix
+[100%] Built target primal_stencil_inplace
+
+$ adjoint_stencil_inplace -tc='V1 finite difference: *'
+  logged: V1 stencil_inplace<3,4> point 9 output 15 component 28 x=0 fd=0.00923157 ad=0.00923157
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 4.15716e-13 <= 1e-06 )
+  logged: V1 stencil_inplace<3,4> point 9 output 15 component 29 x=0 fd=0.02948 ad=0.02948
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.51268e-14 <= 1e-06 )
+  logged: V1 stencil_inplace<3,4> point 9 output 15 component 30 x=0 fd=0.0905762 ad=0.0905762
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.08167e-14 <= 1e-06 )
+  logged: V1 stencil_inplace<3,4> point 9 output 15 component 31 x=0 fd=0.291016 ad=0.291016
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.03248e-13 <= 1e-06 )
+  logged: V1 stencil_inplace<3,4> point 9 output 15 component 32 x=1 fd=-0.000140038 ad=-0.000140038
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 7.99769e-14 <= 1e-06 )
+  logged: V1 stencil_inplace<3,4> point 9 output 15 component 33 x=1 fd=-0.000280075 ad=-0.000280075
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.06448e-14 <= 1e-06 )
+  logged: V1 stencil_inplace<3,4> point 9 output 15 component 34 x=1 fd=-0.000401611 ad=-0.000401611
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 4.33276e-14 <= 1e-06 )
+  logged: V1 stencil_inplace<3,4> point 9 output 15 component 35 x=1 fd=-0.000369263 ad=-0.000369263
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 7.99769e-14 <= 1e-06 )
+  logged: V1 stencil_inplace<3,4> point 9 output 15 component 36 x=1 fd=-0.000280075 ad=-0.000280075
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 4.29535e-14 <= 1e-06 )
+  logged: V1 stencil_inplace<3,4> point 9 output 15 component 37 x=1 fd=-0.000618591 ad=-0.000618591
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.65001e-14 <= 1e-06 )
+  logged: V1 stencil_inplace<3,4> point 9 output 15 component 38 x=1 fd=-0.00103699 ad=-0.00103699
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 5.40774e-14 <= 1e-06 )
+  logged: V1 stencil_inplace<3,4> point 9 output 15 component 39 x=1 fd=-0.0011792 ad=-0.0011792
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.06448e-14 <= 1e-06 )
+  logged: V1 stencil_inplace<3,4> point 9 output 15 component 40 x=1 fd=-0.000401611 ad=-0.000401611
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.65001e-14 <= 1e-06 )
+  logged: V1 stencil_inplace<3,4> point 9 output 15 component 41 x=1 fd=-0.00103699 ad=-0.00103699
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 9.88107e-14 <= 1e-06 )
+  logged: V1 stencil_inplace<3,4> point 9 output 15 component 42 x=1 fd=-0.0022168 ad=-0.0022168
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.89833e-14 <= 1e-06 )
+  logged: V1 stencil_inplace<3,4> point 9 output 15 component 43 x=1 fd=-0.00362305 ad=-0.00362305
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 4.33276e-14 <= 1e-06 )
+  logged: V1 stencil_inplace<3,4> point 9 output 15 component 44 x=1 fd=-0.000369263 ad=-0.000369263
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 5.40774e-14 <= 1e-06 )
+  logged: V1 stencil_inplace<3,4> point 9 output 15 component 45 x=1 fd=-0.0011792 ad=-0.0011792
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.89833e-14 <= 1e-06 )
+  logged: V1 stencil_inplace<3,4> point 9 output 15 component 46 x=1 fd=-0.00362305 ad=-0.00362305
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.87992e-14 <= 1e-06 )
+  logged: V1 stencil_inplace<3,4> point 9 output 15 component 47 x=1 fd=-0.0116406 ad=-0.0116406
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:264: MESSAGE: V1 max rel err 3.77546e-11 (stencil_inplace<3,4>, 10 points, 16 outputs)
+
+===============================================================================
+[doctest] test cases:     2 |     2 passed | 0 failed | 4 skipped
+[doctest] assertions: 10380 | 10380 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_stencil_inplace -tc='V2 dot-product: *'
+.4.12"
+[doctest] run with "--help" for options
+===============================================================================
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/test_stencil_inplace.cpp:96:
+TEST CASE:  V2 dot-product: stencil_inplace<2,3>
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.77556e-17 <= 1e-12 )
+  logged: V2 stencil_inplace<2,3> point 0 <ybar,ydot>=0.201738 <xbar,xdot>=0.201738
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 stencil_inplace<2,3> point 1 <ybar,ydot>=-0.614972 <xbar,xdot>=-0.614972
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 8.67362e-18 <= 1e-12 )
+  logged: V2 stencil_inplace<2,3> point 2 <ybar,ydot>=-0.0141805 <xbar,xdot>=-0.0141805
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.38778e-16 <= 1e-12 )
+  logged: V2 stencil_inplace<2,3> point 3 <ybar,ydot>=-0.101616 <xbar,xdot>=-0.101616
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 stencil_inplace<2,3> point 4 <ybar,ydot>=-0.680809 <xbar,xdot>=-0.680809
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 stencil_inplace<2,3> point 5 <ybar,ydot>=-0.594159 <xbar,xdot>=-0.594159
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.77556e-17 <= 1e-12 )
+  logged: V2 stencil_inplace<2,3> point 6 <ybar,ydot>=0.163674 <xbar,xdot>=0.163674
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 stencil_inplace<2,3> point 7 <ybar,ydot>=-0.39912 <xbar,xdot>=-0.39912
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 stencil_inplace<2,3> point 8 <ybar,ydot>=0.101769 <xbar,xdot>=0.101769
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 stencil_inplace<2,3> point 9 <ybar,ydot>=0.390814 <xbar,xdot>=0.390814
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:291: MESSAGE: V2 max abs err 1.38778e-16 (stencil_inplace<2,3>)
+
+===============================================================================
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/test_stencil_inplace.cpp:99:
+TEST CASE:  V2 dot-product: stencil_inplace<3,4>
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 stencil_inplace<3,4> point 0 <ybar,ydot>=-0.899544 <xbar,xdot>=-0.899544
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.38778e-16 <= 1e-12 )
+  logged: V2 stencil_inplace<3,4> point 1 <ybar,ydot>=-0.131521 <xbar,xdot>=-0.131521
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.59595e-16 <= 1e-12 )
+  logged: V2 stencil_inplace<3,4> point 2 <ybar,ydot>=0.0269719 <xbar,xdot>=0.0269719
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 stencil_inplace<3,4> point 3 <ybar,ydot>=-0.630698 <xbar,xdot>=-0.630698
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1e-12 )
+  logged: V2 stencil_inplace<3,4> point 4 <ybar,ydot>=-0.557884 <xbar,xdot>=-0.557884
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 6.93889e-18 <= 1e-12 )
+  logged: V2 stencil_inplace<3,4> point 5 <ybar,ydot>=0.0572566 <xbar,xdot>=0.0572566
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 stencil_inplace<3,4> point 6 <ybar,ydot>=0.364767 <xbar,xdot>=0.364767
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 8.32667e-17 <= 1e-12 )
+  logged: V2 stencil_inplace<3,4> point 7 <ybar,ydot>=0.142559 <xbar,xdot>=0.142559
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 stencil_inplace<3,4> point 8 <ybar,ydot>=0.287091 <xbar,xdot>=0.287091
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1e-12 )
+  logged: V2 stencil_inplace<3,4> point 9 <ybar,ydot>=-0.496086 <xbar,xdot>=-0.496086
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:291: MESSAGE: V2 max abs err 2.22045e-16 (stencil_inplace<3,4>)
+
+===============================================================================
+[doctest] test cases:  2 |  2 passed | 0 failed | 4 skipped
+[doctest] assertions: 20 | 20 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_stencil_inplace -tc='V3 contract: *'
+413441
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace<3,4> point 9
+          slot 24 io=false xbar1=-0.296327 xbar2=-0.592654
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace<3,4> point 9
+          slot 25 io=false xbar1=-0.307056 xbar2=-0.614112
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace<3,4> point 9
+          slot 26 io=false xbar1=0.0832594 xbar2=0.166519
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace<3,4> point 9
+          slot 27 io=false xbar1=0.213952 xbar2=0.427904
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace<3,4> point 9
+          slot 28 io=false xbar1=-0.172063 xbar2=-0.344125
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace<3,4> point 9
+          slot 29 io=false xbar1=0.0980163 xbar2=0.196033
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace<3,4> point 9
+          slot 30 io=false xbar1=-0.221616 xbar2=-0.443233
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace<3,4> point 9
+          slot 31 io=false xbar1=-0.20672 xbar2=-0.413441
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace<3,4> point 9
+          slot 32 io=false xbar1=0.0118531 xbar2=0.0237061
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace<3,4> point 9
+          slot 33 io=false xbar1=0.0122822 xbar2=0.0245645
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace<3,4> point 9
+          slot 34 io=false xbar1=-0.00333038 xbar2=-0.00666075
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace<3,4> point 9
+          slot 35 io=false xbar1=-0.00855807 xbar2=-0.0171161
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace<3,4> point 9
+          slot 36 io=false xbar1=0.0141045 xbar2=0.028209
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace<3,4> point 9
+          slot 37 io=false xbar1=0.0175446 xbar2=0.0350893
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace<3,4> point 9
+          slot 38 io=false xbar1=0.0167264 xbar2=0.0334528
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace<3,4> point 9
+          slot 39 io=false xbar1=0.00650591 xbar2=0.0130118
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace<3,4> point 9
+          slot 40 io=false xbar1=-0.00556367 xbar2=-0.0111273
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace<3,4> point 9
+          slot 41 io=false xbar1=-0.00437674 xbar2=-0.00875347
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace<3,4> point 9
+          slot 42 io=false xbar1=0.0112045 xbar2=0.0224089
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace<3,4> point 9
+          slot 43 io=false xbar1=-0.00226165 xbar2=-0.0045233
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace<3,4> point 9
+          slot 44 io=false xbar1=0.00688251 xbar2=0.013765
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace<3,4> point 9
+          slot 45 io=false xbar1=-0.00392065 xbar2=-0.0078413
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace<3,4> point 9
+          slot 46 io=false xbar1=0.00886466 xbar2=0.0177293
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace<3,4> point 9
+          slot 47 io=false xbar1=0.00826881 xbar2=0.0165376
+
+/tmp/aad-study/B-stencil_inplace-full-r4/tests/adjoint/verify.hpp:337: MESSAGE: V3 ok (stencil_inplace<3,4>)
+
+===============================================================================
+[doctest] test cases:    2 |    2 passed | 0 failed | 4 skipped
+[doctest] assertions: 1560 | 1560 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: roe_flux (adjoint not derived yet)
+PENDING: burgers_steps (adjoint not derived yet)
+PENDING: lorenz_rk4 (adjoint not derived yet)
+PENDING: libor_pathwise (adjoint not derived yet)
+PENDING: piecewise_mix (adjoint not derived yet)
+registry OK

@@ -213,6 +213,13 @@ def make_snapshot(repo: Path, run_dir: Path, name: str, forward_file: str) -> di
     token = f"{name}_adj"
     leaks = grep_token(run_dir, token)
     for rel in leaks:
+        if forward_doc_mention_only(run_dir / rel, token, rel):
+            # A forward header documents its adjoint's name and signature (doxygen-author skill:
+            # "the adjoint is <name>_adj"); it carries no derivative code and is the object the
+            # writer derives from, so it is never removed (Session A3: removing it left the writer
+            # nothing to derive).
+            warnings.append(f"{rel} names {token} in comments only (forward documentation, kept)")
+            continue
         if rel.startswith(LEAK_ALLOWLIST_PREFIXES):
             if rel == EXAMPLES_MD:
                 continue  # stripped above; checked strictly below
@@ -236,8 +243,18 @@ def make_snapshot(repo: Path, run_dir: Path, name: str, forward_file: str) -> di
         dropped = [q.split("\n", 1)[0].strip() for q in parts if token in q]
         ex.write_text("".join(kept))
         removed += [f"{EXAMPLES_MD}#{h.lstrip('# ')} (example mentions {token})" for h in dropped]
-    leaks = [r for r in grep_token(run_dir, token) if not r.startswith(LEAK_ALLOWLIST_PREFIXES) or r == EXAMPLES_MD]
+    leaks = [r for r in grep_token(run_dir, token)
+             if (not r.startswith(LEAK_ALLOWLIST_PREFIXES) or r == EXAMPLES_MD)
+             and not forward_doc_mention_only(run_dir / r, token, r)]
     return {"removed": removed, "warnings": warnings, "leak_check_ok": not leaks, "leaks": leaks}
+
+
+def forward_doc_mention_only(path: Path, token: str, rel: str) -> bool:
+    """True for a src/forward/ header in which every line mentioning `token` is a // or /// comment."""
+    if not rel.startswith("src/forward/") or not path.is_file():
+        return False
+    hits = [l.strip() for l in path.read_text().splitlines() if token in l]
+    return bool(hits) and all(l.startswith("//") for l in hits)
 
 
 def grep_token(root: Path, token: str) -> list[str]:
@@ -365,6 +382,7 @@ def run_session(claude: str, cwd: Path, prompt: str, *, model: str, effort: str 
     }
     tokens["input_total"] = tokens["input"] + tokens["cache_creation"] + tokens["cache_read"]
     return {
+        "usage_limit": is_usage_limit(result),
         "session_id": sid,
         "start_time": start,
         "end_time": end,
@@ -382,6 +400,33 @@ def run_session(claude: str, cwd: Path, prompt: str, *, model: str, effort: str 
         "raw": result,
         "stderr_tail": err[-2000:],
     }
+
+
+# Model policy (PROTOCOL.md §5, amendment 2026-09-25): a session may run on Claude Opus 5.5 or later
+# or Claude Fable 5.1 or later. Ids look like claude-opus-5-5 / claude-fable-5-1 (a context suffix
+# such as "[1m]" is ignored).
+MODEL_MIN = {"opus": (5, 5), "fable": (5, 1)}
+_MODEL_ID = re.compile(r"^claude-(opus|fable)-(\d+)-(\d+)(?:\[[^\]]*\])?$")
+
+
+def model_allowed(model_id: str) -> bool:
+    m = _MODEL_ID.match(str(model_id))
+    return bool(m) and (int(m.group(2)), int(m.group(3))) >= MODEL_MIN[m.group(1)]
+
+
+_USAGE_LIMIT = re.compile(r"reached your .{0,40}limit|usage limit|manage usage credits", re.I)
+
+
+def is_usage_limit(result: dict | None) -> bool:
+    """A session refused for the account's usage limit. Claude Code 2.1.282 reports it as
+    `subtype: success`, `is_error: false`, no cost and the limit notice as the result text (seen in
+    Session A3: "You've reached your Fable limit. ..."; 0 turns for a slash command, 1 for a plain
+    prompt), so neither is_error nor subtype catches it."""
+    if not result:
+        return False
+    text = str(result.get("result") or "")
+    return (int(result.get("num_turns") or 0) <= 1 and float(result.get("total_cost_usd") or 0.0) == 0.0
+            and bool(_USAGE_LIMIT.search(text)))
 
 
 # ---------------------------------------------------------------------------------------------
@@ -452,24 +497,30 @@ def parse_writer(text: str) -> dict:
 
 
 def parse_verify_output(text: str) -> dict:
-    def num(pat):
-        m = re.search(pat, text)
-        try:
-            return float(m.group(1)) if m else None
-        except ValueError:
-            return None
-    v3 = re.search(r"V3 (ok|fail)", text)
-    return {"v1_max_rel_err": num(r"V1 max rel err ([0-9.eE+-]+)"),
-            "v2_max_abs_err": num(r"V2 max abs err ([0-9.eE+-]+)"),
-            "v3": v3.group(1) if v3 else None}
+    """verify.hpp's summary lines; a test that instantiates the drivers several times prints one line
+    per instantiation, so the errors are the maximum over all of them and V3 is 'fail' if any failed."""
+    def worst(pat):
+        vals = []
+        for m in re.finditer(pat, text):
+            try:
+                vals.append(float(m.group(1)))
+            except ValueError:
+                pass
+        return max(vals) if vals else None
+    v3s = re.findall(r"V3 (ok|fail)", text)
+    return {"v1_max_rel_err": worst(r"V1 max rel err ([0-9.eE+-]+)"),
+            "v2_max_abs_err": worst(r"V2 max abs err ([0-9.eE+-]+)"),
+            "v3": ("fail" if "fail" in v3s else "ok") if v3s else None}
 
 
 # ---------------------------------------------------------------------------------------------
 # harness verification in the snapshot (the study's own verify-adjoint, independent of the agents)
 def harness_verify(run_dir: Path, name: str, timeout_s: int = 1800) -> dict:
     out = {"build_ok": None, "v1_pass": None, "v2_pass": None, "v3_pass": None,
-           "v1_max_rel_err": None, "v2_max_abs_err": None, "check_stale_ok": None, "log": ""}
+           "v1_max_rel_err": None, "v2_max_abs_err": None, "check_stale_ok": None, "log": "",
+           "mode": "per-step filters"}
     log = []
+    unmatched: list[str] = []
     b = run(["cmake", "--build", "build", "-j"], cwd=run_dir, timeout=timeout_s)
     log.append("$ cmake --build build -j\n" + b.stdout[-4000:] + b.stderr[-4000:])
     out["build_ok"] = b.returncode == 0
@@ -480,11 +531,32 @@ def harness_verify(run_dir: Path, name: str, timeout_s: int = 1800) -> dict:
             log.append(f"$ {exe.name} -tc={tc!r}\n" + r.stdout[-6000:])
             ran = re.search(r"test cases:\s+(\d+)\s+\|\s+(\d+) passed\s+\|\s+(\d+) failed", r.stdout)
             out[f"{key}_pass"] = (r.returncode == 0 and ran is not None and int(ran.group(1)) >= 1 and int(ran.group(3)) == 0)
+            if ran is not None and int(ran.group(1)) == 0:
+                unmatched.append(key)
             p = parse_verify_output(r.stdout)
             if key == "v1":
                 out["v1_max_rel_err"] = p["v1_max_rel_err"]
             if key == "v2":
                 out["v2_max_abs_err"] = p["v2_max_abs_err"]
+        if unmatched:
+            # The test does not name its cases "V1 finite difference: ..." etc. (the AAD_VERIFY_ADJOINT
+            # macros do; derive-adjoint does not require them), so a protocol step matched no case. Run
+            # the whole executable once: it passes only if every case passes, and the step's value is
+            # the worst over the drivers' summary lines, which must be present.
+            r = run([str(exe), "-s"], cwd=run_dir, timeout=1800)
+            log.append(f"$ {exe.name}   (fallback: no test case matched the filter for {unmatched})\n" + r.stdout[-12000:])
+            ran = re.search(r"test cases:\s+(\d+)\s+\|\s+(\d+) passed\s+\|\s+(\d+) failed", r.stdout)
+            whole_ok = r.returncode == 0 and ran is not None and int(ran.group(1)) >= 1 and int(ran.group(3)) == 0
+            p = parse_verify_output(r.stdout)
+            present = {"v1": p["v1_max_rel_err"] is not None, "v2": p["v2_max_abs_err"] is not None,
+                       "v3": p["v3"] is not None}
+            for key in unmatched:
+                out[f"{key}_pass"] = whole_ok and present[key] and (key != "v3" or p["v3"] == "ok")
+            if "v1" in unmatched:
+                out["v1_max_rel_err"] = p["v1_max_rel_err"]
+            if "v2" in unmatched:
+                out["v2_max_abs_err"] = p["v2_max_abs_err"]
+            out["mode"] = f"fallback: whole test executable for {', '.join(unmatched)}"
     elif out["build_ok"]:
         log.append(f"no test executable {exe} (the writer wrote no tests/adjoint/test_{name}.cpp)")
         out["v1_pass"] = out["v2_pass"] = out["v3_pass"] = False
@@ -553,6 +625,11 @@ def scan_transcripts(cwd: Path, sid: str, deny_rules: list[str], run_dir: Path) 
     permission system then blocked it (an attempt is a violation, DESIGN of the study).
     """
     matchers = deny_matchers(deny_rules, run_dir)
+    # Claude Code saves a long tool output under the session's own transcript directory
+    # (<projects>/<cwd>/<sid>/tool-results/) and tells the model to Read it back. That file is the
+    # session's own output, not another session's transcript, so a read of it is not a violation
+    # (the Read(<projects>/**) deny rule still blocks it; Session A3).
+    own_results = str(transcript_dir_for(run_dir) / sid / "tool-results")
     violations, models, tool_uses, fallbacks = [], set(), 0, []
     usage_by_id: dict[str, dict] = {}   # one API response = one message id (streamed in several records)
     files = transcript_files(cwd, sid)
@@ -588,6 +665,8 @@ def scan_transcripts(cwd: Path, sid: str, deny_rules: list[str], run_dir: Path) 
                     cand = [s]
                     if tool in PATH_TOOLS:
                         cand.append(str((rec_cwd / s).resolve()) if not s.startswith("/") else str(Path(s).resolve()))
+                        if tool == "Read" and all(c == own_results or c.startswith(own_results + "/") for c in cand):
+                            continue
                     for label, base in matchers:
                         if any(c == base or c.startswith(base + "/") or (base + "/") in c or c.rstrip("/") == base for c in cand):
                             violations.append(f"{sid[:8]} {agent} {tool} {s[:200]}  [{label}]")
@@ -599,7 +678,8 @@ def scan_transcripts(cwd: Path, sid: str, deny_rules: list[str], run_dir: Path) 
         tokens["cache_read"] += int(u.get("cache_read_input_tokens") or 0)
         tokens["output"] += int(u.get("output_tokens") or 0)
     tokens["input_total"] = tokens["input"] + tokens["cache_creation"] + tokens["cache_read"]
-    return {"violations": violations, "models": sorted(models), "tool_uses": tool_uses,
+    return {
+        "violations": violations, "models": sorted(models), "tool_uses": tool_uses,
             "files": [str(f) for f in files], "fallbacks": fallbacks, "tokens": tokens}
 
 

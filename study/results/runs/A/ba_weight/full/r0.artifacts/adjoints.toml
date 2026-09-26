@@ -1,0 +1,212 @@
+# Adjoint registry. Maintained by the adjoint-registry skill and tools/check_stale.py.
+# Do not hand-edit forward_sha256; run `python3 tools/check_stale.py --update <name>`.
+#
+# status: pending | review | verified | failed   (stale is derived by check_stale.py, never stored)
+#   pending  — entry exists, adjoint not derived; hash may be empty
+#   review   — adjoint-writer finished V1–V3 and ran --update; awaiting adjoint-reviewer
+#   verified — reviewer APPROVE (main agent records verified_at + reviewer_notes)
+#   failed   — reviewer REJECT (findings in reviewer_notes); fails CI
+#
+# [[function]]
+# name           = "f_example"
+# forward        = "src/forward/f_example.hpp"
+# forward_sha256 = ""
+# adjoint        = "src/adjoint/f_example_adj.hpp"
+# test           = "tests/adjoint/test_f_example.cpp"
+# depends_on     = []            # other registered functions called by this one
+# shared         = []            # arguments accessed via aad::shared(...) (DESIGN §8, R9)
+# status         = "pending"
+# verified_at    = ""
+# reviewer_notes = ""
+
+[[function]]
+name           = "f_example"
+forward        = "src/forward/f_example.hpp"
+forward_sha256 = "d8bdf693b494811c7d758f62398f00f1e851371a02e94904ed81fcd593c8ad67"
+adjoint        = "src/adjoint/f_example_adj.hpp"
+test           = "tests/adjoint/test_f_example.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-24"
+reviewer_notes = "Independent SSA/TBR matches; R1-R9 clean, TBR/ARGS format normative; V1 8.6e-11, V2 5.6e-17, V3 ok."
+
+[[function]]
+name           = "poly"
+forward        = "src/forward/poly.hpp"
+forward_sha256 = "c045ca60eee72495ff27beae4cf158d8e389c1a9f81874a69f503e459408ca02"
+adjoint        = "src/adjoint/poly_adj.hpp"
+test           = "tests/adjoint/test_poly.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-24"
+reviewer_notes = "SSA/TBR/ARGS agree with an independent derivation (single statement, TBR none, x,y private); R1-R9 clean; V1 1.5e-10, V2 8.9e-16, V3 ok."
+
+[[function]]
+name           = "rational"
+forward        = "src/forward/rational.hpp"
+forward_sha256 = "e8cc88966c11d33908474cc4aa66c723677953e14f8b0c90bcdf9e43c51d0ac9"
+adjoint        = "src/adjoint/rational_adj.hpp"
+test           = "tests/adjoint/test_rational.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-24"
+reviewer_notes = "Branch-on-sign adjoint mirrors the forward exactly with recorded b1; R1-R9 clean; V1 9.5e-11, V2 5.6e-17, V3 ok; points +-1e-3 (~83h) on both arms, x=0 exercised in V2/V3."
+
+[[function]]
+name           = "chain"
+forward        = "src/forward/chain.hpp"
+forward_sha256 = "0c7b353fa90cf647d69d015fd1720e24dcdc006b8973919d47f19a80f4c8be41"
+adjoint        = "src/adjoint/chain_adj.hpp"
+test           = "tests/adjoint/test_chain.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-23"
+reviewer_notes = "Re-derived on Session 2 nodes, statements identical to Session 1, TBR line now normative; SSA/TBR agree independently (t0, t1 live, no storage, x/y private); R1-R9 clean; V1 5.9e-10, V2 2.2e-16, V3 ok."
+
+[[function]]
+name           = "attenuate"
+forward        = "src/forward/attenuate.hpp"
+forward_sha256 = "1a1e1c2c9adbdb23b793dfb54775f6138dd93ce2c2631eb0929e117dc12f8dbf"
+adjoint        = "src/adjoint/attenuate_adj.hpp"
+test           = "tests/adjoint/test_attenuate.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-24"
+reviewer_notes = "SSA/TBR agree (t live); exact mirror, R1-R9 clean; V1 6.3e-11, V2 1.4e-17, V3 ok; sqrt domain kept by y in [0.5,3]."
+
+[[function]]
+name           = "clamp_pow"
+forward        = "src/forward/clamp_pow.hpp"
+forward_sha256 = "5c50ed583e073370394e2349b9ab86d6d66e7eb89fd333e5892718d164d55cfe"
+adjoint        = "src/adjoint/clamp_pow_adj.hpp"
+test           = "tests/adjoint/test_clamp_pow.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-24"
+reviewer_notes = "SSA/TBR agree independently (m live, x/y private); R1-R9 clean; max kink covered at ~55h on both sides for V1 and exactly on the tie for V2/V3; V1 2.5e-10, V2 2.8e-16, V3 ok."
+
+[[function]]
+name           = "sf_substeps"
+forward        = "src/forward/sf_substeps.hpp"
+forward_sha256 = "cb6d241c20b08dd88cd9dd8e18ce5f31b8634efcb8c4096e7fffa0b8fd18952b"
+adjoint        = "src/adjoint/sf_substeps_adj.hpp"
+test           = "tests/adjoint/test_sf_substeps.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-23"
+reviewer_notes = "Independent SSA/TBR matches; R1-R9 clean (in-out snapshot/mirror per canonical form, 6 recorded bools per iteration, shared=[]); V1 6.1e-7 (FD truncation on 1/rgas at the low end of the domain), V2 3.9e-14, V3 ok; all six branches covered by hand points."
+
+[[function]]
+name           = "exponential_tail"
+forward        = "src/forward/exponential_tail.hpp"
+forward_sha256 = "e995e1a5221672a9b21559feb01f43b86f57a41c9a7252509768cdc2852549bc"
+adjoint        = "src/adjoint/exponential_tail_adj.hpp"
+test           = "tests/adjoint/test_exponential_tail.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-24"
+reviewer_notes = "Single-statement mirror of (1+u)/exp(u); TBR none and u private agree with independent derivation; R1-R9 and TBR format clean; V1 4.9e-9, V2 5.6e-17, V3 ok."
+
+[[function]]
+name           = "ring_fractions"
+forward        = "src/forward/ring_fractions.hpp"
+forward_sha256 = "0218e5c459faa08f7853610607615f84b1a8dfd7d8d16b02e166fa1395fa4e1f"
+adjoint        = "src/adjoint/ring_fractions_adj.hpp"
+test           = "tests/adjoint/test_ring_fractions.cpp"
+depends_on     = ["exponential_tail"]
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-23"
+reviewer_notes = "Array-output composite over exponential_tail, re-derived after ring_radius became an AAD_HD constexpr function; one tail local per ring collects both uses, all arguments private, frac pure output; R1-R9 ok; V1 2.9e-11, V2 1.1e-16, V3 ok; V4 on device: 1e-14 both FMA configurations."
+
+[[function]]
+name           = "gmm_beta"
+forward        = "src/forward/gradbench/gmm_beta.hpp"
+forward_sha256 = ""
+adjoint        = "src/adjoint/gmm_beta_adj.hpp"
+test           = "tests/adjoint/test_gmm_beta.cpp"
+depends_on     = []
+shared         = []
+status         = "pending"
+verified_at    = ""
+reviewer_notes = ""
+
+[[function]]
+name           = "gmm_loglik"
+forward        = "src/forward/gradbench/gmm_loglik.hpp"
+forward_sha256 = ""
+adjoint        = "src/adjoint/gmm_loglik_adj.hpp"
+test           = "tests/adjoint/test_gmm_loglik.cpp"
+depends_on     = ["gmm_beta"]
+shared         = []
+status         = "pending"
+verified_at    = ""
+reviewer_notes = ""
+
+[[function]]
+name           = "gmm_log_wishart"
+forward        = "src/forward/gradbench/gmm_log_wishart.hpp"
+forward_sha256 = ""
+adjoint        = "src/adjoint/gmm_log_wishart_adj.hpp"
+test           = "tests/adjoint/test_gmm_log_wishart.cpp"
+depends_on     = []
+shared         = []
+status         = "pending"
+verified_at    = ""
+reviewer_notes = ""
+
+[[function]]
+name           = "ba_reproj"
+forward        = "src/forward/gradbench/ba_reproj.hpp"
+forward_sha256 = ""
+adjoint        = "src/adjoint/ba_reproj_adj.hpp"
+test           = "tests/adjoint/test_ba_reproj.cpp"
+depends_on     = []
+shared         = []
+status         = "pending"
+verified_at    = ""
+reviewer_notes = ""
+
+[[function]]
+name           = "ba_weight"
+forward        = "src/forward/gradbench/ba_weight.hpp"
+forward_sha256 = "c850bfaadf5e0970ac134df5950f17686be69061ae1527501111dfcf6c2fe86c"
+adjoint        = "src/adjoint/ba_weight_adj.hpp"
+test           = "tests/adjoint/test_ba_weight.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-25"
+reviewer_notes = "Single-statement mirror of 1 - ww; independent SSA/TBR/ARGS agree (TBR none, w private); R1-R9 and TBR format clean; V1 4.9e-12, V2 5.6e-17, V3 ok."
+
+[[function]]
+name           = "ode_rk4_step"
+forward        = "src/forward/gradbench/ode_rk4_step.hpp"
+forward_sha256 = ""
+adjoint        = "src/adjoint/ode_rk4_step_adj.hpp"
+test           = "tests/adjoint/test_ode_rk4_step.cpp"
+depends_on     = []
+shared         = []
+status         = "pending"
+verified_at    = ""
+reviewer_notes = ""
+
+[[function]]
+name           = "llsq_term"
+forward        = "src/forward/gradbench/llsq_term.hpp"
+forward_sha256 = ""
+adjoint        = "src/adjoint/llsq_term_adj.hpp"
+test           = "tests/adjoint/test_llsq_term.cpp"
+depends_on     = []
+shared         = []
+status         = "pending"
+verified_at    = ""
+reviewer_notes = ""

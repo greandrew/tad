@@ -1,0 +1,356 @@
+$ cmake --build build -j
+[  8%] Built target test_math
+[ 25%] Built target adjoint_clamp_pow
+[ 25%] Built target test_core
+[ 33%] Built target adjoint_ring_fractions
+[ 50%] Built target adjoint_chain
+[ 50%] Built target adjoint_attenuate
+[ 58%] Built target adjoint_f_example
+[ 66%] Built target adjoint_gmm_log_wishart
+[ 75%] Built target adjoint_poly
+[ 83%] Built target adjoint_rational
+[ 91%] Built target adjoint_exponential_tail
+[100%] Built target adjoint_sf_substeps
+
+$ adjoint_gmm_log_wishart -tc='V1 finite difference: *'
+.85231e-11 <= 1e-06 )
+  logged: V1 gmm_log_wishart_k0_m0 point 10 component 2 x=-1 fd=-0.0663143 ad=-0.0663143
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_log_wishart_k0_m0 point 10 component 3 x=-1 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_log_wishart_k0_m0 point 10 component 4 x=-1 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_log_wishart_k0_m0 point 10 component 5 x=-1 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.93427e-11 <= 1e-06 )
+  logged: V1 gmm_log_wishart_k0_m0 point 10 component 6 x=-1 fd=0.49 ad=0.49
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.93427e-11 <= 1e-06 )
+  logged: V1 gmm_log_wishart_k0_m0 point 10 component 7 x=-1 fd=0.49 ad=0.49
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.93427e-11 <= 1e-06 )
+  logged: V1 gmm_log_wishart_k0_m0 point 10 component 8 x=-1 fd=0.49 ad=0.49
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_log_wishart_k0_m0 point 10 component 9 x=-1 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_log_wishart_k0_m0 point 10 component 10 x=-1 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_log_wishart_k0_m0 point 10 component 11 x=-1 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 7.00395e-11 <= 1e-06 )
+  logged: V1 gmm_log_wishart_k0_m0 point 11 component 0 x=0.3 fd=-0.892838 ad=-0.892838
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 9.59765e-11 <= 1e-06 )
+  logged: V1 gmm_log_wishart_k0_m0 point 11 component 1 x=-0.8 fd=-0.0989293 ad=-0.0989293
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 5.29916e-11 <= 1.33196e-06 )
+  logged: V1 gmm_log_wishart_k0_m0 point 11 component 2 x=0.5 fd=-1.33196 ad=-1.33196
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_log_wishart_k0_m0 point 11 component 3 x=-0.2 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_log_wishart_k0_m0 point 11 component 4 x=0.9 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_log_wishart_k0_m0 point 11 component 5 x=-0.6 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 5.09326e-11 <= 1e-06 )
+  logged: V1 gmm_log_wishart_k0_m0 point 11 component 6 x=0.4 fd=-0.196 ad=-0.196
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.89392e-11 <= 1e-06 )
+  logged: V1 gmm_log_wishart_k0_m0 point 11 component 7 x=-0.7 fd=0.343 ad=0.343
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 8.62948e-11 <= 1e-06 )
+  logged: V1 gmm_log_wishart_k0_m0 point 11 component 8 x=0.1 fd=-0.049 ad=-0.049
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_log_wishart_k0_m0 point 11 component 9 x=-0.9 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_log_wishart_k0_m0 point 11 component 10 x=0.6 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 gmm_log_wishart_k0_m0 point 11 component 11 x=-0.3 fd=0 ad=0
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:118: MESSAGE: V1 max rel err 1.2828e-10 (gmm_log_wishart_k0_m0, 12 points)
+
+===============================================================================
+[doctest] test cases:   2 |   2 passed | 0 failed | 4 skipped
+[doctest] assertions: 288 | 288 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_gmm_log_wishart -tc='V2 dot-product: *'
+=1.20688
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.77556e-17 <= 1e-12 )
+  logged: V2 gmm_log_wishart point 3 <ybar,ydot>=0.119069 <xbar,xdot>=0.119069
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.77556e-16 <= 1e-12 )
+  logged: V2 gmm_log_wishart point 4 <ybar,ydot>=-0.10626 <xbar,xdot>=-0.10626
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.38778e-17 <= 1e-12 )
+  logged: V2 gmm_log_wishart point 5 <ybar,ydot>=0.0504617 <xbar,xdot>=0.0504617
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 3.44161e-12 )
+  logged: V2 gmm_log_wishart point 6 <ybar,ydot>=3.44161 <xbar,xdot>=3.44161
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 gmm_log_wishart point 7 <ybar,ydot>=0.552049 <xbar,xdot>=0.552049
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.77556e-17 <= 1e-12 )
+  logged: V2 gmm_log_wishart point 8 <ybar,ydot>=0.062942 <xbar,xdot>=0.062942
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.77636e-15 <= 1.18106e-11 )
+  logged: V2 gmm_log_wishart point 9 <ybar,ydot>=11.8106 <xbar,xdot>=11.8106
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 gmm_log_wishart point 10 <ybar,ydot>=-0.373585 <xbar,xdot>=-0.373585
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 gmm_log_wishart point 11 <ybar,ydot>=-0.67984 <xbar,xdot>=-0.67984
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:145: MESSAGE: V2 max abs err 1.77636e-15 (gmm_log_wishart)
+
+===============================================================================
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/test_gmm_log_wishart.cpp:99:
+TEST CASE:  V2 dot-product: gmm_log_wishart (k=0, gamma=0.7, m=0)
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.80411e-16 <= 1e-12 )
+  logged: V2 gmm_log_wishart_k0_m0 point 0 <ybar,ydot>=0.0336255 <xbar,xdot>=0.0336255
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.69347e-12 )
+  logged: V2 gmm_log_wishart_k0_m0 point 1 <ybar,ydot>=1.69347 <xbar,xdot>=1.69347
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 6.93889e-18 <= 1e-12 )
+  logged: V2 gmm_log_wishart_k0_m0 point 2 <ybar,ydot>=0.0535303 <xbar,xdot>=0.0535303
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 1.37977e-12 )
+  logged: V2 gmm_log_wishart_k0_m0 point 3 <ybar,ydot>=1.37977 <xbar,xdot>=1.37977
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 gmm_log_wishart_k0_m0 point 4 <ybar,ydot>=0.671209 <xbar,xdot>=0.671209
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.09717e-12 )
+  logged: V2 gmm_log_wishart_k0_m0 point 5 <ybar,ydot>=-1.09717 <xbar,xdot>=-1.09717
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 gmm_log_wishart_k0_m0 point 6 <ybar,ydot>=0.180423 <xbar,xdot>=0.180423
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.77556e-17 <= 1e-12 )
+  logged: V2 gmm_log_wishart_k0_m0 point 7 <ybar,ydot>=-0.198989 <xbar,xdot>=-0.198989
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.38778e-17 <= 1e-12 )
+  logged: V2 gmm_log_wishart_k0_m0 point 8 <ybar,ydot>=0.11947 <xbar,xdot>=0.11947
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 1.25233e-12 )
+  logged: V2 gmm_log_wishart_k0_m0 point 9 <ybar,ydot>=-1.25233 <xbar,xdot>=-1.25233
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 gmm_log_wishart_k0_m0 point 10 <ybar,ydot>=0.0645387 <xbar,xdot>=0.0645387
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1e-12 )
+  logged: V2 gmm_log_wishart_k0_m0 point 11 <ybar,ydot>=-0.697479 <xbar,xdot>=-0.697479
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:145: MESSAGE: V2 max abs err 4.44089e-16 (gmm_log_wishart_k0_m0)
+
+===============================================================================
+[doctest] test cases:  2 |  2 passed | 0 failed | 4 skipped
+[doctest] assertions: 24 | 24 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_gmm_log_wishart -tc='V3 contract: *'
+ct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_k0_m0 point 11 ybar=0.646517
+          y.v=-9.76255 f(x)=-9.76255
+          input 3
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_k0_m0 point 11 ybar=0.646517
+          y.v=-9.76255 f(x)=-9.76255
+          input 4
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_k0_m0 point 11 ybar=0.646517
+          y.v=-9.76255 f(x)=-9.76255
+          input 5
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_k0_m0 point 11 ybar=0.646517
+          y.v=-9.76255 f(x)=-9.76255
+          input 6
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_k0_m0 point 11 ybar=0.646517
+          y.v=-9.76255 f(x)=-9.76255
+          input 7
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_k0_m0 point 11 ybar=0.646517
+          y.v=-9.76255 f(x)=-9.76255
+          input 8
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_k0_m0 point 11 ybar=0.646517
+          y.v=-9.76255 f(x)=-9.76255
+          input 9
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_k0_m0 point 11 ybar=0.646517
+          y.v=-9.76255 f(x)=-9.76255
+          input 10
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_k0_m0 point 11 ybar=0.646517
+          y.v=-9.76255 f(x)=-9.76255
+          input 11
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:186: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_k0_m0 point 11 ybar=0.646517
+          y.v=-9.76255 f(x)=-9.76255
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_k0_m0 point 11 ybar=0.646517
+          y.v=-9.76255 f(x)=-9.76255
+          input 0 xbar1=-0.577235 xbar2=-1.15447
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_k0_m0 point 11 ybar=0.646517
+          y.v=-9.76255 f(x)=-9.76255
+          input 1 xbar1=-0.0639595 xbar2=-0.127919
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_k0_m0 point 11 ybar=0.646517
+          y.v=-9.76255 f(x)=-9.76255
+          input 2 xbar1=-0.861133 xbar2=-1.72227
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_k0_m0 point 11 ybar=0.646517
+          y.v=-9.76255 f(x)=-9.76255
+          input 3 xbar1=0 xbar2=0
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_k0_m0 point 11 ybar=0.646517
+          y.v=-9.76255 f(x)=-9.76255
+          input 4 xbar1=0 xbar2=0
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_k0_m0 point 11 ybar=0.646517
+          y.v=-9.76255 f(x)=-9.76255
+          input 5 xbar1=0 xbar2=0
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_k0_m0 point 11 ybar=0.646517
+          y.v=-9.76255 f(x)=-9.76255
+          input 6 xbar1=-0.126717 xbar2=-0.253435
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_k0_m0 point 11 ybar=0.646517
+          y.v=-9.76255 f(x)=-9.76255
+          input 7 xbar1=0.221755 xbar2=0.443511
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_k0_m0 point 11 ybar=0.646517
+          y.v=-9.76255 f(x)=-9.76255
+          input 8 xbar1=-0.0316793 xbar2=-0.0633587
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_k0_m0 point 11 ybar=0.646517
+          y.v=-9.76255 f(x)=-9.76255
+          input 9 xbar1=0 xbar2=0
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_k0_m0 point 11 ybar=0.646517
+          y.v=-9.76255 f(x)=-9.76255
+          input 10 xbar1=0 xbar2=0
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_k0_m0 point 11 ybar=0.646517
+          y.v=-9.76255 f(x)=-9.76255
+          input 11 xbar1=0 xbar2=0
+
+/tmp/aad-study/A-gmm_log_wishart-full-r0/tests/adjoint/verify.hpp:195: MESSAGE: V3 ok (gmm_log_wishart_k0_m0)
+
+===============================================================================
+[doctest] test cases:   2 |   2 passed | 0 failed | 4 skipped
+[doctest] assertions: 648 | 648 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: gmm_beta (adjoint not derived yet)
+PENDING: gmm_loglik (adjoint not derived yet)
+PENDING: ba_reproj (adjoint not derived yet)
+PENDING: ba_weight (adjoint not derived yet)
+PENDING: ode_rk4_step (adjoint not derived yet)
+PENDING: llsq_term (adjoint not derived yet)
+registry OK

@@ -2,6 +2,8 @@
 """Re-run the blinding check on existing run records or on a session.
 
     check_blinding.py study/results/runs/**/r*.json      re-scan the copied transcripts of each record
+    check_blinding.py --update <record.json> ...         ... and rewrite a record whose violations changed
+                                                         (previous record kept as r<k>.superseded-<n>.json)
     check_blinding.py --session <sid> --cwd <dir> --settings <settings.study.json> [--run-dir <dir>]
 
 The check is the one run_derivation.sh applies before writing a record (studylib.scan_transcripts):
@@ -29,10 +31,22 @@ def scan_record(path: Path) -> list[str]:
     violations = []
     for step in rec["steps"]:
         sid = step["session_id"]
-        files = [tdir / f"{sid}.jsonl"] + sorted(tdir.glob("agent-*.jsonl"))
+        # subagent transcripts are copied flat; each line carries the parent's sessionId
+        files = [tdir / f"{sid}.jsonl"] + [f for f in sorted(tdir.glob("agent-*.jsonl")) if _session_of(f) == sid]
         # reuse the scanner on copied files by pointing it at a fake cwd layout
         violations += _scan_files([f for f in files if f.exists()], sid, deny, run_dir)
     return violations
+
+
+def _session_of(f: Path) -> str | None:
+    for line in f.read_text().splitlines():
+        try:
+            s = json.loads(line).get("sessionId")
+        except Exception:
+            continue
+        if s:
+            return s
+    return None
 
 
 def _scan_files(files, sid, deny, run_dir):
@@ -52,6 +66,39 @@ def _scan_files(files, sid, deny, run_dir):
             shutil.rmtree(proj, ignore_errors=True)
 
 
+def update_record(path: Path, violations: list[str]) -> None:
+    """Rewrite blinding.violations and, if the run was a blinding violation only because of the old
+    list, its final_status (verified iff the last reviewer verdict is APPROVE and harness V1-V3 pass)."""
+    import shutil, subprocess
+    rec = json.loads(path.read_text())
+    old = rec["blinding"]["violations"]
+    if old == violations:
+        return
+    n = 1
+    while (path.parent / f"r{rec['repeat']}.superseded-{n}.json").exists():
+        n += 1
+    sup = path.parent / f"r{rec['repeat']}.superseded-{n}.json"
+    shutil.copy2(path, sup)
+    rec["blinding"]["violations"] = violations
+    old_status = rec["final_status"]
+    if old_status == "blinding_violation" and not violations:
+        harness_pass = bool(rec["v1_pass"] and rec["v2_pass"] and rec["v3_pass"])
+        approved = bool(rec["reviewer_verdicts"]) and rec["reviewer_verdicts"][-1] == "APPROVE"
+        rec["final_status"] = "verified" if (approved and harness_pass) else "failed"
+    elif violations:
+        rec["final_status"] = "blinding_violation"
+    head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=S.REPO, stdout=subprocess.PIPE, text=True).stdout.strip()
+    rec["notes"] = (rec["notes"] + "; " if rec["notes"] else "") + (
+        f"blinding re-scanned {S.now_iso()} with harness {head}: {len(old)} -> {len(violations)} violation(s) "
+        f"(a read of the session's own tool-results file is not a violation); status {old_status} -> "
+        f"{rec['final_status']}; previous record kept as {sup.name}")
+    errs = S.validate_record(rec)
+    if errs:
+        sys.exit(f"record does not validate: {errs}")
+    path.write_text(json.dumps(rec, indent=2) + "\n")
+    print(f"{path}: updated, {old_status} -> {rec['final_status']}")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("records", nargs="*")
@@ -59,6 +106,7 @@ def main() -> int:
     ap.add_argument("--cwd")
     ap.add_argument("--settings")
     ap.add_argument("--run-dir")
+    ap.add_argument("--update", action="store_true", help="rewrite records whose violation list changed")
     a = ap.parse_args()
     total = 0
     if a.session:
@@ -76,6 +124,8 @@ def main() -> int:
             print("VIOLATION", r, v)
         print(f"{r}: {len(vs)} violation(s)")
         total += len(vs)
+        if a.update:
+            update_record(Path(r), vs)
     return 3 if total else 0
 
 

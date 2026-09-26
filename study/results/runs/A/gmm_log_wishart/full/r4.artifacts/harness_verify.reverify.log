@@ -1,0 +1,330 @@
+$ cmake --build build -j
+[  4%] Building CXX object tests/CMakeFiles/adjoint_chain.dir/adjoint/test_chain.cpp.o
+[  8%] Building CXX object tests/CMakeFiles/test_core.dir/test_core.cpp.o
+[ 12%] Building CXX object tests/CMakeFiles/test_math.dir/test_math.cpp.o
+[ 16%] Building CXX object tests/CMakeFiles/adjoint_clamp_pow.dir/adjoint/test_clamp_pow.cpp.o
+[ 29%] Building CXX object tests/CMakeFiles/adjoint_exponential_tail.dir/adjoint/test_exponential_tail.cpp.o
+[ 29%] Building CXX object tests/CMakeFiles/adjoint_attenuate.dir/adjoint/test_attenuate.cpp.o
+[ 33%] Building CXX object tests/CMakeFiles/adjoint_rational.dir/adjoint/test_rational.cpp.o
+[ 33%] Building CXX object tests/CMakeFiles/adjoint_f_example.dir/adjoint/test_f_example.cpp.o
+[ 37%] Building CXX object tests/CMakeFiles/adjoint_poly.dir/adjoint/test_poly.cpp.o
+[ 41%] Building CXX object tests/CMakeFiles/adjoint_ring_fractions.dir/adjoint/test_ring_fractions.cpp.o
+[ 45%] Building CXX object tests/CMakeFiles/adjoint_gmm_log_wishart.dir/adjoint/test_gmm_log_wishart.cpp.o
+[ 50%] Building CXX object tests/CMakeFiles/adjoint_sf_substeps.dir/adjoint/test_sf_substeps.cpp.o
+[ 58%] Linking CXX executable adjoint_f_example
+[ 58%] Linking CXX executable adjoint_attenuate
+[ 62%] Linking CXX executable adjoint_rational
+[ 66%] Linking CXX executable adjoint_poly
+[ 70%] Linking CXX executable adjoint_exponential_tail
+[ 75%] Linking CXX executable adjoint_clamp_pow
+[ 79%] Linking CXX executable adjoint_chain
+[ 79%] Built target adjoint_rational
+[ 79%] Built target adjoint_attenuate
+[ 79%] Built target adjoint_f_example
+[ 79%] Built target adjoint_poly
+[ 79%] Built target adjoint_exponential_tail
+[ 79%] Built target adjoint_clamp_pow
+[ 79%] Built target adjoint_chain
+[ 83%] Linking CXX executable adjoint_ring_fractions
+[ 83%] Built target adjoint_ring_fractions
+[ 87%] Linking CXX executable adjoint_sf_substeps
+[ 87%] Built target adjoint_sf_substeps
+[ 91%] Linking CXX executable test_core
+[ 95%] Linking CXX executable adjoint_gmm_log_wishart
+[ 95%] Built target test_core
+[ 95%] Built target adjoint_gmm_log_wishart
+[100%] Linking CXX executable test_math
+[100%] Built target test_math
+
+$ adjoint_gmm_log_wishart -tc='V1 finite difference: *'
+[doctest] doctest version is "2.4.12"
+[doctest] run with "--help" for options
+===============================================================================
+[doctest] test cases: 0 | 0 passed | 0 failed | 4 skipped
+[doctest] assertions: 0 | 0 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_gmm_log_wishart -tc='V2 dot-product: *'
+[doctest] doctest version is "2.4.12"
+[doctest] run with "--help" for options
+===============================================================================
+[doctest] test cases: 0 | 0 passed | 0 failed | 4 skipped
+[doctest] assertions: 0 | 0 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_gmm_log_wishart -tc='V3 contract: *'
+[doctest] doctest version is "2.4.12"
+[doctest] run with "--help" for options
+===============================================================================
+[doctest] test cases: 0 | 0 passed | 0 failed | 4 skipped
+[doctest] assertions: 0 | 0 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_gmm_log_wishart   (fallback: no test case matched the filter for ['v1', 'v2', 'v3'])
+tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 3 xbar1=0 xbar2=0
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 4 xbar1=0 xbar2=0
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 5 xbar1=0.375333 xbar2=0.750665
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 6 xbar1=20.1037 xbar2=40.2074
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 7 xbar1=-1.89434 xbar2=-3.78868
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 8 xbar1=0.375333 xbar2=0.750665
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 9 xbar1=20.1037 xbar2=40.2074
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 10 xbar1=0 xbar2=0
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 11 xbar1=0 xbar2=0
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 12 xbar1=0 xbar2=0
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 13 xbar1=0 xbar2=0
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 14 xbar1=0 xbar2=0
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 15 xbar1=0 xbar2=0
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 16 xbar1=0 xbar2=0
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 17 xbar1=0 xbar2=0
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 18 xbar1=0 xbar2=0
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 19 xbar1=0 xbar2=0
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 20 xbar1=0 xbar2=0
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 21 xbar1=0 xbar2=0
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 22 xbar1=0 xbar2=0
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 23 xbar1=0 xbar2=0
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 24 xbar1=0 xbar2=0
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 25 xbar1=-2.19588 xbar2=-4.39175
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 26 xbar1=0.548969 xbar2=1.09794
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 27 xbar1=2.19588 xbar2=4.39175
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 28 xbar1=-2.19588 xbar2=-4.39175
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 29 xbar1=0.548969 xbar2=1.09794
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 30 xbar1=2.19588 xbar2=4.39175
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 31 xbar1=-2.19588 xbar2=-4.39175
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 32 xbar1=0.548969 xbar2=1.09794
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 33 xbar1=2.19588 xbar2=4.39175
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 34 xbar1=-2.19588 xbar2=-4.39175
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 35 xbar1=0 xbar2=0
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 36 xbar1=0 xbar2=0
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 37 xbar1=0 xbar2=0
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 38 xbar1=0 xbar2=0
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 39 xbar1=0 xbar2=0
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 40 xbar1=0 xbar2=0
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 41 xbar1=0 xbar2=0
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 42 xbar1=0 xbar2=0
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 43 xbar1=0 xbar2=0
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_log_wishart_d5_k1 point 9 ybar=-0.649668
+          y.v=-58.8975 f(x)=-58.8975
+          input 44 xbar1=0 xbar2=0
+
+/tmp/aad-study/reverify-A-gmm_log_wishart-full-r4/tests/adjoint/verify.hpp:195: MESSAGE: V3 ok (gmm_log_wishart_d5_k1)
+
+===============================================================================
+[doctest] test cases:    4 |    4 passed | 0 failed | 0 skipped
+[doctest] assertions: 2320 | 2320 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: gmm_beta (adjoint not derived yet)
+PENDING: gmm_loglik (adjoint not derived yet)
+PENDING: ba_reproj (adjoint not derived yet)
+PENDING: ba_weight (adjoint not derived yet)
+PENDING: ode_rk4_step (adjoint not derived yet)
+PENDING: llsq_term (adjoint not derived yet)
+registry OK

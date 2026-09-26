@@ -6,6 +6,7 @@
 //
 //   perf_bench_cuda [--points N] [--runs R] [--warmups W] [name ...]
 #include "study/bench/functions.hpp"
+#include "study/bench/functions_tierB.hpp"   // Tier B: one thread per point at the default sizes
 
 #include <cuda_runtime.h>
 #include <algorithm>
@@ -33,9 +34,12 @@ __global__ void k_primal(const double* x, double* y, std::size_t n) {
 }
 
 template <class Fn>
-__global__ void k_adjoint(const double* x, double* g, double* y, std::size_t n) {
+__global__ void k_adjoint(const double* x, double* g, double* y, aad::ad<double>* slots, std::size_t n) {
     const std::size_t p = blockIdx.x * std::size_t(blockDim.x) + threadIdx.x;
-    if (p < n) Fn::adjoint(x + p * Fn::n_in, g + p * Fn::n_in, y + p * Fn::n_out);
+    if (p >= n) return;
+    // Entries whose adjoint may use aad::shared (atomicAdd) keep their ad slots in global memory.
+    if constexpr (requires { Fn::n_slots; }) Fn::adjoint_slots(x + p * Fn::n_in, g + p * Fn::n_in, y + p * Fn::n_out, slots + p * Fn::n_slots);
+    else Fn::adjoint(x + p * Fn::n_in, g + p * Fn::n_in, y + p * Fn::n_out);
 }
 
 double median(std::vector<double> v) {
@@ -62,10 +66,15 @@ struct device_visitor {
         std::vector<double> x(N * NI);
         for (std::size_t p = 0; p < N; ++p)
             for (int i = 0; i < NI; ++i) {
-                std::uniform_real_distribution<double> u(Fn::lo[i], Fn::hi[i]);
+                double lo, hi;
+                if constexpr (requires { Fn::domain(0, lo, hi); }) Fn::domain(i, lo, hi);
+                else { lo = Fn::lo[i]; hi = Fn::hi[i]; }
+                std::uniform_real_distribution<double> u(lo, hi);
                 x[p * NI + i] = u(g);
             }
         double *dx, *dy, *dg;
+        aad::ad<double>* ds = nullptr;
+        if constexpr (requires { Fn::n_slots; }) CUDA_CHECK(cudaMalloc(&ds, N * Fn::n_slots * sizeof(aad::ad<double>)));
         CUDA_CHECK(cudaMalloc(&dx, N * NI * sizeof(double)));
         CUDA_CHECK(cudaMalloc(&dy, N * NO * sizeof(double)));
         CUDA_CHECK(cudaMalloc(&dg, N * NI * sizeof(double)));
@@ -86,7 +95,7 @@ struct device_visitor {
         };
         auto time_adjoint = [&] {
             CUDA_CHECK(cudaEventRecord(e0));
-            k_adjoint<Fn><<<blocks, threads>>>(dx, dg, dy, N);
+            k_adjoint<Fn><<<blocks, threads>>>(dx, dg, dy, ds, N);
             CUDA_CHECK(cudaEventRecord(e1));
             CUDA_CHECK(cudaEventSynchronize(e1));
             CUDA_CHECK(cudaGetLastError());
@@ -121,6 +130,7 @@ struct device_visitor {
         std::printf(", \"checksum\": %.6g}\n", y[0] + grad[0]);
         std::fflush(stdout);
         CUDA_CHECK(cudaFree(dx)); CUDA_CHECK(cudaFree(dy)); CUDA_CHECK(cudaFree(dg));
+        if (ds) CUDA_CHECK(cudaFree(ds));
         CUDA_CHECK(cudaEventDestroy(e0)); CUDA_CHECK(cudaEventDestroy(e1));
     }
 };
@@ -136,5 +146,6 @@ int main(int argc, char** argv) {
         else v.opt.names.emplace_back(argv[i]);
     }
     study::study_functions(v);
+    study::tierB::study_functions_tierB(v);
     return 0;
 }

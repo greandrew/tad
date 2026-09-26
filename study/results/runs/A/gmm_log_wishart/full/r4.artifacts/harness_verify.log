@@ -1,0 +1,46 @@
+$ cmake --build build -j
+[  8%] Built target adjoint_f_example
+[ 16%] Built target test_math
+[ 25%] Built target adjoint_attenuate
+[ 33%] Built target test_core
+[ 41%] Built target adjoint_gmm_log_wishart
+[ 50%] Built target adjoint_rational
+[ 58%] Built target adjoint_exponential_tail
+[ 66%] Built target adjoint_clamp_pow
+[ 75%] Built target adjoint_ring_fractions
+[ 83%] Built target adjoint_chain
+[ 91%] Built target adjoint_sf_substeps
+[100%] Built target adjoint_poly
+
+$ adjoint_gmm_log_wishart -tc='V1 finite difference: *'
+[doctest] doctest version is "2.4.12"
+[doctest] run with "--help" for options
+===============================================================================
+[doctest] test cases: 0 | 0 passed | 0 failed | 4 skipped
+[doctest] assertions: 0 | 0 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_gmm_log_wishart -tc='V2 dot-product: *'
+[doctest] doctest version is "2.4.12"
+[doctest] run with "--help" for options
+===============================================================================
+[doctest] test cases: 0 | 0 passed | 0 failed | 4 skipped
+[doctest] assertions: 0 | 0 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_gmm_log_wishart -tc='V3 contract: *'
+[doctest] doctest version is "2.4.12"
+[doctest] run with "--help" for options
+===============================================================================
+[doctest] test cases: 0 | 0 passed | 0 failed | 4 skipped
+[doctest] assertions: 0 | 0 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: gmm_beta (adjoint not derived yet)
+PENDING: gmm_loglik (adjoint not derived yet)
+PENDING: ba_reproj (adjoint not derived yet)
+PENDING: ba_weight (adjoint not derived yet)
+PENDING: ode_rk4_step (adjoint not derived yet)
+PENDING: llsq_term (adjoint not derived yet)
+registry OK

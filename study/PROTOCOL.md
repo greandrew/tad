@@ -542,3 +542,11 @@ study/results/gradbench/                                         GradBench run o
   accumulator from `T(0)` (the R7 pattern Tier A rejected 4 of 5 times), all approved; the `roe_flux`
   ARGS class split 3 shared-scattered / 2 private, all approved; every `stencil_inplace` adjoint
   records the index-only grid-edge selections as branches (R4 over-applied, correct but costly).
+- 2026-09-26 (after Session B2, experimenter's decision): **V4 is condition-aware under FMA
+  contraction** (DESIGN.md §9, decision log; `aad-semantics` and `verify-adjoint` updated in the same
+  change): every V4 bound with default contraction is multiplied by c = max(1, 10·d/1e-14), d the
+  device-vs-host deviation of the `f<dual>` tangent on the same points; `--fmad=false` criteria are
+  unchanged. This edits the frozen layer's text, but only the device check, which no derivation
+  session runs (the harness verifies V1–V3 on host); Tier C sessions will read the new §9 row.
+  `tests/cuda/test_device_tierB.cu` applies it (`lorenz_rk4`: c ≈ 4 700, all six pass in both
+  configurations); the Session 3 device test is unaffected (its functions are well-conditioned).

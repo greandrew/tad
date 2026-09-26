@@ -23,7 +23,8 @@ Target `$ARGUMENTS`: a function name, or `all` (default when empty).
 - V3: seed `y.a = ȳ`, call → `y.a == 0`, `y.v` matches `f<double>` to `1e-14·max(1,|y|)`, input
   values unchanged; **reseed**, call again → `x̄` doubled to `1e-14·max(1,|x̄|)`.
 - V4: V2+V3 in a kernel; private leaves bitwise (`--fmad=false`) / ≤ 1e-14; shared leaves
-  ≤ 1e-12·scale·√(contributors) against the host serial run.
+  ≤ 1e-12·scale·√(contributors) against the host serial run. With default FMA contraction every
+  V4 bound × c = max(1, 10·d/1e-14), d = device-vs-host deviation of the `f<dual>` tangent.
 
 ## Interpret
 | Symptom | Likely cause | Where to look |

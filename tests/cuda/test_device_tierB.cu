@@ -5,7 +5,8 @@
 // serial run of the same code:
 //   AAD_CUDA_FMAD=0 (--fmad=false): arithmetic-only functions bitwise; functions calling device math
 //                   (sqrt, exp, atan2, hypot) within 1e-14·max(1,|x|), the bitwise mismatch count reported;
-//   AAD_CUDA_FMAD=1 (default contraction): within 1e-14·max(1,|x|).
+//   AAD_CUDA_FMAD=1 (default contraction): within 1e-14·c·max(1,|x|), c = max(1, 10·d/1e-14) with d the
+//                   device-vs-host deviation of the dual<double> tangent (condition-aware, DESIGN.md §9).
 // Each point's ad<double> slots live in global memory, one block of slots per thread, so an adjoint
 // that accumulates through aad::shared (roe_flux classifies qL, qR as shared-scattered) runs its
 // atomicAdd on valid, uncontended addresses. One executable, ctest name cuda_test_device_tierB.
@@ -72,7 +73,6 @@ struct roe {
     static constexpr const char* name = "roe_flux";
     static constexpr int NI = 6, NO = 3, NS = 9, points = 1 << 18;
     static constexpr bool math = true;
-    static constexpr bool ill_conditioned = false;
     static void domain(int i, double& lo, double& hi) { if (i % 3 == 1) { lo = -1.5; hi = 1.5; } else { lo = 0.2; hi = 2.0; } }
     AAD_HD static bool is_io(int) { return false; }
     AAD_HD static bool is_const(int) { return false; }
@@ -96,7 +96,6 @@ struct burgers {
     static constexpr const char* name = "burgers_steps<16,16>";
     static constexpr int M = 16, NI = M, NO = 1, NS = M + 1, points = 1 << 18;
     static constexpr bool math = false;
-    static constexpr bool ill_conditioned = false;
     static void domain(int, double& lo, double& hi) { lo = -1.0; hi = 1.0; }
     AAD_HD static bool is_io(int) { return false; }
     AAD_HD static bool is_const(int) { return false; }
@@ -114,7 +113,6 @@ struct lorenz {
     static constexpr const char* name = "lorenz_rk4<32>";
     static constexpr int NI = 6, NO = 1, NS = 7, points = 1 << 18;
     static constexpr bool math = false;
-    static constexpr bool ill_conditioned = true;   // chaotic: FMA rounding amplified ~1e2
     static void domain(int i, double& lo, double& hi) {
         const double l[6] = {-15, -15, 5, 8, 20, 2}, h[6] = {15, 15, 40, 12, 35, 3.5};
         lo = l[i]; hi = h[i];
@@ -135,7 +133,6 @@ struct stencil {
     static constexpr const char* name = "stencil_inplace<4,4>";
     static constexpr int n = 4, NI = 2 * n * n + 4 * n, NO = n * n, NS = NI, points = 1 << 18;
     static constexpr bool math = false;
-    static constexpr bool ill_conditioned = false;
     static void domain(int i, double& lo, double& hi) { if (i < n * n + 4 * n) { lo = -1.0; hi = 1.0; } else { lo = -10.0; hi = 10.0; } }
     AAD_HD static bool is_io(int i) { return i < n * n; }
     AAD_HD static bool is_const(int) { return false; }
@@ -163,7 +160,6 @@ struct libor {
     static constexpr const char* name = "libor_pathwise<4>";
     static constexpr int Nmat = 4, N = Nmat + 40, NI = 2 * N - 1 + Nmat, NO = 1, NS = 2 * N, points = 1 << 16;
     static constexpr bool math = true;
-    static constexpr bool ill_conditioned = false;
     static void domain(int i, double& lo, double& hi) {
         if (i < N) { lo = 0.02; hi = 0.08; } else if (i < 2 * N - 1) { lo = 0.1; hi = 0.3; } else { lo = -2.0; hi = 2.0; }
     }
@@ -191,7 +187,6 @@ struct piecewise {
     static constexpr const char* name = "piecewise_mix";
     static constexpr int NI = 3, NO = 1, NS = 4, points = 1 << 18;
     static constexpr bool math = true;
-    static constexpr bool ill_conditioned = false;
     static void domain(int, double& lo, double& hi) { lo = -2.0; hi = 2.0; }
     AAD_HD static bool is_io(int) { return false; }
     AAD_HD static bool is_const(int) { return false; }
@@ -212,7 +207,7 @@ AAD_HD double grad_of(const ad<double>* s, int i) { return Fn::is_const(i) ? 0.0
 // ---- the per-thread V4 kernel -----------------------------------------------------------------
 template <class Fn>
 __global__ void k_v4(const double* x, const double* ybar, const double* xdot, ad<double>* slots,
-                     double* g, double* y, double* v2, int* v3, int n) {
+                     double* g, double* y, double* v2, double* v3err, int* v3, double* ydot, int n) {
     const int p = blockIdx.x * blockDim.x + threadIdx.x;
     if (p >= n) return;
     constexpr int NI = Fn::NI, NO = Fn::NO;
@@ -222,27 +217,30 @@ __global__ void k_v4(const double* x, const double* ybar, const double* xdot, ad
     for (int i = 0; i < Fn::NS; ++i) s[i] = ad<double>(0.0);
     double yv[NO];
     Fn::adj(s, xp, yb, yv);
-    bool ok = true;
     for (int k = 0; k < NO; ++k) y[std::size_t(p) * NO + k] = yv[k];
     for (int i = 0; i < NI; ++i) g[std::size_t(p) * NI + i] = grad_of<Fn>(s, i);
-    // V3: value matches the forward on double; pure inputs keep their value; reseed and call again
-    double yf[NO];
+    // V3: value matches the forward on double; pure inputs keep their value (exact); reseed and call again:
+    // pure-input adjoints doubled, in-out adjoints replaced. The relative errors go to the host, which
+    // applies the bound (condition-aware under contraction, DESIGN.md §9).
+    double yf[NO], err = 0;
+    bool exact = true;
     Fn::template fwd<double>(xp, yf);
-    for (int k = 0; k < NO; ++k) ok = ok && fabs(yv[k] - yf[k]) <= 1e-14 * fmax(1.0, fabs(yf[k]));
-    for (int i = 0; i < NI; ++i) if (!Fn::is_io(i) && !Fn::is_const(i)) ok = ok && s[i].v == xp[i];
+    for (int k = 0; k < NO; ++k) err = fmax(err, fabs(yv[k] - yf[k]) / fmax(1.0, fabs(yf[k])));
+    for (int i = 0; i < NI; ++i) if (!Fn::is_io(i) && !Fn::is_const(i)) exact = exact && s[i].v == xp[i];
     Fn::adj(s, xp, yb, yv);
     for (int i = 0; i < NI; ++i) {
         if (Fn::is_const(i)) continue;
         const double g1 = g[std::size_t(p) * NI + i], g2 = s[i].a;
-        ok = ok && (Fn::is_io(i) ? fabs(g2 - g1) <= 1e-14 * fmax(1.0, fabs(g1)) : fabs(g2 - 2.0 * g1) <= 1e-14 * fmax(1.0, fabs(g1)));
+        err = fmax(err, (Fn::is_io(i) ? fabs(g2 - g1) : fabs(g2 - 2.0 * g1)) / fmax(1.0, fabs(g1)));
     }
-    v3[p] = ok ? 1 : 0;
+    v3err[p] = err;
+    v3[p] = exact ? 1 : 0;
     // V2 in the kernel: <ybar, ydot> from dual<double> against <xbar, xdot> from the first call
     dual<double> xd[NI], yd[NO];
     for (int i = 0; i < NI; ++i) xd[i] = dual<double>(xp[i], Fn::is_const(i) ? 0.0 : xdot[std::size_t(p) * NI + i]);
     Fn::template fwd<dual<double>>(xd, yd);
     double lhs = 0, rhs = 0;
-    for (int k = 0; k < NO; ++k) lhs += yb[k] * yd[k].d;
+    for (int k = 0; k < NO; ++k) { lhs += yb[k] * yd[k].d; ydot[std::size_t(p) * NO + k] = yd[k].d; }
     for (int i = 0; i < NI; ++i) rhs += g[std::size_t(p) * NI + i] * (Fn::is_const(i) ? 0.0 : xdot[std::size_t(p) * NI + i]);
     v2[p] = fabs(lhs - rhs) / fmax(1.0, fmax(fabs(lhs), fabs(rhs)));
 }
@@ -261,14 +259,27 @@ void check_v4(std::uint64_t seed) {
             xdot[std::size_t(p) * NI + i] = std::uniform_real_distribution<double>(-1.0, 1.0)(gen);
         }
     for (auto& v : ybar) v = std::uniform_real_distribution<double>(-1.0, 1.0)(gen);
-    dev<double> dx(x), dyb(ybar), dxd(xdot), dg(std::size_t(n) * NI), dy(std::size_t(n) * NO), dv2(n);
+    dev<double> dx(x), dyb(ybar), dxd(xdot), dg(std::size_t(n) * NI), dy(std::size_t(n) * NO), dv2(n), dv3e(n), dyd(std::size_t(n) * NO);
     dev<ad<double>> ds(std::size_t(n) * Fn::NS);
     dev<int> dv3(n);
-    k_v4<Fn><<<(n + threads - 1) / threads, threads>>>(dx.p, dyb.p, dxd.p, ds.p, dg.p, dy.p, dv2.p, dv3.p, n);
+    k_v4<Fn><<<(n + threads - 1) / threads, threads>>>(dx.p, dyb.p, dxd.p, ds.p, dg.p, dy.p, dv2.p, dv3e.p, dv3.p, dyd.p, n);
     CUDA_CHECK(cudaGetLastError());
     CUDA_CHECK(cudaDeviceSynchronize());
     const auto g = dg.download(), y = dy.download(), v2 = dv2.download();
     const auto v3 = dv3.download();
+    const auto ydot = dyd.download();
+    const auto v3e = dv3e.download();
+    // the function's own sensitivity: device vs host deviation of the forward-mode tangent on the same points
+    double tan_dev = 0;
+    for (int p = 0; p < n; ++p) {
+        dual<double> xd[NI], yd[NO];
+        for (int i = 0; i < NI; ++i) xd[i] = dual<double>(x[std::size_t(p) * NI + i], Fn::is_const(i) ? 0.0 : xdot[std::size_t(p) * NI + i]);
+        Fn::template fwd<dual<double>>(xd, yd);
+        for (int k = 0; k < NO; ++k) {
+            const double d = ydot[std::size_t(p) * NO + k];
+            tan_dev = std::max(tan_dev, std::fabs(d - yd[k].d) / std::max(1.0, std::fabs(yd[k].d)));
+        }
+    }
     // host serial run of the same code
     std::vector<double> hg(std::size_t(n) * NI), hy(std::size_t(n) * NO);
     std::vector<ad<double>> hs(Fn::NS);
@@ -277,11 +288,13 @@ void check_v4(std::uint64_t seed) {
         Fn::adj(hs.data(), &x[std::size_t(p) * NI], &ybar[std::size_t(p) * NO], &hy[std::size_t(p) * NO]);
         for (int i = 0; i < NI; ++i) hg[std::size_t(p) * NI + i] = grad_of<Fn>(hs.data(), i);
     }
-    auto cmp = [](const std::vector<double>& d, const std::vector<double>& h, std::size_t& tol_bad, std::size_t& bit_bad, double& max_rel) {
+    // condition factor (DESIGN.md §9): c = max(1, 10·d/1e-14) under contraction, d the tangent's deviation
+    const double c = fmad_off ? 1.0 : std::max(1.0, 10.0 * tan_dev / tol_device);
+    auto cmp = [&](const std::vector<double>& d, const std::vector<double>& h, std::size_t& tol_bad, std::size_t& bit_bad, double& max_rel) {
         for (std::size_t i = 0; i < d.size(); ++i) {
             const double rel = std::fabs(d[i] - h[i]) / std::max(1.0, std::fabs(h[i]));
             max_rel = std::max(max_rel, rel);
-            tol_bad += rel > tol_device;
+            tol_bad += rel > tol_device * c;
             bit_bad += std::bit_cast<std::uint64_t>(d[i]) != std::bit_cast<std::uint64_t>(h[i]);
         }
     };
@@ -290,23 +303,17 @@ void check_v4(std::uint64_t seed) {
     cmp(g, hg, tb, bb, mr);
     cmp(y, hy, tb, bb, mr);
     const double v2max = *std::max_element(v2.begin(), v2.end());
+    const double v3max = *std::max_element(v3e.begin(), v3e.end());
     const std::size_t v3bad = std::count(v3.begin(), v3.end(), 0);
-    MESSAGE(doctest::String(Fn::name) << " fmad=" << doctest::String(fmad_off ? "off" : "on") << ", " << n << " points: max rel dev vs host "
-            << mr << ", bitwise mismatches " << bb << "/" << g.size() + y.size() << "; V2 max rel residual " << v2max
-            << "; V3 failures " << v3bad);
+    MESSAGE(doctest::String(Fn::name) << " fmad=" << doctest::String(fmad_off ? "off" : "on") << ", " << n << " points: tangent dev " << tan_dev
+            << " -> c = " << c << "; max rel dev vs host " << mr << " (bound " << tol_device * c << "), bitwise mismatches " << bb << "/"
+            << g.size() + y.size() << "; V2 max residual " << v2max << " (bound " << 1e-12 * c << "); V3 max err " << v3max
+            << " (bound " << tol_device * c << "), inputs changed at " << v3bad << " points");
     if (fmad_off && !Fn::math) CHECK(bb == 0);   // arithmetic only: bitwise without contraction
-    if constexpr (!fmad_off && Fn::ill_conditioned) {
-        // Documented exception (study/results/tierB.md, open issue in study/HANDOFF.md): with FMA contraction
-        // the device rounds differently at the 1e-16 level and a chaotic integration amplifies that beyond the
-        // fixed §9 bounds. The bitwise configuration above is the correctness check for this function.
-        WARN_MESSAGE(tb == 0, "contraction: device vs host beyond 1e-14 (ill-conditioned; bitwise with --fmad=false)");
-        WARN_MESSAGE(v2max <= 1e-12, "contraction: V2 residual beyond 1e-12 (ill-conditioned)");
-        WARN_MESSAGE(v3bad == 0, "contraction: V3 value/doubling beyond 1e-14 (ill-conditioned)");
-    } else {
-        CHECK(tb == 0);
-        CHECK(v2max <= 1e-12);
-        CHECK(v3bad == 0);
-    }
+    CHECK(tb == 0);
+    CHECK(v2max <= 1e-12 * c);
+    CHECK(v3max <= tol_device * c);
+    CHECK(v3bad == 0);
 }
 
 }  // namespace

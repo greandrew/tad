@@ -568,3 +568,8 @@ study/results/gradbench/                                         GradBench run o
   modes on small merger trees (its Enzyme path is not a reference). Whether and how V1 applies to
   Tier C is a C1 decision. The planned R9 test moves from MLAPM's `cic_assign` to
   `merge_into_central`. Tier D-ablation covers 12 functions (6 Tier B + 6 Tier C).
+- 2026-09-26 (after the re-scope above, experimenter's decision): **the L-Galaxies-AD re-scope of Tier C is
+  withdrawn** before any Tier C work: L-Galaxies-AD is too complex for one tier and will be published with
+  its own paper. The Tier C example — a standard, recognised physics problem (PDE or fluids), small, written
+  fresh from a specification — is chosen in a planning session; until then the Tier C prompts are not in
+  force. No V1 waiver was implemented. L-Galaxies-AD and the L-Galaxies C sources stay on the deny list.

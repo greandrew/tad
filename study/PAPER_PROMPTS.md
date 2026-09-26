@@ -230,6 +230,10 @@ reviewer finding or explain why none occurred; every repeat has a hidden-test re
 
 ## Tier C — L-Galaxies-AD (contamination-free)
 
+**Superseded (2026-09-26, later the same day): L-Galaxies-AD is dropped as well. The Tier C example is
+chosen in a planning session (study/HANDOFF.md, "Next: choose the Tier C example"); the text below is
+not in force and will be rewritten.**
+
 *Re-scoped 2026-09-26 (PROTOCOL.md Amendments): MLAPM and the original L-Galaxies C sources are
 dropped; every Tier C function is extracted from L-Galaxies-AD.*
 
@@ -391,7 +395,7 @@ generator, and what reviewers will probe hardest.
 >
 > Show me the diff between each variant and `full`, and a cost and time estimate, before running
 > anything (at Tier A–B rates: 5 variants × 12 functions × 5 repeats = 300 runs, roughly $400 and
-> more than a day of sequential runs). Then, for all Tier B and Tier C functions, run every
+see bingle bingle published here give me a note> more than a day of sequential runs). Then, for all Tier B and Tier C functions, run every
 > variant for r = 0..4 with `study/run_batch.sh`, composites after their dependencies. In
 > ablation runs, the final verification is always done by the harness with the `full`
 > verify-adjoint, independent of what the variant's agents report, so false claims of success

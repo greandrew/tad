@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# study/run_tierC.sh — Session C2: Tier C derivation runs, leaves first (PROTOCOL.md §7, §13).
+# For each dependency level: run_batch.sh (5 repeats, full), then install the lowest verified repeat of each
+# function verbatim (study/install_repeat.py), rebuild, run the host tests and check_stale.py, and commit, so
+# the next level's snapshots see the verified dependencies. Stops at the first level where a function has no
+# verified repeat, or where the build, tests or registry check fail. Resumable: run_batch.sh skips recorded
+# repeats and an installed function is re-installed identically.
+set -euo pipefail
+repo="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$repo"
+F=src/forward/tierC
+levels=(
+  "debye3 rkf45_hnew mode8_loglik"
+  "eos_press"
+  "eos_dP_fd"
+  "eos_density eos_dTdm"
+  "hydro_rhs"
+  "rkf45_step"
+  "evolve_step"
+  "integrate_layer"
+  "shot_residual"
+)
+for i in "${!levels[@]}"; do
+  lv=$((i + 1)); names=(${levels[$i]}); targets=()
+  for n in "${names[@]}"; do targets+=("$F/$n.hpp::$n"); done
+  echo "[tierC] level $lv: ${names[*]}"
+  [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "[tierC] tree not clean before level $lv" >&2; exit 2; }
+  study/run_batch.sh C full 5 "${targets[@]}"
+  for n in "${names[@]}"; do python3 study/install_repeat.py C "$n"; done
+  cmake --build build -j > /dev/null
+  ctest --test-dir build --output-on-failure > "study/results/runs/C/level$lv.ctest.log" 2>&1 \
+    || { echo "[tierC] host tests failed after level $lv (study/results/runs/C/level$lv.ctest.log)" >&2; exit 3; }
+  python3 tools/check_stale.py
+  git add adjoints.toml src/adjoint tests/adjoint study/results/runs/C
+  git commit -q -m "study(C2): Tier C level $lv — ${names[*]}: 5 repeats each, lowest verified repeat installed
+
+Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>"
+  echo "[tierC] level $lv committed: $(git log --oneline -1)"
+done
+echo "[tierC] all levels done"

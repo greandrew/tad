@@ -6,9 +6,11 @@
 // study/results/perf/<tier>/<name>.json.
 //
 //   perf_bench [--points N] [--runs R] [--warmups W] [name ...]
-// Tier A entries (functions_tierA.hpp) cap the point count per function and give a per-input domain.
+// Tier A entries (functions_tierA.hpp) cap the point count per function and give a per-input domain;
+// Tier B entries (functions_tierB.hpp) give a per-input domain.
 #include "study/bench/functions.hpp"
 #include "study/bench/functions_tierA.hpp"
+#include "study/bench/functions_tierB.hpp"
 #include "bench/gradbench/aad/aad_tool.hpp"   // run_with_stack
 
 #include <algorithm>
@@ -108,6 +110,8 @@ int main(int argc, char** argv) {
     run_with_stack(std::size_t(1) << 30, [&] {
         study::study_functions(v);
         study::tierA::study_functions_tierA(v);
+        study::tierB::study_functions_tierB(v);
+        study::tierB::study_functions_tierB_host(v);
     });
     return 0;
 }

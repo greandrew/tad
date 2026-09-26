@@ -307,3 +307,117 @@ profile        = "host"
 status         = "verified"
 verified_at    = "2026-09-26"
 reviewer_notes = "Host-only Newton loop (deque storage, recorded n) mirrors canonically; R1-R9 and TBR/ARGS format clean; V1 2.2e-8, V2 6.9e-18, V3 ok."
+
+# ---- Tier C: MAGRATHEA (planet interior structure) ----
+
+[[function]]
+name           = "debye3"
+forward        = "src/forward/tierC/debye3.hpp"
+forward_sha256 = ""
+adjoint        = "src/adjoint/debye3_adj.hpp"
+test           = "tests/adjoint/test_debye3.cpp"
+depends_on     = []
+shared         = []
+status         = "pending"
+
+[[function]]
+name           = "eos_press"
+forward        = "src/forward/tierC/eos_press.hpp"
+forward_sha256 = ""
+adjoint        = "src/adjoint/eos_press_adj.hpp"
+test           = "tests/adjoint/test_eos_press.cpp"
+depends_on     = ["debye3"]
+shared         = []
+status         = "pending"
+
+[[function]]
+name           = "eos_dP_fd"
+forward        = "src/forward/tierC/eos_dP_fd.hpp"
+forward_sha256 = ""
+adjoint        = "src/adjoint/eos_dP_fd_adj.hpp"
+test           = "tests/adjoint/test_eos_dP_fd.cpp"
+depends_on     = ["eos_press"]
+shared         = []
+status         = "pending"
+
+[[function]]
+name           = "eos_density"
+forward        = "src/forward/tierC/eos_density.hpp"
+forward_sha256 = ""
+adjoint        = "src/adjoint/eos_density_adj.hpp"
+test           = "tests/adjoint/test_eos_density.cpp"
+depends_on     = ["eos_press", "eos_dP_fd"]
+shared         = []
+status         = "pending"
+
+[[function]]
+name           = "eos_dTdm"
+forward        = "src/forward/tierC/eos_dTdm.hpp"
+forward_sha256 = ""
+adjoint        = "src/adjoint/eos_dTdm_adj.hpp"
+test           = "tests/adjoint/test_eos_dTdm.cpp"
+depends_on     = ["eos_dP_fd"]
+shared         = []
+status         = "pending"
+
+[[function]]
+name           = "hydro_rhs"
+forward        = "src/forward/tierC/hydro_rhs.hpp"
+forward_sha256 = ""
+adjoint        = "src/adjoint/hydro_rhs_adj.hpp"
+test           = "tests/adjoint/test_hydro_rhs.cpp"
+depends_on     = ["eos_density", "eos_dTdm"]
+shared         = []
+status         = "pending"
+
+[[function]]
+name           = "rkf45_step"
+forward        = "src/forward/tierC/rkf45_step.hpp"
+forward_sha256 = ""
+adjoint        = "src/adjoint/rkf45_step_adj.hpp"
+test           = "tests/adjoint/test_rkf45_step.cpp"
+depends_on     = ["hydro_rhs"]
+shared         = []
+status         = "pending"
+
+[[function]]
+name           = "rkf45_hnew"
+forward        = "src/forward/tierC/rkf45_hnew.hpp"
+forward_sha256 = ""
+adjoint        = "src/adjoint/rkf45_hnew_adj.hpp"
+test           = "tests/adjoint/test_rkf45_hnew.cpp"
+depends_on     = []
+shared         = []
+status         = "pending"
+
+[[function]]
+name           = "integrate_layer"
+forward        = "src/forward/tierC/integrate_layer.hpp"
+forward_sha256 = ""
+adjoint        = "src/adjoint/integrate_layer_adj.hpp"
+test           = "tests/adjoint/test_integrate_layer.cpp"
+depends_on     = ["hydro_rhs", "rkf45_step", "rkf45_hnew", "eos_density"]
+shared         = []
+profile        = "host"
+status         = "pending"
+
+[[function]]
+name           = "shot_residual"
+forward        = "src/forward/tierC/shot_residual.hpp"
+forward_sha256 = ""
+adjoint        = "src/adjoint/shot_residual_adj.hpp"
+test           = "tests/adjoint/test_shot_residual.cpp"
+depends_on     = ["integrate_layer", "eos_density", "eos_dP_fd"]
+shared         = []
+profile        = "host"
+status         = "pending"
+
+[[function]]
+name           = "mode8_loglik"
+forward        = "src/forward/tierC/mode8_loglik.hpp"
+forward_sha256 = ""
+adjoint        = "src/adjoint/mode8_loglik_adj.hpp"
+test           = "tests/adjoint/test_mode8_loglik.cpp"
+depends_on     = []
+shared         = []
+status         = "pending"

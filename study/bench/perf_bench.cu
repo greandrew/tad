@@ -34,9 +34,12 @@ __global__ void k_primal(const double* x, double* y, std::size_t n) {
 }
 
 template <class Fn>
-__global__ void k_adjoint(const double* x, double* g, double* y, std::size_t n) {
+__global__ void k_adjoint(const double* x, double* g, double* y, aad::ad<double>* slots, std::size_t n) {
     const std::size_t p = blockIdx.x * std::size_t(blockDim.x) + threadIdx.x;
-    if (p < n) Fn::adjoint(x + p * Fn::n_in, g + p * Fn::n_in, y + p * Fn::n_out);
+    if (p >= n) return;
+    // Entries whose adjoint may use aad::shared (atomicAdd) keep their ad slots in global memory.
+    if constexpr (requires { Fn::n_slots; }) Fn::adjoint_slots(x + p * Fn::n_in, g + p * Fn::n_in, y + p * Fn::n_out, slots + p * Fn::n_slots);
+    else Fn::adjoint(x + p * Fn::n_in, g + p * Fn::n_in, y + p * Fn::n_out);
 }
 
 double median(std::vector<double> v) {
@@ -70,6 +73,8 @@ struct device_visitor {
                 x[p * NI + i] = u(g);
             }
         double *dx, *dy, *dg;
+        aad::ad<double>* ds = nullptr;
+        if constexpr (requires { Fn::n_slots; }) CUDA_CHECK(cudaMalloc(&ds, N * Fn::n_slots * sizeof(aad::ad<double>)));
         CUDA_CHECK(cudaMalloc(&dx, N * NI * sizeof(double)));
         CUDA_CHECK(cudaMalloc(&dy, N * NO * sizeof(double)));
         CUDA_CHECK(cudaMalloc(&dg, N * NI * sizeof(double)));
@@ -90,7 +95,7 @@ struct device_visitor {
         };
         auto time_adjoint = [&] {
             CUDA_CHECK(cudaEventRecord(e0));
-            k_adjoint<Fn><<<blocks, threads>>>(dx, dg, dy, N);
+            k_adjoint<Fn><<<blocks, threads>>>(dx, dg, dy, ds, N);
             CUDA_CHECK(cudaEventRecord(e1));
             CUDA_CHECK(cudaEventSynchronize(e1));
             CUDA_CHECK(cudaGetLastError());
@@ -125,6 +130,7 @@ struct device_visitor {
         std::printf(", \"checksum\": %.6g}\n", y[0] + grad[0]);
         std::fflush(stdout);
         CUDA_CHECK(cudaFree(dx)); CUDA_CHECK(cudaFree(dy)); CUDA_CHECK(cudaFree(dg));
+        if (ds) CUDA_CHECK(cudaFree(ds));
         CUDA_CHECK(cudaEventDestroy(e0)); CUDA_CHECK(cudaEventDestroy(e1));
     }
 };

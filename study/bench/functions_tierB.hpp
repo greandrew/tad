@@ -44,6 +44,18 @@ struct roe_flux_fn {
         roe_flux_adj(qL, qR, F);
         for (int i = 0; i < 3; ++i) { g[i] = qL[i].a; g[3 + i] = qR[i].a; y[i] = F[i].v; }
     }
+    // Device: an adjoint may classify qL, qR as shared-scattered (the installed r0 does) and accumulate
+    // through aad::shared, an atomicAdd, which needs global memory: perf_bench.cu passes each thread
+    // n_slots ad<double> of a global buffer (uncontended, one block per point).
+    static constexpr int n_slots = 9;
+    AAD_HD static void adjoint_slots(const double* x, double* g, double* y, ad<double>* s) {
+        for (int i = 0; i < 6; ++i) s[i] = ad<double>(x[i]);
+        for (int k = 0; k < 3; ++k) { s[6 + k] = ad<double>(0.0); s[6 + k].a = 1.0; }
+        roe_flux_adj(*reinterpret_cast<ad<double>(*)[3]>(s), *reinterpret_cast<ad<double>(*)[3]>(s + 3),
+                     *reinterpret_cast<ad<double>(*)[3]>(s + 6));
+        for (int i = 0; i < 6; ++i) g[i] = s[i].a;
+        for (int k = 0; k < 3; ++k) y[k] = s[6 + k].v;
+    }
 };
 
 // ---- burgers_steps<16,16>: u0[16] -> J -------------------------------------------------------

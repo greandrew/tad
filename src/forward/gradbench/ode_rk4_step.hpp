@@ -12,7 +12,7 @@
 /// @f$k_2 = f(y + \tfrac h2 k_1)@f$, @f$k_3 = f(y + \tfrac h2 k_2)@f$, @f$k_4 = f(y + h k_3)@f$.
 /// The README prints @f$y_i' = \sum_{j=1}^{i} x_j\, y_{i-1}@f$, but the cmpad analytic solution
 /// @f$y_i(t) = t^{i+1}/(i+1)! \prod_{j \le i} x_j@f$ and GradBench's validator both give
-/// @f$y_i' = x_i\, y_{i-1}@f$, which is implemented (study/PROTOCOL.md §11). Component @f$i@f$ of
+/// @f$y_i' = x_i\, y_{i-1}@f$, which is implemented. Component @f$i@f$ of
 /// every stage depends only on component @f$i-1@f$ of the previous stage, so the step is one pass
 /// over @f$i@f$ carrying @f$y_{i-1}@f$ (pre-step) and the previous stage values. GradBench's primal is @f$y(2)@f$ from
 /// @f$y(0) = 0@f$ after @f$s@f$ steps with @f$h = 2/s@f$; the tool's driver runs the steps.

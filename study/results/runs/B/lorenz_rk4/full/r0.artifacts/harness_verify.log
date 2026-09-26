@@ -1,0 +1,381 @@
+$ cmake --build build -j
+[  3%] Built target test_core
+[  6%] Built target test_math
+[ 12%] Built target adjoint_attenuate
+[ 12%] Built target adjoint_ba_weight
+[ 15%] Built target adjoint_clamp_pow
+[ 21%] Built target adjoint_exponential_tail
+[ 21%] Built target adjoint_burgers_steps
+[ 25%] Built target adjoint_gmm_log_wishart
+[ 28%] Built target adjoint_f_example
+[ 31%] Built target adjoint_ba_reproj
+[ 37%] Built target adjoint_gmm_beta
+[ 37%] Built target adjoint_chain
+[ 43%] Built target adjoint_lambert_w
+[ 43%] Built target adjoint_lambert_w_host
+[ 50%] Built target adjoint_libor_pathwise
+[ 50%] Built target adjoint_gmm_loglik
+[ 53%] Built target adjoint_lorenz_rk4
+[ 56%] Built target adjoint_poly
+[ 62%] Built target adjoint_llsq_term
+[ 62%] Built target adjoint_ode_rk4_step
+[ 75%] Built target adjoint_ring_fractions
+[ 75%] Built target adjoint_sf_substeps
+[ 75%] Built target adjoint_rational
+[ 75%] Built target adjoint_piecewise_mix
+[ 78%] Built target adjoint_roe_flux
+[ 81%] Built target primal_burgers_steps
+[ 87%] Built target primal_libor_pathwise
+[ 87%] Built target primal_lorenz_rk4
+[ 90%] Built target primal_roe_flux
+[ 93%] Built target adjoint_stencil_inplace
+[ 96%] Built target primal_stencil_inplace
+[100%] Built target primal_piecewise_mix
+
+$ adjoint_lorenz_rk4 -tc='V1 finite difference: *'
+hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 6.19504e-14 <= 1e-06 )
+  logged: V1 lorenz_rk4 N1 point 8 component 2 x=1 fd=0.935156 ad=0.935156
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 5.52912e-13 <= 1e-06 )
+  logged: V1 lorenz_rk4 N1 point 8 component 3 x=10 fd=9.72078e-05 ad=9.72078e-05
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 5.00685e-14 <= 1e-06 )
+  logged: V1 lorenz_rk4 N1 point 8 component 4 x=28 fd=0.000358981 ad=0.000358981
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.24138e-12 <= 1e-06 )
+  logged: V1 lorenz_rk4 N1 point 8 component 5 x=2.66667 fd=-0.0237543 ad=-0.0237543
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 lorenz_rk4 N1 point 9 component 0 x=0 fd=0 ad=0
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 lorenz_rk4 N1 point 9 component 1 x=0 fd=0 ad=0
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 lorenz_rk4 N1 point 9 component 2 x=0 fd=0.935507 ad=0.935507
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 lorenz_rk4 N1 point 9 component 3 x=10 fd=0 ad=0
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 lorenz_rk4 N1 point 9 component 4 x=28 fd=0 ad=0
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 lorenz_rk4 N1 point 9 component 5 x=2.66667 fd=0 ad=0
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.70542e-12 <= 1e-06 )
+  logged: V1 lorenz_rk4 N1 point 10 component 0 x=1 fd=0.0406508 ad=0.0406508
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.74625e-12 <= 1e-06 )
+  logged: V1 lorenz_rk4 N1 point 10 component 1 x=2 fd=0.0318393 ad=0.0318393
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 3.67373e-13 <= 1e-06 )
+  logged: V1 lorenz_rk4 N1 point 10 component 2 x=3 fd=0.935094 ad=0.935094
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.08984e-13 <= 1e-06 )
+  logged: V1 lorenz_rk4 N1 point 10 component 3 x=10 fd=0.00047255 ad=0.00047255
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 8.86169e-13 <= 1e-06 )
+  logged: V1 lorenz_rk4 N1 point 10 component 4 x=0.5 fd=0.000422233 ad=0.000422233
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 5.39011e-12 <= 1e-06 )
+  logged: V1 lorenz_rk4 N1 point 10 component 5 x=2.66667 fd=-0.0707831 ad=-0.0707831
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.16641e-12 <= 1e-06 )
+  logged: V1 lorenz_rk4 N1 point 11 component 0 x=8.48528 fd=0.182335 ad=0.182335
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 3.69482e-13 <= 1e-06 )
+  logged: V1 lorenz_rk4 N1 point 11 component 1 x=8.48528 fd=0.224841 ad=0.224841
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 8.16125e-13 <= 1e-06 )
+  logged: V1 lorenz_rk4 N1 point 11 component 2 x=27 fd=0.912551 ad=0.912551
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 lorenz_rk4 N1 point 11 component 3 x=10 fd=0 ad=0
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.73387e-12 <= 1e-06 )
+  logged: V1 lorenz_rk4 N1 point 11 component 4 x=28 fd=0.0234673 ad=0.0234673
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.53237e-11 <= 1e-06 )
+  logged: V1 lorenz_rk4 N1 point 11 component 5 x=2.66667 fd=-0.647813 ad=-0.647813
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:118: MESSAGE: V1 max rel err 5.81821e-11 (lorenz_rk4 N1, 12 points)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 216 | 216 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_lorenz_rk4 -tc='V2 dot-product: *'
+ad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 3.33067e-16 <= 1e-12 )
+  logged: V2 lorenz_rk4 N8 point 1 <ybar,ydot>=0.753982 <xbar,xdot>=0.753982
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 lorenz_rk4 N8 point 2 <ybar,ydot>=-0.329315 <xbar,xdot>=-0.329315
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 6.93889e-18 <= 1e-12 )
+  logged: V2 lorenz_rk4 N8 point 3 <ybar,ydot>=0.0191185 <xbar,xdot>=0.0191185
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 lorenz_rk4 N8 point 4 <ybar,ydot>=-0.47424 <xbar,xdot>=-0.47424
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 lorenz_rk4 N8 point 5 <ybar,ydot>=0.497174 <xbar,xdot>=0.497174
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 2.66018e-12 )
+  logged: V2 lorenz_rk4 N8 point 6 <ybar,ydot>=-2.66018 <xbar,xdot>=-2.66018
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 8.67362e-17 <= 1e-12 )
+  logged: V2 lorenz_rk4 N8 point 7 <ybar,ydot>=0.0296782 <xbar,xdot>=0.0296782
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.30104e-17 <= 1e-12 )
+  logged: V2 lorenz_rk4 N8 point 8 <ybar,ydot>=0.00235804 <xbar,xdot>=0.00235804
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 3.46945e-18 <= 1e-12 )
+  logged: V2 lorenz_rk4 N8 point 9 <ybar,ydot>=0.024059 <xbar,xdot>=0.024059
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.38778e-17 <= 1e-12 )
+  logged: V2 lorenz_rk4 N8 point 10 <ybar,ydot>=-0.0649659 <xbar,xdot>=-0.0649659
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1.38187e-12 )
+  logged: V2 lorenz_rk4 N8 point 11 <ybar,ydot>=-1.38187 <xbar,xdot>=-1.38187
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:145: MESSAGE: V2 max abs err 4.44089e-16 (lorenz_rk4 N8)
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 lorenz_rk4 N1 point 0 <ybar,ydot>=-0.573122 <xbar,xdot>=-0.573122
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 lorenz_rk4 N1 point 1 <ybar,ydot>=-0.33516 <xbar,xdot>=-0.33516
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 lorenz_rk4 N1 point 2 <ybar,ydot>=0.248151 <xbar,xdot>=0.248151
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.38778e-17 <= 1e-12 )
+  logged: V2 lorenz_rk4 N1 point 3 <ybar,ydot>=-0.0383044 <xbar,xdot>=-0.0383044
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 lorenz_rk4 N1 point 4 <ybar,ydot>=-0.167268 <xbar,xdot>=-0.167268
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 8.32667e-17 <= 1e-12 )
+  logged: V2 lorenz_rk4 N1 point 5 <ybar,ydot>=-0.242065 <xbar,xdot>=-0.242065
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.52656e-16 <= 1e-12 )
+  logged: V2 lorenz_rk4 N1 point 6 <ybar,ydot>=-0.0739153 <xbar,xdot>=-0.0739153
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 lorenz_rk4 N1 point 7 <ybar,ydot>=0.477034 <xbar,xdot>=0.477034
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 2.77556e-17 <= 1e-12 )
+  logged: V2 lorenz_rk4 N1 point 8 <ybar,ydot>=-0.0794472 <xbar,xdot>=-0.0794472
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.38778e-17 <= 1e-12 )
+  logged: V2 lorenz_rk4 N1 point 9 <ybar,ydot>=-0.105328 <xbar,xdot>=-0.105328
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 lorenz_rk4 N1 point 10 <ybar,ydot>=-0.00919126 <xbar,xdot>=-0.00919126
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 lorenz_rk4 N1 point 11 <ybar,ydot>=-0.378357 <xbar,xdot>=-0.378357
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:145: MESSAGE: V2 max abs err 1.52656e-16 (lorenz_rk4 N1)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 36 | 36 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_lorenz_rk4 -tc='V3 contract: *'
+: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 lorenz_rk4 N1 point 10 ybar=0.793768
+          y.v=2.85869 f(x)=2.85869
+          input 4
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 lorenz_rk4 N1 point 10 ybar=0.793768
+          y.v=2.85869 f(x)=2.85869
+          input 5
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:186: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 lorenz_rk4 N1 point 10 ybar=0.793768
+          y.v=2.85869 f(x)=2.85869
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 lorenz_rk4 N1 point 10 ybar=0.793768
+          y.v=2.85869 f(x)=2.85869
+          input 0 xbar1=0.0322673 xbar2=0.0645346
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 lorenz_rk4 N1 point 10 ybar=0.793768
+          y.v=2.85869 f(x)=2.85869
+          input 1 xbar1=0.025273 xbar2=0.050546
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 lorenz_rk4 N1 point 10 ybar=0.793768
+          y.v=2.85869 f(x)=2.85869
+          input 2 xbar1=0.742248 xbar2=1.4845
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 lorenz_rk4 N1 point 10 ybar=0.793768
+          y.v=2.85869 f(x)=2.85869
+          input 3 xbar1=0.000375095 xbar2=0.000750191
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 lorenz_rk4 N1 point 10 ybar=0.793768
+          y.v=2.85869 f(x)=2.85869
+          input 4 xbar1=0.000335155 xbar2=0.00067031
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 lorenz_rk4 N1 point 10 ybar=0.793768
+          y.v=2.85869 f(x)=2.85869
+          input 5 xbar1=-0.0561854 xbar2=-0.112371
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:168: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 lorenz_rk4 N1 point 11 ybar=0.750003
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:172: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 lorenz_rk4 N1 point 11 ybar=0.750003
+          y.v=27 f(x)=27
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 lorenz_rk4 N1 point 11 ybar=0.750003
+          y.v=27 f(x)=27
+          input 0
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 lorenz_rk4 N1 point 11 ybar=0.750003
+          y.v=27 f(x)=27
+          input 1
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 lorenz_rk4 N1 point 11 ybar=0.750003
+          y.v=27 f(x)=27
+          input 2
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 lorenz_rk4 N1 point 11 ybar=0.750003
+          y.v=27 f(x)=27
+          input 3
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 lorenz_rk4 N1 point 11 ybar=0.750003
+          y.v=27 f(x)=27
+          input 4
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 lorenz_rk4 N1 point 11 ybar=0.750003
+          y.v=27 f(x)=27
+          input 5
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:186: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 lorenz_rk4 N1 point 11 ybar=0.750003
+          y.v=27 f(x)=27
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 lorenz_rk4 N1 point 11 ybar=0.750003
+          y.v=27 f(x)=27
+          input 0 xbar1=0.136752 xbar2=0.273504
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 lorenz_rk4 N1 point 11 ybar=0.750003
+          y.v=27 f(x)=27
+          input 1 xbar1=0.168632 xbar2=0.337263
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 lorenz_rk4 N1 point 11 ybar=0.750003
+          y.v=27 f(x)=27
+          input 2 xbar1=0.684416 xbar2=1.36883
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 lorenz_rk4 N1 point 11 ybar=0.750003
+          y.v=27 f(x)=27
+          input 3 xbar1=0 xbar2=0
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 lorenz_rk4 N1 point 11 ybar=0.750003
+          y.v=27 f(x)=27
+          input 4 xbar1=0.0176006 xbar2=0.0352011
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 lorenz_rk4 N1 point 11 ybar=0.750003
+          y.v=27 f(x)=27
+          input 5 xbar1=-0.485862 xbar2=-0.971724
+
+/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/verify.hpp:195: MESSAGE: V3 ok (lorenz_rk4 N1)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 540 | 540 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+registry OK

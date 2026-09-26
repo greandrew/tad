@@ -1,0 +1,15 @@
+## lorenz_rk4_adj
+Files: written `/tmp/aad-study/B-lorenz_rk4-full-r0/src/adjoint/lorenz_rk4_adj.hpp` and `/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/test_lorenz_rk4.cpp`; changed `/tmp/aad-study/B-lorenz_rk4-full-r0/adjoints.toml` (the `lorenz_rk4` entry: `status = "review"`, hash recorded with `--update`, now `6eda1b438f72…`)
+SSA: (0) `const T h = T(lorenz_dt)` (plain T, R7); (1) `x[0] = +x0`; (2) `y[0] = +y0`; (3) `z[0] = +z0`; then for i = 0 … N-1: (4–6) `k1x[i] = sigma*(y[i]-x[i])`, `k1y[i] = x[i]*(rho-z[i]) - y[i]`, `k1z[i] = x[i]*y[i] - beta*z[i]`; (7–9) `x2/y2/z2[i] = x/y/z[i] + T(0.5)*h*k1·[i]`; (10–12) `k2·[i]` = the slope formulas at `(x2,y2,z2)[i]`; (13–15) `x3/y3/z3[i] = x/y/z[i] + T(0.5)*h*k2·[i]`; (16–18) `k3·[i]` at `(x3,y3,z3)[i]`; (19–21) `x4/y4/z4[i] = x/y/z[i] + h*k3·[i]`; (22–24) `k4·[i]` at `(x4,y4,z4)[i]`; (25–27) `x/y/z[i+1] = x/y/z[i] + h/T(6)*(k1·[i] + T(2)*k2·[i] + T(2)*k3·[i] + k4·[i])`; (28) `out = +z[N]`. The reverse sweep is statements 28 … 0 with `adj()` on the left-hand side, and the loop runs i = N-1 … 0.
+TBR: `lorenz_dt` and `h` are R7 plain constants and stay live. `x[i], y[i], z[i]` (N+1 each) and all 21 per-step stage and slope arrays (`k1x…k4z`, `x2…z4`) are stored per step (R5, fixed loop over the template `N`). No external state is written, so there are no snapshots.
+Args: x0: private, y0: private, z0: private, sigma: uniform, rho: uniform, beta: uniform (the return output `out` is not listed)
+Depends on: none
+Tests: V1 max rel err 1.59e-09 (N32), 9.44e-11 (N8), 5.82e-11 (N1) | V2 max abs err 2.66e-15 (N32), 4.44e-16 (N8), 1.53e-16 (N1) | V3 ok (N32, N8, N1); 792/792 assertions passed
+Status: review
+Judgement calls:
+- **sigma, rho, beta are marked uniform, not private.** They are the model's parameters, which every trajectory in a batch would share, so I treated them like `sf_substeps`' parameters. This changes only the ARGS line and the device kernel wrapper, not the adjoint body.
+- **The loop index is `i`, not the forward's `n`.** The canonical forms use `n` for a recorded trip count, so reusing it for a fixed loop could mislead the reviewer. I also renamed the forward's reassigned `x, y, z` to the arrays `x[], y[], z[]`, with `x[0] = +x0` etc.
+- **The test calls `aad::verify::v1/v2/v3` directly.** `AAD_VERIFY_ADJOINT` pastes `NAME##_adj`, so it cannot take the template argument `N`. This is the same approach as `test_burgers_steps.cpp`.
+- **Test coverage:** N = 32 (the default given in the forward's doc comment), N = 8 and N = 1 (a single iteration). The function has no branches, so there are no kinks. The hand-chosen points are the classical parameters from (1,1,1), the origin (a fixed point), rho = 0.5 (non-chaotic) and the equilibrium point C+. Each is in both the V1 and the V2/V3 lists.
+
+`check_stale.py` reports "registry OK" (exit 0), with no stale dependents. Nothing was committed.

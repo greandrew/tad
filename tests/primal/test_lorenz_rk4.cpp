@@ -8,7 +8,7 @@
 #include <vector>
 
 namespace {
-constexpr double dt = 0.025;   // lorenz_rk4's step (spec: study/tierB_spec.md)
+constexpr double dt = 0.025;   // lorenz_rk4's step
 using V = std::array<double, 3>;
 V rhs(const V& s, double sg, double rh, double bt) { return {sg * (s[1] - s[0]), s[0] * (rh - s[2]) - s[1], s[0] * s[1] - bt * s[2]}; }
 V axpy(const V& s, double a, const V& k) { return {s[0] + a * k[0], s[1] + a * k[1], s[2] + a * k[2]}; }

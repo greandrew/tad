@@ -99,12 +99,11 @@ TEST_CASE("V3 contract: stencil_inplace") {
 
 
 // ================================================================================================
-// Session B2 (study/PROTOCOL.md §12): the experimenter's Tier B points, added after this adjoint was
+// Session B2: the experimenter's Tier B points, added after this adjoint was
 // installed verbatim from study run B/stencil_inplace/full/r0. They are the frozen hidden test of that session
-// (study/hidden_tests/tierB/stencil_inplace_points.hpp and test_stencil_inplace.cpp, sha256 in study/hidden_tests/tierB/
-// SHA256SUMS), inlined so the test stays self-contained: points on the kinks and ties (V2/V3), clear of
+// (kept outside this repository's snapshots), inlined so the test stays self-contained: points on the kinks and ties (V2/V3), clear of
 // them (V1), and the smallest instantiation (one iteration of every loop). Every repeat's adjoint passed
-// them (study/results/runs/B/stencil_inplace/full/r<k>.hidden.json).
+// them.
 #include <array>
 #include <cmath>
 #include <cstdint>

@@ -11,7 +11,7 @@ Tiers A and B are finished and Gates A and B are met. All work is on branch `Pap
 | A1–A3 GradBench | done | 7 forward functions for gmm, ba, ode, llsq; 35/35 runs verified; `study/results/tierA.md` |
 | B1 Tier B forwards | done | 6 forwards in `src/forward/tierB/`, primal tests `tests/primal/`, frozen hidden tests `study/hidden_tests/tierB/`, spec `study/tierB_spec.md`, PROTOCOL §12 |
 | B2 Tier B runs | done | 30/30 verified, 30/30 first-attempt APPROVE, 30/30 pass the hidden tests; $47; r0 installed; V4; bench; baseline matrix; `study/results/tierB.md` |
-| B3 Tier B `full` rerun on layer 2 | next | 30 runs so Tier D-ablation pairs against `full` on one layer |
+| B3 Tier B `full` rerun on layer 2 | done | 29/30 verified, 30/30 first-attempt APPROVE, 30/30 hidden pass, 1 blinding violation (attempted, refused); $47.74; `study/results/tierB_layers.md` |
 | D1, D2, W | open | |
 
 ## Tier A and B results in brief

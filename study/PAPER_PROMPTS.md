@@ -260,6 +260,14 @@ derivatives with limited intervention.
   `double*` callbacks and are opaque to a templated adjoint. Each is replaced by a templated
   function implementing **the same algorithm** (coefficients, step control, tolerances, iteration
   order), checked against GSL in the primal regression; GSL stays in the reference build.
+- *Shooting solve (decided 2026-09-26).* The radius is a component of the converged root of the
+  3-unknown shooting problem F(Rp, Pc, Tc; θ) = 0. The agents derive F (the shot residual) and
+  everything below it; the experimenter's `log_likelihood_gradient` applies the implicit-function
+  rule (a 3×3 solve with Jᵀ at the solution) instead of differentiating GSL `hybrids`' iterations.
+  The Brent radius bracket only supplies the starting guess and is not differentiated.
+- *Tolerances.* At MAGRATHEA's defaults R is noisy at ≈ 3e-9 relative, which finite differences
+  cannot resolve; the nominal configuration tightens the fit and ODE tolerances
+  (`study/tierC_assessment.md`).
 - *Stages.* Stage A (two-layer core/mantle, θ = (M, f_core)) is the Tier C derivation target.
   Stage B (three layers, θ = (M, f_core, f_mantle), TRAPPIST-1 f after Rice et al. 2025) reuses the
   Stage A functions plus the hydrosphere EOS; it is a C3 extension, run only if Stage A passes Gate C.
@@ -274,7 +282,8 @@ derivatives with limited intervention.
 > repository assessment is in `study/tierC_assessment.md` — check it against the code before relying
 > on it.
 >
-> Answer the brief's §18 questions 1–13 from the code and from experiments, and produce its
+> Start from `study/tierC_assessment.md` (call graph, LOC, GSL use, audit, counts, a 12-function
+> decomposition). Answer the brief's §18 questions 1–13 from the code and from experiments, and produce its
 > deliverables 1–3 (assessment, scientific definition, differentiability audit) in
 > `study/tierC_spec.md`, in the pattern of `study/tierB_spec.md`. Five decisions come before any
 > code, and I approve them:
@@ -283,9 +292,11 @@ derivatives with limited intervention.
 >   layer integration, the shooting/fit, radius, log-likelihood), each small enough for one
 >   derivation run. Say which loops are fixed, bounded or host-only (R5) and why.
 > - **In-out arguments through composite calls.** DESIGN.md §4 leaves them unspecified and the
->   reviewer rejects them; ODE state passed through step calls is the natural case. Propose either
->   the DESIGN.md change (with the `aad-semantics` update and a test) or a shape that avoids it
->   (e.g. a step returning a new state array).
+>   reviewer rejects them. The assessment's decomposition avoids them (layer state as outputs into
+>   the next call's inputs); confirm, or propose the DESIGN.md change with its `aad-semantics`
+>   update and a test.
+> - **Phase choice.** MAGRATHEA picks an EOS phase at each (P, T); R4 records a `bool`. Say whether
+>   a phase choice is recorded as an `int` (a DESIGN clarification) or as `bool`s.
 > - **Extraction rule.** Each forward function is MAGRATHEA's code templated on the scalar type
 >   with the least change: no reformulation, same operation order where possible, GSL calls on the
 >   path replaced by templated equivalents of the same algorithm. List every change.
@@ -317,13 +328,15 @@ derivatives with limited intervention.
 > `study/hidden_verify.py --tier C` on every repeat.
 >
 > Domain level, with the installed adjoints assembled into `log_likelihood_gradient(θ)` returning
-> the objective and the gradient (brief §6):
+> the objective and the gradient (brief §6), the shooting solve differentiated by the implicit-
+> function rule in that assembly code:
 > (1) primal: the assembled forward equals unmodified MAGRATHEA at the nominal points;
-> (2) finite differences: per parameter an h-sweep over h = 1e-2 … 1e-10 (relative), showing the
+> (2) finite differences at the tightened tolerances: per parameter an h-sweep over h = 1e-2 … 1e-10 (relative), showing the
 > truncation and cancellation regimes and the AD gradient at the plateau (figure), plus a robust
 > relative error; (3) directional derivatives along ≥ 5 random directions; (4) N_iterations,
 > N_ODE steps and N_EOS evaluations at every point used; (5) MAP by L-BFGS from ≥ 3 starts,
-> compared with Mode 8's Metropolis–Hastings run (fixed seed) on the same data.
+> compared with Mode 8's Metropolis–Hastings run (fixed seed) on the same data, with Mode 8's double
+> counting of the mass constraint corrected in the comparison copy and stated.
 >
 > Performance: T_grad / T_primal for one evaluation, against a centred-difference gradient
 > (2 N_p primal calls); peak memory (the `std::deque` storage of the host-only loops); CoDiPack and

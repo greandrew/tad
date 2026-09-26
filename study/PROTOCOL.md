@@ -445,8 +445,28 @@ study/results/gradbench/                                         GradBench run o
   `study/tierC_spec.md` and checked by the primal regression tests against unmodified MAGRATHEA.
 - **Layer:** layer 2 (amendment of 2026-09-26): MAGRATHEA's adaptive loops are bounded or host-only
   under R5.
-- **Decisions at the C1 checkpoint** (recorded here when made): decomposition; in-out arguments
-  through composite calls; extraction changes; nominal points and iteration counts; fixture overlap.
+- **Shooting solve (experimenter's decision, 2026-09-26, before C1):** the radius is a component of
+  the converged root of MAGRATHEA's 3-unknown shooting problem F(Rp, Pc, Tc; θ) = 0 (GSL `hybrids`,
+  finite-difference Jacobian, Broyden updates, 1–3 iterations). It is differentiated by the
+  implicit-function rule in the experimenter's assembly code, not through the iterations: the agents
+  derive the shot residual F and everything below it; the driver solves the 3×3 system with Jᵀ at
+  the solution (J from the residual's tangent or adjoint) and pulls the result back through F's
+  adjoint. No DESIGN change; the study reports it as the driver's step, as Tier A reports its
+  GradBench drivers. The radius-bracketing Brent search (`Rloop`) only supplies the starting guess
+  and is not differentiated.
+- **Assessment** (`study/tierC_assessment.md`, 2026-09-26): Stage A active path ≈ 1,050 lines
+  (≈ 600 unique); only the per-layer ODE loop is uncapped (host-only); Brent, hybrids, the density
+  Newton solve and step halving are capped (bounded). At MAGRATHEA's default tolerances R is noisy at
+  ≈ 3e-9 relative, so the nominal configuration tightens them (fit 1e-9, ODE 1e-12; Stage B 1e-12 /
+  1e-14), a configuration change only. Mode 8's sampler counts the mass constraint twice (mass is
+  proposed from its prior and accepted on the full likelihood ratio); the MAP–MCMC comparison states
+  it and uses a corrected copy for the comparison. No Rice et al. (2025) configuration is in the
+  repository.
+- **Decisions at the C1 checkpoint** (recorded here when made): decomposition (the assessment's
+  12-function proposal is the starting point); in-out arguments through composite calls (the
+  proposal passes layer state as outputs into the next call's inputs, avoiding them); recording a
+  phase choice (an `int` where R4 names a `bool`); extraction changes; nominal points and iteration
+  counts; fixture overlap.
 
 ## Amendments
 

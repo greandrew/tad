@@ -319,8 +319,8 @@ test           = "tests/adjoint/test_debye3.cpp"
 depends_on     = []
 shared         = []
 status         = "verified"
-verified_at    = "2026-09-26"
-reviewer_notes = "Six-arm branch chain with recorded bools and a bounded exp-sum loop (cap 177, nexp recorded from .v, per-iteration storage) mirror exactly; V1/V2/V3 pass on all five arm specs; one minor TBR format nit (prose item at line 13). [installed from study run C/debye3/full/r0]"
+verified_at    = "2026-09-27"
+reviewer_notes = "Six-branch GSL D\u2083 adjoint mirrors exactly (recorded b0\u2013b4, bounded exp-sum loop with n from .v, cap 177, per-iteration xk/sum storage); V1/V2/V3 pass on all 5 region specs with every V1 point \u226510h from each boundary; one TBR format finding (prose items on the TBR line). [installed from study run C/debye3/full/r0]"
 
 [[function]]
 name           = "eos_press"
@@ -393,8 +393,8 @@ test           = "tests/adjoint/test_rkf45_hnew.cpp"
 depends_on     = []
 shared         = []
 status         = "verified"
-verified_at    = "2026-09-26"
-reviewer_notes = "APPROVE. The SSA/mirror/branch chain matches an independent derivation and R1\u2013R9 are clean; V1/V2/V3 pass (V1 at most 1.3e-9) with kink and threshold coverage on both sides of every clip. There is one TBR format nit (a prose item on line 13), and the float all-zero-err case gives NaN because DBL_MIN rounds to 0 in float. [installed from study run C/rkf45_hnew/full/r0]"
+verified_at    = "2026-09-27"
+reviewer_notes = "Independent SSA/TBR agree; R1\u2013R4, R7\u2013R9 ok (R5/R6 n/a); the recorded b1/b2 chain mirrors the forward's early returns; V1/V2/V3 pass across 8 cases, with hand points at both branch jumps, both clamps (1845, 3.4e-5), the r_i ties and abs(y) near 0. [installed from study run C/rkf45_hnew/full/r0]"
 
 [[function]]
 name           = "evolve_step"
@@ -438,5 +438,5 @@ test           = "tests/adjoint/test_mode8_loglik.cpp"
 depends_on     = []
 shared         = []
 status         = "verified"
-verified_at    = "2026-09-26"
-reviewer_notes = "SSA/TBR/ARGS match my independent derivation; R1\u2013R9 and signature ok; V1 \u22647.6e-11, V2 \u22642.3e-13, V3 ok on 3 cases; minor: \"wide sigma\" test points (M=0, R=0.4/3.4) lie outside the declared domain. [installed from study run C/mode8_loglik/full/r0]"
+verified_at    = "2026-09-27"
+reviewer_notes = "Matches my independent SSA/TBR exactly (two pow locals, nothing stored); R1\u2013R9 clean, TBR/ARGS in format; V1 4.9e-15, V2 1.1e-13 (factor 1), V3 ok on both observation sets. [installed from study run C/mode8_loglik/full/r0]"

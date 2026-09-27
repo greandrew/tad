@@ -1,0 +1,16 @@
+{
+  "removed": [
+    "study (study harness and earlier run artefacts)",
+    "src/adjoint/debye3_adj.hpp (target adjoint)",
+    "tests/adjoint/test_debye3.cpp (target test)",
+    "src/adjoint/eos_press_adj.hpp (dependent adjoint of debye3)",
+    "tests/adjoint/test_eos_press.cpp (test of dependent eos_press)"
+  ],
+  "warnings": [
+    "adjoints.toml mentions debye3_adj (allowed: documentation)",
+    "dependent eos_press removed and set pending (its adjoint calls debye3_adj)",
+    "src/forward/tierC/debye3.hpp names debye3_adj in comments only (forward documentation, kept)"
+  ],
+  "leak_check_ok": true,
+  "leaks": []
+}

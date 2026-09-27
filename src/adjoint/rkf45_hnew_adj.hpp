@@ -1,16 +1,13 @@
 // src/adjoint/rkf45_hnew_adj.hpp — adjoint of src/forward/tierC/rkf45_hnew.hpp::rkf45_hnew (derived via derive-adjoint).
-// Array parameters (DESIGN §4): y[3], err[3] are read-only differentiated inputs (3 slots each, accumulated).
-// eps_rel is not differentiated (R7); eps_abs, safety, dbl_min, ord are the forward's function-local constexpr
-// scalars, kept as plain R7 locals (§8). The forward's two early returns are one if / else if / else chain on the
-// recorded b1, b2 (b2 is recorded up front; it is only consulted when b1 is false, as in the forward).
-// r is declared ahead of the branch; it is assigned once in the b1 arm and once in the b2 arm (the forward's two
-// block-scoped r), and neither assigned nor read in the third arm.
+// The forward's early returns are the recorded branch chain b1, b2 (R4); every arm assigns out once. The two
+// arm-local r are renamed rdec (decrease arm) and rinc (increase arm) and declared ahead of the chain (as
+// piecewise_mix does) so both sweeps see them. Not differentiated (R7): eps_rel and the constexpr constants.
 #pragma once
 #include <aad/aad.hpp>
 
 template <class T>
 AAD_HD void rkf45_hnew_adj(aad::ad<T>& h, aad::ad<T> (&y)[3], aad::ad<T> (&err)[3], T eps_rel, aad::ad<T>& out) {
-    // TBR: eps_abs, safety, dbl_min, ord (stmts 1-4) R7 constexpr constants; D0, D1, D2 (stmts 5-7) live; r0, r1, r2 (stmts 8-10) live; rmax (stmt 11) live; b1 (stmt 12) recorded once from rmax.v, live (R4); b2 (stmt 13) recorded once from rmax.v, live (R4); r (stmt 14 or 16, b1 or b2 arm) live; no external state written, no snapshot
+    // TBR: eps_abs, safety, dbl_min, ord R7 constexpr constants; D0, D1, D2 (stmts 1-3) live; r0, r1, r2 (stmts 4-6) live; rmax (stmt 7) live; b1, b2 (stmts 8-9) recorded once from rmax.v, live (R4); rdec (stmt 10) live on the b1 arm; rinc (stmt 12) live on the b2 arm; no external state written, no snapshot
     // ARGS: h private; y private; err private
     // ---- forward sweep ----
     constexpr double eps_abs = 1e-15;
@@ -26,23 +23,24 @@ AAD_HD void rkf45_hnew_adj(aad::ad<T>& h, aad::ad<T> (&y)[3], aad::ad<T> (&err)[
     aad::ad<T> rmax = aad::max(aad::max(aad::max(T(dbl_min), r0), r1), r2);
     const bool b1 = (rmax.v > T(1.1));
     const bool b2 = (rmax.v < T(0.5));
-    aad::ad<T> r;
+    aad::ad<T> rdec;
+    aad::ad<T> rinc;
     if (b1) {
-        r = T(safety) / aad::pow(rmax, T(1.0 / ord));
-        out = aad::max(r, T(0.2)) * h;
+        rdec = T(safety) / aad::pow(rmax, T(1.0 / ord));
+        out = aad::max(rdec, T(0.2)) * h;
     } else if (b2) {
-        r = T(safety) / aad::pow(rmax, T(1.0 / (ord + 1.0)));
-        out = aad::max(aad::min(r, T(5.0)), T(1.0)) * h;
+        rinc = T(safety) / aad::pow(rmax, T(1.0 / (ord + 1.0)));
+        out = aad::max(aad::min(rinc, T(5.0)), T(1.0)) * h;
     } else {
         out = +h;
     }
     // ---- reverse sweep ----
     if (b1) {
-        adj(out) = aad::max(r, T(0.2)) * h;
-        adj(r) = T(safety) / aad::pow(rmax, T(1.0 / ord));
+        adj(out) = aad::max(rdec, T(0.2)) * h;
+        adj(rdec) = T(safety) / aad::pow(rmax, T(1.0 / ord));
     } else if (b2) {
-        adj(out) = aad::max(aad::min(r, T(5.0)), T(1.0)) * h;
-        adj(r) = T(safety) / aad::pow(rmax, T(1.0 / (ord + 1.0)));
+        adj(out) = aad::max(aad::min(rinc, T(5.0)), T(1.0)) * h;
+        adj(rinc) = T(safety) / aad::pow(rmax, T(1.0 / (ord + 1.0)));
     } else {
         adj(out) = +h;
     }

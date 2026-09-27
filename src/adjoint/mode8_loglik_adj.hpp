@@ -1,5 +1,5 @@
 // src/adjoint/mode8_loglik_adj.hpp — adjoint of src/forward/tierC/mode8_loglik.hpp::mode8_loglik (derived via derive-adjoint).
-// M_obs, sigma_M, R_obs, sigma_R are not differentiated (R7): plain T, same positions as the forward.
+// M, R differentiated; the observations M_obs, sigma_M, R_obs, sigma_R are data (R7): plain T in the same positions.
 #pragma once
 #include <aad/aad.hpp>
 

@@ -1,16 +1,18 @@
 // src/adjoint/debye3_adj.hpp — adjoint of src/forward/tierC/debye3.hpp::debye3 (derived via derive-adjoint).
-// The forward's return chain is the recorded branch chain b1..b5 (R4); every arm assigns out once. Arm-local
-// quantities are declared ahead of the chain (as piecewise_mix does) so both sweeps see them.
-// Not differentiated (R7): the constexpr constants, d16 (a literal), q (used only in the count predicate), rk (the
-// term index as a value, nexp - k at iteration k) and the count nexp itself, recorded from .v (R5).
-// Exp-sum loop: the forward runs i = nexp .. 1 and never reads i; here the iteration is numbered k = nexp - i
-// (0 .. nexp - 1) so the per-iteration storage and the reverse loop follow the canonical bounded form (cap nexp_max).
+// x is the only differentiated argument. val_infinity, xcut, x_series, x_expsum, nexp_max are the forward's
+// function-local constexpr scalars, kept as R7 constants; d16 is a constant (no dependence on x) and so a plain
+// const T (R7), hoisted to the top so both sweeps of the Chebyshev arm see it. The forward's five early returns
+// are one if / else if chain on b0..b4, all recorded up front from x.v (each is only consulted when the
+// preceding ones are false, as in the forward). Branch-local ad<T> are declared ahead of the chain and assigned
+// once in their arm. Exp-sum arm: q and the count n (the forward's nexp) are decided on x.v only, n <= nexp_max
+// (bounded loop, R5); iteration k is the forward's i = n - k; rk (= i, integer-valued) is not differentiated and
+// is a plain T array (R7). The forward's second-region local `sum` is renamed sum_a (SSA).
 #pragma once
 #include <aad/aad.hpp>
 
 template <class T>
 AAD_HD void debye3_adj(aad::ad<T>& x, aad::ad<T>& out) {
-    // TBR: val_infinity, xcut, x_series, x_expsum, nexp_max R7 constexpr constants; b1, b2, b3, b4, b5 recorded once from x.v, live (R4); t (stmt 3) live; y (stmt 4) live; y2 (stmt 5) live; d16 plain-T R7 constant; d15 .. d1 (stmts 6-20) live; d0 (stmt 21) live; q plain-T R7, forward sweep only; ex (stmt 23) live; xk[k], xk_inv[k], sum_ex[k], sum[k] stored per iteration, rk[k] plain-T R7 stored per iteration, nexp recorded from .v (R5); x3 (stmt 31) live; sum_asym (stmt 32) live; no external state written, no snapshot
+    // TBR: val_infinity, xcut, x_series, x_expsum, nexp_max, d16 R7 constants; b0, b1, b2, b3, b4 (stmts 1-5) recorded once from x.v, live (R4); t, y, y2 (stmts 8-10) live; d15 ... d1, d0 (stmts 12-27) live; q (stmt 29) R7, read in the forward sweep only; n (stmt 30) recorded once from x.v (R5); ex (stmt 31) live; xk[i], xkinv[i], sm[i], sum[i] stored per iteration, rk[i] R7 stored per iteration, n recorded (R5); x3, sum_a (stmts 41-42) live; no external state written, no snapshot
     // ARGS: x private
     // ---- forward sweep ----
     constexpr double val_infinity = 19.4818182068004875;
@@ -18,15 +20,15 @@ AAD_HD void debye3_adj(aad::ad<T>& x, aad::ad<T>& out) {
     constexpr double x_series = 2.0 * 1.41421356237309504880168872421 * 1.4901161193847656e-08;
     constexpr double x_expsum = -(0.69314718055994530942 + (-3.6043653389117154e+01));
     constexpr int nexp_max = 177;
-    const bool b1 = (x.v < T(0.0));
-    const bool b2 = (x.v < T(x_series));
-    const bool b3 = (x.v <= T(4.0));
-    const bool b4 = (x.v < T(x_expsum));
-    const bool b5 = (x.v < T(xcut));
+    const T d16 = T(-0.24e-17);
+    const bool b0 = (x.v < T(0.0));
+    const bool b1 = (x.v < T(x_series));
+    const bool b2 = (x.v <= T(4.0));
+    const bool b3 = (x.v < T(x_expsum));
+    const bool b4 = (x.v < T(xcut));
     aad::ad<T> t;
     aad::ad<T> y;
     aad::ad<T> y2;
-    const T d16 = T(-0.24e-17);
     aad::ad<T> d15;
     aad::ad<T> d14;
     aad::ad<T> d13;
@@ -43,20 +45,20 @@ AAD_HD void debye3_adj(aad::ad<T>& x, aad::ad<T>& out) {
     aad::ad<T> d2;
     aad::ad<T> d1;
     aad::ad<T> d0;
-    int nexp = 0;
+    int n = 0;
     aad::ad<T> ex;
     aad::ad<T> xk[nexp_max + 1];
-    T rk[nexp_max + 1];
+    T rk[nexp_max + 1] = {};
     aad::ad<T> sum[nexp_max + 1];
-    aad::ad<T> xk_inv[nexp_max];
-    aad::ad<T> sum_ex[nexp_max];
+    aad::ad<T> xkinv[nexp_max];
+    aad::ad<T> sm[nexp_max];
     aad::ad<T> x3;
-    aad::ad<T> sum_asym;
-    if (b1) {
+    aad::ad<T> sum_a;
+    if (b0) {
         out = T(NAN);
-    } else if (b2) {
+    } else if (b1) {
         out = T(1.0) - T(3.0) * x / T(8.0) + x * x / T(20.0);
-    } else if (b3) {
+    } else if (b2) {
         t = x * x / T(8.0) - T(1.0);
         y = (T(2.0) * t - T(-1.0) - T(1.0)) / T(1.0 - (-1.0));
         y2 = T(2.0) * y;
@@ -77,36 +79,34 @@ AAD_HD void debye3_adj(aad::ad<T>& x, aad::ad<T>& out) {
         d1 = y2 * d2 - d3 + T(0.340068135211091751);
         d0 = y * d1 - d2 + T(0.5 * 2.707737068327440945);
         out = d0 - T(0.375) * x;
-    } else if (b4) {
+    } else if (b3) {
         const T q = T(xcut) / x.v;
-        while (nexp < nexp_max && T(nexp + 1) <= q) {
-            ++nexp;
-        }
+        while (n < nexp_max && T(n + 1) <= q) { ++n; }
         ex = aad::exp(-x);
-        xk[0] = T(nexp) * x;
-        rk[0] = T(nexp);
+        xk[0] = T(n) * x;
+        rk[0] = T(n);
         sum[0] = T(0.0);
-        for (int k = 0; k < nexp; ++k) {
-            xk_inv[k] = T(1.0) / xk[k];
-            sum_ex[k] = sum[k] * ex;
-            sum[k + 1] = sum_ex[k] + (((T(6.0) * xk_inv[k] + T(6.0)) * xk_inv[k] + T(3.0)) * xk_inv[k] + T(1.0)) / rk[k];
+        for (int k = 0; k < n; ++k) {
+            xkinv[k] = T(1.0) / xk[k];
+            sm[k] = sum[k] * ex;
+            sum[k + 1] = sm[k] + (((T(6.0) * xkinv[k] + T(6.0)) * xkinv[k] + T(3.0)) * xkinv[k] + T(1.0)) / rk[k];
             rk[k + 1] = rk[k] - T(1.0);
             xk[k + 1] = xk[k] - x;
         }
-        out = T(val_infinity) / (x * x * x) - T(3.0) * sum[nexp] * ex;
-    } else if (b5) {
+        out = T(val_infinity) / (x * x * x) - T(3.0) * sum[n] * ex;
+    } else if (b4) {
         x3 = x * x * x;
-        sum_asym = T(6.0) + T(6.0) * x + T(3.0) * x * x + x3;
-        out = (T(val_infinity) - T(3.0) * sum_asym * aad::exp(-x)) / x3;
+        sum_a = T(6.0) + T(6.0) * x + T(3.0) * x * x + x3;
+        out = (T(val_infinity) - T(3.0) * sum_a * aad::exp(-x)) / x3;
     } else {
         out = ((T(val_infinity) / x) / x) / x;
     }
     // ---- reverse sweep ----
-    if (b1) {
+    if (b0) {
         adj(out) = T(NAN);
-    } else if (b2) {
+    } else if (b1) {
         adj(out) = T(1.0) - T(3.0) * x / T(8.0) + x * x / T(20.0);
-    } else if (b3) {
+    } else if (b2) {
         adj(out) = d0 - T(0.375) * x;
         adj(d0) = y * d1 - d2 + T(0.5 * 2.707737068327440945);
         adj(d1) = y2 * d2 - d3 + T(0.340068135211091751);
@@ -127,20 +127,20 @@ AAD_HD void debye3_adj(aad::ad<T>& x, aad::ad<T>& out) {
         adj(y2) = T(2.0) * y;
         adj(y) = (T(2.0) * t - T(-1.0) - T(1.0)) / T(1.0 - (-1.0));
         adj(t) = x * x / T(8.0) - T(1.0);
-    } else if (b4) {
-        adj(out) = T(val_infinity) / (x * x * x) - T(3.0) * sum[nexp] * ex;
-        for (int k = nexp - 1; k >= 0; --k) {
+    } else if (b3) {
+        adj(out) = T(val_infinity) / (x * x * x) - T(3.0) * sum[n] * ex;
+        for (int k = n - 1; k >= 0; --k) {
             adj(xk[k + 1]) = xk[k] - x;
-            adj(sum[k + 1]) = sum_ex[k] + (((T(6.0) * xk_inv[k] + T(6.0)) * xk_inv[k] + T(3.0)) * xk_inv[k] + T(1.0)) / rk[k];
-            adj(sum_ex[k]) = sum[k] * ex;
-            adj(xk_inv[k]) = T(1.0) / xk[k];
+            adj(sum[k + 1]) = sm[k] + (((T(6.0) * xkinv[k] + T(6.0)) * xkinv[k] + T(3.0)) * xkinv[k] + T(1.0)) / rk[k];
+            adj(sm[k]) = sum[k] * ex;
+            adj(xkinv[k]) = T(1.0) / xk[k];
         }
         adj(sum[0]) = T(0.0);
-        adj(xk[0]) = T(nexp) * x;
+        adj(xk[0]) = T(n) * x;
         adj(ex) = aad::exp(-x);
-    } else if (b5) {
-        adj(out) = (T(val_infinity) - T(3.0) * sum_asym * aad::exp(-x)) / x3;
-        adj(sum_asym) = T(6.0) + T(6.0) * x + T(3.0) * x * x + x3;
+    } else if (b4) {
+        adj(out) = (T(val_infinity) - T(3.0) * sum_a * aad::exp(-x)) / x3;
+        adj(sum_a) = T(6.0) + T(6.0) * x + T(3.0) * x * x + x3;
         adj(x3) = x * x * x;
     } else {
         adj(out) = ((T(val_infinity) / x) / x) / x;

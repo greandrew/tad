@@ -1,0 +1,370 @@
+$ cmake --build build -j
+[  2%] Built target test_core
+[  6%] Built target adjoint_ba_reproj
+[  6%] Built target test_math
+[  8%] Built target adjoint_ba_weight
+[ 10%] Built target adjoint_burgers_steps
+[ 12%] Built target adjoint_chain
+[ 18%] Built target adjoint_exponential_tail
+[ 18%] Built target adjoint_attenuate
+[ 18%] Built target adjoint_eos_press
+[ 21%] Built target adjoint_debye3
+[ 23%] Built target adjoint_f_example
+[ 26%] Built target adjoint_gmm_beta
+[ 30%] Built target adjoint_gmm_log_wishart
+[ 30%] Built target adjoint_lambert_w
+[ 31%] Built target adjoint_clamp_pow
+[ 33%] Built target adjoint_lambert_w_host
+[ 35%] Built target adjoint_gmm_loglik
+[ 38%] Built target adjoint_lorenz_rk4
+[ 43%] Built target adjoint_llsq_term
+[ 43%] Built target adjoint_ode_rk4_step
+[ 44%] Built target adjoint_mode8_loglik
+[ 47%] Built target adjoint_libor_pathwise
+[ 47%] Built target adjoint_piecewise_mix
+[ 50%] Built target adjoint_poly
+[ 52%] Built target adjoint_rkf45_hnew
+[ 54%] Built target adjoint_ring_fractions
+[ 56%] Built target adjoint_rational
+[ 58%] Built target adjoint_roe_flux
+[ 60%] Built target adjoint_sf_substeps
+[ 65%] Built target primal_debye3
+[ 65%] Built target adjoint_stencil_inplace
+[ 71%] Built target primal_eos_density
+[ 71%] Built target primal_eos_dTdm
+[ 71%] Built target primal_eos_dP
+[ 73%] Built target primal_eos_press
+[ 75%] Built target primal_burgers_steps
+[ 77%] Built target primal_integrate_layer
+[ 79%] Built target primal_hydro_rhs
+[ 82%] Built target primal_libor_pathwise
+[ 86%] Built target primal_lorenz_rk4
+[ 86%] Built target primal_evolve_step
+[ 88%] Built target primal_mode8_loglik
+[ 89%] Built target primal_piecewise_mix
+[ 94%] Built target primal_rkf45_step
+[ 95%] Built target primal_rkf45_hnew
+[ 95%] Built target primal_roe_flux
+[ 97%] Built target primal_shot_residual
+[100%] Built target primal_stencil_inplace
+
+$ adjoint_mode8_loglik -tc='V1 finite difference: *'
+e-14 <= 3.80985e-05 )
+  logged: V1 mode8_loglik sub-Neptune point 3 component 1 x=0.976062 fd=38.0985 ad=38.0985 tangent rounding r=1.42109e-14
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 8.88178e-16 <= 2.29972e-06 )
+  logged: V1 mode8_loglik sub-Neptune point 4 component 0 x=2.82564 fd=2.29972 ad=2.29972 tangent rounding r=1.33227e-15
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.77636e-14 <= 2.50531e-05 )
+  logged: V1 mode8_loglik sub-Neptune point 4 component 1 x=3.50212 fd=-25.0531 ad=-25.0531 tangent rounding r=3.55271e-15
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.55271e-15 <= 2.6731e-06 )
+  logged: V1 mode8_loglik sub-Neptune point 5 component 0 x=1.98553 fd=2.6731 ad=2.6731 tangent rounding r=8.88178e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 6.03961e-14 <= 2.26178e-05 )
+  logged: V1 mode8_loglik sub-Neptune point 5 component 1 x=1.59529 fd=22.6178 ad=22.6178 tangent rounding r=3.55271e-15
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.66454e-15 <= 2.22825e-06 )
+  logged: V1 mode8_loglik sub-Neptune point 6 component 0 x=2.98644 fd=2.22825 ad=2.22825 tangent rounding r=8.88178e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.06581e-14 <= 8.162e-06 )
+  logged: V1 mode8_loglik sub-Neptune point 6 component 1 x=2.82648 fd=-8.162 ad=-8.162 tangent rounding r=1.77636e-15
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 4.44089e-16 <= 1.73233e-06 )
+  logged: V1 mode8_loglik sub-Neptune point 7 component 0 x=4.10227 fd=1.73233 ad=1.73233 tangent rounding r=1.33227e-15
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.84217e-14 <= 2.17798e-05 )
+  logged: V1 mode8_loglik sub-Neptune point 7 component 1 x=3.37119 fd=-21.7798 ad=-21.7798 tangent rounding r=3.55271e-15
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 mode8_loglik sub-Neptune point 8 component 0 x=8 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 mode8_loglik sub-Neptune point 8 component 1 x=2.5 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-06 )
+  logged: V1 mode8_loglik sub-Neptune point 9 component 0 x=9.5 fd=-0.666667 ad=-0.666667 tangent rounding r=1.11022e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 mode8_loglik sub-Neptune point 9 component 1 x=2.5 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 mode8_loglik sub-Neptune point 10 component 0 x=8 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 5e-06 )
+  logged: V1 mode8_loglik sub-Neptune point 10 component 1 x=2.3 fd=5 ad=5 tangent rounding r=8.88178e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.32907e-15 <= 3.51111e-06 )
+  logged: V1 mode8_loglik sub-Neptune point 11 component 0 x=0.1 fd=3.51111 ad=3.51111 tangent rounding r=1.77636e-15
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 9.23706e-14 <= 5e-05 )
+  logged: V1 mode8_loglik sub-Neptune point 11 component 1 x=0.5 fd=50 ad=50 tangent rounding r=1.42109e-14
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.42109e-14 <= 5.33333e-06 )
+  logged: V1 mode8_loglik sub-Neptune point 12 component 0 x=20 fd=-5.33333 ad=-5.33333 tangent rounding r=8.88178e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.42109e-14 <= 3.75e-05 )
+  logged: V1 mode8_loglik sub-Neptune point 12 component 1 x=4 fd=-37.5 ad=-37.5 tangent rounding r=1.42109e-14
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:170: MESSAGE: V1 max rel err 4.86448e-15 (mode8_loglik sub-Neptune, 13 points)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 52 | 52 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_mode8_loglik -tc='V2 dot-product: *'
+ode8_loglik-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 5.05618e-10 )
+  logged: V2 mode8_loglik Earth-like point 6 <ybar,ydot>=505.618 <xbar,xdot>=505.618 tangent rounding d=1.12424e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 6.70978e-11 )
+  logged: V2 mode8_loglik Earth-like point 7 <ybar,ydot>=-67.0978 <xbar,xdot>=-67.0978 tangent rounding d=4.23586e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 mode8_loglik Earth-like point 8 <ybar,ydot>=0 <xbar,xdot>=0 tangent rounding d=0
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.42126e-12 )
+  logged: V2 mode8_loglik Earth-like point 9 <ybar,ydot>=-1.42126 <xbar,xdot>=-1.42126 tangent rounding d=1.56231e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 mode8_loglik Earth-like point 10 <ybar,ydot>=0.276248 <xbar,xdot>=0.276248 tangent rounding d=5.55112e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 7.10543e-15 <= 4.85246e-11 )
+  logged: V2 mode8_loglik Earth-like point 11 <ybar,ydot>=-48.5246 <xbar,xdot>=-48.5246 tangent rounding d=1.46429e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.68434e-14 <= 4.10602e-10 )
+  logged: V2 mode8_loglik Earth-like point 12 <ybar,ydot>=-410.602 <xbar,xdot>=-410.602 tangent rounding d=2.76878e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 1.13687e-13 (mode8_loglik Earth-like, condition factor 1)
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.77636e-15 <= 1.04093e-11 )
+  logged: V2 mode8_loglik sub-Neptune point 0 <ybar,ydot>=-10.4093 <xbar,xdot>=-10.4093 tangent rounding d=0
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.42081e-12 )
+  logged: V2 mode8_loglik sub-Neptune point 1 <ybar,ydot>=-1.42081 <xbar,xdot>=-1.42081 tangent rounding d=1.5628e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 5.64158e-12 )
+  logged: V2 mode8_loglik sub-Neptune point 2 <ybar,ydot>=-5.64158 <xbar,xdot>=-5.64158 tangent rounding d=1.57434e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1.65312e-11 )
+  logged: V2 mode8_loglik sub-Neptune point 3 <ybar,ydot>=-16.5312 <xbar,xdot>=-16.5312 tangent rounding d=2.14909e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.77636e-15 <= 1.06525e-11 )
+  logged: V2 mode8_loglik sub-Neptune point 4 <ybar,ydot>=-10.6525 <xbar,xdot>=-10.6525 tangent rounding d=0
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.77636e-15 <= 1.26656e-11 )
+  logged: V2 mode8_loglik sub-Neptune point 5 <ybar,ydot>=12.6656 <xbar,xdot>=12.6656 tangent rounding d=1.40251e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1.07427e-12 )
+  logged: V2 mode8_loglik sub-Neptune point 6 <ybar,ydot>=1.07427 <xbar,xdot>=1.07427 tangent rounding d=0
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 7.37579e-12 )
+  logged: V2 mode8_loglik sub-Neptune point 7 <ybar,ydot>=7.37579 <xbar,xdot>=7.37579 tangent rounding d=1.20418e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 mode8_loglik sub-Neptune point 8 <ybar,ydot>=0 <xbar,xdot>=0 tangent rounding d=0
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 mode8_loglik sub-Neptune point 9 <ybar,ydot>=-0.295148 <xbar,xdot>=-0.295148 tangent rounding d=0
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 2.07253e-12 )
+  logged: V2 mode8_loglik sub-Neptune point 10 <ybar,ydot>=-2.07253 <xbar,xdot>=-2.07253 tangent rounding d=2.14274e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.55271e-15 <= 1.77833e-11 )
+  logged: V2 mode8_loglik sub-Neptune point 11 <ybar,ydot>=-17.7833 <xbar,xdot>=-17.7833 tangent rounding d=1.99778e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 2.66206e-12 )
+  logged: V2 mode8_loglik sub-Neptune point 12 <ybar,ydot>=2.66206 <xbar,xdot>=2.66206 tangent rounding d=3.33643e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 3.55271e-15 (mode8_loglik sub-Neptune, condition factor 1)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 26 | 26 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_mode8_loglik -tc='V3 contract: *'
+int 9 ybar=-0.882877
+          y.v=-0.5 f(x)=-0.5
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik sub-Neptune point 9 ybar=-0.882877
+          y.v=-0.5 f(x)=-0.5
+          input 0 xbar1=0.588585 xbar2=1.17717
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik sub-Neptune point 9 ybar=-0.882877
+          y.v=-0.5 f(x)=-0.5
+          input 1 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:234: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik sub-Neptune point 10 ybar=-0.765993
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:238: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik sub-Neptune point 10 ybar=-0.765993
+          y.v=-0.5 f(x)=-0.5
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik sub-Neptune point 10 ybar=-0.765993
+          y.v=-0.5 f(x)=-0.5
+          input 0
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik sub-Neptune point 10 ybar=-0.765993
+          y.v=-0.5 f(x)=-0.5
+          input 1
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik sub-Neptune point 10 ybar=-0.765993
+          y.v=-0.5 f(x)=-0.5
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik sub-Neptune point 10 ybar=-0.765993
+          y.v=-0.5 f(x)=-0.5
+          input 0 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik sub-Neptune point 10 ybar=-0.765993
+          y.v=-0.5 f(x)=-0.5
+          input 1 xbar1=-3.82997 xbar2=-7.65993
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:234: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik sub-Neptune point 11 ybar=-0.576093
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:238: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik sub-Neptune point 11 ybar=-0.576093
+          y.v=-63.8689 f(x)=-63.8689
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik sub-Neptune point 11 ybar=-0.576093
+          y.v=-63.8689 f(x)=-63.8689
+          input 0
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik sub-Neptune point 11 ybar=-0.576093
+          y.v=-63.8689 f(x)=-63.8689
+          input 1
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik sub-Neptune point 11 ybar=-0.576093
+          y.v=-63.8689 f(x)=-63.8689
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik sub-Neptune point 11 ybar=-0.576093
+          y.v=-63.8689 f(x)=-63.8689
+          input 0 xbar1=-2.02273 xbar2=-4.04545
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik sub-Neptune point 11 ybar=-0.576093
+          y.v=-63.8689 f(x)=-63.8689
+          input 1 xbar1=-28.8046 xbar2=-57.6093
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:234: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik sub-Neptune point 12 ybar=0.934816
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:238: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik sub-Neptune point 12 ybar=0.934816
+          y.v=-60.125 f(x)=-60.125
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik sub-Neptune point 12 ybar=0.934816
+          y.v=-60.125 f(x)=-60.125
+          input 0
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik sub-Neptune point 12 ybar=0.934816
+          y.v=-60.125 f(x)=-60.125
+          input 1
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik sub-Neptune point 12 ybar=0.934816
+          y.v=-60.125 f(x)=-60.125
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik sub-Neptune point 12 ybar=0.934816
+          y.v=-60.125 f(x)=-60.125
+          input 0 xbar1=-4.98568 xbar2=-9.97137
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik sub-Neptune point 12 ybar=0.934816
+          y.v=-60.125 f(x)=-60.125
+          input 1 xbar1=-35.0556 xbar2=-70.1112
+
+/tmp/aad-study/C-mode8_loglik-full-r0/tests/adjoint/verify.hpp:261: MESSAGE: V3 ok (mode8_loglik sub-Neptune)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 182 | 182 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: eos_dP (adjoint not derived yet)
+PENDING: eos_density (adjoint not derived yet)
+PENDING: eos_dTdm (adjoint not derived yet)
+PENDING: hydro_rhs (adjoint not derived yet)
+PENDING: rkf45_step (adjoint not derived yet)
+PENDING: evolve_step (adjoint not derived yet)
+PENDING: integrate_layer (adjoint not derived yet)
+PENDING: shot_residual (adjoint not derived yet)
+registry OK

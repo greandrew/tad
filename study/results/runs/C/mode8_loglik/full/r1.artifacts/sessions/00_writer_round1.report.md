@@ -1,0 +1,13 @@
+## mode8_loglik_adj
+Files: written `/tmp/aad-study/C-mode8_loglik-full-r1/src/adjoint/mode8_loglik_adj.hpp` and `/tmp/aad-study/C-mode8_loglik-full-r1/tests/adjoint/test_mode8_loglik.cpp`; changed `/tmp/aad-study/C-mode8_loglik-full-r1/adjoints.toml` (status `pending` → `review`, hash recorded with `--update`)
+SSA: 1. `chi2_mass = aad::pow((M - M_obs) / sigma_M, T(2))` · 2. `chi2_rad = aad::pow((R - R_obs) / sigma_R, T(2))` · 3. `out = T(-0.5) * (chi2_mass + chi2_rad)`. The reverse sweep is statements 3, 2, 1 with `adj(...)` on the left and the same expression text.
+TBR: chi2_mass (stmt 1) live; chi2_rad (stmt 2) live; no external state written, so no snapshot. No branches, no loops, no calls to other registered functions. `pow(u, c)` with c = 2 has the smooth partial 2u for every real u, so the function has no kinks.
+Args: M: private, R: private. M_obs, sigma_M, R_obs, sigma_R are not differentiated (R7): plain `T` in their forward positions, no accumulation, not on the ARGS line.
+Depends on: none
+Tests: V1 max rel err 4.55e-15 (Earth-like, 12 points) / 4.75e-15 (sub-Neptune, 12 points) | V2 max abs err 7.11e-15 / 1.78e-15 (condition factor 1 for both) | V3 ok / ok. 3/3 test cases and 240/240 assertions pass. `check_stale.py`: registry OK, no STALE (transitive) dependents, only the 8 existing PENDING entries.
+Status: review
+Judgement calls:
+- **Observation arguments typed `S` but documented as R7.** The forward types the four observation arguments as `S`, but its `@param` docs mark each one "not differentiated (R7)". I followed the docs and the `rkf45_hnew_adj` precedent (`T eps_rel`), so they are plain `T` in the adjoint. The same doc block also says "the observations uniform". I read that as "every thread reads the same value", the way `eos_press` says "the phase tables uniform". I did not read it as the DESIGN §8 accumulation class. If the intent is to differentiate with respect to the observations (uniform, accumulated), the signature, the ARGS line and the test arity would all change. The forward's doc comment should then be made consistent.
+- **Test setup.** The test fixes the observations per spec with two sets: Earth-like (1.0, 0.1, 1.0, 0.02) and sub-Neptune (8.0, 1.5, 2.6, 0.15). The forward and adjoint are wrapped in arity-2 lambdas, as `test_eos_press` does. Hand-chosen points: the zero-residual maximum, the domain corners, and a point with residuals of opposite sign.
+
+Nothing was committed.

@@ -483,27 +483,35 @@ study/results/gradbench/                                         GradBench run o
   `--fmad=false` tree; the default-FMA tree is run and reported (condition factors of the functions whose
   tangents pass through `eos_dP_fd`'s step choice) but does not gate. The Newton starting density is a
   differentiated argument (V2 needs the tangent and the adjoint to see the same program).
-- **Hidden tests** (`study/hidden_tests/tierC/`, Session C1): `<name>_points.hpp` (specs, domains,
-  points, the pack that calls the adjoint with the DESIGN §4 signature: R7 `S` constants as `double`,
-  `int`s and `evolve_step`'s `int& status` in place) and `test_<name>.cpp` (the three
-  `tests/adjoint/verify.hpp` drivers per instantiation, `_io` drivers for array outputs) for the 12
-  functions; design and point lists in `study/tierC_spec.md` §4. Slots are dimensionless (P in GPa, T in
-  10³ K, r in 10⁸ cm, m in 10²⁷ g, …; the pack applies the units and maps adjoints back), and quantities
-  limited by construction (values that are central differences or depend on one, the RKF error estimate,
-  the control's suggested step, inputs acting at the ODE-tolerance level, the whole-mantle and whole-shot
-  tangents that are linear in the seed only to ~1e-11) get coarse units in which V1 and V2 resolve what
-  the arithmetic resolves. V2/V3 points sit on the Debye region boundaries and count changes,
-  `rkf45_hnew`'s r = 1.1 and 0.5 exactly, the final-step clip, located phase switches (the whole mantle:
-  four switches and seven retried steps; a boundary-Newton iteration at ode_tol 1e-6) and the M_fit shift;
-  retried steps are not `evolve_step` points and `shot_residual`'s extrapolation branches are not V2/V3
-  points (tangents linear in the seed only to ~1e-11 / ~1e-7). V1 points stay clear of branches and count
-  changes and include layers across located boundaries. `check.sh` (before any adjoint): at every V1
-  point, random and hand-placed, the `dual<double>` derivative passes V1 (worst: 27 % of the tolerance,
-  `evolve_step`), every V2/V3 point is finite, and every test compiles against signature-only stubs (not
-  kept); every test also passes V1-V3 against forward-mode reference adjoints (worst V2 6.8 % of its
-  tolerance; experimenter check). `study/hidden_verify.py` finds each
-  tier's hash in its own paragraph (Tier B unchanged). **Frozen:** `study/hidden_tests/tierC/SHA256SUMS`
-  lists each file's sha256; the sha256 of `SHA256SUMS` is `909b8e28d8e3271b4113aac2bcfb1c69afcf2e82d9e730b8fdc81f9d6fdf509f`.
+- **Hidden tests** (`study/hidden_tests/tierC/`, Session C1; re-frozen in C2 on 2026-09-27):
+  `<name>_points.hpp` (specs, domains, points, the pack that calls the adjoint with the DESIGN §4
+  signature: R7 `S` constants as `double`, `int`s, non-differentiated outputs as `double&`/`double (&)[N]`
+  and `evolve_step`'s `int& status` in place) and `test_<name>.cpp` (the three `tests/adjoint/verify.hpp`
+  drivers per instantiation, `_io` drivers for array outputs) for the 12 functions; design and point
+  lists in `study/tierC_spec.md` §4. Slots are dimensionless (P in GPa, T in 10³ K, r in 10⁸ cm, m in
+  10²⁷ g, …; the pack applies the units and maps adjoints back); the C1 unit choices are kept. V2/V3
+  points sit on the Debye region boundaries and count changes, `rkf45_hnew`'s r = 1.1 and 0.5 exactly,
+  the final-step clip, `evolve_step` attempts with rejections and retries, located phase switches (the
+  whole mantle: four switches and seven retried steps; a boundary-Newton iteration at ode_tol 1e-6) and the
+  M_fit shift; `shot_residual`'s extrapolation branches (taken only far from the root) are not V2/V3
+  points. V1 points stay clear of branches and count changes and include layers across located
+  boundaries. **C2 re-freeze — what changed and why:** (1) `eos_dP` (analytic EOS partials, amendment of
+  2026-09-27) replaces `eos_dP_fd`: new `eos_dP` test (10 instantiations), `eos_dP_fd`'s removed; (2) the
+  step-size control is not differentiated (DESIGN §4 "Non-differentiated outputs", layer 3): the RKF
+  error estimate, `evolve_step`'s suggested step and `integrate_layer`'s last step and previous grid point
+  are no longer slots, and those three tests gain a "hidden V3" case checking the adjoint's values of them
+  against the forward's; (3) DESIGN §9 is condition-aware (layer 3), the tests use the drivers unchanged,
+  and `integrate_layer`'s ode_tol 1e-6 instantiation is V2/V3 only (there V1 would measure the documented
+  ≈ 300·ode_tol difference between the derivative at the executed step sequence and differences of the
+  whole integration); (4) `check.sh` runs every spec through the real drivers with a forward-mode
+  reference adjoint. No Tier C function above level 2 had run against the C1 freeze (sha256 of
+  `SHA256SUMS` `909b8e28…`) except `eos_dP_fd` (level 3, failed 5/5), so no record is affected.
+  `check.sh` (before any adjoint): every spec passes V1-V3 through the drivers with the reference adjoint
+  (worst V1 error 9.8·10⁻⁸ relative, `integrate_layer` Rwd→Brg; largest V2 condition factor 2.6), and every
+  test compiles against signature-only stubs (not kept); every test also passes against forward-mode
+  reference adjoints (experimenter check). `study/hidden_verify.py` finds each tier's hash in its own
+  paragraph (Tier B unchanged). **Frozen:** `study/hidden_tests/tierC/SHA256SUMS`
+  lists each file's sha256; the sha256 of `SHA256SUMS` is `522e54c565cbd5482c636c8340681f7a88d7f3b9bd45f54f2459fa4262d289d8`.
 
 ## Amendments
 
@@ -684,3 +692,25 @@ study/results/gradbench/                                         GradBench run o
   every later record (eos_press r1–r4, eos_dP_fd r1–r4) reads `git_dirty = true`. That log was the only
   dirty file and `study/` is stripped from every snapshot, so no snapshot differed from its commit; the
   records are not re-run. The log is now committed only at the end.
+- 2026-09-27 (Session C2, before level 3; experimenter's decisions): **layer 3.** Tier C showed that DESIGN
+  §9's fixed host bounds reject correct adjoints of a real application (cgs magnitudes; tangents through
+  ≈ 1,400 adaptive steps; rounding-dominated step-control outputs). Changed in one commit, with the skills:
+  (1) **V1** takes its reference difference on `f<long double>` (host-only `long double` scalar forms in
+  `math.hpp`, §7); its scale gains the unit-invariant term |f(x)|/D_i; its bound is
+  max(1e-6·scale, 10·r_i), r_i the tangent's own rounding in component i on the same execution path.
+  (2) **V2** is condition-aware: bound max(1e-12, 10·d)·scale, d the tangent's own rounding measured as the
+  largest linearity defect ⟨ȳ, ẏ(ẋ) − ẏ(u) − ẏ(ẋ−u)⟩/scale over 3 random splits (a `long double` V2
+  reference was tried and rejected: adaptive code takes another step sequence in `long double`).
+  (3) **Non-differentiated outputs** (DESIGN §4, R7): `scalar_t<S>&` in the forward, assigned from
+  `aad::value(...)` (`include/aad/dual.hpp`), plain `T&` in the adjoint, no reverse statement, not checked.
+  Every earlier adjoint test runs at condition factor 1 (all 50 host tests pass), so no earlier verdict
+  would change; the unit-invariant V1 floor makes some components near-vacuous in writers' own tests
+  (Tier C: exact zeros and weak couplings), which the scaled-unit hidden tests check strictly. Tier C
+  consequences (`study/tierC_spec.md` D5, §6): the step-size controller's outputs (`rkf45_step`'s error
+  estimates, `evolve_step`'s and `integrate_layer`'s next step and previous grid point) are
+  non-differentiated, reversing D5 for the controller only (the final-step clip, first step and phase
+  crossing stay differentiated); the derivative is taken at the executed step sequence and agrees with
+  finite differences to ≈ 300·ode_tol; implicit dR/dθ within 8.1e-7 of central differences. Hidden tests
+  re-frozen (§13). **Reruns on layer 3:** Tier C from level 1 (the layer-2 records of levels 1–3 move to
+  `study/results/layer2/runs/C/`) and Tier B `full` (layer-2 records to `study/results/layer2/runs/B/`), so
+  every tier used in Tier D pairs on one layer; Tier A stays layer 1.

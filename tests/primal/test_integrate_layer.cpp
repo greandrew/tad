@@ -86,8 +86,8 @@ TEST_CASE("integrate_layer: equal to MAGRATHEA's layer loop within the ODE toler
     int kinds[2][2] = {};
     for (const auto& g : kGolden) {
         const double y0[3] = {g[4], g[5], g[6]};
-        double out[8];
-        integrate_layer(g[3], y0, g[7], g[8], g[9], g[10], g[11], g[12], int(g[0]), int(g[1]), int(g[2]), out);
+        double out[4], ctl[4];
+        integrate_layer(g[3], y0, g[7], g[8], g[9], g[10], g[11], g[12], int(g[0]), int(g[1]), int(g[2]), out, ctl);
         kinds[g[0] > 0 ? 1 : 0][int(g[1])]++;
         CHECK(primal::same(out[0], g[13]));   // the end mass
         for (int i = 1; i < 4; i++) CHECK(std::fabs(out[i] - g[13 + i]) <= 50 * g[12] * std::fabs(g[13 + i]));
@@ -103,11 +103,15 @@ TEST_CASE("integrate_layer: dual<double> values bitwise equal to double") {
     for (int k : {0, int(sizeof(kGolden) / sizeof(kGolden[0])) - 1}) {
         const auto& g = kGolden[k];
         const double y0[3] = {g[4], g[5], g[6]};
-        double out[8];
-        integrate_layer(g[3], y0, g[7], g[8], g[9], g[10], g[11], g[12], int(g[0]), int(g[1]), int(g[2]), out);
+        double out[4], ctl[4];
+        integrate_layer(g[3], y0, g[7], g[8], g[9], g[10], g[11], g[12], int(g[0]), int(g[1]), int(g[2]), out, ctl);
         const D y0d[3] = {D(g[4], 1.0), D(g[5]), D(g[6])};
-        D outd[8];
-        integrate_layer(D(g[3]), y0d, D(g[7]), D(g[8]), D(g[9], 1.0), D(g[10]), D(g[11]), D(g[12]), int(g[0]), int(g[1]), int(g[2]), outd);
-        for (int i = 0; i < 8; i++) CHECK(primal::same(outd[i].v, out[i]));
+        D outd[4];
+        double ctld[4];   // not differentiated
+        integrate_layer(D(g[3]), y0d, D(g[7]), D(g[8]), D(g[9], 1.0), D(g[10]), D(g[11]), D(g[12]), int(g[0]), int(g[1]), int(g[2]), outd, ctld);
+        for (int i = 0; i < 4; i++) {
+            CHECK(primal::same(outd[i].v, out[i]));
+            CHECK(primal::same(ctld[i], ctl[i]));
+        }
     }
 }

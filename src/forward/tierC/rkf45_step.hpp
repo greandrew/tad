@@ -27,7 +27,9 @@
 /// @p rho_guess; the last one is returned for the next call. A failed evaluation leaves NaN in the
 /// outputs (GSL would stop the step there with `GSL_EBADFUNC`); the caller tests them.
 /// Device use: one thread per point, all arguments private, constants uniform. The adjoint is
-/// `rkf45_step_adj` (DESIGN.md §4: @p y1, @p err, @p dydt_out are arrays of output slots).
+/// `rkf45_step_adj` (DESIGN.md §4: @p y1 and @p dydt_out are arrays of output slots; @p err is a
+/// non-differentiated output, R7: at the tolerances used it is dominated by rounding, and it only feeds
+/// the step-size control, so it is assigned from `aad::value` and the adjoint takes `T (&err)[3]`).
 /// @tparam S scalar type (`double`, `float`, `dual<T>`)
 /// @param t mass coordinate at the start, g (differentiated)
 /// @param h step in g, h > 0 (differentiated)
@@ -38,13 +40,13 @@
 /// @param dir +1 inside-out, −1 outside-in (not differentiated)
 /// @param phase phase id 0–6 (not differentiated)
 /// @param[out] y1 state at @p t + @p h
-/// @param[out] err local error estimate
+/// @param[out] err local error estimate (not differentiated)
 /// @param[out] dydt_out derivative at @p t + @p h
 /// @return the last finite density found by the stage calls, g/cm³ (the next guess)
 // AAD-FORWARD-BEGIN rkf45_step
 template <class S>
 AAD_HD S rkf45_step(S t, S h, const S (&y)[3], const S (&k1)[3], S Mtot, S rho_guess, int dir, int phase,
-                    S (&y1)[3], S (&err)[3], S (&dydt_out)[3]) {
+                    S (&y1)[3], aad::scalar_t<S> (&err)[3], S (&dydt_out)[3]) {
     // GSL 2.7.1 rkf45.c tableau
     constexpr double ah0 = 1.0 / 4.0, ah1 = 3.0 / 8.0, ah2 = 12.0 / 13.0, ah3 = 1.0, ah4 = 1.0 / 2.0;
     constexpr double b3_0 = 3.0 / 32.0, b3_1 = 9.0 / 32.0;
@@ -99,7 +101,7 @@ AAD_HD S rkf45_step(S t, S h, const S (&y)[3], const S (&k1)[3], S Mtot, S rho_g
     if (magrathea_finite(rho7)) g = rho7;
     // difference between the fourth- and fifth-order solutions
     for (int i = 0; i < 3; i++)
-        err[i] = h * (S(ec1) * k1[i] + S(ec3) * k3[i] + S(ec4) * k4[i] + S(ec5) * k5[i] + S(ec6) * k6[i]);
+        err[i] = aad::value(h * (S(ec1) * k1[i] + S(ec3) * k3[i] + S(ec4) * k4[i] + S(ec5) * k5[i] + S(ec6) * k6[i]));
     return g;
 }
 // AAD-FORWARD-END rkf45_step

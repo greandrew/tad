@@ -1,4 +1,4 @@
-// tests/cuda/test_device_tierB.cu — DESIGN.md §9 V4 for the installed Tier B adjoints (study Session B2):
+// tests/cuda/test_device_tierB.cu — DESIGN.md §9 V4 for the installed Tier B adjoints
 // every function runs forward and adjoint per thread, one point per thread, with V2 (dot-product against
 // dual<double> in the kernel) and V3 (seed consumed, value, pure inputs doubled / in-out slots replaced
 // after a reseed) evaluated on device, and the adjoint values and gradients compared with the host

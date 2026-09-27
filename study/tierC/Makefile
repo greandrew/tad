@@ -42,7 +42,7 @@ $(BUILD)/tierC_counts: tierC_check.cpp $(GOLD_OBJ) $(BUILD)/gold/globals.o $(TIE
 # the faithful port of commit 58b9137 (switch snapped to MAGRATHEA's step-halving grid), kept for the
 # documented derivative error: its headers in faithful/ shadow the repository's
 $(BUILD)/tierC_check_faithful: tierC_check.cpp $(MAG_OBJ) $(BUILD)/orig/globals.o $(wildcard faithful/src/forward/tierC/*.hpp)
-	$(CXX) $(DRVFLAGS) -I$(MAG)/src -I$(REPO)/include -Ifaithful -I$(REPO) $(filter %.cpp %.o,$^) -o $@ $(LIBS)
+	$(CXX) $(DRVFLAGS) -DTIERC_FAITHFUL -I$(MAG)/src -I$(REPO)/include -Ifaithful -I$(REPO) $(filter %.cpp %.o,$^) -o $@ $(LIBS)
 
 clean:
 	rm -rf $(BUILD)

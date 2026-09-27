@@ -46,7 +46,7 @@ is N slots (pure output when every element is written before any read; in-out ot
 (&a)[N]` in the adjoint, each element assigned once; the test flattens it for the `_io` drivers.
 Forward functions are templates on the scalar `S`, use `aad::` math, carry `AAD_HD` (or
 `AAD_HOST` when host-only, R5 — the adjoint then carries `AAD_HOST` too), and are instantiated on
-`double`, `float`, `dual<T>` (never `ad<T>`). `dual<T>` has comparison operators (on `.v`) so
+`double`, `float`, `dual<T>` and, on host, `long double` (the V1 reference) — never `ad<T>`. `dual<T>` has comparison operators (on `.v`) so
 forward branches compile for V2; `ad<T>` does not — adjoint bodies compare `.v` explicitly.
 
 ## Rules R1–R9 (short form; full text in DESIGN.md §5)
@@ -156,6 +156,10 @@ adj(g0) = +grid[j];           // pushes ḡ0 into the pre-update slot
 ```
 If indices are parameters, the test includes an aliasing case (`j == k`).
 
+**Non-differentiated output (§4, R7).** Forward `scalar_t<S>& hnext` assigned `hnext = aad::value(e);`
+↔ adjoint parameter `T& hnext`, assigned once in the forward sweep from `.v` values (`hnext = e_v;`, plain
+`T` arithmetic), no reverse statement, not on the ARGS line (it receives no accumulation).
+
 **Composite call (§4).** `ad<T> u = g(a.v, b.v, c);` ↔ `g_adj(a, b, c, u);` — `g` called on
 values in the forward sweep, `g_adj` on the `ad<T>` objects at the mirrored position, same
 argument order (inputs, R7 constants, then outputs). Repeated calls of a registered (pure)
@@ -183,8 +187,8 @@ in-out slots, array output slots (`frac private`) — in signature order; **a sc
 (the trailing `ad<T>& out`) is never listed**: it is seeded and consumed, not accumulated.
 
 ## Verification protocol (DESIGN §9, drivers in `tests/adjoint/verify.hpp`)
-V1 central FD `|fd − ad| ≤ 1e-6·max(1,|fd|)` with `h_i = ε^{1/3}·max(|x_i|, max(|lo_i|,|hi_i|))`, kink points ≥ 10h from the kink · V2 dot-product
-`≤ 1e-12·scale` · V3 seed, call, check `y.a == 0`, `y.v`, inputs unchanged; **reseed**, call,
+V1 central FD on `f<long double>` `|fd − ad| ≤ max(1e-6·max(1,|fd|,|f(x)|/D_i), 10·r_i)` (r_i the tangent's same-path rounding) with `h_i = ε^{1/3}·max(|x_i|, max(|lo_i|,|hi_i|))`, kink points ≥ 10h from the kink · V2 dot-product
+`≤ max(1e-12, 10·d)·scale`, d the tangent's own rounding ⟨ȳ, ẏ(ẋ) − ẏ(u) − ẏ(ẋ−u)⟩/scale (same execution path) · V3 seed, call, check `y.a == 0`, `y.v`, inputs unchanged; **reseed**, call,
 check `|x̄₂ − 2x̄₁| ≤ 1e-14·max(1,|x̄₁|)` (not bitwise); a change of a loop's recorded count is a kink for V1 unless it moves the value below V1's resolution · V4 device (none for host-only functions): bitwise (`--fmad=false`) for private leaves of arithmetic-only functions, `≤ 1e-14` for functions using §7 math (CUDA math ≠ glibc), `≤ 1e-12·scale·√contributors` for shared / reduced leaves; with default FMA contraction every V4 bound × c = max(1, 10·d/1e-14), d the device-vs-host deviation of the `f<dual>` tangent (condition-aware). Constants in forward/adjoint code: literals, `constexpr` scalars or `AAD_HD constexpr` functions, never namespace-scope arrays (§8).
 State functions: `AAD_VERIFY_ADJOINT_IO(NAME, SPEC)` with `io_spec<N>` (in-out mask + domain);
 outputs are the in-out post-states; V3 restores the in-out `.v` before the second call and expects

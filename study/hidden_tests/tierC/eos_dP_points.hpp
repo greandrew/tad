@@ -1,5 +1,5 @@
-// study/hidden_tests/tierC/eos_dP_points.hpp — hidden-test specs for eos_dP (Session C2, replaces
-// eos_dP_fd's).
+// study/hidden_tests/tierC/eos_dP_points.hpp — hidden-test specs for eos_dP (Session C2; eos_dP replaces
+// MAGRATHEA's central differences, eos_dP_fd).
 // Slots: rho (g/cm^3), T (1e3 K) | dP/drho (GPa cm^3/g) or dP/dT (1e-3 GPa/K). phase and wrt are R7 ints
 // fixed per instantiation. The closed form has no difference noise, so the units only keep the slot
 // derivatives of order 1-100 (V1's relative branch). One instantiation per cold-curve arm and wrt:

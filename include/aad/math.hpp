@@ -1,6 +1,6 @@
 // aad/math.hpp — the v0.1 math library (DESIGN.md §7). Every function exists in three forms:
 //   T        — float/double; std:: on host, CUDA device math under __CUDA_ARCH__ (the only place
-//              math is routed by __CUDA_ARCH__, §8)
+//              math is routed by __CUDA_ARCH__, §8); long double on host only (verification references)
 //   dual<T>  — forward-mode tangent, verification only (V2)
 //   node     — expression forms: on an ad<T>& leaf and on any node
 // The partial of every op table below is documented next to it and, normatively, in
@@ -23,6 +23,15 @@ namespace aad {
 namespace detail {
 template <class T>
 concept device_float = std::same_as<T, float> || std::same_as<T, double>;   // long double has no device form
+// The scalar forms: float and double everywhere; long double on host only, where the verification
+// drivers use it as the reference of V1 (DESIGN.md §7, §9). Never instantiated in device code.
+#if defined(__CUDA_ARCH__)
+template <class T>
+concept scalar_float = device_float<T>;
+#else
+template <class T>
+concept scalar_float = device_float<T> || std::same_as<T, long double>;
+#endif
 }
 
 // ---- 1. scalar overloads ---------------------------------------------------------------------
@@ -39,10 +48,10 @@ concept device_float = std::same_as<T, float> || std::same_as<T, double>;   // l
     }
 #else
 #  define AAD_SCALAR_UNARY(NAME, DEVD, DEVF) \
-    template <detail::device_float T>        \
+    template <detail::scalar_float T>        \
     AAD_HD T NAME(T x) { return std::NAME(x); }
 #  define AAD_SCALAR_BINARY(NAME, DEVD, DEVF) \
-    template <detail::device_float T>         \
+    template <detail::scalar_float T>         \
     AAD_HD T NAME(T a, T b) { return std::NAME(a, b); }
 #endif
 
@@ -68,9 +77,9 @@ AAD_SCALAR_BINARY(hypot, hypot, hypotf)
 
 // Piecewise functions are plain selects in every form, so host and device agree bitwise and the
 // conventions are literal: sign(0) = +1; ties choose the first argument (§7, R4).
-template <detail::device_float T> AAD_HD constexpr T abs(T x) { return x >= T(0) ? x : -x; }
-template <detail::device_float T> AAD_HD constexpr T min(T a, T b) { return a <= b ? a : b; }
-template <detail::device_float T> AAD_HD constexpr T max(T a, T b) { return a >= b ? a : b; }
+template <detail::scalar_float T> AAD_HD constexpr T abs(T x) { return x >= T(0) ? x : -x; }
+template <detail::scalar_float T> AAD_HD constexpr T min(T a, T b) { return a <= b ? a : b; }
+template <detail::scalar_float T> AAD_HD constexpr T max(T a, T b) { return a >= b ? a : b; }
 
 // ---- 2. op tables: value(...) and the partial at the forward values (v = cached value) --------
 namespace detail {

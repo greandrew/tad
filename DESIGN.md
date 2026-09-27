@@ -153,7 +153,17 @@ mirrors it, so `adj(s0) = +s;` is what writes the pre-state adjoint. The caller 
 kernel wrapper) owns the pre-state: to call the adjoint again it must restore `.v`. Passing an
 in-out argument through a *composite* call (`g_adj` on a slot the enclosing body also updates) is
 **not yet specified** — the callee would need the pre-state the caller has overwritten — and is
-rejected by the reviewer until it is. **Fixed-size array parameters** `S (&a)[N]` are N slots
+rejected by the reviewer until it is.
+
+**Non-differentiated outputs (R7).** A value the program computes and returns but that is not
+differentiated — an adaptive integrator's suggested next step or error estimate, a status — is a
+`scalar_t<S>&` parameter (`T` for `S = T` and for `S = dual<T>`, `include/aad/dual.hpp`) assigned only
+from `aad::value(...)`, so on `dual<T>` it carries no tangent; an `int&`/`bool&` status is the same
+case. In the adjoint it keeps its type as a plain `T&` (or `int&`), is computed in the forward sweep from
+`.v`, and has no reverse statement; the verification drivers do not check it. Anything that feeds a
+differentiated quantity through it is not differentiated through it.
+
+**Fixed-size array parameters** `S (&a)[N]` are N slots
 with the contract above applied element-wise (in-out if any element is read before it is written,
 pure output otherwise); the adjoint takes `ad<T> (&a)[N]` in the same position and assigns each
 element exactly once (R1). Verification of state functions: §9, `*_io` drivers; an array
@@ -193,7 +203,8 @@ parameter is flattened into the driver's argument list by the test.
 - **R6 Snapshots.** If R1/R2 cannot be satisfied for external state (in-place array updates), the
   forward sweep copies the pre-update values into locals before the update, and the reverse sweep
   reads the copies. This is the only form of "recording" allowed.
-- **R7 Constants.** Anything not differentiated is a plain `T`, never an `ad<T>` with a dead adjoint.
+- **R7 Constants.** Anything not differentiated is a plain `T`, never an `ad<T>` with a dead adjoint;
+  that includes non-differentiated outputs (§4: `scalar_t<S>&` in the forward, `T&` in the adjoint).
   Literals are written `T(2)`, never bare `2`; predicates and other non-differentiated reads use `.v`.
 - **R8 No object copies.** An `ad<T>` is never copied from or assigned another `ad<T>` in an
   adjoint body (§3: a struct copy carries `.a`). Value copies — snapshots (R6), loop-state
@@ -242,8 +253,9 @@ parameter is flattened into the driver's argument list by the test.
 
 ## 7. Math library (`include/aad/math.hpp`)
 
-Each function has three forms: `T` (`float`/`double` only; forwards to `std::` on host, CUDA
-math on device chosen with `if constexpr` on `float`/`double`), `dual<T>`, and the expression
+Each function has three forms: `T` (`float`/`double`; forwards to `std::` on host, CUDA
+math on device chosen with `if constexpr` on `float`/`double`; `long double` on host only, as the
+reference type of V1, §9), `dual<T>`, and the expression
 form (overloads on an `ad<T>&` leaf and on any node, returning `unary`/`binary` nodes; rvalue
 `ad<T>` deleted). The partial lives in exactly one place — the function's op table in `math.hpp`,
 which the `dual<T>` form reuses — documented in a comment there and, normatively, in
@@ -303,8 +315,8 @@ atomics on shared-scattered leaves dominate).
 
 | Test | What | Pass criterion |
 |---|---|---|
-| V1 finite difference | central difference on `f<double>`, `h_i = ε^{1/3}·max(|x_i|, D_i)`, `D_i = max(|lo_i|,|hi_i|)` of the declared domain | relative error ≤ 1e-6 per component |
-| V2 dot-product | random `ẋ`, `ȳ`; `ẏ` from `f<dual>`; `x̄` from `f_adj`; check `⟨ȳ,ẏ⟩ = ⟨x̄,ẋ⟩` | abs error ≤ 1e-12 · scale |
+| V1 finite difference | central difference on `f<long double>` (same step: the reference keeps the truncation error but not double's rounding, which a difference quotient amplifies by 1/h), `h_i = ε^{1/3}·max(|x_i|, D_i)` with ε of `double`, `D_i = max(|lo_i|,|hi_i|)` of the declared domain | error ≤ max(1e-6 · max(1, \|fd\|, \|f(x)\|/D_i), 10·r_i) per component — the term \|f(x)\|/D_i makes the check unit-invariant (an argument whose derivative is large but whose effect on f over its domain is tiny is judged on that effect); r_i is the rounding of the tangent's component i on the same execution path (the split test of V2), so a long chain whose own tangent rounds beyond 1e-6 is held to ten times that |
+| V2 dot-product | random `ẋ`, `ȳ`; `ẏ` from `f<dual>`; `x̄` from `f_adj`; check `⟨ȳ,ẏ⟩ = ⟨x̄,ẋ⟩` | abs error ≤ max(1e-12, 10·d) · scale, **condition-aware**: d = \|⟨ȳ, ẏ(ẋ) − ẏ(u) − ẏ(ẋ−u)⟩\|/scale for a random split u — the rounding of the function's own tangent, measured on the same execution path (tangents do not change values or branches); the adjoint may deviate no more than ten times the tangent does (d ≤ 1e-13 for well-conditioned functions, so the bound is 1e-12) |
 | V3 contract | seed `y.a = ȳ`, call: `y.a == 0`, `y.v` matches `f<double>`, input `.v` unchanged; **reseed** `ȳ`, call again: `x̄` doubled (§3 consequence 3: without the reseed the second call pushes zero) | `y.a` exact; value `≤ 1e-14·max(1,|y|)`; doubling `≤ 1e-14·max(1,|x̄|)` |
 | V4 device | V2 and V3 repeated inside a kernel | thread-private leaves of **arithmetic-only** functions: bitwise with `--fmad=false`, ≤ 1e-14·c with defaults; functions calling §7 math: ≤ 1e-14 with `--fmad=false`, ≤ 1e-14·c with defaults (CUDA device math is not glibc: observed ≤ 5e-16 relative with 4–30 % of values differing in the last bit); shared / reduced leaves: ≤ 1e-12·scale·√(contributors)·c against the host serial run (atomic order is not reproducible). With defaults the in-kernel V2 and V3 bounds are also multiplied by c. **c = max(1, 10·d/1e-14)**, d the largest relative device-vs-host deviation of the forward-mode tangent `f<dual>` on the same points and tangents: under FMA contraction the adjoint may deviate no more than ten times the function's own tangent does (c = 1 for well-conditioned functions) |
 
@@ -314,8 +326,8 @@ valid inputs), plus hand-chosen points near branches/kinks. V1 kink points sit a
 from the kink on each side (a central difference straddling a kink fails by construction); V2/V3
 may sit exactly on it. A change of a loop's recorded count (R5) is treated as a kink: V1 points
 keep the count the same at `x ± h`, unless the change moves the value by less than V1 resolves
-(an iteration converged to a tolerance far below it). Error definitions: V1 `|fd − ad| ≤ 1e-6·max(1,|fd|)`; V2
-`scale = max(1, |⟨ȳ,ẏ⟩|, |⟨x̄,ẋ⟩|)`; V3 doubling `|x̄₂ − 2x̄₁| ≤ 1e-14·max(1,|x̄₁|)`. The doubling is
+(an iteration converged to a tolerance far below it). Error definitions: V1 `|fd − ad| ≤ max(1e-6·max(1, |fd|, |f(x)|/D_i), 10·r_i)`, fd on `f<long double>`; V2
+`scale = max(1, |⟨ȳ,ẏ⟩|, |⟨x̄,ẋ⟩|)`, bound `max(1e-12, 10·d)·scale`; V3 doubling `|x̄₂ − 2x̄₁| ≤ 1e-14·max(1,|x̄₁|)`. The doubling is
 a tolerance, not a bitwise check: the second call adds every leaf contribution onto the nonzero
 running sum left by the first, so a leaf receiving ≥ 2 contributions (e.g. `x*x`) rounds
 differently (observed at ≈ 5 % of random points); `y.a == 0` and input `.v` unchanged remain exact.
@@ -364,3 +376,5 @@ DESIGN.md           this file (the spec); docs/decisions.md is the log
 - 2026-09-24 `// ARGS:` line lists inputs, in-out slots and array output slots in signature order, never the scalar return output (seeded, not accumulated); an omission or an output on the line is a reviewer format finding (§8, skills).
 - 2026-09-23 §6 nodes landed (Session 2): child storage is a constraint on the node templates; scalar children never have their partial evaluated; math partials live once, in the op tables, shared by the `dual<T>` forms (§6, §7).
 - 2026-09-26 R5 relaxed: besides fixed trip counts, *bounded* loops (run-time count under a compile-time cap `NMAX`, recorded in an `int n` as R4 records a `bool`; host and device) and *host-only* functions (`AAD_HOST`, registry `profile = "host"`, uncapped loops with per-iteration state in `std::deque<ad<T>>`; no V4). Fixed-count loops are the bounded form with `n = N`, so existing adjoints are unaffected (§1, §4, §5, §8, §9).
+- 2026-09-27 V1 and V2 condition-aware (layer 3): V1's reference difference is taken on `f<long double>`, its scale gains the unit-invariant term `|f(x)|/D_i`, and its bound the same-path tangent rounding `10·r_i`; V2's bound is `max(1e-12, 10·d)·scale`, d the tangent's own rounding measured on the same execution path as the linearity defect `ẏ(ẋ) − ẏ(u) − ẏ(ẋ−u)`; `long double` scalar forms on host (§7). Reason: a real application's functions (MAGRATHEA, Tier C) carry tangents through ~1,400 adaptive steps (rounding 1e-11–5e-10) and cgs magnitudes (derivatives up to 1e24 of arguments with elasticity 1e-14), so the fixed bounds rejected correct adjoints. A `long double` V2 reference was tried and rejected: adaptive code takes a different step sequence in `long double`, so it is a different program. Same principle as V4's condition factor; every earlier adjoint test runs at d ≤ 1e-13 (bound unchanged) (§7, §9).
+- 2026-09-27 Non-differentiated outputs (layer 3, §4, R7): `scalar_t<S>&` in the forward, assigned from `aad::value(...)`, plain `T&` in the adjoint, no reverse statement, not checked by V1–V3. Reason: at tight tolerances an adaptive integrator's error estimate is rounding and its suggested next step inherits that noise, so their derivatives are meaningless and fail V1/V2 even for a correct adjoint (Tier C `rkf45_step`, `evolve_step`, `integrate_layer`).

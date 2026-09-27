@@ -94,9 +94,15 @@ double rcore_extracted(Theta t, const double* x, double ode_tol) {
     const double yo[3] = {x[0], P_surface, Tsurf};
     const int ph = magrathea_find_phase(1, P_surface, Tsurf);
     const double rs = eos_density(P_surface, Tsurf, -1.0, ph);
+#ifdef TIERC_FAITHFUL   // the 58b9137 headers: one output array of 8
     double out[8];
     integrate_layer(Mtot - Mtot, yo, P_surface * std::pow(x[0], 4.0) / (1000 * G * Mtot), rs, std::min(Mtot - Mfit, Mm * ME), Mtot, 1E15,
                     ode_tol, -1, 1, ph, out);
+#else
+    double out[4], ctl[4];
+    integrate_layer(Mtot - Mtot, yo, P_surface * std::pow(x[0], 4.0) / (1000 * G * Mtot), rs, std::min(Mtot - Mfit, Mm * ME), Mtot, 1E15,
+                    ode_tol, -1, 1, ph, out, ctl);
+#endif
     return out[1];
 }
 

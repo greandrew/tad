@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# study/hidden_tests/tierC/check.sh — Session C1 checks of the Tier C hidden tests (no adjoint needed):
-#  1. check_points: every V1 point (random and hand-placed) passes V1 with the dual<double> derivative in
-#     place of the adjoint (worst margin printed per spec), every V2/V3 point is finite;
+# study/hidden_tests/tierC/check.sh — checks of the Tier C hidden tests (no adjoint needed; C1, revised C2):
+#  1. check_points: every hidden spec passes the real verify.hpp drivers (V1-V3, _io) with a forward-mode
+#     reference adjoint standing in for a correct adjoint;
 #  2. every test_<name>.cpp compiles and links against signature-only stubs of the DESIGN §4 adjoints
 #     (generated in a temporary directory, not kept) and lists its test cases.
 set -euo pipefail
@@ -25,10 +25,10 @@ stub eos_dP "$A, $A, int, int, $A"
 stub eos_density "$A, $A, $A, int, $A"
 stub eos_dTdm "$A, $A, $A, $A, int, $A"
 stub hydro_rhs "$A, $V3, $A, $A, int, int, $V3, $A"
-stub rkf45_step "$A, $A, $V3, $V3, $A, $A, int, int, $V3, $V3, $V3, $A"
+stub rkf45_step "$A, $A, $V3, $V3, $A, $A, int, int, $V3, T (&)[3], $V3, $A"
 stub rkf45_hnew "$A, $V3, $V3, T, $A"
-stub evolve_step "$A, $V3, $A, $A, $V3, int, $A, $A, T, int, int, $V3, $V3, aad::ad<T> (&)[2], int&, $A"
-stub integrate_layer "$A, $V3, $A, $A, $A, $A, T, T, int, int, int, aad::ad<T> (&)[8]"
+stub evolve_step "$A, $V3, $A, $A, $V3, int, $A, $A, T, int, int, $V3, $V3, $A, T&, int&, $A"
+stub integrate_layer "$A, $V3, $A, $A, $A, $A, T, T, int, int, int, aad::ad<T> (&)[4], T (&)[4]"
 stub shot_residual "$A, $A, $A, $A, $A, T, T, T, $V3"
 stub mode8_loglik "$A, $A, T, T, T, T, $A"
 for t in "$here"/test_*.cpp; do

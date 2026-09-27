@@ -358,7 +358,7 @@ namespace {{
 TEST_CASE("rkf45_step: equal to GSL's rkf45 step on double") {{
     for (const auto& g : kGolden) {{
         const double y[3] = {{g[4], g[5], g[6]}}, k1[3] = {{g[7], g[8], g[9]}};
-        double y1[3], err[3], dout[3];
+        double y1[3], err[3], dout[3];   // err: not differentiated (double on every scalar type)
         const double rho = rkf45_step(g[2], g[3], y, k1, g[10], g[11], int(g[0]), int(g[1]), y1, err, dout);
         CHECK(std::fabs(rho - g[21]) <= 1e-14 * std::fabs(g[21]));
         for (int i = 0; i < 3; i++) {{
@@ -374,12 +374,16 @@ TEST_CASE("rkf45_step: dual<double> values bitwise equal to double") {{
         const auto& g = kGolden[k];
         using D = aad::dual<double>;
         const D y[3] = {{D(g[4], 1.0), D(g[5]), D(g[6])}}, k1[3] = {{D(g[7]), D(g[8]), D(g[9])}};
-        D y1[3], err[3], dout[3];
+        D y1[3], dout[3];
+        double err[3];
         const D rho = rkf45_step(D(g[2]), D(g[3], 1.0), y, k1, D(g[10]), D(g[11]), int(g[0]), int(g[1]), y1, err, dout);
         const double yd[3] = {{g[4], g[5], g[6]}}, k1d[3] = {{g[7], g[8], g[9]}};
         double y1d[3], errd[3], doutd[3];
         CHECK(primal::same(rho.v, rkf45_step(g[2], g[3], yd, k1d, g[10], g[11], int(g[0]), int(g[1]), y1d, errd, doutd)));
-        for (int i = 0; i < 3; i++) CHECK(primal::same(y1[i].v, y1d[i]));
+        for (int i = 0; i < 3; i++) {{
+            CHECK(primal::same(y1[i].v, y1d[i]));
+            CHECK(primal::same(err[i], errd[i]));
+        }}
     }}
 }}
 """)
@@ -451,9 +455,9 @@ TEST_CASE("evolve_step: equal to gsl_odeiv2_evolve_apply on double within the st
     int finals = 0, reuses = 0, same_step = 0;
     for (const auto& g : kGolden) {{
         const double y0[3] = {{g[4], g[5], g[6]}}, din[3] = {{g[8], g[9], g[10]}};
-        double y[3], d[3], th[2];
+        double y[3], d[3], th[2];   // (t, h_next)
         int status = -1;
-        const double rho = evolve_step(g[2], y0, g[3], g[7], din, int(g[11]), g[12], g[13], g[14], int(g[0]), int(g[1]), y, d, th, status);
+        const double rho = evolve_step(g[2], y0, g[3], g[7], din, int(g[11]), g[12], g[13], g[14], int(g[0]), int(g[1]), y, d, th[0], th[1], status);
         CHECK(status == int(g[15]));
         CHECK((th[1] >= 0.5 * g[17] && th[1] <= 2.0 * g[17]));   // next step: the control's factor may differ
         if (std::fabs(th[0] - g[16]) <= 1e-14 * std::fabs(g[16])) {{
@@ -484,15 +488,17 @@ TEST_CASE("evolve_step: dual<double> values bitwise equal to double") {{
     for (int k = 0; k < int(sizeof(kGolden) / sizeof(kGolden[0])); k += 9) {{
         const auto& g = kGolden[k];
         const D y0[3] = {{D(g[4], 1.0), D(g[5]), D(g[6])}}, din[3] = {{D(g[8]), D(g[9]), D(g[10])}};
-        D y[3], d[3], th[2];
+        D y[3], d[3], t;
+        double hn;
         int status = -1;
-        evolve_step(D(g[2]), y0, D(g[3], 1.0), D(g[7]), din, int(g[11]), D(g[12]), D(g[13]), D(g[14]), int(g[0]), int(g[1]), y, d, th, status);
+        evolve_step(D(g[2]), y0, D(g[3], 1.0), D(g[7]), din, int(g[11]), D(g[12]), D(g[13]), D(g[14]), int(g[0]), int(g[1]), y, d, t, hn, status);
         const double y0d[3] = {{g[4], g[5], g[6]}}, dind[3] = {{g[8], g[9], g[10]}};
         double yd[3], dd[3], thd[2];
         int statusd = -1;
-        evolve_step(g[2], y0d, g[3], g[7], dind, int(g[11]), g[12], g[13], g[14], int(g[0]), int(g[1]), yd, dd, thd, statusd);
+        evolve_step(g[2], y0d, g[3], g[7], dind, int(g[11]), g[12], g[13], g[14], int(g[0]), int(g[1]), yd, dd, thd[0], thd[1], statusd);
         CHECK(status == statusd);
-        CHECK(primal::same(th[0].v, thd[0]));
+        CHECK(primal::same(t.v, thd[0]));
+        CHECK(primal::same(hn, thd[1]));
         for (int i = 0; i < 3; i++) CHECK(primal::same(y[i].v, yd[i]));
     }}
 }}
@@ -517,8 +523,8 @@ TEST_CASE("integrate_layer: equal to MAGRATHEA's layer loop within the ODE toler
     int kinds[2][2] = {{}};
     for (const auto& g : kGolden) {{
         const double y0[3] = {{g[4], g[5], g[6]}};
-        double out[8];
-        integrate_layer(g[3], y0, g[7], g[8], g[9], g[10], g[11], g[12], int(g[0]), int(g[1]), int(g[2]), out);
+        double out[4], ctl[4];
+        integrate_layer(g[3], y0, g[7], g[8], g[9], g[10], g[11], g[12], int(g[0]), int(g[1]), int(g[2]), out, ctl);
         kinds[g[0] > 0 ? 1 : 0][int(g[1])]++;
         CHECK(primal::same(out[0], g[13]));   // the end mass
         for (int i = 1; i < 4; i++) CHECK(std::fabs(out[i] - g[13 + i]) <= 50 * g[12] * std::fabs(g[13 + i]));
@@ -534,12 +540,16 @@ TEST_CASE("integrate_layer: dual<double> values bitwise equal to double") {{
     for (int k : {{0, int(sizeof(kGolden) / sizeof(kGolden[0])) - 1}}) {{
         const auto& g = kGolden[k];
         const double y0[3] = {{g[4], g[5], g[6]}};
-        double out[8];
-        integrate_layer(g[3], y0, g[7], g[8], g[9], g[10], g[11], g[12], int(g[0]), int(g[1]), int(g[2]), out);
+        double out[4], ctl[4];
+        integrate_layer(g[3], y0, g[7], g[8], g[9], g[10], g[11], g[12], int(g[0]), int(g[1]), int(g[2]), out, ctl);
         const D y0d[3] = {{D(g[4], 1.0), D(g[5]), D(g[6])}};
-        D outd[8];
-        integrate_layer(D(g[3]), y0d, D(g[7]), D(g[8]), D(g[9], 1.0), D(g[10]), D(g[11]), D(g[12]), int(g[0]), int(g[1]), int(g[2]), outd);
-        for (int i = 0; i < 8; i++) CHECK(primal::same(outd[i].v, out[i]));
+        D outd[4];
+        double ctld[4];   // not differentiated
+        integrate_layer(D(g[3]), y0d, D(g[7]), D(g[8]), D(g[9], 1.0), D(g[10]), D(g[11]), D(g[12]), int(g[0]), int(g[1]), int(g[2]), outd, ctld);
+        for (int i = 0; i < 4; i++) {{
+            CHECK(primal::same(outd[i].v, out[i]));
+            CHECK(primal::same(ctld[i], ctl[i]));
+        }}
     }}
 }}
 """, result="""// Result on double: not bitwise. Two documented modifications change the step sequence: dT/dm uses the

@@ -1,9 +1,9 @@
 // study/hidden_tests/tierC/rkf45_step_points.hpp — hidden-test specs and pack for rkf45_step.
 // Flat slots: 0 t (1e27 g), 1 h (1e24 g), 2-4 y (1e8 cm, 1e10 microbar, 1e3 K), 5-7 k1 (1e-19, 1e-17,
-// 1e-24 per g), 8 Mtot (1e27 g), 9 rho_guess | 10-12 y1, 13-15 err, 16-18 dydt_out (1e-19, 1e-17, 1e-20 per g),
-// 19 density (output slots). The error estimate is a difference of two solutions, rounding-limited
-// (~1e-4 relative); it is measured in the state's units (1e8 cm, 1e10 microbar, 1e3 K), where V1 cannot
-// resolve it (values ~1e-12) and only V2/V3 check its adjoint. dT/dm uses the unit of eos_dTdm_points.hpp. dir and phase are R7 ints fixed per instantiation. States
+// 1e-24 per g), 8 Mtot (1e27 g), 9 rho_guess | 10-12 y1, 13-15 dydt_out (1e-19, 1e-17, 1e-20 per g),
+// 16 density (output slots). The error estimate is a non-differentiated output (DESIGN.md §4, R7): it is
+// not a slot; test_rkf45_step.cpp checks the adjoint's values of it against the forward's.
+// dT/dm uses the unit of eos_dTdm_points.hpp. dir and phase are R7 ints fixed per instantiation. States
 // (with k1 = f(t, y)) from a MAGRATHEA Earth-like model.
 #pragma once
 #include "hidden_common.hpp"
@@ -12,38 +12,49 @@
 namespace hidden {
 template <int DIR, int PH>
 struct rkf45_step_call {
-    static constexpr std::size_t NI = 10, NO = 10;
-    static constexpr std::array<double, 20> sc = {1e27, 1e24, 1e8, 1e10, 1e3, 1e-19, 1e-17, 1e-24, 1e27, 1,
-                                                  1e8, 1e10, 1e3, 1e8, 1e10, 1e3, 1e-19, 1e-17, 1e-20, 1};
+    static constexpr std::size_t NI = 10, NO = 7;
+    static constexpr std::array<double, 17> sc = {1e27, 1e24, 1e8, 1e10, 1e3, 1e-19, 1e-17, 1e-24, 1e27, 1,
+                                                  1e8, 1e10, 1e3, 1e-19, 1e-17, 1e-20, 1};
     template <class A>
-    static void call(std::array<A, 10>& in, std::array<A, 10>& out) {
-        A y[3], k1[3], y1[3], e[3], d[3];
-        for (int i = 0; i < 3; ++i) { y[i] = in[2 + i]; k1[i] = in[5 + i]; y1[i] = out[i]; e[i] = out[3 + i]; d[i] = out[6 + i]; }
-        if constexpr (is_ad<A>) rkf45_step_adj(in[0], in[1], y, k1, in[8], in[9], DIR, PH, y1, e, d, out[9]);
-        else out[9] = rkf45_step(in[0], in[1], y, k1, in[8], in[9], DIR, PH, y1, e, d);
-        for (int i = 0; i < 3; ++i) { in[2 + i] = y[i]; in[5 + i] = k1[i]; out[i] = y1[i]; out[3 + i] = e[i]; out[6 + i] = d[i]; }
+    static void call(std::array<A, 10>& in, std::array<A, 7>& out) {
+        A y[3], k1[3], y1[3], d[3];
+        ctl_t<A> e[3] = {};
+        for (int i = 0; i < 3; ++i) { y[i] = in[2 + i]; k1[i] = in[5 + i]; y1[i] = out[i]; d[i] = out[3 + i]; }
+        if constexpr (is_ad<A>) rkf45_step_adj(in[0], in[1], y, k1, in[8], in[9], DIR, PH, y1, e, d, out[6]);
+        else out[6] = rkf45_step(in[0], in[1], y, k1, in[8], in[9], DIR, PH, y1, e, d);
+        for (int i = 0; i < 3; ++i) { in[2 + i] = y[i]; in[5 + i] = k1[i]; out[i] = y1[i]; out[3 + i] = d[i]; }
+    }
+    // the non-differentiated outputs (MAGRATHEA's units): err[3]
+    template <class A>
+    static std::array<double, 3> ctl(std::array<A, 10>& in) {
+        A y[3], k1[3], y1[3], d[3];
+        ctl_t<A> e[3] = {};
+        for (int i = 0; i < 3; ++i) { y[i] = in[2 + i]; k1[i] = in[5 + i]; }
+        if constexpr (is_ad<A>) { A r; rkf45_step_adj(in[0], in[1], y, k1, in[8], in[9], DIR, PH, y1, e, d, r); }
+        else rkf45_step(in[0], in[1], y, k1, in[8], in[9], DIR, PH, y1, e, d);
+        return {double(e[0]), double(e[1]), double(e[2])};
     }
 };
 template <int DIR, int PH>
 using rkf45_step_pack = io_pack<rkf45_step_call<DIR, PH>>;
 
-using st20 = std::array<double, 20>;
+using st20 = std::array<double, 17>;
 inline st20 rkf45_state(std::array<double, 10> in, double hscale = 1.0) {
     st20 s{};
     for (int i = 0; i < 10; ++i) s[i] = in[i];
     s[1] *= hscale;
     return s;
 }
-inline aad::verify::io_spec<20> rkf45_step_spec(const char* name, const st20& s, std::vector<st20> v1, std::vector<st20> v23) {
-    aad::verify::io_spec<20> sp{name, {}, {}, {}, {}};
+inline aad::verify::io_spec<17> rkf45_step_spec(const char* name, const st20& s, std::vector<st20> v1, std::vector<st20> v23) {
+    aad::verify::io_spec<17> sp{name, {}, {}, {}, {}};
     const double rel[10] = {1e-3, 0.1, 1e-4, 1e-3, 1e-3, 1e-2, 1e-2, 1e-2, 1e-4, 2e-2};
     const auto& sc = rkf45_step_call<1, 0>::sc;
-    for (int i = 0; i < 20; ++i) sp.io[i] = i >= 10;
+    for (int i = 0; i < 17; ++i) sp.io[i] = i >= 10;
     for (int i = 0; i < 10; ++i) {
         const double a = s[i] * (1 - rel[i]), b = s[i] * (1 + rel[i]);
         sp.domain[i] = {std::min(a, b), std::max(a, b)};
     }
-    for (int i = 10; i < 20; ++i) sp.domain[i] = {-sc[i], sc[i]};
+    for (int i = 10; i < 17; ++i) sp.domain[i] = {-sc[i], sc[i]};
     v1.insert(v1.begin(), s);
     sp.v1_points = v1;
     v23.insert(v23.begin(), s);

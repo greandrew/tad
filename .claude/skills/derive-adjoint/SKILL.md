@@ -32,7 +32,9 @@ canonical forms:
   recorded). The reverse loop runs `n-1 … 0` with no exit test;
 - in-place external updates: snapshot statement `ad<T> g0 = +grid[j];` before the write (R6);
 - any value copy is `+x`, never a bare `ad<T>` RHS (R8); literals are `T(2)` (R7);
-- differentiated locals are `ad<T>`; non-differentiated locals keep their plain type (R7);
+- differentiated locals are `ad<T>`; non-differentiated locals keep their plain type (R7); a
+  non-differentiated output (`scalar_t<S>&` in the forward) is a plain `T&` computed from `.v`, with no
+  reverse statement;
 - an in-out parameter (`S&` in the forward) is external state: snapshot it into the loop/SSA
   locals first (`c[0] = +cold;`), compute on locals, and write it back exactly once at the end
   (`cold = +c[N];`) — see the "In-out slot" canonical form; a branch inside a loop records one

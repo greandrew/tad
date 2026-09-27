@@ -1,10 +1,11 @@
 // study/hidden_tests/tierC/shot_residual_points.hpp — hidden-test spec and pack for shot_residual.
 // Flat slots: 0 Rp (1e8 cm), 1 Pc (1e10 microbar = GPa), 2 Tc (1e3 K), 3 M (M_earth), 4 fc | 5-7 F / 1e3
 // (output slots). The tangent of a whole shot (~1400 steps) is linear in the seed only to ~1e-11
-// relative, so a correct adjoint and f<dual> differ by about that: in units of 1e3, |<ybar, ydot>| << 1
-// and V2's absolute 1e-12 covers it (>= 10x margin against a forward-mode reference adjoint). The
-// extrapolation branches (a trial point whose branch stops short of M_fit as P -> P0 or r -> 0) are not
-// V2/V3 points: there the tangent is linear in the seed only to ~1e-7; the primal regression covers them. Tsurf = 300 K, P0 = 1e5 microbar, ode_tol = 1e-12 are R7 constants (double).
+// relative (C1: the units 1e3 kept |<ybar, ydot>| << 1 under V2's then fixed 1e-12; V2 is condition-aware
+// since C2). The extrapolation branches (a trial point whose branch stops short of M_fit as P -> P0 or
+// r -> 0) are not V2/V3 points: they are taken only far from the root, and they interpolate with the
+// previous grid point, a non-differentiated output of integrate_layer (C2); the primal regression covers
+// them. Tsurf = 300 K, P0 = 1e5 microbar, ode_tol = 1e-12 are R7 constants (double).
 // x* = converged (Rp, Pc, Tc) of the Earth-like (1, 0.325) and TRAPPIST-1 f-like (1.039, 0.30) planets.
 #pragma once
 #include "hidden_common.hpp"

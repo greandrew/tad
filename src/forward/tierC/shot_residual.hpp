@@ -31,7 +31,10 @@
 /// (@p Rp, @p P0, @p Tsurf) through the mantle and, if needed, the core, to the fitting mass. Each layer
 /// starts at the phase and density (Newton start −1) of its first point and with MAGRATHEA's first step
 /// @f$r^4P/(1000\,G\,m)@f$. MAGRATHEA's corrections for a branch that stops short of the fitting mass
-/// (pressure below @p P0 inside-out, P ≥ 10¹⁵ µbar outside-in) are kept. Configuration: adiabatic, no
+/// (pressure below @p P0 inside-out, P ≥ 10¹⁵ µbar outside-in) are kept; the grid point before the last
+/// one, which they interpolate with, is a non-differentiated output of `integrate_layer` (it depends on
+/// where the step control put the grid), so its contribution to those corrections is not differentiated.
+/// Converged shots reach the fitting mass on both branches and do not take them. Configuration: adiabatic, no
 /// temperature jumps at the layer boundaries, no hydrosphere or atmosphere. Any failure (no phase, a
 /// density or integration failure) gives NaN in @p F.
 /// Host-only (`AAD_HOST`, registry `profile = "host"`): it never runs on device. The adjoint is
@@ -92,18 +95,19 @@ AAD_HOST void shot_residual(S Rp, S Pc, S Tc, S M, S fc, S Tsurf, S P0, S ode_to
     const S rho1 = eos_density(P1, T1, rho_s, ph_c);
     if (!magrathea_finite(rho1) || !magrathea_finite(T1)) return;
     // ---- inside-out: core, then the mantle if the fitting mass lies there ----
-    S out[8];
+    S out[4];
+    aad::scalar_t<S> ctl[4];   // integrate_layer's non-differentiated outputs: last step, previous grid point
     const S yi[3] = {r1, P1, T1};
     const int ph_i0 = magrathea_find_phase(0, P1, T1);
     if (ph_i0 < 0) return;
     const S rs_i0 = eos_density(P1, T1, S(-1), ph_i0);
-    integrate_layer(M1, yi, S(0.25) * M1, rs_i0, aad::min(Mfit, Mc * S(ME)), Mtot, P0, ode_tol, 1, 0, ph_i0, out);
+    integrate_layer(M1, yi, S(0.25) * M1, rs_i0, aad::min(Mfit, Mc * S(ME)), Mtot, P0, ode_tol, 1, 0, ph_i0, out, ctl);
     S mi = out[0];
     S Ri = out[1];
     S Pi = out[2];
     S Ti = out[3];
-    S Mprev = out[5];
-    S Tprev = out[7];
+    S Mprev = S(ctl[1]);
+    S Tprev = S(ctl[3]);
     if (!magrathea_finite(mi)) return;
     if (!(mi > S(1 - 1E-15) * Mfit || Pi <= P0)) {
         const S ym[3] = {Ri, Pi, Ti};
@@ -112,13 +116,13 @@ AAD_HOST void shot_residual(S Rp, S Pc, S Tc, S M, S fc, S Tsurf, S P0, S ode_to
         // MAGRATHEA starts this density at the temperature of the central ball, not at Ti
         const S rs_i1 = eos_density(Pi, T1, S(-1), ph_i1);
         const S h_i1 = aad::pow(Ri, S(4)) * Pi / (S(1000 * G) * mi);
-        integrate_layer(mi, ym, h_i1, rs_i1, aad::min(Mfit, (Mc + Mm) * S(ME)), Mtot, P0, ode_tol, 1, 1, ph_i1, out);
+        integrate_layer(mi, ym, h_i1, rs_i1, aad::min(Mfit, (Mc + Mm) * S(ME)), Mtot, P0, ode_tol, 1, 1, ph_i1, out, ctl);
         mi = out[0];
         Ri = out[1];
         Pi = out[2];
         Ti = out[3];
-        Mprev = out[5];
-        Tprev = out[7];
+        Mprev = S(ctl[1]);
+        Tprev = S(ctl[3]);
         if (!magrathea_finite(mi)) return;
     }
     if (mi < S(0.999) * Mfit && Pi <= P0) {
@@ -140,14 +144,14 @@ AAD_HOST void shot_residual(S Rp, S Pc, S Tc, S M, S fc, S Tsurf, S P0, S ode_to
     const int ph_o0 = magrathea_find_phase(1, P0, Tsurf);
     if (ph_o0 < 0) return;
     const S rs_o0 = eos_density(P0, Tsurf, S(-1), ph_o0);
-    integrate_layer(mo0, yo, h_o0, rs_o0, aad::min(Mtot - Mfit, Mm * S(ME)), Mtot, S(P_max), ode_tol, -1, 1, ph_o0, out);
+    integrate_layer(mo0, yo, h_o0, rs_o0, aad::min(Mtot - Mfit, Mm * S(ME)), Mtot, S(P_max), ode_tol, -1, 1, ph_o0, out, ctl);
     S mo = out[0];
     S Ro = out[1];
     S Po = out[2];
     S To = out[3];
-    S Mnext = out[5];
-    S Pnext = out[6];
-    S Tnext = out[7];
+    S Mnext = S(ctl[1]);
+    S Pnext = S(ctl[2]);
+    S Tnext = S(ctl[3]);
     if (!magrathea_finite(mo)) return;
     if (!(mo > S(1 - 1E-15) * (Mtot - Mfit) || Po >= S(P_max))) {
         const S yc[3] = {Ro, Po, To};
@@ -155,14 +159,14 @@ AAD_HOST void shot_residual(S Rp, S Pc, S Tc, S M, S fc, S Tsurf, S P0, S ode_to
         if (ph_o1 < 0) return;
         const S rs_o1 = eos_density(Po, To, S(-1), ph_o1);
         const S h_o1 = aad::pow(Ro, S(4)) * Po / (S(1000 * G) * (Mtot - mo));
-        integrate_layer(mo, yc, h_o1, rs_o1, aad::min(Mtot - Mfit, Mtot), Mtot, S(P_max), ode_tol, -1, 0, ph_o1, out);
+        integrate_layer(mo, yc, h_o1, rs_o1, aad::min(Mtot - Mfit, Mtot), Mtot, S(P_max), ode_tol, -1, 0, ph_o1, out, ctl);
         mo = out[0];
         Ro = out[1];
         Po = out[2];
         To = out[3];
-        Mnext = out[5];
-        Pnext = out[6];
-        Tnext = out[7];
+        Mnext = S(ctl[1]);
+        Pnext = S(ctl[2]);
+        Tnext = S(ctl[3]);
         if (!magrathea_finite(mo)) return;
     }
     if (mo < S(0.999) * (Mtot - Mfit) && Po > S(9E14)) {

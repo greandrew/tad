@@ -1,5 +1,6 @@
 // tests/adjoint/verify.hpp — the V1/V2/V3 drivers (scalar-return and in-out state functions) with the
-// DESIGN.md §9 tolerances hard-coded.
+// DESIGN.md §9 tolerances hard-coded. V1's reference difference uses the forward instantiated on
+// long double (host only, §7); V2's condition factor is the tangent's own rounding on the same path.
 // Library infrastructure: adjoint tests include it and declare only function, adjoint, arity,
 // domain and hand-chosen points. adjoint-writer never edits this file. Host-only test code.
 #pragma once
@@ -32,8 +33,14 @@ struct spec {
 
 // DESIGN.md §9 — the only copy of these numbers.
 namespace tol {
-constexpr double v1_rel    = 1e-6;    // |fd - ad| <= v1_rel * max(1, |fd|)
-constexpr double v2_abs    = 1e-12;   // |<ybar,ydot> - <xbar,xdot>| <= v2_abs * scale
+constexpr double v1_rel    = 1e-6;    // |fd - ad| <= max(v1_rel * max(1, |fd|, |f(x)|/D_i), v2_cond * r_i),
+                                      // fd taken on f<long double>, r_i the tangent's own rounding in
+                                      // component i (same split test as V2)
+constexpr double v2_abs    = 1e-12;   // |<ybar,ydot> - <xbar,xdot>| <= max(v2_abs, v2_cond * d) * scale
+constexpr double v2_cond   = 10.0;    // d = |<ybar, ydot(xdot) - ydot(u) - ydot(xdot - u)>| / scale, u a random
+                                      // split (the largest of v2_splits): the tangent's own rounding, on the
+                                      // same execution path
+constexpr int    v2_splits = 3;
 constexpr double v3_value  = 1e-14;   // |y.v - f(x)| <= v3_value * max(1, |y|)
 constexpr double v3_double = 1e-14;   // |xbar2 - 2 xbar1| <= v3_double * max(1, |xbar1|)  (§9: not bitwise)
 }  // namespace tol
@@ -69,6 +76,21 @@ template <class F, std::size_t N>
 dual<double> eval(F& f, const std::array<dual<double>, N>& x) {
     return std::apply([&](auto... a) { return f(a...); }, x);
 }
+// V1's long-double reference (DESIGN §9): the same forward, instantiated on long double.
+template <class F, std::size_t N>
+long double eval(F& f, const std::array<long double, N>& x) {
+    return std::apply([&](auto... a) { return f(a...); }, x);
+}
+template <class F, std::size_t N>
+dual<long double> eval(F& f, const std::array<dual<long double>, N>& x) {
+    return std::apply([&](auto... a) { return f(a...); }, x);
+}
+template <std::size_t N>
+std::array<long double, N> widen(const std::array<double, N>& x) {
+    std::array<long double, N> w{};
+    for (std::size_t i = 0; i < N; ++i) w[i] = x[i];
+    return w;
+}
 template <class A, std::size_t N>
 void call_adj(A& adj, std::array<ad<double>, N>& x, ad<double>& y) {
     std::apply([&](auto&... a) { adj(a..., y); }, x);
@@ -87,6 +109,32 @@ std::array<double, N> gradient(A& adj, const std::array<double, N>& x, double yb
     return g;
 }
 
+// r_i: the rounding of the tangent's component i on the same execution path, |ydot(e_i) - ydot(u) -
+// ydot(e_i - u)| for random u (largest of v2_splits): a correct adjoint deviates from the exact
+// derivative by about that much, which for a long chain can exceed V1's 1e-6 (DESIGN §9).
+template <class F, std::size_t N>
+double tangent_rounding(F& f, const std::array<double, N>& x, std::size_t i, std::mt19937_64& g) {
+    std::array<dual<double>, N> e{};
+    for (std::size_t j = 0; j < N; ++j) e[j] = dual<double>(x[j], j == i ? 1.0 : 0.0);
+    const double t = eval(f, e).d;
+    double r = 0.0;
+    for (int k = 0; k < 3; ++k) {
+        std::array<dual<double>, N> a{}, b{};
+        for (std::size_t j = 0; j < N; ++j) {
+            const double u = 2.0 * u01(g) - 1.0;
+            a[j] = dual<double>(x[j], u);
+            b[j] = dual<double>(x[j], (j == i ? 1.0 : 0.0) - u);
+        }
+        r = std::max(r, std::fabs(t - (eval(f, a).d + eval(f, b).d)));
+    }
+    return r;
+}
+
+// D_i = max(|lo_i|, |hi_i|): the argument's magnitude; |f(x)|/D_i is the derivative scale V1 measures
+// against, so a weakly coupled argument (|df/dx_i| large but |df/dx_i|·D_i << |f|) is judged on the
+// change it causes in f, not on a relative accuracy no difference quotient can deliver (DESIGN §9).
+inline double dom_mag(const range& d) { return std::max(std::fabs(d.lo), std::fabs(d.hi)); }
+
 // V1 step (DESIGN §9): h_i = eps^(1/3) * max(|x_i|, D_i), D_i = max(|lo_i|, |hi_i|) of the declared
 // domain — a floor of 1 was a 0.1 % step on arguments of magnitude 0.005 (truncation error 1e-6).
 inline double fd_step(double x, const range& d) {
@@ -94,25 +142,29 @@ inline double fd_step(double x, const range& d) {
     return cbrt_eps * std::max(std::fabs(x), std::max(std::fabs(d.lo), std::fabs(d.hi)));
 }
 
-// V1: central finite difference on f<double>.
+// V1: central finite difference on f<long double> (DESIGN §9): the reference carries the function's
+// truncation error at step h but not double's rounding, which a difference quotient amplifies by 1/h.
 template <std::size_t N, class F, class A>
 void v1(const spec<N>& s, F f, A adj) {
     const auto pts = points(s, s.v1_points);
+    std::mt19937_64 rg(seed_for(s.name) + 3);
     double max_rel = 0.0;
     for (std::size_t p = 0; p < pts.size(); ++p) {
         const auto& x = pts[p];
         const auto g = gradient(adj, x, 1.0);
+        const double fx = std::fabs(eval(f, x));
         for (std::size_t i = 0; i < N; ++i) {
-            const double h = fd_step(x[i], s.domain[i]);
-            auto xp = x; xp[i] = x[i] + h;
-            auto xm = x; xm[i] = x[i] - h;
-            const double fd = (eval(f, xp) - eval(f, xm)) / (xp[i] - xm[i]);   // realised step
+            const long double h = fd_step(x[i], s.domain[i]);
+            auto xp = widen(x); xp[i] += h;
+            auto xm = widen(x); xm[i] -= h;
+            const double fd = double((eval(f, xp) - eval(f, xm)) / (xp[i] - xm[i]));   // realised step
             const double err = std::fabs(fd - g[i]);
-            const double rel = err / std::max(1.0, std::fabs(fd));
-            max_rel = std::max(max_rel, rel);
+            const double ref = std::max({1.0, std::fabs(fd), fx / dom_mag(s.domain[i])});   // unit-invariant floor
+            const double r = tangent_rounding(f, x, i, rg);
+            max_rel = std::max(max_rel, err / ref);
             INFO("V1 " << doctest::String(s.name) << " point " << p << " component " << i << " x=" << x[i]
-                       << " fd=" << fd << " ad=" << g[i]);
-            CHECK(err <= tol::v1_rel * std::max(1.0, std::fabs(fd)));
+                       << " fd=" << fd << " ad=" << g[i] << " tangent rounding r=" << r);
+            CHECK(err <= std::max(tol::v1_rel * ref, tol::v2_cond * r));
         }
     }
     MESSAGE("V1 max rel err " << max_rel << " (" << doctest::String(s.name) << ", " << pts.size() << " points)");
@@ -123,7 +175,7 @@ template <std::size_t N, class F, class A>
 void v2(const spec<N>& s, F f, A adj) {
     const auto pts = points(s, s.v23_points);
     std::mt19937_64 g(seed_for(s.name) + 1);
-    double max_abs = 0.0;
+    double max_abs = 0.0, max_c = 1.0;
     for (std::size_t p = 0; p < pts.size(); ++p) {
         const auto& x = pts[p];
         std::array<double, N> xdot{};
@@ -132,17 +184,31 @@ void v2(const spec<N>& s, F f, A adj) {
         std::array<dual<double>, N> xd{};
         for (std::size_t i = 0; i < N; ++i) xd[i] = dual<double>(x[i], xdot[i]);
         const double ydot = eval(f, xd).d;
+        double dsplit = 0.0;   // same values, same path: the splits differ from ydot by rounding only
+        for (int k = 0; k < tol::v2_splits; ++k) {
+            std::array<dual<double>, N> xu{}, xr{};
+            for (std::size_t i = 0; i < N; ++i) {
+                const double u = 2.0 * u01(g) - 1.0;
+                xu[i] = dual<double>(x[i], u);
+                xr[i] = dual<double>(x[i], xdot[i] - u);
+            }
+            dsplit = std::max(dsplit, std::fabs(ybar * ydot - ybar * (eval(f, xu).d + eval(f, xr).d)));
+        }
         const auto xbar = gradient(adj, x, ybar);
         const double lhs = ybar * ydot;
         double rhs = 0.0;
         for (std::size_t i = 0; i < N; ++i) rhs += xbar[i] * xdot[i];
         const double scale = std::max({1.0, std::fabs(lhs), std::fabs(rhs)});
         const double err = std::fabs(lhs - rhs);
+        const double d = dsplit / scale;   // the tangent's own rounding
+        const double bound = std::max(tol::v2_abs, tol::v2_cond * d);
         max_abs = std::max(max_abs, err);
-        INFO("V2 " << doctest::String(s.name) << " point " << p << " <ybar,ydot>=" << lhs << " <xbar,xdot>=" << rhs);
-        CHECK(err <= tol::v2_abs * scale);
+        max_c = std::max(max_c, bound / tol::v2_abs);
+        INFO("V2 " << doctest::String(s.name) << " point " << p << " <ybar,ydot>=" << lhs << " <xbar,xdot>=" << rhs
+                   << " tangent rounding d=" << d);
+        CHECK(err <= bound * scale);
     }
-    MESSAGE("V2 max abs err " << max_abs << " (" << doctest::String(s.name) << ")");
+    MESSAGE("V2 max abs err " << max_abs << " (" << doctest::String(s.name) << ", condition factor " << max_c << ")");
 }
 
 // V3: the §4 contract. Seed, call: y.a == 0, y.v == f(x), input values unchanged;
@@ -224,6 +290,24 @@ std::array<S, N> eval_io(F& f, const std::array<S, N>& x) {
     return a;
 }
 
+template <class F, std::size_t N>
+double tangent_rounding_io(F& f, const std::array<double, N>& x, std::size_t i, std::size_t m, std::mt19937_64& g) {
+    std::array<dual<double>, N> e{};
+    for (std::size_t j = 0; j < N; ++j) e[j] = dual<double>(x[j], j == i ? 1.0 : 0.0);
+    const double t = eval_io(f, e)[m].d;
+    double r = 0.0;
+    for (int k = 0; k < 3; ++k) {
+        std::array<dual<double>, N> a{}, b{};
+        for (std::size_t j = 0; j < N; ++j) {
+            const double u = 2.0 * u01(g) - 1.0;
+            a[j] = dual<double>(x[j], u);
+            b[j] = dual<double>(x[j], (j == i ? 1.0 : 0.0) - u);
+        }
+        r = std::max(r, std::fabs(t - (eval_io(f, a)[m].d + eval_io(f, b)[m].d)));
+    }
+    return r;
+}
+
 // Seed the in-out slots with ybar (pure inputs 0), call once, return every slot's .a.
 template <class A, std::size_t N>
 std::array<double, N> gradient_io(A& adj, const io_spec<N>& s, const std::array<double, N>& x,
@@ -240,6 +324,7 @@ std::array<double, N> gradient_io(A& adj, const io_spec<N>& s, const std::array<
 template <std::size_t N, class F, class A>
 void v1_io(const io_spec<N>& s, F f, A adj) {
     const auto pts = points(s, s.v1_points);
+    std::mt19937_64 rg(seed_for(s.name) + 3);
     double max_rel = 0.0;
     for (std::size_t p = 0; p < pts.size(); ++p) {
         const auto& x = pts[p];
@@ -248,16 +333,19 @@ void v1_io(const io_spec<N>& s, F f, A adj) {
             std::array<double, N> e{};
             e[m] = 1.0;
             const auto g = gradient_io(adj, s, x, e);
+            const double fx = std::fabs(eval_io(f, x)[m]);
             for (std::size_t i = 0; i < N; ++i) {
-                const double h = fd_step(x[i], s.domain[i]);
-                auto xp = x; xp[i] = x[i] + h;
-                auto xm = x; xm[i] = x[i] - h;
-                const double fd = (eval_io(f, xp)[m] - eval_io(f, xm)[m]) / (xp[i] - xm[i]);
+                const long double h = fd_step(x[i], s.domain[i]);
+                auto xp = widen(x); xp[i] += h;
+                auto xm = widen(x); xm[i] -= h;
+                const double fd = double((eval_io(f, xp)[m] - eval_io(f, xm)[m]) / (xp[i] - xm[i]));
                 const double err = std::fabs(fd - g[i]);
-                max_rel = std::max(max_rel, err / std::max(1.0, std::fabs(fd)));
+                const double ref = std::max({1.0, std::fabs(fd), fx / dom_mag(s.domain[i])});   // unit-invariant floor
+                const double r = tangent_rounding_io(f, x, i, m, rg);
+                max_rel = std::max(max_rel, err / ref);
                 INFO("V1 " << doctest::String(s.name) << " point " << p << " output " << m << " component " << i
-                           << " x=" << x[i] << " fd=" << fd << " ad=" << g[i]);
-                CHECK(err <= tol::v1_rel * std::max(1.0, std::fabs(fd)));
+                           << " x=" << x[i] << " fd=" << fd << " ad=" << g[i] << " tangent rounding r=" << r);
+                CHECK(err <= std::max(tol::v1_rel * ref, tol::v2_cond * r));
             }
         }
     }
@@ -270,7 +358,7 @@ template <std::size_t N, class F, class A>
 void v2_io(const io_spec<N>& s, F f, A adj) {
     const auto pts = points(s, s.v23_points);
     std::mt19937_64 g(seed_for(s.name) + 1);
-    double max_abs = 0.0;
+    double max_abs = 0.0, max_c = 1.0;
     for (std::size_t p = 0; p < pts.size(); ++p) {
         const auto& x = pts[p];
         std::array<double, N> xdot{}, ybar{};
@@ -282,13 +370,31 @@ void v2_io(const io_spec<N>& s, F f, A adj) {
         const auto xbar = gradient_io(adj, s, x, ybar);
         double lhs = 0.0, rhs = 0.0;
         for (std::size_t i = 0; i < N; ++i) { if (s.io[i]) lhs += ybar[i] * yd[i].d; rhs += xbar[i] * xdot[i]; }
+        double dsplit = 0.0;   // same values, same path: the splits differ from lhs by rounding only
+        for (int k = 0; k < tol::v2_splits; ++k) {
+            std::array<dual<double>, N> xu{}, xr{};
+            for (std::size_t i = 0; i < N; ++i) {
+                const double u = 2.0 * u01(g) - 1.0;
+                xu[i] = dual<double>(x[i], u);
+                xr[i] = dual<double>(x[i], xdot[i] - u);
+            }
+            const auto yu = eval_io(f, xu);
+            const auto yr = eval_io(f, xr);
+            double split = 0.0;
+            for (std::size_t i = 0; i < N; ++i) if (s.io[i]) split += ybar[i] * (yu[i].d + yr[i].d);
+            dsplit = std::max(dsplit, std::fabs(lhs - split));
+        }
         const double scale = std::max({1.0, std::fabs(lhs), std::fabs(rhs)});
         const double err = std::fabs(lhs - rhs);
+        const double d = dsplit / scale;   // the tangent's own rounding
+        const double bound = std::max(tol::v2_abs, tol::v2_cond * d);
         max_abs = std::max(max_abs, err);
-        INFO("V2 " << doctest::String(s.name) << " point " << p << " <ybar,ydot>=" << lhs << " <xbar,xdot>=" << rhs);
-        CHECK(err <= tol::v2_abs * scale);
+        max_c = std::max(max_c, bound / tol::v2_abs);
+        INFO("V2 " << doctest::String(s.name) << " point " << p << " <ybar,ydot>=" << lhs << " <xbar,xdot>=" << rhs
+                   << " tangent rounding d=" << d);
+        CHECK(err <= bound * scale);
     }
-    MESSAGE("V2 max abs err " << max_abs << " (" << doctest::String(s.name) << ")");
+    MESSAGE("V2 max abs err " << max_abs << " (" << doctest::String(s.name) << ", condition factor " << max_c << ")");
 }
 
 // V3 (io): seed, call: in-out .v == post-state from f<double>, pure-input .v unchanged; restore the

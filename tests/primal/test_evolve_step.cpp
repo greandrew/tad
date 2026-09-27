@@ -97,9 +97,9 @@ TEST_CASE("evolve_step: equal to gsl_odeiv2_evolve_apply on double within the st
     int finals = 0, reuses = 0, same_step = 0;
     for (const auto& g : kGolden) {
         const double y0[3] = {g[4], g[5], g[6]}, din[3] = {g[8], g[9], g[10]};
-        double y[3], d[3], th[2];
+        double y[3], d[3], th[2];   // (t, h_next)
         int status = -1;
-        const double rho = evolve_step(g[2], y0, g[3], g[7], din, int(g[11]), g[12], g[13], g[14], int(g[0]), int(g[1]), y, d, th, status);
+        const double rho = evolve_step(g[2], y0, g[3], g[7], din, int(g[11]), g[12], g[13], g[14], int(g[0]), int(g[1]), y, d, th[0], th[1], status);
         CHECK(status == int(g[15]));
         CHECK((th[1] >= 0.5 * g[17] && th[1] <= 2.0 * g[17]));   // next step: the control's factor may differ
         if (std::fabs(th[0] - g[16]) <= 1e-14 * std::fabs(g[16])) {
@@ -130,15 +130,17 @@ TEST_CASE("evolve_step: dual<double> values bitwise equal to double") {
     for (int k = 0; k < int(sizeof(kGolden) / sizeof(kGolden[0])); k += 9) {
         const auto& g = kGolden[k];
         const D y0[3] = {D(g[4], 1.0), D(g[5]), D(g[6])}, din[3] = {D(g[8]), D(g[9]), D(g[10])};
-        D y[3], d[3], th[2];
+        D y[3], d[3], t;
+        double hn;
         int status = -1;
-        evolve_step(D(g[2]), y0, D(g[3], 1.0), D(g[7]), din, int(g[11]), D(g[12]), D(g[13]), D(g[14]), int(g[0]), int(g[1]), y, d, th, status);
+        evolve_step(D(g[2]), y0, D(g[3], 1.0), D(g[7]), din, int(g[11]), D(g[12]), D(g[13]), D(g[14]), int(g[0]), int(g[1]), y, d, t, hn, status);
         const double y0d[3] = {g[4], g[5], g[6]}, dind[3] = {g[8], g[9], g[10]};
         double yd[3], dd[3], thd[2];
         int statusd = -1;
-        evolve_step(g[2], y0d, g[3], g[7], dind, int(g[11]), g[12], g[13], g[14], int(g[0]), int(g[1]), yd, dd, thd, statusd);
+        evolve_step(g[2], y0d, g[3], g[7], dind, int(g[11]), g[12], g[13], g[14], int(g[0]), int(g[1]), yd, dd, thd[0], thd[1], statusd);
         CHECK(status == statusd);
-        CHECK(primal::same(th[0].v, thd[0]));
+        CHECK(primal::same(t.v, thd[0]));
+        CHECK(primal::same(hn, thd[1]));
         for (int i = 0; i < 3; i++) CHECK(primal::same(y[i].v, yd[i]));
     }
 }

@@ -93,7 +93,7 @@ constexpr double kGolden[][22] = {
 TEST_CASE("rkf45_step: equal to GSL's rkf45 step on double") {
     for (const auto& g : kGolden) {
         const double y[3] = {g[4], g[5], g[6]}, k1[3] = {g[7], g[8], g[9]};
-        double y1[3], err[3], dout[3];
+        double y1[3], err[3], dout[3];   // err: not differentiated (double on every scalar type)
         const double rho = rkf45_step(g[2], g[3], y, k1, g[10], g[11], int(g[0]), int(g[1]), y1, err, dout);
         CHECK(std::fabs(rho - g[21]) <= 1e-14 * std::fabs(g[21]));
         for (int i = 0; i < 3; i++) {
@@ -109,11 +109,15 @@ TEST_CASE("rkf45_step: dual<double> values bitwise equal to double") {
         const auto& g = kGolden[k];
         using D = aad::dual<double>;
         const D y[3] = {D(g[4], 1.0), D(g[5]), D(g[6])}, k1[3] = {D(g[7]), D(g[8]), D(g[9])};
-        D y1[3], err[3], dout[3];
+        D y1[3], dout[3];
+        double err[3];
         const D rho = rkf45_step(D(g[2]), D(g[3], 1.0), y, k1, D(g[10]), D(g[11]), int(g[0]), int(g[1]), y1, err, dout);
         const double yd[3] = {g[4], g[5], g[6]}, k1d[3] = {g[7], g[8], g[9]};
         double y1d[3], errd[3], doutd[3];
         CHECK(primal::same(rho.v, rkf45_step(g[2], g[3], yd, k1d, g[10], g[11], int(g[0]), int(g[1]), y1d, errd, doutd)));
-        for (int i = 0; i < 3; i++) CHECK(primal::same(y1[i].v, y1d[i]));
+        for (int i = 0; i < 3; i++) {
+            CHECK(primal::same(y1[i].v, y1d[i]));
+            CHECK(primal::same(err[i], errd[i]));
+        }
     }
 }

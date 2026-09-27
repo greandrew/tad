@@ -1,9 +1,7 @@
 // study/hidden_tests/tierC/eos_dTdm_points.hpp — hidden-test specs for eos_dTdm.
 // Slots: m (1e27 g), r (1e8 cm), rho (g/cm^3), T (1e3 K) | dT/dm (1e-20 K/g); the phase id is an R7 int.
-// dT/dm contains two central differences (eos_dP_fd) whose rounding noise, differenced again by V1, is
-// ~1e-6 relative, and its tangent cancels to ~1e-12 of V2's scale in finer units: the output unit
-// 1e-20 K/g (values ~1e-5) puts V1 on its absolute branch and keeps V2 robust, so V1 bounds
-// the adjoint to that resolution; V2/V3 are exact.
+// The EOS partials inside are closed-form (eos_dP, C2); the output unit 1e-20 K/g (values ~1e-5) is kept
+// from C1, where it absorbed the noise of MAGRATHEA's central differences (eos_dP_fd).
 #pragma once
 #include "hidden_common.hpp"
 #include "src/forward/tierC/eos_dTdm.hpp"

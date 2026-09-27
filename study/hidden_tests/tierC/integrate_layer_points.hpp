@@ -1,11 +1,10 @@
 // study/hidden_tests/tierC/integrate_layer_points.hpp — hidden-test specs and pack for integrate_layer.
 // Flat slots: 0 m0 (1e27 g; g for a surface start), 1-3 y0 (1e8 cm, 1e10 microbar, 1e3 K), 4 h0 (g),
-// 5 rho0 (1e-12 g/cm^3), 6 m_end (1e27 g), 7 Mtot (1e27 g) | 8-15 out: m, r, P, T in the same units; the
-// suggested next step (1e36 g) and the
-// previous grid point (1e36 g, 1e18 microbar, 1e11 K) (output slots). The last two depend on where the
-// step-size control put the last grid point (its error estimate is rounding-limited and changes with the
-// step count), so in these units they are below V1's resolution and only V2/V3 check their adjoints;
-// the end state (r, P, T) is V1-resolved to the ODE tolerance. V1's error on the end state is about
+// 5 rho0 (1e-12 g/cm^3), 6 m_end (1e27 g), 7 Mtot (1e27 g) | 8-11 out: m, r, P, T in the same units
+// (output slots). The suggested next step and the previous grid point are non-differentiated outputs
+// (ctl, DESIGN.md §4, R7; C2): not slots; test_integrate_layer.cpp checks the adjoint's values of them
+// against the forward's. The end state (r, P, T) is V1-resolved to the ODE tolerance: the derivative is
+// taken at the executed step sequence and agrees with finite differences to about 300·ode_tol. V1's error on the end state is about
 // (jumps at the ODE tolerance where a step count changes) / (6e-6 × elasticity of the output in that
 // input): the first step h0 and the start density rho0 (a Newton start) act only at the tolerance level,
 // as do m0, P0 and T0 of a surface start (elasticities ~1e-8-1e-2: the first steps are limited by the
@@ -23,46 +22,55 @@
 
 namespace hidden {
 // SURF: the start is the surface (m0 = 0, slot in g). OUT multiplies the units of m, r, P, T at the end:
-// 1e5 for the whole mantle and 1e4 for Fo->Wds->Rwd (two switches 1e25 g apart), whose tangents (190
-// steps, located switches, a Newton solve and nested central differences in every right-hand side) are
-// linear in the seed only to ~1e-11 relative, so a correct adjoint and f<dual> differ by that much: in
-// these units |<ybar, ydot>| << 1 and V2's absolute 1e-12 covers it (a forward-mode reference adjoint
-// leaves >= 10x margin); 1e12 for the ode_tol 1e-6 instantiation, whose points are there for V2/V3 (V1
-// cannot resolve an integration that coarse).
+// 1e5 for the whole mantle and 1e4 for Fo->Wds->Rwd (two switches 1e25 g apart), chosen in C1 when the
+// tangents of these long integrations (190 steps, located switches, a Newton solve) had to fit V2's fixed
+// 1e-12 (V2 is condition-aware since C2); 1e12 for the ode_tol 1e-6 instantiation, which is V2/V3 only
+// (test_integrate_layer.cpp: at that tolerance V1 would measure the 300·ode_tol difference between the
+// derivative at the executed step sequence and finite differences, not the adjoint).
 template <int DIR, int LAYER, int PH, double PSTOP, double TOL, bool SURF = false, double OUT = 1.0>
 struct integrate_layer_call {
-    static constexpr std::size_t NI = 8, NO = 8;
+    static constexpr std::size_t NI = 8, NO = 4;
     static constexpr double v = OUT;
-    static constexpr std::array<double, 16> sc = {SURF ? 1 : 1e27, 1e8, SURF ? 1 : 1e10, SURF ? 1e-6 : 1e3, 1, 1e-12, 1e27, 1e27,
-                                                  1e27 * v, 1e8 * v, 1e10 * v, 1e3 * v, 1e45, 1e45, 1e35, 1e28};
+    static constexpr std::array<double, 12> sc = {SURF ? 1 : 1e27, 1e8, SURF ? 1 : 1e10, SURF ? 1e-6 : 1e3, 1, 1e-12, 1e27, 1e27,
+                                                  1e27 * v, 1e8 * v, 1e10 * v, 1e3 * v};
     template <class A>
-    static void call(std::array<A, 8>& in, std::array<A, 8>& out) {
-        A y0[3] = {in[1], in[2], in[3]}, o[8];
-        for (int i = 0; i < 8; ++i) o[i] = out[i];
-        if constexpr (is_ad<A>) integrate_layer_adj(in[0], y0, in[4], in[5], in[6], in[7], PSTOP, TOL, DIR, LAYER, PH, o);
-        else integrate_layer(in[0], y0, in[4], in[5], in[6], in[7], A(PSTOP), A(TOL), DIR, LAYER, PH, o);
+    static void call(std::array<A, 8>& in, std::array<A, 4>& out) {
+        std::array<double, 4> c{};
+        run(in, out, c);
+    }
+    // c = (h_next, previous grid point M, P, T): the non-differentiated outputs, MAGRATHEA's units
+    template <class A>
+    static void run(std::array<A, 8>& in, std::array<A, 4>& out, std::array<double, 4>& c) {
+        A y0[3] = {in[1], in[2], in[3]}, o[4];
+        ctl_t<A> k[4] = {};
+        for (int i = 0; i < 4; ++i) o[i] = out[i];
+        if constexpr (is_ad<A>) integrate_layer_adj(in[0], y0, in[4], in[5], in[6], in[7], PSTOP, TOL, DIR, LAYER, PH, o, k);
+        else integrate_layer(in[0], y0, in[4], in[5], in[6], in[7], A(PSTOP), A(TOL), DIR, LAYER, PH, o, k);
         for (int i = 0; i < 3; ++i) in[1 + i] = y0[i];
-        for (int i = 0; i < 8; ++i) out[i] = o[i];
+        for (int i = 0; i < 4; ++i) {
+            out[i] = o[i];
+            c[i] = double(k[i]);
+        }
     }
 };
 template <int DIR, int LAYER, int PH, double PSTOP, double TOL, bool SURF = false, double OUT = 1.0>
 using integrate_layer_pack = io_pack<integrate_layer_call<DIR, LAYER, PH, PSTOP, TOL, SURF, OUT>>;
 
-using st16 = std::array<double, 16>;
+using st16 = std::array<double, 12>;
 inline st16 layer_state(std::array<double, 8> in) {
     st16 s{};
     for (int i = 0; i < 8; ++i) s[i] = in[i];
     return s;
 }
 template <class Call>
-inline aad::verify::io_spec<16> integrate_layer_spec(const char* name, const st16& s, std::vector<st16> v1, std::vector<st16> v23) {
-    aad::verify::io_spec<16> sp{name, {}, {}, {}, {}};
+inline aad::verify::io_spec<12> integrate_layer_spec(const char* name, const st16& s, std::vector<st16> v1, std::vector<st16> v23) {
+    aad::verify::io_spec<12> sp{name, {}, {}, {}, {}};
     const double rel[8] = {1e-3, 1e-4, 1e-3, 1e-3, 0.1, 1e-2, 1e-4, 1e-5};
     const auto& sc = Call::sc;
-    for (int i = 0; i < 16; ++i) sp.io[i] = i >= 8;
+    for (int i = 0; i < 12; ++i) sp.io[i] = i >= 8;
     for (int i = 0; i < 8; ++i) sp.domain[i] = {s[i] * (1 - rel[i]), s[i] * (1 + rel[i])};
     if (s[0] == 0) sp.domain[0] = {0, 1e20};   // a start at the surface: m0 in [0, 1e20] g
-    for (int i = 8; i < 16; ++i) sp.domain[i] = {-sc[i], sc[i]};
+    for (int i = 8; i < 12; ++i) sp.domain[i] = {-sc[i], sc[i]};
     v1.insert(v1.begin(), s);
     sp.v1_points = v1;
     v23.insert(v23.begin(), s);

@@ -18,8 +18,10 @@ Target `$ARGUMENTS`: a function name, or `all` (default when empty).
   `ctest --test-dir <tree> -R 'cuda_'` in each.
 
 ## What each test means (tolerances are hard-coded in `tests/adjoint/verify.hpp`, DESIGN §9)
-- V1: central FD on `f<double>`, `h_i = ε^{1/3}·max(|x_i|, max(|lo_i|,|hi_i|))` (domain magnitude, not 1), `|fd − ad| ≤ 1e-6·max(1,|fd|)`; kink points ≥ 10h from the kink; a change of a loop's recorded count (R5) counts as a kink unless it moves the value below V1's resolution.
-- V2: `⟨ȳ,ẏ⟩ = ⟨x̄,ẋ⟩` with `ẏ` from `f<dual>`, `≤ 1e-12·scale`, `scale = max(1,|⟨ȳ,ẏ⟩|,|⟨x̄,ẋ⟩|)`.
+- V1: central FD on `f<long double>` (the reference; the adjoint is `double`), scale `max(1, |fd|, |f(x)|/D_i)`, bound `max(1e-6·scale, 10·r_i)` with r_i the tangent's same-path rounding, `h_i = ε^{1/3}·max(|x_i|, max(|lo_i|,|hi_i|))` (domain magnitude, not 1), `|fd − ad| ≤ 1e-6·max(1,|fd|)`; kink points ≥ 10h from the kink; a change of a loop's recorded count (R5) counts as a kink unless it moves the value below V1's resolution.
+- V2: `⟨ȳ,ẏ⟩ = ⟨x̄,ẋ⟩` with `ẏ` from `f<dual>`, `≤ max(1e-12, 10·d)·scale`, `scale = max(1,|⟨ȳ,ẏ⟩|,|⟨x̄,ẋ⟩|)`, d = the
+  tangent's own rounding, the linearity defect ⟨ȳ, ẏ(ẋ) − ẏ(u) − ẏ(ẋ−u)⟩/scale on the same execution path
+  (condition-aware, like V4). The harness prints the condition factor per spec.
 - V3: seed `y.a = ȳ`, call → `y.a == 0`, `y.v` matches `f<double>` to `1e-14·max(1,|y|)`, input
   values unchanged; **reseed**, call again → `x̄` doubled to `1e-14·max(1,|x̄|)`.
 - V4 (not for host-only `profile = "host"` functions): V2+V3 in a kernel; private leaves bitwise (`--fmad=false`) / ≤ 1e-14; shared leaves

@@ -56,8 +56,19 @@
 /// reproduce its rounding. Failures (no phase, a step that cannot meet the tolerance, a failed
 /// phase-boundary refinement, a right-hand side still not finite at the smallest step) set every output
 /// to NaN.
+/// **The step-size control is not differentiated** (as in `evolve_step`): the suggested steps, the
+/// halving of a step that is not finite or crosses a phase boundary, and the control's test of a fixed
+/// step run on values, so the step lengths after the first carry no derivative. The first step @p h0, the
+/// final-step clip at @p m_end, the crossing-step length from the last grid point and its boundary
+/// fraction are differentiated, and so is everything in the state update. The last step length and the
+/// grid point before the last one depend on where the control put the grid, so they are
+/// non-differentiated outputs (@p ctl, DESIGN.md §4, R7). The derivative is therefore taken at the
+/// executed step sequence: it omits the steps' response to the state, which is of the order of the
+/// tolerance, and agrees with finite differences of the whole integration to about 300·@p ode_tol
+/// relative (observed 3·10⁻⁶ at 10⁻⁸, 4·10⁻⁸ at 10⁻¹⁰).
 /// Host-only (`AAD_HOST`, registry `profile = "host"`): it never runs on device. The adjoint is
-/// `integrate_layer_adj` (DESIGN.md §4: @p out is an array of output slots).
+/// `integrate_layer_adj` (DESIGN.md §4: @p out is an array of output slots; @p ctl is an array of
+/// non-differentiated outputs, `T (&ctl)[4]` in the adjoint).
 /// @tparam S scalar type (`double`, `dual<T>`)
 /// @param m0 mass coordinate at the start, g (differentiated)
 /// @param y0 state at the start: r in cm, P in microbar, T in K (differentiated)
@@ -71,12 +82,13 @@
 /// @param dir +1 inside-out, −1 outside-in (not differentiated)
 /// @param layer 0 core, 1 mantle: the phase diagram (not differentiated)
 /// @param phase0 phase id at the start (not differentiated)
-/// @param[out] out (m, r, P, T, h) at the end, then the grid point before the last one: its stored
-///        mass (enclosed mass in both directions), P and T
+/// @param[out] out (m, r, P, T) at the end
+/// @param[out] ctl the suggested next step h at the end, then the grid point before the last one: its
+///        stored mass (enclosed mass in both directions), P and T (not differentiated)
 // AAD-FORWARD-BEGIN integrate_layer
 template <class S>
 AAD_HOST void integrate_layer(S m0, const S (&y0)[3], S h0, S rho0, S m_end, S Mtot, S P_stop, S ode_tol,
-                              int dir, int layer, int phase0, S (&out)[8]) {
+                              int dir, int layer, int phase0, S (&out)[4], aad::scalar_t<S> (&ctl)[4]) {
     constexpr double ME = 5.9722E27;   // Earth mass, g
     constexpr int ok = 0;              // GSL_SUCCESS
     constexpr int failure = 1;         // GSL_FAILURE
@@ -107,11 +119,12 @@ AAD_HOST void integrate_layer(S m0, const S (&y0)[3], S h0, S rho0, S m_end, S M
         {
             S y1[3];
             S d1[3];
-            S th[2];
-            gx = evolve_step(m, y, h, m_end, dydt, (count > 0) ? 1 : 0, gx, Mtot, ode_tol, dir, phase, y1, d1, th, status);
+            S tn;
+            aad::scalar_t<S> hn;
+            gx = evolve_step(m, y, h, m_end, dydt, (count > 0) ? 1 : 0, gx, Mtot, ode_tol, dir, phase, y1, d1, tn, hn, status);
             if (status == ok) {
-                m = th[0];
-                h = th[1];
+                m = tn;
+                h = S(hn);
                 for (int i = 0; i < 3; i++) {
                     y[i] = y1[i];
                     dydt[i] = d1[i];
@@ -121,7 +134,7 @@ AAD_HOST void integrate_layer(S m0, const S (&y0)[3], S h0, S rho0, S m_end, S M
         }
         if (status != ok) {
             if (status == badfunc && h / S(ME) > S(1E-13)) {
-                h = h / S(2);
+                h = S(aad::value(h) / 2);   // step control on values
                 count = 0;
                 continue;
             }
@@ -138,7 +151,7 @@ AAD_HOST void integrate_layer(S m0, const S (&y0)[3], S h0, S rho0, S m_end, S M
             // phase boundary crossed: back up and halve the step until it is at most hmax
             const S dm = (dir > 0) ? m - gM : gM - Mtot + m;
             if (dm > hmax) {
-                h = dm;
+                h = S(aad::value(dm));   // step control on values
                 do {
                     if (h > hmax || status == failure) h = h / S(2);
                     if (new_phase != phase || status == failure) {
@@ -170,15 +183,16 @@ AAD_HOST void integrate_layer(S m0, const S (&y0)[3], S h0, S rho0, S m_end, S M
                             status = badfunc;
                         } else {
                             S y1[3];
-                            S e[3];
+                            aad::scalar_t<S> e[3];
                             S d1[3];
                             gx = rkf45_step(t0, h, y, k1, Mtot, gx, dir, phase, y1, e, d1);
+                            const aad::scalar_t<S> yv[3] = {aad::value(y1[0]), aad::value(y1[1]), aad::value(y1[2])};
                             for (int i = 0; i < 3; i++) dydt[i] = d1[i];
                             if (!(magrathea_finite(y1[0]) && magrathea_finite(y1[1]) && magrathea_finite(y1[2])
                                   && magrathea_finite(d1[0]) && magrathea_finite(d1[1])
                                   && (dir > 0 || magrathea_finite(d1[2])))) {
                                 status = badfunc;
-                            } else if (rkf45_hnew(h, y1, e, ode_tol) < h) {
+                            } else if (rkf45_hnew(aad::value(h), yv, e, aad::value(ode_tol)) < aad::value(h)) {
                                 status = failure;   // the control would shrink it: rejected, state kept
                             } else {
                                 count++;
@@ -232,14 +246,14 @@ AAD_HOST void integrate_layer(S m0, const S (&y0)[3], S h0, S rho0, S m_end, S M
                 const S rb = hydro_rhs(mb0, gy, Mtot, gb, dir, phase, kb);
                 if (magrathea_finite(rb)) gb = rb;
                 S ye[3];
-                S ee[3];
+                aad::scalar_t<S> ee[3];
                 S de[3];
                 gb = rkf45_step(mb0, hc, gy, kb, Mtot, gb, dir, phase, ye, ee, de);
                 const S g1 = S(cP) * (ye[1] / S(1E10)) + S(cT) * ye[2] + S(cTT) * ye[2] * ye[2] + S(c0);
                 if (magrathea_finite(g1) && ((g0 < S(0) && g1 > S(0)) || (g0 > S(0) && g1 < S(0)))) {
                     S s = g0 / (g0 - g1);   // chord through the ends of the step
                     S yb[3];
-                    S eb[3];
+                    aad::scalar_t<S> eb[3];
                     S db[3];
                     gb = rkf45_step(mb0, s * hc, gy, kb, Mtot, gb, dir, phase, yb, eb, db);
                     S gs = S(cP) * (yb[1] / S(1E10)) + S(cT) * yb[2] + S(cTT) * yb[2] * yb[2] + S(c0);
@@ -275,16 +289,19 @@ AAD_HOST void integrate_layer(S m0, const S (&y0)[3], S h0, S rho0, S m_end, S M
         gx = rhot;
     }
     if (failed) {
-        for (int i = 0; i < 8; i++) out[i] = S(NAN);
+        for (int i = 0; i < 4; i++) {
+            out[i] = S(NAN);
+            ctl[i] = aad::value(S(NAN));
+        }
         return;
     }
     out[0] = m;
     out[1] = y[0];
     out[2] = y[1];
     out[3] = y[2];
-    out[4] = h;
-    out[5] = pM;
-    out[6] = pP;
-    out[7] = pT;
+    ctl[0] = aad::value(h);
+    ctl[1] = aad::value(pM);
+    ctl[2] = aad::value(pP);
+    ctl[3] = aad::value(pT);
 }
 // AAD-FORWARD-END integrate_layer

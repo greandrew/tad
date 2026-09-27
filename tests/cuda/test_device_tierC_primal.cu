@@ -131,8 +131,8 @@ struct f_step {
     static constexpr const char* name = "rkf45_step";
     static constexpr int NX = 10, NK = 2, NY = 10;
     static constexpr double tol = 1e-12;
-    // the error estimate (outputs 3-5) is a difference of two solutions, mostly rounding: it is compared
-    // against 1e-7 |y1|
+    // the error estimate (outputs 3-5, not differentiated) is a difference of two solutions, mostly
+    // rounding: it is compared against 1e-7 |y1|
     static double scale(const double* h, int j) { return j >= 3 && j < 6 ? std::max(std::fabs(h[j]), 1e-7 * std::fabs(h[j - 3])) : std::fabs(h[j]); }
     static void input(std::mt19937_64& g, int i, double* x, int* k) {
         f_rhs::input(g, i, x, k);     // t, r, P, T, Mtot, guess
@@ -147,11 +147,12 @@ struct f_step {
     }
     template <class S> AAD_HD static void fwd(const S* x, const int* k, S* y) {
         const S s[3] = {x[1], x[2], x[3]}, k1[3] = {x[6], x[7], x[8]};
-        S y1[3], e[3], d[3];
+        S y1[3], d[3];
+        aad::scalar_t<S> e[3];   // not differentiated: no tangent
         y[9] = rkf45_step(x[0], x[5], s, k1, x[4], x[9], k[1], k[0], y1, e, d);
         for (int j = 0; j < 3; j++) {
             y[j] = y1[j];
-            y[3 + j] = e[j];
+            y[3 + j] = S(e[j]);
             y[6 + j] = d[j];
         }
     }

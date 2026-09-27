@@ -5,7 +5,9 @@
 // tightened tolerances (fit 1e-9, ODE 1e-12) and at the default ones, plus direct calls of the
 // originals at synthetic points. Original: EOS::dTdm (Debye phases; the original also takes P,
 // which these phases do not use: column 4, not passed).
-// Result on double: bitwise equal on every row (the operation order of the original is preserved).
+// Result on double: not bitwise. The original's partial derivatives dP/drho and dP/dT are central
+// differences; this function uses their closed form (eos_dP). Observed max relative difference 7.2e-10 over 2,595 recorded calls
+// (the error of the original's differences); the test allows 1e-8.
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "primal_common.hpp"
 #include "src/forward/tierC/eos_dTdm.hpp"
@@ -218,29 +220,29 @@ constexpr double kGolden[][7] = {
 };
 }  // namespace
 
-TEST_CASE("eos_dTdm: bitwise equal to EOS::dTdm on double") {
+TEST_CASE("eos_dTdm: equal to EOS::dTdm on double within the original's difference error") {
     int centre = 0;
     for (const auto& g : kGolden) {
-        CHECK(primal::same(eos_dTdm(g[1], g[2], g[3], g[5], int(g[0])), g[6]));
+        CHECK(std::fabs(eos_dTdm(g[1], g[2], g[3], g[5], int(g[0])) - g[6]) <= 1e-8 * std::fabs(g[6]));
         centre += g[2] < 1 ? 1 : 0;
     }
     CHECK(centre > 0);   // r < 1 cm: the centre branch returns 0
 }
 
-TEST_CASE("eos_dTdm: dual<double> value bitwise, tangent in m equals dT/dm / m (linear in m)") {
+TEST_CASE("eos_dTdm: dual<double> value equal to double, tangent in m equals dT/dm / m (linear in m)") {
     for (const auto& g : kGolden) {
         const aad::dual<double> r = eos_dTdm(aad::dual<double>(g[1], 1.0), aad::dual<double>(g[2]), aad::dual<double>(g[3]),
                                              aad::dual<double>(g[5]), int(g[0]));
-        CHECK(primal::same(r.v, g[6]));
-        CHECK(std::fabs(r.d - g[6] / g[1]) <= 1e-14 * std::fabs(g[6] / g[1]));
+        const double v = eos_dTdm(g[1], g[2], g[3], g[5], int(g[0]));
+        CHECK(primal::same(r.v, v));
+        CHECK(std::fabs(r.d - v / g[1]) <= 1e-14 * std::fabs(v / g[1]));
     }
 }
 
-// float: the two numerical partial derivatives inside are not meaningful in float (see eos_dP_fd); the
-// float instantiation is compiled and checked for the sign of the gradient only.
-TEST_CASE("eos_dTdm: float instantiation has the sign of the double result") {
+// float: with closed-form partials the float instantiation is accurate (observed 1.1e-6).
+TEST_CASE("eos_dTdm: float within 1e-5 of the double result") {
     for (const auto& g : kGolden) {
-        const float v = eos_dTdm(float(g[1]), float(g[2]), float(g[3]), float(g[5]), int(g[0]));
-        CHECK(((v > 0) == (g[6] > 0) || v == 0));
+        const double r = eos_dTdm(g[1], g[2], g[3], g[5], int(g[0]));
+        CHECK(std::fabs(eos_dTdm(float(g[1]), float(g[2]), float(g[3]), float(g[5]), int(g[0])) - r) <= 1e-5 * std::fabs(r));
     }
 }

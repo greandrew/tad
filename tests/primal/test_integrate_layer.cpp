@@ -6,14 +6,15 @@
 // originals at synthetic points. Original: one pass of the layer loop of the two-sided
 // hydro constructor (gsl_odeiv2_evolve_apply, phase-boundary step halving with
 // gsl_odeiv2_evolve_apply_fixed_step, final-step clipping), start and end states recorded around the loop.
-// Result on double: layers without a phase change (the core layers here) are bitwise equal: the
-// operation order of the original is preserved. Where the phase changes (the mantle), MAGRATHEA switches
+// Result on double: not bitwise. Two documented modifications change the step sequence: dT/dm uses the
+// closed-form EOS partials (the original's central differences entered the temperature's error estimate,
+// so the step control chooses other steps), and where the phase changes (the mantle) MAGRATHEA switches
 // the equation of state at the end of the step that crosses the boundary (after halving it to at most
-// M_earth * ode_tol); this function cuts that step at the boundary itself. The switch moves by less than
-// one such step, and the step sequence after it changes, so the end state differs at the level of the
-// integration tolerance: observed max relative difference in r, P, T of 1.7e-12 at ode_tol 1e-12 and
-// 9.6e-11 at 1e-10 over 1,228 recorded layers; the test allows 50 * ode_tol. The end mass is the same;
-// the last step size and the previous grid point follow the new step sequence and are not compared.
+// M_earth * ode_tol) while this function cuts that step at the boundary itself. The end state differs at
+// the level of the integration tolerance: observed max relative difference in r, P, T of 1.3e-12 (core)
+// and 2.8e-12 (mantle) at ode_tol 1e-12, 3.3e-11 and 1.1e-10 at 1e-10, over 1,224 recorded layers; the test
+// allows 50 * ode_tol. The end mass is the same; the last step size and the previous grid point follow
+// the new step sequence and are not compared.
 // Excluded: 4 layers of far-from-root trial states that stop at P >= 1e15 microbar before their end mass
 // (where that stop falls depends on the step grid).
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
@@ -81,35 +82,20 @@ constexpr double kGolden[][21] = {
 };
 }  // namespace
 
-bool bitwise(const double* out, const double* g) {
-    for (int i = 0; i < 8; i++)
-        if (!primal::same(out[i], g[i])) return false;
-    return true;
-}
-
 TEST_CASE("integrate_layer: equal to MAGRATHEA's layer loop within the ODE tolerance") {
-    int kinds[2][2] = {}, exact = 0, moved = 0;
+    int kinds[2][2] = {};
     for (const auto& g : kGolden) {
         const double y0[3] = {g[4], g[5], g[6]};
         double out[8];
         integrate_layer(g[3], y0, g[7], g[8], g[9], g[10], g[11], g[12], int(g[0]), int(g[1]), int(g[2]), out);
         kinds[g[0] > 0 ? 1 : 0][int(g[1])]++;
-        if (int(g[1]) == 0) {
-            CHECK(bitwise(out, &g[13]));   // one phase: MAGRATHEA's path exactly
-            exact++;
-            continue;
-        }
-        // mantle: every switch sits on the phase boundary instead of MAGRATHEA's step grid
-        CHECK(primal::same(out[0], g[13]));
+        CHECK(primal::same(out[0], g[13]));   // the end mass
         for (int i = 1; i < 4; i++) CHECK(std::fabs(out[i] - g[13 + i]) <= 50 * g[12] * std::fabs(g[13 + i]));
-        moved += bitwise(out, &g[13]) ? 0 : 1;
     }
     CHECK(kinds[0][0] > 0);   // outside-in core
     CHECK(kinds[0][1] > 0);   // outside-in mantle
     CHECK(kinds[1][0] > 0);   // inside-out core
     CHECK(kinds[1][1] > 0);   // inside-out mantle (fitting mass above the core-mantle boundary)
-    CHECK(exact > 0);
-    CHECK(moved > 0);
 }
 
 TEST_CASE("integrate_layer: dual<double> values bitwise equal to double") {

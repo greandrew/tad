@@ -7,7 +7,14 @@
 // eps_rel)) with MAGRATHEA's derivs_m3 / derivs_m2, replayed from states of MAGRATHEA's evolve loop: with
 // the start derivative computed (fresh evolve) and reused (count > 0), with the interval ending inside
 // the step (final-step clip) and with an 8x step (rejections and retries).
-// Result on double: bitwise equal on every row (the operation order of the original is preserved).
+// Result on double: not bitwise. The right-hand side's dT/dm no longer carries the original's
+// difference error (see hydro_rhs), and that error entered the temperature's
+// error estimate, so the step control sees a different error. Over the 886 replayed attempts every
+// status is the original's; where the accepted step is the original's (861 attempts) y agrees to
+// 2.5e-13 and the end derivative to 9.2e-11 (relative); the retried step size of the 8x-step attempts
+// follows the error ratio and moved by up to 9.1e-4 of the step (y by 9.2e-4 of its change, the density by 3e-6); the next
+// step h_next differs by a factor between 0.977 and 1.51 where the control's factor changed. The
+// test allows 1e-12 / 1e-8, 1e-2 of the step and a factor 2 for h_next.
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "primal_common.hpp"
 #include "src/forward/tierC/evolve_step.hpp"
@@ -84,29 +91,41 @@ constexpr double kGolden[][25] = {
 };
 }  // namespace
 
-TEST_CASE("evolve_step: bitwise equal to gsl_odeiv2_evolve_apply on double") {
-    int finals = 0, reuses = 0;
+// relative change allowed where the attempt sequence is the original's (same accepted step), and on the
+// scale of the step where a retried step size follows the changed error estimate
+TEST_CASE("evolve_step: equal to gsl_odeiv2_evolve_apply on double within the step-control change") {
+    int finals = 0, reuses = 0, same_step = 0;
     for (const auto& g : kGolden) {
         const double y0[3] = {g[4], g[5], g[6]}, din[3] = {g[8], g[9], g[10]};
         double y[3], d[3], th[2];
         int status = -1;
         const double rho = evolve_step(g[2], y0, g[3], g[7], din, int(g[11]), g[12], g[13], g[14], int(g[0]), int(g[1]), y, d, th, status);
         CHECK(status == int(g[15]));
-        CHECK(primal::same(th[0], g[16]));
-        CHECK(primal::same(th[1], g[17]));
-        for (int i = 0; i < 3; i++) {
-            CHECK(primal::same(y[i], g[18 + i]));
-            CHECK(primal::same(d[i], g[21 + i]));
+        CHECK((th[1] >= 0.5 * g[17] && th[1] <= 2.0 * g[17]));   // next step: the control's factor may differ
+        if (std::fabs(th[0] - g[16]) <= 1e-14 * std::fabs(g[16])) {
+            same_step++;
+            for (int i = 0; i < 3; i++) {
+                CHECK(std::fabs(y[i] - g[18 + i]) <= 1e-12 * std::fabs(g[18 + i]));
+                CHECK(std::fabs(d[i] - g[21 + i]) <= 1e-8 * std::fabs(g[21 + i]));
+            }
+            CHECK(std::fabs(rho - g[24]) <= 1e-14 * std::fabs(g[24]));
+        } else {
+            CHECK(std::fabs(th[0] - g[16]) <= 1e-2 * std::fabs(g[16] - g[2]));
+            for (int i = 0; i < 3; i++) {
+                CHECK(std::fabs(y[i] - g[18 + i]) <= 1e-2 * std::fabs(g[18 + i] - y0[i]));
+                CHECK(std::fabs(d[i] - g[21 + i]) <= 1e-3 * std::fabs(g[21 + i]));
+            }
+            CHECK(std::fabs(rho - g[24]) <= 1e-3 * std::fabs(g[24]));
         }
-        CHECK(primal::same(rho, g[24]));
         finals += th[0] == g[7] ? 1 : 0;
         reuses += int(g[11]);
     }
-    CHECK(finals > 0);   // final-step clip
-    CHECK(reuses > 0);   // reused start derivative
+    CHECK(finals > 0);      // final-step clip
+    CHECK(reuses > 0);      // reused start derivative
+    CHECK(same_step > 0);
 }
 
-TEST_CASE("evolve_step: dual<double> values bitwise") {
+TEST_CASE("evolve_step: dual<double> values bitwise equal to double") {
     using D = aad::dual<double>;
     for (int k = 0; k < int(sizeof(kGolden) / sizeof(kGolden[0])); k += 9) {
         const auto& g = kGolden[k];
@@ -114,8 +133,12 @@ TEST_CASE("evolve_step: dual<double> values bitwise") {
         D y[3], d[3], th[2];
         int status = -1;
         evolve_step(D(g[2]), y0, D(g[3], 1.0), D(g[7]), din, int(g[11]), D(g[12]), D(g[13]), D(g[14]), int(g[0]), int(g[1]), y, d, th, status);
-        CHECK(status == int(g[15]));
-        CHECK(primal::same(th[0].v, g[16]));
-        for (int i = 0; i < 3; i++) CHECK(primal::same(y[i].v, g[18 + i]));
+        const double y0d[3] = {g[4], g[5], g[6]}, dind[3] = {g[8], g[9], g[10]};
+        double yd[3], dd[3], thd[2];
+        int statusd = -1;
+        evolve_step(g[2], y0d, g[3], g[7], dind, int(g[11]), g[12], g[13], g[14], int(g[0]), int(g[1]), yd, dd, thd, statusd);
+        CHECK(status == statusd);
+        CHECK(primal::same(th[0].v, thd[0]));
+        for (int i = 0; i < 3; i++) CHECK(primal::same(y[i].v, yd[i]));
     }
 }

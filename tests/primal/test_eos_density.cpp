@@ -5,7 +5,10 @@
 // tightened tolerances (fit 1e-9, ODE 1e-12) and at the default ones, plus direct calls of the
 // originals at synthetic points. Original: EOS::density(P, T, rho_guess), Newton branch with
 // GSL's fdfsolver (the last column is the original's Newton iteration count, for information).
-// Result on double: bitwise equal on every row (the operation order of the original is preserved).
+// Result on double: not bitwise. The original's Newton iteration takes its slope from central
+// differences (gsl_deriv_central); this function uses the closed-form slope of eos_dP, so the iterates
+// differ and the converged density agrees to rounding: observed 2,044 of 2,926 recorded calls bitwise, max
+// relative difference 8.2e-16; the test allows 1e-14.
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "primal_common.hpp"
 #include "src/forward/tierC/eos_density.hpp"
@@ -227,22 +230,22 @@ constexpr double kGolden[][6] = {
 };
 }  // namespace
 
-TEST_CASE("eos_density: bitwise equal to EOS::density on double") {
+TEST_CASE("eos_density: equal to EOS::density on double within 1e-14") {
     int nan_rows = 0;
     for (const auto& g : kGolden) {
         const double r = eos_density(g[1], g[2], g[3], int(g[0]));
-        CHECK(primal::same(r, g[4]));
+        CHECK((primal::same(r, g[4]) || std::fabs(r - g[4]) <= 1e-14 * std::fabs(g[4])));
         nan_rows += std::isnan(g[4]) ? 1 : 0;
     }
     CHECK(nan_rows > 0);   // P outside [0, 1e16] microbar
 }
 
-TEST_CASE("eos_density: dual<double> value bitwise, d rho/dP equals 1/(dP/d rho)") {
+TEST_CASE("eos_density: dual<double> value equal to double, d rho/dP equals 1/(dP/d rho)") {
     for (const auto& g : kGolden) {
         if (std::isnan(g[4])) continue;
         const int ph = int(g[0]);
         const aad::dual<double> r = eos_density(aad::dual<double>(g[1], 1.0), aad::dual<double>(g[2]), aad::dual<double>(g[3]), ph);
-        CHECK(primal::same(r.v, g[4]));
+        CHECK(primal::same(r.v, eos_density(g[1], g[2], g[3], ph)));
         const aad::dual<double> p = eos_press(aad::dual<double>(g[4], 1.0), aad::dual<double>(g[2]), ph);   // GPa per g/cm^3
         CHECK(primal::close(r.d * 1e10 * p.d, 1.0, 1e-6));
     }

@@ -1,19 +1,17 @@
 // tests/cuda/test_device_tierC_primal.cu — the host-and-device (AAD_HD) MAGRATHEA forward functions
-// (debye3, eos_press, eos_dP_fd, eos_density, eos_dTdm, hydro_rhs, rkf45_step, rkf45_hnew, mode8_loglik)
+// (debye3, eos_press, eos_dP, eos_density, eos_dTdm, hydro_rhs, rkf45_step, rkf45_hnew, mode8_loglik)
 // run on device, one point per thread, on double and dual<double>, and are compared with the host run of
 // the same code. Primal only: no adjoint exists yet. CUDA device math is not glibc, so values differ in
-// the last bits; a numerical derivative inside (eos_dP_fd and every function calling it) amplifies that,
-// and so can a data-dependent branch (the optimised-step pass of eos_dP_fd, the Newton iteration count
-// of eos_density). Tolerances are relative to |host| per function; the observed maxima are printed, with
-// the largest deviation of the dual<double> tangent (not checked: a flipped branch of the difference
-// scheme changes the tangent of its step-size estimate, so tangents through eos_dP_fd are not robust).
+// the last bits; a data-dependent branch (the Newton iteration count of eos_density) can amplify that.
+// Tolerances are relative to |host| per function and apply to the values and to the dual<double>
+// tangents; the observed maxima are printed.
 // One executable, ctest name cuda_test_device_tierC_primal.
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "doctest.h"
 #include <aad/aad.hpp>
 #include "src/forward/tierC/debye3.hpp"
 #include "src/forward/tierC/eos_press.hpp"
-#include "src/forward/tierC/eos_dP_fd.hpp"
+#include "src/forward/tierC/eos_dP.hpp"
 #include "src/forward/tierC/eos_density.hpp"
 #include "src/forward/tierC/eos_dTdm.hpp"
 #include "src/forward/tierC/hydro_rhs.hpp"
@@ -70,22 +68,21 @@ struct f_press {
     template <class S> AAD_HD static void fwd(const S* x, const int* k, S* y) { y[0] = eos_press(x[0], x[1], k[0]); }
 };
 struct f_dP {
-    static constexpr const char* name = "eos_dP_fd";
-    static constexpr int NX = 3, NK = 2, NY = 1;
-    static constexpr double tol = 1e-6;
+    static constexpr const char* name = "eos_dP";
+    static constexpr int NX = 2, NK = 2, NY = 1;
+    static constexpr double tol = 1e-12;
     static void input(std::mt19937_64& g, int i, double* x, int* k) {
         double P;
         k[0] = i % 7;
         k[1] = (i / 7) % 2;
         state(g, k[0], x[0], x[1], P);
-        x[2] = (i / 14) % 2 ? 0.9 * P / 1e10 : 0.0;
     }
-    template <class S> AAD_HD static void fwd(const S* x, const int* k, S* y) { y[0] = eos_dP_fd(x[0], x[1], x[2], k[0], k[1]); }
+    template <class S> AAD_HD static void fwd(const S* x, const int* k, S* y) { y[0] = eos_dP(x[0], x[1], k[0], k[1]); }
 };
 struct f_density {
     static constexpr const char* name = "eos_density";
     static constexpr int NX = 3, NK = 1, NY = 1;
-    static constexpr double tol = 1e-9;
+    static constexpr double tol = 1e-13;
     static void input(std::mt19937_64& g, int i, double* x, int* k) {
         double rho;
         k[0] = i % 7;
@@ -97,7 +94,7 @@ struct f_density {
 struct f_dTdm {
     static constexpr const char* name = "eos_dTdm";
     static constexpr int NX = 4, NK = 1, NY = 1;
-    static constexpr double tol = 1e-6;
+    static constexpr double tol = 1e-13;
     static void input(std::mt19937_64& g, int i, double* x, int* k) {
         double P;
         k[0] = i % 7;
@@ -110,7 +107,7 @@ struct f_dTdm {
 struct f_rhs {
     static constexpr const char* name = "hydro_rhs";
     static constexpr int NX = 6, NK = 2, NY = 4;
-    static constexpr double tol = 1e-6;
+    static constexpr double tol = 1e-13;
     static void input(std::mt19937_64& g, int i, double* x, int* k) {
         double rho;
         k[0] = i % 7;
@@ -133,9 +130,9 @@ struct f_rhs {
 struct f_step {
     static constexpr const char* name = "rkf45_step";
     static constexpr int NX = 10, NK = 2, NY = 10;
-    static constexpr double tol = 1e-6;
+    static constexpr double tol = 1e-12;
     // the error estimate (outputs 3-5) is a difference of two solutions, mostly rounding: it is compared
-    // against 1e-7 |y1|, so the tolerance bounds its change relative to the control's 1e-12 |y1| scale
+    // against 1e-7 |y1|
     static double scale(const double* h, int j) { return j >= 3 && j < 6 ? std::max(std::fabs(h[j]), 1e-7 * std::fabs(h[j - 3])) : std::fabs(h[j]); }
     static void input(std::mt19937_64& g, int i, double* x, int* k) {
         f_rhs::input(g, i, x, k);     // t, r, P, T, Mtot, guess
@@ -258,6 +255,9 @@ void check() {
         dual<double> xs[F::NX], hs[F::NY];
         for (int j = 0; j < F::NX; j++) xs[j] = dual<double>(x[i * F::NX + j], j == i % F::NX ? 1.0 : 0.0);
         F::fwd(xs, &k[i * F::NK], hs);
+        double hv[F::NY];
+        for (int j = 0; j < F::NY; j++) hv[j] = hs[j].v;
+        const double xseed = std::fabs(x[i * F::NX + i % F::NX]);
         for (int j = 0; j < F::NY; j++) {
             const double d = y[i * F::NY + j];
             bitwise += (d == h[j] || (std::isnan(d) && std::isnan(h[j]))) ? 1 : 0;
@@ -266,7 +266,12 @@ void check() {
             dev_v = std::max(dev_v, rel(d, h[j], sc));
             CHECK(rel(d, h[j], sc) <= F::tol);
             CHECK(rel(z[2 * (i * F::NY + j)], hs[j].v, sc) <= F::tol);
-            dev_d = std::max(dev_d, rel(z[2 * (i * F::NY + j) + 1], hs[j].d, std::fabs(hs[j].d)));
+            // tangent: relative to max(|host tangent|, value scale / |seeded input|), so that a tangent that
+            // vanishes on the host (d rho / d rho_guess at a converged Newton solve) is measured on the
+            // scale of its output
+            const double dsc = std::max(std::fabs(hs[j].d), xseed > 0 ? scale_of<F>(hv, j) / xseed : 0.0);
+            dev_d = std::max(dev_d, rel(z[2 * (i * F::NY + j) + 1], hs[j].d, dsc));
+            CHECK(rel(z[2 * (i * F::NY + j) + 1], hs[j].d, dsc) <= F::tol);
         }
     }
     CHECK(finite > points * F::NY / 2);
@@ -278,7 +283,7 @@ void check() {
 
 TEST_CASE("debye3 on device") { check<f_debye3>(); }
 TEST_CASE("eos_press on device") { check<f_press>(); }
-TEST_CASE("eos_dP_fd on device") { check<f_dP>(); }
+TEST_CASE("eos_dP on device") { check<f_dP>(); }
 TEST_CASE("eos_density on device") { check<f_density>(); }
 TEST_CASE("eos_dTdm on device") { check<f_dTdm>(); }
 TEST_CASE("hydro_rhs on device") { check<f_rhs>(); }

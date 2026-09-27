@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes tests/primal/test_<name>.cpp for the 11 Tier C MAGRATHEA functions from the golden data
+"""Writes tests/primal/test_<name>.cpp for the 12 Tier C MAGRATHEA functions from the golden data
 produced by run_golden.sh (experimenter tool; the generated tests contain numbers only).
 
   make_tests.py <golden_data_dir> [repo_root]
@@ -142,71 +142,103 @@ TEST_CASE("eos_press: float within 1e-4 (relative to max(1 GPa, |P|))") {{
 }}
 """)
 
-# ------------------------------------------------------------------------------------------ eos_dP_fd
+# ------------------------------------------------------------------------------------------ eos_dP
 syn = [r for r in rows("dP_syn.txt") if not float(r[3]) < P0_OF_PHASE[int(r[0])]]
 d = (strat([r for r in rows("dP_EOS.txt") if r[6] == "0"], lambda r: int(r[0]), 6)
      + strat(rows("pPprho_T.txt"), lambda r: int(r[0]), 6) + strat(rows("pPpT_rho.txt"), lambda r: int(r[0]), 6)
      + syn[::3])
-write("eos_dP_fd", "eos_dP_fd",
-      "Originals: dP_EOS (Newton slope, target pressure subtracted), EOS::pPprho_T and EOS::pPpT_rho, i.e.\n"
-      "// gsl_deriv_central of P_EOS / P_T / P_rho. Rows of dP_EOS where the target lies below the phase's\n"
-      "// minimum pressure are excluded: there P_EOS is constant and the clamp lives in eos_density.", f"""
+write("eos_dP", "eos_dP",
+      "Originals: dP_EOS (Newton slope), EOS::pPprho_T and EOS::pPpT_rho,\n"
+      "// i.e. gsl_deriv_central of the pressure (steps 1e-4 g/cm^3 and 1e-2 K). Rows of dP_EOS where the\n"
+      "// target lies below the phase's minimum pressure are excluded: there P_EOS is constant and the clamp\n"
+      "// lives in eos_density.", f"""#include "src/forward/tierC/eos_press.hpp"   // reference: the dual<double> tangent of the pressure
+
 namespace {{
-{table("kGolden", d, [0, 1, 2, 3, 4, 5], "phase, rho, T, P subtracted (GPa), wrt (0 rho, 1 T), derivative")}
+{table("kGolden", d, [0, 1, 2, 4, 5], "phase, rho, T, wrt (0 rho, 1 T), numerical derivative of the original")}
 }}  // namespace
 
-TEST_CASE("eos_dP_fd: bitwise equal to gsl_deriv_central on double") {{
+TEST_CASE("eos_dP: equal to the original's central differences within their error") {{
     int wrt[2] = {{}};
+    double worst[2] = {{}};
     for (const auto& g : kGolden) {{
-        CHECK(primal::same(eos_dP_fd(g[1], g[2], g[3], int(g[0]), int(g[4])), g[5]));
-        wrt[int(g[4])]++;
+        const double r = eos_dP(g[1], g[2], int(g[0]), int(g[3]));
+        CHECK(std::fabs(r - g[4]) <= 1e-6 * std::fabs(g[4]));
+        worst[int(g[3])] = std::max(worst[int(g[3])], std::fabs(r - g[4]) / std::fabs(g[4]));
+        wrt[int(g[3])]++;
     }}
     CHECK(wrt[0] > 50);
     CHECK(wrt[1] > 50);
+    MESSAGE("max relative difference to the original: d/d rho " << worst[0] << ", d/dT " << worst[1]);
 }}
 
-TEST_CASE("eos_dP_fd: dual<double> value bitwise") {{
+TEST_CASE("eos_dP: equal to the dual<double> tangent of eos_press") {{
+    using D = aad::dual<double>;
     for (const auto& g : kGolden) {{
-        const aad::dual<double> r = eos_dP_fd(aad::dual<double>(g[1], 1.0), aad::dual<double>(g[2], 0.5),
-                                              aad::dual<double>(g[3], 0.25), int(g[0]), int(g[4]));
-        CHECK(primal::same(r.v, g[5]));
-        CHECK(std::isfinite(r.d));
+        const int ph = int(g[0]), w = int(g[3]);
+        const D p = eos_press(D(g[1], w == 0 ? 1.0 : 0.0), D(g[2], w == 1 ? 1.0 : 0.0), ph);
+        CHECK(std::fabs(eos_dP(g[1], g[2], ph, w) - p.d) <= 1e-12 * std::fabs(p.d));
+    }}
+    CHECK(std::isnan(eos_dP(5.0, 300.0, 7, 0)));   // unknown phase id
+}}
+
+TEST_CASE("eos_dP: dual<double> value equal to double, tangents match central differences") {{
+    using D = aad::dual<double>;
+    for (const auto& g : kGolden) {{
+        const int ph = int(g[0]), w = int(g[3]);
+        const D r = eos_dP(D(g[1], 1.0), D(g[2]), ph, w);
+        const D t = eos_dP(D(g[1]), D(g[2], 1.0), ph, w);
+        CHECK(primal::same(r.v, eos_dP(g[1], g[2], ph, w)));
+        const double hr = 1e-6 * g[1], ht = 1e-5 * g[2];
+        const double fr = (eos_dP(g[1] + hr, g[2], ph, w) - eos_dP(g[1] - hr, g[2], ph, w)) / (2 * hr);
+        const double ft = (eos_dP(g[1], g[2] + ht, ph, w) - eos_dP(g[1], g[2] - ht, ph, w)) / (2 * ht);
+        const double sr = std::fabs(r.v) / g[1], st = std::fabs(r.v) / g[2];   // natural scales of the tangents
+        CHECK(std::fabs(r.d - fr) <= 1e-6 * std::max(sr, std::fabs(fr)));
+        CHECK(std::fabs(t.d - ft) <= 1e-6 * std::max(st, std::fabs(ft)));
     }}
 }}
 
-// float: the difference steps (1e-4 g/cm^3, 1e-2 K) are MAGRATHEA's double-precision choices; in float the
-// differences of pressures of order 100 GPa lose most digits (observed errors from 2e-2 to 10x relative for
-// the temperature derivative), so the float instantiation is compiled and checked for finite results only.
-TEST_CASE("eos_dP_fd: float instantiation is finite") {{
-    for (const auto& g : kGolden) CHECK(std::isfinite(eos_dP_fd(float(g[1]), float(g[2]), float(g[3]), int(g[0]), int(g[4]))));
+// float: d/d rho within 1e-6; d/dT loses digits where debye3's exponential sum is long in float (x just
+// above 4, see test_debye3) and in D3 - y D3' (observed 1.1e-4).
+TEST_CASE("eos_dP: float within 1e-3 of the double result") {{
+    for (const auto& g : kGolden) {{
+        const double r = eos_dP(g[1], g[2], int(g[0]), int(g[3]));
+        CHECK(std::fabs(eos_dP(float(g[1]), float(g[2]), int(g[0]), int(g[3])) - r) <= 1e-3 * std::fabs(r));
+    }}
 }}
-""")
+""", result="""// Result on double: not bitwise. The original differentiates the pressure numerically (GSL's
+// gsl_deriv_central); this function differentiates the same equation of state in closed form. Observed
+// max relative difference 7.7e-10 (d/d rho) and 1.2e-7 (d/dT) over 5,898 recorded
+// calls; the test allows 1e-6. The closed form agrees with the
+// dual<double> tangent of eos_press to 1e-12.""")
 
 # ------------------------------------------------------------------------------------------ eos_density
 d = strat(rows("density.txt"), lambda r: int(r[0]), 10) + rows("density_syn.txt")[::3]
 d += [r for r in rows("density_syn.txt") if r[4].lower().endswith("nan")][:4]
 write("eos_density", "eos_density",
-      "Original: EOS::density(P, T, rho_guess), Newton branch with\n// GSL's fdfsolver (the last column is the original's Newton iteration count, for information).", f"""
+      "Original: EOS::density(P, T, rho_guess), Newton branch with\n// GSL's fdfsolver (the last column is the original's Newton iteration count, for information).", result="""// Result on double: not bitwise. The original's Newton iteration takes its slope from central
+// differences (gsl_deriv_central); this function uses the closed-form slope of eos_dP, so the iterates
+// differ and the converged density agrees to rounding: observed 2,044 of 2,926 recorded calls bitwise, max
+// relative difference 8.2e-16; the test allows 1e-14.""", body=f"""
 namespace {{
 {table("kGolden", d, [0, 1, 2, 3, 4, 5], "phase, P (microbar), T (K), rho_guess, rho, Newton iterations")}
 }}  // namespace
 
-TEST_CASE("eos_density: bitwise equal to EOS::density on double") {{
+TEST_CASE("eos_density: equal to EOS::density on double within 1e-14") {{
     int nan_rows = 0;
     for (const auto& g : kGolden) {{
         const double r = eos_density(g[1], g[2], g[3], int(g[0]));
-        CHECK(primal::same(r, g[4]));
+        CHECK((primal::same(r, g[4]) || std::fabs(r - g[4]) <= 1e-14 * std::fabs(g[4])));
         nan_rows += std::isnan(g[4]) ? 1 : 0;
     }}
     CHECK(nan_rows > 0);   // P outside [0, 1e16] microbar
 }}
 
-TEST_CASE("eos_density: dual<double> value bitwise, d rho/dP equals 1/(dP/d rho)") {{
+TEST_CASE("eos_density: dual<double> value equal to double, d rho/dP equals 1/(dP/d rho)") {{
     for (const auto& g : kGolden) {{
         if (std::isnan(g[4])) continue;
         const int ph = int(g[0]);
         const aad::dual<double> r = eos_density(aad::dual<double>(g[1], 1.0), aad::dual<double>(g[2]), aad::dual<double>(g[3]), ph);
-        CHECK(primal::same(r.v, g[4]));
+        CHECK(primal::same(r.v, eos_density(g[1], g[2], g[3], ph)));
         const aad::dual<double> p = eos_press(aad::dual<double>(g[4], 1.0), aad::dual<double>(g[2]), ph);   // GPa per g/cm^3
         CHECK(primal::close(r.d * 1e10 * p.d, 1.0, 1e-6));
     }}
@@ -227,67 +259,76 @@ TEST_CASE("eos_density: float returns NaN or a value within 1e-5") {{
 # ------------------------------------------------------------------------------------------ eos_dTdm
 d = strat(rows("dTdm.txt"), lambda r: int(r[0]), 10) + rows("dTdm_syn.txt")[::3]
 write("eos_dTdm", "eos_dTdm",
-      "Original: EOS::dTdm (Debye phases; the original also takes P,\n// which these phases do not use: column 4, not passed).", f"""
+      "Original: EOS::dTdm (Debye phases; the original also takes P,\n// which these phases do not use: column 4, not passed).", result="""// Result on double: not bitwise. The original's partial derivatives dP/drho and dP/dT are central
+// differences; this function uses their closed form (eos_dP). Observed max relative difference 7.2e-10 over 2,595 recorded calls
+// (the error of the original's differences); the test allows 1e-8.""", body=f"""
 namespace {{
 {table("kGolden", d, [0, 1, 2, 3, 4, 5, 6], "phase, m (g), r (cm), rho, P (microbar, unused), T (K), dT/dm (K/g)")}
 }}  // namespace
 
-TEST_CASE("eos_dTdm: bitwise equal to EOS::dTdm on double") {{
+TEST_CASE("eos_dTdm: equal to EOS::dTdm on double within the original's difference error") {{
     int centre = 0;
     for (const auto& g : kGolden) {{
-        CHECK(primal::same(eos_dTdm(g[1], g[2], g[3], g[5], int(g[0])), g[6]));
+        CHECK(std::fabs(eos_dTdm(g[1], g[2], g[3], g[5], int(g[0])) - g[6]) <= 1e-8 * std::fabs(g[6]));
         centre += g[2] < 1 ? 1 : 0;
     }}
     CHECK(centre > 0);   // r < 1 cm: the centre branch returns 0
 }}
 
-TEST_CASE("eos_dTdm: dual<double> value bitwise, tangent in m equals dT/dm / m (linear in m)") {{
+TEST_CASE("eos_dTdm: dual<double> value equal to double, tangent in m equals dT/dm / m (linear in m)") {{
     for (const auto& g : kGolden) {{
         const aad::dual<double> r = eos_dTdm(aad::dual<double>(g[1], 1.0), aad::dual<double>(g[2]), aad::dual<double>(g[3]),
                                              aad::dual<double>(g[5]), int(g[0]));
-        CHECK(primal::same(r.v, g[6]));
-        CHECK(std::fabs(r.d - g[6] / g[1]) <= 1e-14 * std::fabs(g[6] / g[1]));
+        const double v = eos_dTdm(g[1], g[2], g[3], g[5], int(g[0]));
+        CHECK(primal::same(r.v, v));
+        CHECK(std::fabs(r.d - v / g[1]) <= 1e-14 * std::fabs(v / g[1]));
     }}
 }}
 
-// float: the two numerical partial derivatives inside are not meaningful in float (see eos_dP_fd); the
-// float instantiation is compiled and checked for the sign of the gradient only.
-TEST_CASE("eos_dTdm: float instantiation has the sign of the double result") {{
+// float: with closed-form partials the float instantiation is accurate (observed 1.1e-6).
+TEST_CASE("eos_dTdm: float within 1e-5 of the double result") {{
     for (const auto& g : kGolden) {{
-        const float v = eos_dTdm(float(g[1]), float(g[2]), float(g[3]), float(g[5]), int(g[0]));
-        CHECK(((v > 0) == (g[6] > 0) || v == 0));
+        const double r = eos_dTdm(g[1], g[2], g[3], g[5], int(g[0]));
+        CHECK(std::fabs(eos_dTdm(float(g[1]), float(g[2]), float(g[3]), float(g[5]), int(g[0])) - r) <= 1e-5 * std::fabs(r));
     }}
 }}
 """)
 
 # ------------------------------------------------------------------------------------------ hydro_rhs
 d = strat([r for r in rows("rhs.txt") if r[12] == "0"], lambda r: (int(r[0]), int(r[1])), 9)
-write("hydro_rhs", "hydro_rhs", "Originals: derivs_m3 (inside-out) and derivs_m2 (outside-in).", f"""
+write("hydro_rhs", "hydro_rhs", "Originals: derivs_m3 (inside-out) and derivs_m2 (outside-in).", result="""// Result on double: dr/dx, dP/dx and the density agree to rounding (the density inversion's Newton
+// slope is now closed-form, see eos_density); dT/dx carries the original's difference error in
+// dP/drho, dP/dT (see eos_dTdm). Observed max relative difference 5.8e-16 (dr/dx), 0 (dP/dx), 5.6e-16 (density) and 9.4e-10
+// (dT/dx) over 2,175 recorded calls; the test allows 1e-14 and
+// 1e-8 (dT/dx).""", body=f"""
 namespace {{
 {table("kGolden", d, list(range(12)), "dir, phase, x, r, P, T, Mtot, rho_guess, dr/dx, dP/dx, dT/dx, density (the next guess)")}
 }}  // namespace
 
-TEST_CASE("hydro_rhs: bitwise equal to derivs_m3 / derivs_m2 on double") {{
+TEST_CASE("hydro_rhs: equal to derivs_m3 / derivs_m2 on double") {{
     int dirs[2] = {{}};
     for (const auto& g : kGolden) {{
         const double y[3] = {{g[3], g[4], g[5]}};
         double dy[3];
         const double rho = hydro_rhs(g[2], y, g[6], g[7], int(g[0]), int(g[1]), dy);
-        CHECK(primal::same(rho, g[11]));
-        for (int i = 0; i < 3; i++) CHECK(primal::same(dy[i], g[8 + i]));
+        CHECK(std::fabs(rho - g[11]) <= 1e-14 * std::fabs(g[11]));
+        for (int i = 0; i < 2; i++) CHECK(std::fabs(dy[i] - g[8 + i]) <= 1e-14 * std::fabs(g[8 + i]));
+        CHECK(std::fabs(dy[2] - g[10]) <= 1e-8 * std::fabs(g[10]));
         dirs[g[0] > 0 ? 1 : 0]++;
     }}
     CHECK(dirs[0] > 0);
     CHECK(dirs[1] > 0);
 }}
 
-TEST_CASE("hydro_rhs: dual<double> values bitwise") {{
+TEST_CASE("hydro_rhs: dual<double> values bitwise equal to double") {{
     for (const auto& g : kGolden) {{
         const aad::dual<double> y[3] = {{aad::dual<double>(g[3], 1.0), aad::dual<double>(g[4], 1e3), aad::dual<double>(g[5], 1e-3)}};
         aad::dual<double> dy[3];
         const aad::dual<double> rho = hydro_rhs(aad::dual<double>(g[2]), y, aad::dual<double>(g[6]), aad::dual<double>(g[7]), int(g[0]), int(g[1]), dy);
-        CHECK(primal::same(rho.v, g[11]));
-        for (int i = 0; i < 3; i++) CHECK(primal::same(dy[i].v, g[8 + i]));
+        const double yd[3] = {{g[3], g[4], g[5]}};
+        double dyd[3];
+        CHECK(primal::same(rho.v, hydro_rhs(g[2], yd, g[6], g[7], int(g[0]), int(g[1]), dyd)));
+        for (int i = 0; i < 3; i++) CHECK(primal::same(dy[i].v, dyd[i]));
     }}
 }}
 
@@ -306,34 +347,39 @@ TEST_CASE("hydro_rhs: float gives NaN or the order of magnitude") {{
 # ------------------------------------------------------------------------------------------ rkf45_step
 d = strat([r for r in rows("rkf45_step.txt") if r[22] == "0"], lambda r: (int(r[0]), int(r[1])), 10)
 write("rkf45_step", "rkf45_step",
-      "Original: GSL's rkf45 step (gsl_odeiv2_step_apply) with MAGRATHEA's\n// derivs_m3 / derivs_m2, from states of MAGRATHEA's evolve loop (step clipped at the layer end as evolve does).", f"""
+      "Original: GSL's rkf45 step (gsl_odeiv2_step_apply) with MAGRATHEA's\n// derivs_m3 / derivs_m2, from states of MAGRATHEA's evolve loop (step clipped at the layer end as evolve does).", result="""// Result on double: not bitwise. The right-hand side's dT/dm no longer carries the original's
+// difference error (see hydro_rhs). Observed max relative difference y1 2.3e-13, derivative at the end
+// 1.3e-10 (dT/dm), density 1.4e-15; error estimate 2.1e-14 of |y1| (the estimate is a difference of two
+// solutions, so it is compared on the scale of y1). The test allows 1e-12, 1e-8, 1e-14 and 1e-12.""", body=f"""
 namespace {{
 {table("kGolden", d, list(range(22)), "dir, phase, t, h, y[3], k1[3], Mtot, rho_guess | y1[3], err[3], dydt_out[3], last density")}
 }}  // namespace
 
-TEST_CASE("rkf45_step: bitwise equal to GSL's rkf45 step on double") {{
+TEST_CASE("rkf45_step: equal to GSL's rkf45 step on double") {{
     for (const auto& g : kGolden) {{
         const double y[3] = {{g[4], g[5], g[6]}}, k1[3] = {{g[7], g[8], g[9]}};
         double y1[3], err[3], dout[3];
         const double rho = rkf45_step(g[2], g[3], y, k1, g[10], g[11], int(g[0]), int(g[1]), y1, err, dout);
-        CHECK(primal::same(rho, g[21]));
+        CHECK(std::fabs(rho - g[21]) <= 1e-14 * std::fabs(g[21]));
         for (int i = 0; i < 3; i++) {{
-            CHECK(primal::same(y1[i], g[12 + i]));
-            CHECK(primal::same(err[i], g[15 + i]));
-            CHECK(primal::same(dout[i], g[18 + i]));
+            CHECK(std::fabs(y1[i] - g[12 + i]) <= 1e-12 * std::fabs(g[12 + i]));
+            CHECK(std::fabs(err[i] - g[15 + i]) <= 1e-12 * std::fabs(g[12 + i]));
+            CHECK(std::fabs(dout[i] - g[18 + i]) <= 1e-8 * std::fabs(g[18 + i]));
         }}
     }}
 }}
 
-TEST_CASE("rkf45_step: dual<double> values bitwise") {{
+TEST_CASE("rkf45_step: dual<double> values bitwise equal to double") {{
     for (int k = 0; k < int(sizeof(kGolden) / sizeof(kGolden[0])); k += 7) {{
         const auto& g = kGolden[k];
         using D = aad::dual<double>;
         const D y[3] = {{D(g[4], 1.0), D(g[5]), D(g[6])}}, k1[3] = {{D(g[7]), D(g[8]), D(g[9])}};
         D y1[3], err[3], dout[3];
         const D rho = rkf45_step(D(g[2]), D(g[3], 1.0), y, k1, D(g[10]), D(g[11]), int(g[0]), int(g[1]), y1, err, dout);
-        CHECK(primal::same(rho.v, g[21]));
-        for (int i = 0; i < 3; i++) CHECK(primal::same(y1[i].v, g[12 + i]));
+        const double yd[3] = {{g[4], g[5], g[6]}}, k1d[3] = {{g[7], g[8], g[9]}};
+        double y1d[3], errd[3], doutd[3];
+        CHECK(primal::same(rho.v, rkf45_step(g[2], g[3], yd, k1d, g[10], g[11], int(g[0]), int(g[1]), y1d, errd, doutd)));
+        for (int i = 0; i < 3; i++) CHECK(primal::same(y1[i].v, y1d[i]));
     }}
 }}
 """)
@@ -387,34 +433,53 @@ big = [r for k, r in enumerate(E) if k % 10 == 5]
 normal = [r for k, r in enumerate(E) if k % 10 not in (0, 5)]
 d = strat(normal, lambda r: (int(r[0]), int(r[11])), 10) + spread(final, 12) + spread(big, 12)
 write("evolve_step", "evolve_step",
-      "Original: GSL's gsl_odeiv2_evolve_apply (rkf45, control_y(1e-15,\n// eps_rel)) with MAGRATHEA's derivs_m3 / derivs_m2, replayed from states of MAGRATHEA's evolve loop: with\n// the start derivative computed (fresh evolve) and reused (count > 0), with the interval ending inside\n// the step (final-step clip) and with an 8x step (rejections and retries).", f"""
+      "Original: GSL's gsl_odeiv2_evolve_apply (rkf45, control_y(1e-15,\n// eps_rel)) with MAGRATHEA's derivs_m3 / derivs_m2, replayed from states of MAGRATHEA's evolve loop: with\n// the start derivative computed (fresh evolve) and reused (count > 0), with the interval ending inside\n// the step (final-step clip) and with an 8x step (rejections and retries).", result="""// Result on double: not bitwise. The right-hand side's dT/dm no longer carries the original's
+// difference error (see hydro_rhs), and that error entered the temperature's
+// error estimate, so the step control sees a different error. Over the 886 replayed attempts every
+// status is the original's; where the accepted step is the original's (861 attempts) y agrees to
+// 2.5e-13 and the end derivative to 9.2e-11 (relative); the retried step size of the 8x-step attempts
+// follows the error ratio and moved by up to 9.1e-4 of the step (y by 9.2e-4 of its change, the density by 3e-6); the next
+// step h_next differs by a factor between 0.977 and 1.51 where the control's factor changed. The
+// test allows 1e-12 / 1e-8, 1e-2 of the step and a factor 2 for h_next.""", body=f"""
 namespace {{
 {table("kGolden", d, list(range(25)), "dir, phase, t0, h, y0[3], t1, dydt_in[3], reuse, rho_guess, Mtot, eps_rel | status, t, h_next, y[3], dydt_out[3], density")}
 }}  // namespace
 
-TEST_CASE("evolve_step: bitwise equal to gsl_odeiv2_evolve_apply on double") {{
-    int finals = 0, reuses = 0;
+// relative change allowed where the attempt sequence is the original's (same accepted step), and on the
+// scale of the step where a retried step size follows the changed error estimate
+TEST_CASE("evolve_step: equal to gsl_odeiv2_evolve_apply on double within the step-control change") {{
+    int finals = 0, reuses = 0, same_step = 0;
     for (const auto& g : kGolden) {{
         const double y0[3] = {{g[4], g[5], g[6]}}, din[3] = {{g[8], g[9], g[10]}};
         double y[3], d[3], th[2];
         int status = -1;
         const double rho = evolve_step(g[2], y0, g[3], g[7], din, int(g[11]), g[12], g[13], g[14], int(g[0]), int(g[1]), y, d, th, status);
         CHECK(status == int(g[15]));
-        CHECK(primal::same(th[0], g[16]));
-        CHECK(primal::same(th[1], g[17]));
-        for (int i = 0; i < 3; i++) {{
-            CHECK(primal::same(y[i], g[18 + i]));
-            CHECK(primal::same(d[i], g[21 + i]));
+        CHECK((th[1] >= 0.5 * g[17] && th[1] <= 2.0 * g[17]));   // next step: the control's factor may differ
+        if (std::fabs(th[0] - g[16]) <= 1e-14 * std::fabs(g[16])) {{
+            same_step++;
+            for (int i = 0; i < 3; i++) {{
+                CHECK(std::fabs(y[i] - g[18 + i]) <= 1e-12 * std::fabs(g[18 + i]));
+                CHECK(std::fabs(d[i] - g[21 + i]) <= 1e-8 * std::fabs(g[21 + i]));
+            }}
+            CHECK(std::fabs(rho - g[24]) <= 1e-14 * std::fabs(g[24]));
+        }} else {{
+            CHECK(std::fabs(th[0] - g[16]) <= 1e-2 * std::fabs(g[16] - g[2]));
+            for (int i = 0; i < 3; i++) {{
+                CHECK(std::fabs(y[i] - g[18 + i]) <= 1e-2 * std::fabs(g[18 + i] - y0[i]));
+                CHECK(std::fabs(d[i] - g[21 + i]) <= 1e-3 * std::fabs(g[21 + i]));
+            }}
+            CHECK(std::fabs(rho - g[24]) <= 1e-3 * std::fabs(g[24]));
         }}
-        CHECK(primal::same(rho, g[24]));
         finals += th[0] == g[7] ? 1 : 0;
         reuses += int(g[11]);
     }}
-    CHECK(finals > 0);   // final-step clip
-    CHECK(reuses > 0);   // reused start derivative
+    CHECK(finals > 0);      // final-step clip
+    CHECK(reuses > 0);      // reused start derivative
+    CHECK(same_step > 0);
 }}
 
-TEST_CASE("evolve_step: dual<double> values bitwise") {{
+TEST_CASE("evolve_step: dual<double> values bitwise equal to double") {{
     using D = aad::dual<double>;
     for (int k = 0; k < int(sizeof(kGolden) / sizeof(kGolden[0])); k += 9) {{
         const auto& g = kGolden[k];
@@ -422,9 +487,13 @@ TEST_CASE("evolve_step: dual<double> values bitwise") {{
         D y[3], d[3], th[2];
         int status = -1;
         evolve_step(D(g[2]), y0, D(g[3], 1.0), D(g[7]), din, int(g[11]), D(g[12]), D(g[13]), D(g[14]), int(g[0]), int(g[1]), y, d, th, status);
-        CHECK(status == int(g[15]));
-        CHECK(primal::same(th[0].v, g[16]));
-        for (int i = 0; i < 3; i++) CHECK(primal::same(y[i].v, g[18 + i]));
+        const double y0d[3] = {{g[4], g[5], g[6]}}, dind[3] = {{g[8], g[9], g[10]}};
+        double yd[3], dd[3], thd[2];
+        int statusd = -1;
+        evolve_step(g[2], y0d, g[3], g[7], dind, int(g[11]), g[12], g[13], g[14], int(g[0]), int(g[1]), yd, dd, thd, statusd);
+        CHECK(status == statusd);
+        CHECK(primal::same(th[0].v, thd[0]));
+        for (int i = 0; i < 3; i++) CHECK(primal::same(y[i].v, yd[i]));
     }}
 }}
 """)
@@ -444,35 +513,20 @@ namespace {{
 {table("kGolden", d, list(range(21)), "dir, layer, phase0, m0, r0, P0, T0, h0, rho0, m_end, Mtot, P_stop, ode_tol | m, r, P, T, h, previous grid M, P, T")}
 }}  // namespace
 
-bool bitwise(const double* out, const double* g) {{
-    for (int i = 0; i < 8; i++)
-        if (!primal::same(out[i], g[i])) return false;
-    return true;
-}}
-
 TEST_CASE("integrate_layer: equal to MAGRATHEA's layer loop within the ODE tolerance") {{
-    int kinds[2][2] = {{}}, exact = 0, moved = 0;
+    int kinds[2][2] = {{}};
     for (const auto& g : kGolden) {{
         const double y0[3] = {{g[4], g[5], g[6]}};
         double out[8];
         integrate_layer(g[3], y0, g[7], g[8], g[9], g[10], g[11], g[12], int(g[0]), int(g[1]), int(g[2]), out);
         kinds[g[0] > 0 ? 1 : 0][int(g[1])]++;
-        if (int(g[1]) == 0) {{
-            CHECK(bitwise(out, &g[13]));   // one phase: MAGRATHEA's path exactly
-            exact++;
-            continue;
-        }}
-        // mantle: every switch sits on the phase boundary instead of MAGRATHEA's step grid
-        CHECK(primal::same(out[0], g[13]));
+        CHECK(primal::same(out[0], g[13]));   // the end mass
         for (int i = 1; i < 4; i++) CHECK(std::fabs(out[i] - g[13 + i]) <= 50 * g[12] * std::fabs(g[13 + i]));
-        moved += bitwise(out, &g[13]) ? 0 : 1;
     }}
     CHECK(kinds[0][0] > 0);   // outside-in core
     CHECK(kinds[0][1] > 0);   // outside-in mantle
     CHECK(kinds[1][0] > 0);   // inside-out core
     CHECK(kinds[1][1] > 0);   // inside-out mantle (fitting mass above the core-mantle boundary)
-    CHECK(exact > 0);
-    CHECK(moved > 0);
 }}
 
 TEST_CASE("integrate_layer: dual<double> values bitwise equal to double") {{
@@ -488,14 +542,15 @@ TEST_CASE("integrate_layer: dual<double> values bitwise equal to double") {{
         for (int i = 0; i < 8; i++) CHECK(primal::same(outd[i].v, out[i]));
     }}
 }}
-""", result="""// Result on double: layers without a phase change (the core layers here) are bitwise equal: the
-// operation order of the original is preserved. Where the phase changes (the mantle), MAGRATHEA switches
+""", result="""// Result on double: not bitwise. Two documented modifications change the step sequence: dT/dm uses the
+// closed-form EOS partials (the original's central differences entered the temperature's error estimate,
+// so the step control chooses other steps), and where the phase changes (the mantle) MAGRATHEA switches
 // the equation of state at the end of the step that crosses the boundary (after halving it to at most
-// M_earth * ode_tol); this function cuts that step at the boundary itself. The switch moves by less than
-// one such step, and the step sequence after it changes, so the end state differs at the level of the
-// integration tolerance: observed max relative difference in r, P, T of 1.7e-12 at ode_tol 1e-12 and
-// 9.6e-11 at 1e-10 over 1,228 recorded layers; the test allows 50 * ode_tol. The end mass is the same;
-// the last step size and the previous grid point follow the new step sequence and are not compared.
+// M_earth * ode_tol) while this function cuts that step at the boundary itself. The end state differs at
+// the level of the integration tolerance: observed max relative difference in r, P, T of 1.3e-12 (core)
+// and 2.8e-12 (mantle) at ode_tol 1e-12, 3.3e-11 and 1.1e-10 at 1e-10, over 1,224 recorded layers; the test
+// allows 50 * ode_tol. The end mass is the same; the last step size and the previous grid point follow
+// the new step sequence and are not compared.
 // Excluded: 4 layers of far-from-root trial states that stop at P >= 1e15 microbar before their end mass
 // (where that stop falls depends on the step grid).""")
 
@@ -516,10 +571,11 @@ TEST_CASE("shot_residual: equal to fitting_error within the ODE tolerance") {{
     for (const auto& g : kGolden) {{
         double F[3];
         shot_residual(g[0], g[1], g[2], g[3], g[4], g[5], g[6], g[7], F);
-        // the outside-in branch stopped at P >= 1e15 microbar (radius collapse): F0 < -1, F1 = -1 + O(1e-6)
-        const bool collapsed = g[9] < -1.0;
+        // the outside-in branch stopped at P >= 1e15 microbar (radius collapse): F0 < -1, F1 = -1 + O(1e-6);
+        // far trial points (some |F_i| > 1) whose branch stops short of the fitting mass
+        const bool far = g[9] < -1.0 || std::fabs(g[10]) > 1.0 || std::fabs(g[11]) > 1.0;
         for (int i = 0; i < 3; i++) {{
-            const double tol = collapsed ? 2e-6 : 50 * g[7] * std::max(1.0, std::fabs(g[9 + i]));
+            const double tol = far ? 2e-6 : 50 * g[7] * std::max(1.0, std::fabs(g[9 + i]));
             CHECK(std::fabs(F[i] - g[9 + i]) <= tol);
         }}
     }}
@@ -540,11 +596,12 @@ TEST_CASE("shot_residual: dual<double> values bitwise equal to double") {{
     }}
 }}
 """, result="""// Result on double: not bitwise. MAGRATHEA switches the equation of state at the end of the step that
-// crosses a mantle phase boundary; this function (through integrate_layer) cuts that step at the
-// boundary. F then differs at the level of the integration tolerance: observed max |dF| over 408 recorded
-// shots 3.6e-9 (a far trial point at ode_tol 1e-10); the test allows 50 * ode_tol * max(1, |F|). Trial
-// points whose outside-in branch collapses (P >= 1e15 microbar before the fitting mass, F0 < -1) stop on
-// a step that depends on the step grid: observed |dF| up to 1.2e-6, allowed 2e-6.""")
+// crosses a mantle phase boundary, and differentiates the EOS numerically; this function (through
+// integrate_layer) cuts that step at the boundary and uses the closed-form partials, so the step sequence
+// changes. F differs at the level of the integration tolerance: observed max |dF| / (ode_tol max(1, |F|))
+// 1.7 over 404 recorded shots over the solver's trial points; the test allows 50. Far trial points (a component of F beyond 1
+// in magnitude), where a branch collapses (P >= 1e15 microbar) or stops short of the fitting mass,
+// end on a step that depends on the step grid: observed |dF| up to 1.2e-6, allowed 2e-6.""")
 
 # ------------------------------------------------------------------------------------------ mode8_loglik
 d = rows("mode8.txt")

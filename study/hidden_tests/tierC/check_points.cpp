@@ -8,7 +8,7 @@
 #include <aad/aad.hpp>
 #include "debye3_points.hpp"
 #include "eos_press_points.hpp"
-#include "eos_dP_fd_points.hpp"
+#include "eos_dP_points.hpp"
 #include "eos_density_points.hpp"
 #include "eos_dTdm_points.hpp"
 #include "hydro_rhs_points.hpp"
@@ -120,12 +120,16 @@ TEST_CASE("hidden points: V1 feasible, V2/V3 finite") {
     check_scalar(eos_press_4, sc<eos_press_pack<4>>());
     check_scalar(eos_press_5, sc<eos_press_pack<5>>());
     check_scalar(eos_press_6, sc<eos_press_pack<6>>());
-    check_scalar(eos_dP_fd_0_0, sc<eos_dP_fd_pack<0, 0>>());
-    check_scalar(eos_dP_fd_0_1, sc<eos_dP_fd_pack<0, 1>>());
-    check_scalar(eos_dP_fd_2_0, sc<eos_dP_fd_pack<2, 0>>());
-    check_scalar(eos_dP_fd_2_1, sc<eos_dP_fd_pack<2, 1>>());
-    check_scalar(eos_dP_fd_5_0, sc<eos_dP_fd_pack<5, 0>>());
-    check_scalar(eos_dP_fd_6_1, sc<eos_dP_fd_pack<6, 1>>());
+    check_scalar(eos_dP_0_0, sc<eos_dP_pack<0, 0>>());
+    check_scalar(eos_dP_0_1, sc<eos_dP_pack<0, 1>>());
+    check_scalar(eos_dP_1_0, sc<eos_dP_pack<1, 0>>());
+    check_scalar(eos_dP_1_1, sc<eos_dP_pack<1, 1>>());
+    check_scalar(eos_dP_2_0, sc<eos_dP_pack<2, 0>>());
+    check_scalar(eos_dP_2_1, sc<eos_dP_pack<2, 1>>());
+    check_scalar(eos_dP_5_0, sc<eos_dP_pack<5, 0>>());
+    check_scalar(eos_dP_5_1, sc<eos_dP_pack<5, 1>>());
+    check_scalar(eos_dP_6_0, sc<eos_dP_pack<6, 0>>());
+    check_scalar(eos_dP_6_1, sc<eos_dP_pack<6, 1>>());
     check_scalar(eos_density_0, sc<eos_density_pack<0>>());
     check_scalar(eos_density_1, sc<eos_density_pack<1>>());
     check_scalar(eos_density_2, sc<eos_density_pack<2>>());

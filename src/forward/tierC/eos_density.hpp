@@ -14,7 +14,7 @@
 
 #include <aad/aad.hpp>
 #include "src/forward/tierC/eos_press.hpp"
-#include "src/forward/tierC/eos_dP_fd.hpp"
+#include "src/forward/tierC/eos_dP.hpp"
 #include "src/forward/tierC/magrathea_params.hpp"
 
 #include <cmath>   // NAN
@@ -23,9 +23,10 @@
 /// @f$f(\rho) = P_{\rm EOS}(\rho, T) - P@f$ by MAGRATHEA's Newton iteration.
 ///
 /// NaN if @p P or @p T is not finite or @p P ∉ [0, 10¹⁶] µbar. The start is @p rho_guess unless it is
-/// below 0.5, not finite, or the local slope ∂f/∂ρ (`eos_dP_fd`) is negative; then it is
-/// @f$m_{\rm mol}/V_0 + P/10^3@f$ (P in GPa). Each Newton step @f$\rho - f/f'@f$ uses the numerical
-/// slope of `eos_dP_fd` and is limited to @f$[0.95, 1.05]@f$ times the previous iterate (the limited point is
+/// below 0.5, not finite, or the local slope ∂f/∂ρ (`eos_dP`) is negative; then it is
+/// @f$m_{\rm mol}/V_0 + P/10^3@f$ (P in GPa). Each Newton step @f$\rho - f/f'@f$ uses the analytic
+/// slope of `eos_dP` (MAGRATHEA passes GSL a central-difference slope, so the iterates differ from
+/// MAGRATHEA's at the level of that difference error; the root does not) and is limited to @f$[0.95, 1.05]@f$ times the previous iterate (the limited point is
 /// re-evaluated, as MAGRATHEA re-sets GSL's solver there); a zero slope leaves the iterate unchanged
 /// (GSL's zero-division error). Below the phase's minimum pressure @f$P_0@f$ the residual is the
 /// constant @f$P_0 - P@f$ (MAGRATHEA's `P_EOS` clamp). The iteration stops when
@@ -79,7 +80,7 @@ AAD_HD S eos_density(S P, S T, S rho_guess, int phase) {
     } else {
         S d_guess = S(0);
         if (!below_P0) {
-            d_guess = eos_dP_fd(rho_guess, T, Pg, phase, 0);
+            d_guess = eos_dP(rho_guess, T, phase, 0);
         }
         reset = d_guess < S(0);
     }
@@ -95,7 +96,7 @@ AAD_HD S eos_density(S P, S T, S rho_guess, int phase) {
         df = S(0);
     } else {
         f = eos_press(rho, T, phase) - Pg;
-        df = eos_dP_fd(rho, T, Pg, phase, 0);
+        df = eos_dP(rho, T, phase, 0);
     }
     int iter = 0;
     bool converged = false;
@@ -110,7 +111,7 @@ AAD_HD S eos_density(S P, S T, S rho_guess, int phase) {
                 df = S(0);
             } else {
                 f = eos_press(rho, T, phase) - Pg;
-                df = eos_dP_fd(rho, T, Pg, phase, 0);
+                df = eos_dP(rho, T, phase, 0);
             }
         }
         // step limited to [0.95, 1.05] of the previous iterate; the solver is re-set there
@@ -121,7 +122,7 @@ AAD_HD S eos_density(S P, S T, S rho_guess, int phase) {
                 df = S(0);
             } else {
                 f = eos_press(rho, T, phase) - Pg;
-                df = eos_dP_fd(rho, T, Pg, phase, 0);
+                df = eos_dP(rho, T, phase, 0);
             }
         } else if (rho > S(1.05) * rho0) {
             rho = S(1.05) * rho0;
@@ -130,7 +131,7 @@ AAD_HD S eos_density(S P, S T, S rho_guess, int phase) {
                 df = S(0);
             } else {
                 f = eos_press(rho, T, phase) - Pg;
-                df = eos_dP_fd(rho, T, Pg, phase, 0);
+                df = eos_dP(rho, T, phase, 0);
             }
         }
         // gsl_root_test_delta(rho, rho0, 1e-16, rho_eps_rel)

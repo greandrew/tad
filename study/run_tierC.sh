@@ -12,7 +12,7 @@ F=src/forward/tierC
 levels=(
   "debye3 rkf45_hnew mode8_loglik"
   "eos_press"
-  "eos_dP_fd"
+  "eos_dP"
   "eos_density eos_dTdm"
   "hydro_rhs"
   "rkf45_step"

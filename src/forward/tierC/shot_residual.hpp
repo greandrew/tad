@@ -8,7 +8,7 @@
 // Copyright (c) 2022 Huang-CL. MIT License: see LICENSE-MAGRATHEA in this directory.
 
 #include <aad/aad.hpp>
-#include "src/forward/tierC/eos_dP_fd.hpp"
+#include "src/forward/tierC/eos_dP.hpp"
 #include "src/forward/tierC/eos_density.hpp"
 #include "src/forward/tierC/integrate_layer.hpp"
 #include "src/forward/tierC/magrathea_params.hpp"
@@ -25,7 +25,7 @@
 /// boundary lies within @f$10^{-4}M_{\rm tot}@f$ of it (MAGRATHEA's `fitting_method`).
 /// Inside-out: a central ball of mass @f$\min(10^{14}\,{\rm g},\ 0.9M_c)@f$ at the central density, its
 /// pressure from the Taylor term @f$P_c - 2\pi G(\rho_c r_1)^2/3@f$ and its temperature and density
-/// from one adiabatic step (`eos_density`, `eos_dP_fd`: MAGRATHEA's `EOS::density(P1, T1, ρ, P2, T2)`
+/// from one adiabatic step (`eos_density`, `eos_dP`: MAGRATHEA's `EOS::density(P1, T1, ρ, P2, T2)`
 /// and `dTdP_S`), then `integrate_layer` through the core and, if the fitting mass lies in the mantle,
 /// the mantle, until the fitting mass (or the surface pressure @p P0) is reached. Outside-in: from
 /// (@p Rp, @p P0, @p Tsurf) through the mantle and, if needed, the core, to the fitting mass. Each layer
@@ -87,7 +87,7 @@ AAD_HOST void shot_residual(S Rp, S Pc, S Tc, S M, S fc, S Tsurf, S P0, S ode_to
     const S Vc = S(mmol) / rho_s;
     const S gam = S(gammainf) + S(gamma0 - gammainf) * aad::pow(Vc / S(V0), S(beta));
     const S dTdV = -gam * Tc / Vc;
-    const S dTdP = -Vc * dTdV / (rho_s * eos_dP_fd(rho_s, Tc, S(0), ph_c, 0));
+    const S dTdP = -Vc * dTdV / (rho_s * eos_dP(rho_s, Tc, ph_c, 0));
     const S T1 = Tc + dTdP * (P1 / S(1E10) - Pc / S(1E10));
     const S rho1 = eos_density(P1, T1, rho_s, ph_c);
     if (!magrathea_finite(rho1) || !magrathea_finite(T1)) return;

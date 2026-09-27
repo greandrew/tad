@@ -21,7 +21,7 @@ A='aad::ad<T>&'
 V3='aad::ad<T> (&)[3]'
 stub debye3 "$A, $A"
 stub eos_press "$A, $A, int, $A"
-stub eos_dP_fd "$A, $A, $A, int, int, $A"
+stub eos_dP "$A, $A, int, int, $A"
 stub eos_density "$A, $A, $A, int, $A"
 stub eos_dTdm "$A, $A, $A, $A, int, $A"
 stub hydro_rhs "$A, $V3, $A, $A, int, int, $V3, $A"

@@ -4,7 +4,11 @@
 // fraction 0.325), a TRAPPIST-1 f-like planet (1.039 M_earth, 0.30) and their neighbourhoods at the
 // tightened tolerances (fit 1e-9, ODE 1e-12) and at the default ones, plus direct calls of the
 // originals at synthetic points. Originals: derivs_m3 (inside-out) and derivs_m2 (outside-in).
-// Result on double: bitwise equal on every row (the operation order of the original is preserved).
+// Result on double: dr/dx, dP/dx and the density agree to rounding (the density inversion's Newton
+// slope is now closed-form, see eos_density); dT/dx carries the original's difference error in
+// dP/drho, dP/dT (see eos_dTdm). Observed max relative difference 5.8e-16 (dr/dx), 0 (dP/dx), 5.6e-16 (density) and 9.4e-10
+// (dT/dx) over 2,175 recorded calls; the test allows 1e-14 and
+// 1e-8 (dT/dx).
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "primal_common.hpp"
 #include "src/forward/tierC/hydro_rhs.hpp"
@@ -80,27 +84,30 @@ constexpr double kGolden[][12] = {
 };
 }  // namespace
 
-TEST_CASE("hydro_rhs: bitwise equal to derivs_m3 / derivs_m2 on double") {
+TEST_CASE("hydro_rhs: equal to derivs_m3 / derivs_m2 on double") {
     int dirs[2] = {};
     for (const auto& g : kGolden) {
         const double y[3] = {g[3], g[4], g[5]};
         double dy[3];
         const double rho = hydro_rhs(g[2], y, g[6], g[7], int(g[0]), int(g[1]), dy);
-        CHECK(primal::same(rho, g[11]));
-        for (int i = 0; i < 3; i++) CHECK(primal::same(dy[i], g[8 + i]));
+        CHECK(std::fabs(rho - g[11]) <= 1e-14 * std::fabs(g[11]));
+        for (int i = 0; i < 2; i++) CHECK(std::fabs(dy[i] - g[8 + i]) <= 1e-14 * std::fabs(g[8 + i]));
+        CHECK(std::fabs(dy[2] - g[10]) <= 1e-8 * std::fabs(g[10]));
         dirs[g[0] > 0 ? 1 : 0]++;
     }
     CHECK(dirs[0] > 0);
     CHECK(dirs[1] > 0);
 }
 
-TEST_CASE("hydro_rhs: dual<double> values bitwise") {
+TEST_CASE("hydro_rhs: dual<double> values bitwise equal to double") {
     for (const auto& g : kGolden) {
         const aad::dual<double> y[3] = {aad::dual<double>(g[3], 1.0), aad::dual<double>(g[4], 1e3), aad::dual<double>(g[5], 1e-3)};
         aad::dual<double> dy[3];
         const aad::dual<double> rho = hydro_rhs(aad::dual<double>(g[2]), y, aad::dual<double>(g[6]), aad::dual<double>(g[7]), int(g[0]), int(g[1]), dy);
-        CHECK(primal::same(rho.v, g[11]));
-        for (int i = 0; i < 3; i++) CHECK(primal::same(dy[i].v, g[8 + i]));
+        const double yd[3] = {g[3], g[4], g[5]};
+        double dyd[3];
+        CHECK(primal::same(rho.v, hydro_rhs(g[2], yd, g[6], g[7], int(g[0]), int(g[1]), dyd)));
+        for (int i = 0; i < 3; i++) CHECK(primal::same(dy[i].v, dyd[i]));
     }
 }
 

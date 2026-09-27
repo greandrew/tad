@@ -5,7 +5,10 @@
 // tightened tolerances (fit 1e-9, ODE 1e-12) and at the default ones, plus direct calls of the
 // originals at synthetic points. Original: GSL's rkf45 step (gsl_odeiv2_step_apply) with MAGRATHEA's
 // derivs_m3 / derivs_m2, from states of MAGRATHEA's evolve loop (step clipped at the layer end as evolve does).
-// Result on double: bitwise equal on every row (the operation order of the original is preserved).
+// Result on double: not bitwise. The right-hand side's dT/dm no longer carries the original's
+// difference error (see hydro_rhs). Observed max relative difference y1 2.3e-13, derivative at the end
+// 1.3e-10 (dT/dm), density 1.4e-15; error estimate 2.1e-14 of |y1| (the estimate is a difference of two
+// solutions, so it is compared on the scale of y1). The test allows 1e-12, 1e-8, 1e-14 and 1e-12.
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "primal_common.hpp"
 #include "src/forward/tierC/rkf45_step.hpp"
@@ -87,28 +90,30 @@ constexpr double kGolden[][22] = {
 };
 }  // namespace
 
-TEST_CASE("rkf45_step: bitwise equal to GSL's rkf45 step on double") {
+TEST_CASE("rkf45_step: equal to GSL's rkf45 step on double") {
     for (const auto& g : kGolden) {
         const double y[3] = {g[4], g[5], g[6]}, k1[3] = {g[7], g[8], g[9]};
         double y1[3], err[3], dout[3];
         const double rho = rkf45_step(g[2], g[3], y, k1, g[10], g[11], int(g[0]), int(g[1]), y1, err, dout);
-        CHECK(primal::same(rho, g[21]));
+        CHECK(std::fabs(rho - g[21]) <= 1e-14 * std::fabs(g[21]));
         for (int i = 0; i < 3; i++) {
-            CHECK(primal::same(y1[i], g[12 + i]));
-            CHECK(primal::same(err[i], g[15 + i]));
-            CHECK(primal::same(dout[i], g[18 + i]));
+            CHECK(std::fabs(y1[i] - g[12 + i]) <= 1e-12 * std::fabs(g[12 + i]));
+            CHECK(std::fabs(err[i] - g[15 + i]) <= 1e-12 * std::fabs(g[12 + i]));
+            CHECK(std::fabs(dout[i] - g[18 + i]) <= 1e-8 * std::fabs(g[18 + i]));
         }
     }
 }
 
-TEST_CASE("rkf45_step: dual<double> values bitwise") {
+TEST_CASE("rkf45_step: dual<double> values bitwise equal to double") {
     for (int k = 0; k < int(sizeof(kGolden) / sizeof(kGolden[0])); k += 7) {
         const auto& g = kGolden[k];
         using D = aad::dual<double>;
         const D y[3] = {D(g[4], 1.0), D(g[5]), D(g[6])}, k1[3] = {D(g[7]), D(g[8]), D(g[9])};
         D y1[3], err[3], dout[3];
         const D rho = rkf45_step(D(g[2]), D(g[3], 1.0), y, k1, D(g[10]), D(g[11]), int(g[0]), int(g[1]), y1, err, dout);
-        CHECK(primal::same(rho.v, g[21]));
-        for (int i = 0; i < 3; i++) CHECK(primal::same(y1[i].v, g[12 + i]));
+        const double yd[3] = {g[4], g[5], g[6]}, k1d[3] = {g[7], g[8], g[9]};
+        double y1d[3], errd[3], doutd[3];
+        CHECK(primal::same(rho.v, rkf45_step(g[2], g[3], yd, k1d, g[10], g[11], int(g[0]), int(g[1]), y1d, errd, doutd)));
+        for (int i = 0; i < 3; i++) CHECK(primal::same(y1[i].v, y1d[i]));
     }
 }

@@ -335,12 +335,12 @@ verified_at    = "2026-09-27"
 reviewer_notes = "Two recorded-bool branch chains (3-arm cold curve, electronic Pth) and two composite debye3 calls on SSA leaves th/th0 mirror exactly; V1/V2/V3 pass on all 7 phase specs, with points on both sides of debye3's x=4 switch; one TBR format nit (line 17: grouped locals and prose items). [installed from study run C/eos_press/full/r0]"
 
 [[function]]
-name           = "eos_dP_fd"
-forward        = "src/forward/tierC/eos_dP_fd.hpp"
+name           = "eos_dP"
+forward        = "src/forward/tierC/eos_dP.hpp"
 forward_sha256 = ""
-adjoint        = "src/adjoint/eos_dP_fd_adj.hpp"
-test           = "tests/adjoint/test_eos_dP_fd.cpp"
-depends_on     = ["eos_press"]
+adjoint        = "src/adjoint/eos_dP_adj.hpp"
+test           = "tests/adjoint/test_eos_dP.cpp"
+depends_on     = ["debye3"]
 shared         = []
 status         = "pending"
 
@@ -350,7 +350,7 @@ forward        = "src/forward/tierC/eos_density.hpp"
 forward_sha256 = ""
 adjoint        = "src/adjoint/eos_density_adj.hpp"
 test           = "tests/adjoint/test_eos_density.cpp"
-depends_on     = ["eos_press", "eos_dP_fd"]
+depends_on     = ["eos_press", "eos_dP"]
 shared         = []
 status         = "pending"
 
@@ -360,7 +360,7 @@ forward        = "src/forward/tierC/eos_dTdm.hpp"
 forward_sha256 = ""
 adjoint        = "src/adjoint/eos_dTdm_adj.hpp"
 test           = "tests/adjoint/test_eos_dTdm.cpp"
-depends_on     = ["eos_dP_fd"]
+depends_on     = ["eos_dP"]
 shared         = []
 status         = "pending"
 
@@ -424,7 +424,7 @@ forward        = "src/forward/tierC/shot_residual.hpp"
 forward_sha256 = ""
 adjoint        = "src/adjoint/shot_residual_adj.hpp"
 test           = "tests/adjoint/test_shot_residual.cpp"
-depends_on     = ["integrate_layer", "eos_density", "eos_dP_fd"]
+depends_on     = ["integrate_layer", "eos_density", "eos_dP"]
 shared         = []
 profile        = "host"
 status         = "pending"

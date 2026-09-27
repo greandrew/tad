@@ -7,7 +7,7 @@
 // Copyright (c) 2022 Huang-CL. MIT License: see LICENSE-MAGRATHEA in this directory.
 
 #include <aad/aad.hpp>
-#include "src/forward/tierC/eos_dP_fd.hpp"
+#include "src/forward/tierC/eos_dP.hpp"
 
 #include <cmath>   // NAN
 
@@ -17,7 +17,7 @@
 ///
 /// @f$V = m_{\rm mol}/\rho@f$, @f$(dT/dV)_S = -\gamma T/V@f$ with the Al'tshuler Grüneisen parameter
 /// @f$\gamma = \gamma_\infty + (\gamma_0 - \gamma_\infty)(V/V_0)^\beta@f$, and the two partial derivatives
-/// from `eos_dP_fd` (MAGRATHEA's `pPprho_T`, `pPpT_rho`). At @f$r < 1@f$ cm (the centre, a 0/0 limit)
+/// from `eos_dP` in closed form (MAGRATHEA differentiates numerically in `pPprho_T`, `pPpT_rho`). At @f$r < 1@f$ cm (the centre, a 0/0 limit)
 /// the result is 0. MAGRATHEA also passes the pressure, which the Debye phases do not use; it is not an
 /// argument here. The phase parameters are constants of the function (R7). G = 6.67384·10⁻⁸ and
 /// π = 3.14159265359 are MAGRATHEA's constants.
@@ -57,6 +57,6 @@ AAD_HD S eos_dTdm(S m, S r, S rho, S T, int phase) {
         return S(0);
     }
     return S(1E-10) * dTdV * S(G) * m / (S(4 * pi) * aad::pow(r, S(4)))
-         / (rho / V * eos_dP_fd(rho, T, S(0), phase, 0) - dTdV * eos_dP_fd(rho, T, S(0), phase, 1));
+         / (rho / V * eos_dP(rho, T, phase, 0) - dTdV * eos_dP(rho, T, phase, 1));
 }
 // AAD-FORWARD-END eos_dTdm

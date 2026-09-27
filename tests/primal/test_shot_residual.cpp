@@ -8,11 +8,12 @@
 // fitting mass moved off the core-mantle boundary (core fraction 0.2), and trial points far from the
 // root where a branch stops short of the fitting mass (the extrapolation corrections).
 // Result on double: not bitwise. MAGRATHEA switches the equation of state at the end of the step that
-// crosses a mantle phase boundary; this function (through integrate_layer) cuts that step at the
-// boundary. F then differs at the level of the integration tolerance: observed max |dF| over 408 recorded
-// shots 3.6e-9 (a far trial point at ode_tol 1e-10); the test allows 50 * ode_tol * max(1, |F|). Trial
-// points whose outside-in branch collapses (P >= 1e15 microbar before the fitting mass, F0 < -1) stop on
-// a step that depends on the step grid: observed |dF| up to 1.2e-6, allowed 2e-6.
+// crosses a mantle phase boundary, and differentiates the EOS numerically; this function (through
+// integrate_layer) cuts that step at the boundary and uses the closed-form partials, so the step sequence
+// changes. F differs at the level of the integration tolerance: observed max |dF| / (ode_tol max(1, |F|))
+// 1.7 over 404 recorded shots over the solver's trial points; the test allows 50. Far trial points (a component of F beyond 1
+// in magnitude), where a branch collapses (P >= 1e15 microbar) or stops short of the fitting mass,
+// end on a step that depends on the step grid: observed |dF| up to 1.2e-6, allowed 2e-6.
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "primal_common.hpp"
 #include "src/forward/tierC/shot_residual.hpp"
@@ -89,10 +90,11 @@ TEST_CASE("shot_residual: equal to fitting_error within the ODE tolerance") {
     for (const auto& g : kGolden) {
         double F[3];
         shot_residual(g[0], g[1], g[2], g[3], g[4], g[5], g[6], g[7], F);
-        // the outside-in branch stopped at P >= 1e15 microbar (radius collapse): F0 < -1, F1 = -1 + O(1e-6)
-        const bool collapsed = g[9] < -1.0;
+        // the outside-in branch stopped at P >= 1e15 microbar (radius collapse): F0 < -1, F1 = -1 + O(1e-6);
+        // far trial points (some |F_i| > 1) whose branch stops short of the fitting mass
+        const bool far = g[9] < -1.0 || std::fabs(g[10]) > 1.0 || std::fabs(g[11]) > 1.0;
         for (int i = 0; i < 3; i++) {
-            const double tol = collapsed ? 2e-6 : 50 * g[7] * std::max(1.0, std::fabs(g[9 + i]));
+            const double tol = far ? 2e-6 : 50 * g[7] * std::max(1.0, std::fabs(g[9 + i]));
             CHECK(std::fabs(F[i] - g[9 + i]) <= tol);
         }
     }

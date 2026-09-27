@@ -409,13 +409,15 @@ reviewer_notes = "Independent SSA/TBR agree; R1\u2013R4, R7\u2013R9 ok (R5/R6 n/
 [[function]]
 name           = "evolve_step"
 forward        = "src/forward/tierC/evolve_step.hpp"
-forward_sha256 = ""
+forward_sha256 = "4b0ef4ce3a1bb65aef520d4366f6f56566fe753d3db97d2d57c5ddfbd4a79df5"
 adjoint        = "src/adjoint/evolve_step_adj.hpp"
 test           = "tests/adjoint/test_evolve_step.cpp"
 depends_on     = ["hydro_rhs", "rkf45_step", "rkf45_hnew"]
 shared         = []
 profile        = "host"
-status         = "pending"
+status         = "verified"
+verified_at    = "2026-09-27"
+reviewer_notes = "Host-only RKF45 evolve adjoint matches independent SSA/TBR; exact mirror with deque per-attempt storage (hs/hc/g/y1/d1/tn, recorded fs/fin/rj/rt, n), hydro_rhs_adj/rkf45_step_adj at mirrored positions, control on values only; R1\u2013R9 ok; V1 \u22641.6e-9, V2 \u22641.1e-14, V3 ok on 8 cases incl. both clip arms; one TBR format finding (outputs and prose on line 33). [installed from study run C/evolve_step/full/r0]"
 
 [[function]]
 name           = "integrate_layer"

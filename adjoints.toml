@@ -325,12 +325,14 @@ reviewer_notes = "Six-arm branch chain with recorded bools and a bounded exp-sum
 [[function]]
 name           = "eos_press"
 forward        = "src/forward/tierC/eos_press.hpp"
-forward_sha256 = ""
+forward_sha256 = "d5da0bd344e0aa32ffb8f6385a44fbfaf3e27809bdad88b56ae686e161299678"
 adjoint        = "src/adjoint/eos_press_adj.hpp"
 test           = "tests/adjoint/test_eos_press.cpp"
 depends_on     = ["debye3"]
 shared         = []
-status         = "pending"
+status         = "verified"
+verified_at    = "2026-09-27"
+reviewer_notes = "Two recorded-bool branch chains (3-arm cold curve, electronic Pth) and two composite debye3 calls on SSA leaves th/th0 mirror exactly; V1/V2/V3 pass on all 7 phase specs, with points on both sides of debye3's x=4 switch; one TBR format nit (line 17: grouped locals and prose items). [installed from study run C/eos_press/full/r0]"
 
 [[function]]
 name           = "eos_dP_fd"

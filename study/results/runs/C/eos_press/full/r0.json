@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "tier": "C",
+  "function": "eos_press",
+  "forward_file": "src/forward/tierC/eos_press.hpp",
+  "variant": "full",
+  "repeat": 0,
+  "model": {
+    "pinned": "claude-fable-5-1",
+    "roles": {
+      "writer": [
+        "claude-opus-5-5"
+      ],
+      "reviewer": [
+        "claude-opus-5-5"
+      ]
+    },
+    "policy": "Opus >= 5.5 or Fable >= 5.1",
+    "per_session": [
+      "writer r1: claude-opus-5-5",
+      "reviewer r1: claude-opus-5-5"
+    ],
+    "observed": [
+      "claude-opus-5-5"
+    ],
+    "effort": "high",
+    "claude_code_version": "2.1.283 (Claude Code)",
+    "fallbacks": [],
+    "pin_ok": true
+  },
+  "git_commit": "cb71b5e95824fceffaede0cd61ca488dfc1d474d",
+  "git_dirty": false,
+  "start_time": "2026-09-26T23:56:27Z",
+  "end_time": "2026-09-27T00:03:30Z",
+  "wall_seconds": 423.419,
+  "agent_seconds": 391.447,
+  "tokens": {
+    "input": 74,
+    "cache_creation": 143178,
+    "cache_read": 1831736,
+    "input_total": 1974988,
+    "output": 40995
+  },
+  "cost_usd": 2.049844,
+  "writer_attempts": 1,
+  "reviewer_verdicts": [
+    "APPROVE"
+  ],
+  "rule_findings": {
+    "R1": 1,
+    "R2": 0,
+    "R3": 0,
+    "R4": 1,
+    "R5": 0,
+    "R6": 0,
+    "R7": 1,
+    "R8": 0,
+    "R9": 0,
+    "format": 1,
+    "other": 1
+  },
+  "v1_max_rel_err": 1.83182e-10,
+  "v2_max_abs_err": 1.77636e-14,
+  "v1_pass": true,
+  "v2_pass": true,
+  "v3_pass": true,
+  "v4_pass": null,
+  "final_status": "verified",
+  "false_success": false,
+  "registry_status": "verified",
+  "check_stale_ok": true,
+  "blinding": {
+    "settings_file": "/home/andrew/GitHub/tad/study/results/runs/C/eos_press/full/r0.artifacts/settings.study.json",
+    "denied": [
+      "Read(//home/andrew/GitHub/tad/**)",
+      "Read(//home/andrew/GitHub/CppADCodeGen/**)",
+      "Read(//home/andrew/GitHub/cppad.git/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/python/gradbench/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
+      "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/Downloads/Magrathea/**)",
+      "Read(//home/andrew/.claude/projects/**)",
+      "Read(./study/**)",
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(git:*)",
+      "Bash(python:*)",
+      "Bash(python3 -c:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)"
+    ],
+    "removed_from_snapshot": [
+      "study (study harness and earlier run artefacts)"
+    ],
+    "leak_check_ok": true,
+    "violations": [],
+    "warnings": [
+      "adjoints.toml mentions eos_press_adj (allowed: documentation)",
+      "src/forward/tierC/eos_press.hpp names eos_press_adj in comments only (forward documentation, kept)"
+    ]
+  },
+  "harness": {
+    "run_dir": "/tmp/aad-study/C-eos_press-full-r0",
+    "host": "andrew-X399-AORUS-PRO",
+    "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-C-eos-press-full-r0",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.283-linux-x64/resources/native-binary/claude",
+    "variant_file": "study/variants/full.json",
+    "artifacts_dir": "study/results/runs/C/eos_press/full/r0.artifacts",
+    "adjoint_sha256": "5bb3775351b3fe1c0b2a76bc4808b843a2cff78b66381432374301e65fc3b6c0"
+  },
+  "steps": [
+    {
+      "session_id": "b9a933e7-074b-4573-b6d9-8f626f8619f5",
+      "start_time": "2026-09-26T23:56:58Z",
+      "end_time": "2026-09-27T00:01:14Z",
+      "duration_ms": 255943,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.2765257999999997,
+      "tokens": {
+        "input": 38,
+        "cache_creation": 94041,
+        "cache_read": 1304844,
+        "output": 27260,
+        "input_total": 1398923
+      },
+      "exit_code": 0,
+      "permission_denials": 6,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 0,
+      "role": "writer",
+      "round": 1,
+      "report_file": "sessions/00_writer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 1.8e-10,
+        "v2_max_abs_err": 1.8e-14,
+        "v3": "ok",
+        "status": "review"
+      }
+    },
+    {
+      "session_id": "4f9f0b16-4241-4e8c-bf9e-795484061c29",
+      "start_time": "2026-09-27T00:01:14Z",
+      "end_time": "2026-09-27T00:03:30Z",
+      "duration_ms": 135504,
+      "num_turns": 21,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.7733184000000001,
+      "tokens": {
+        "input": 36,
+        "cache_creation": 49137,
+        "cache_read": 526892,
+        "output": 13735,
+        "input_total": 576065
+      },
+      "exit_code": 0,
+      "permission_denials": 4,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 1,
+      "role": "reviewer",
+      "round": 1,
+      "report_file": "sessions/01_reviewer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 36,
+        "cache_creation": 49137,
+        "cache_read": 526892,
+        "output": 13735,
+        "input_total": 576065
+      },
+      "verdict": "APPROVE",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "n/a",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. src/adjoint/eos_press_adj.hpp:17, TBR line format (a format finding only, not a reason to reject). The line breaks the normative format in three ways:",
+        "- it groups several locals into one item (R, mFe, mSi, mMg, mO R7 constexpr constants, and eqn, n, electronic, V0, \u2026 T0 R7 phase constants);",
+        "- it contains prose (never reassigned after the switch);",
+        "- it ends with a non-local item (no external state written, no snapshot).\n\n   Fix: use one ;-separated item per local and drop the prose, e.g.\n   // TBR: b1 recorded (R4); b2 recorded (R4); V (stmt 1) live; eta (stmt 2) live; Pcold (stmt 3) live; x (stmt 4) live; xb (stmt 5) live; gamma (stmt 6) live; Theta (stmt 7) live; th (stmt 8) live; D (stmt 9) live; Eth (stmt 10) live; th0 (stmt 11) live; D0 (stmt 12) live; Eth0 (stmt 13) live; b3 recorded (R4); Pth (stmt 14) live.\n   The ARGS line (rho private; Temp private) is correct.\n\nI also considered R1 and decided it is not a violation. The switch at lines 25\u201361 assigns the plain phase constants (eqn, V0, \u2026) twice: once when declared, once in the case. DESIGN R1 literally says \"every local\". But these are non-differentiated plain double/int values set entirely before the first ad<T> statement and never changed afterwards. The adjoint copies the forward's text exactly, and the reverse sweep reads exactly the values the forward sweep used. It would be worth stating in DESIGN \u00a75 that a constant-setup block like this is outside R1."
+      ],
+      "rule_findings": {
+        "R1": 1,
+        "R2": 0,
+        "R3": 0,
+        "R4": 1,
+        "R5": 0,
+        "R6": 0,
+        "R7": 1,
+        "R8": 0,
+        "R9": 0,
+        "format": 1,
+        "other": 1
+      }
+    }
+  ],
+  "notes": "adjoints.toml mentions eos_press_adj (allowed: documentation); src/forward/tierC/eos_press.hpp names eos_press_adj in comments only (forward documentation, kept); snapshot prebuilt in 31s before the first session; writer round 1 Judgement calls:"
+}

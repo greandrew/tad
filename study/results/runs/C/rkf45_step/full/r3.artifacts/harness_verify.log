@@ -1,0 +1,353 @@
+$ cmake --build build -j
+[  2%] Built target test_math
+[  4%] Built target adjoint_ba_reproj
+[  5%] Built target adjoint_attenuate
+[  7%] Built target adjoint_debye3
+[  9%] Built target test_core
+[ 11%] Built target adjoint_ba_weight
+[ 13%] Built target adjoint_burgers_steps
+[ 15%] Built target adjoint_eos_dTdm
+[ 17%] Built target adjoint_clamp_pow
+[ 20%] Built target adjoint_eos_press
+[ 24%] Built target adjoint_gmm_beta
+[ 25%] Built target adjoint_exponential_tail
+[ 25%] Built target adjoint_eos_dP
+[ 29%] Built target adjoint_chain
+[ 29%] Built target adjoint_gmm_log_wishart
+[ 32%] Built target adjoint_f_example
+[ 32%] Built target adjoint_eos_density
+[ 35%] Built target adjoint_lambert_w
+[ 35%] Built target adjoint_gmm_loglik
+[ 37%] Built target adjoint_lambert_w_host
+[ 40%] Built target adjoint_hydro_rhs
+[ 41%] Built target adjoint_lorenz_rk4
+[ 43%] Built target adjoint_llsq_term
+[ 45%] Built target adjoint_libor_pathwise
+[ 46%] Built target adjoint_mode8_loglik
+[ 48%] Built target adjoint_ode_rk4_step
+[ 50%] Built target adjoint_rational
+[ 52%] Built target adjoint_piecewise_mix
+[ 54%] Built target adjoint_poly
+[ 57%] Built target adjoint_roe_flux
+[ 59%] Built target adjoint_rkf45_step
+[ 59%] Built target adjoint_rkf45_hnew
+[ 62%] Built target adjoint_sf_substeps
+[ 64%] Built target primal_burgers_steps
+[ 66%] Built target adjoint_stencil_inplace
+[ 70%] Built target primal_eos_dTdm
+[ 70%] Built target primal_eos_dP
+[ 72%] Built target primal_eos_density
+[ 73%] Built target primal_debye3
+[ 75%] Built target adjoint_ring_fractions
+[ 76%] Built target primal_evolve_step
+[ 78%] Built target primal_integrate_layer
+[ 80%] Built target primal_mode8_loglik
+[ 82%] Built target primal_piecewise_mix
+[ 90%] Built target primal_hydro_rhs
+[ 90%] Built target primal_eos_press
+[ 90%] Built target primal_libor_pathwise
+[ 90%] Built target primal_rkf45_step
+[ 91%] Built target primal_lorenz_rk4
+[ 93%] Built target primal_rkf45_hnew
+[ 95%] Built target primal_roe_flux
+[ 97%] Built target primal_stencil_inplace
+[100%] Built target primal_shot_residual
+
+$ adjoint_rkf45_step -tc='V1 finite difference: *'
+85128e+26 )
+  logged: V1 rkf45_step 1 Fe liquid below P0 out point 10 output 15 component 15 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.85128e+26 )
+  logged: V1 rkf45_step 1 Fe liquid below P0 out point 10 output 15 component 16 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 0.0475369 )
+  logged: V1 rkf45_step 1 Fe liquid below P0 out point 10 output 16 component 0 x=5e+23 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 950.738 )
+  logged: V1 rkf45_step 1 Fe liquid below P0 out point 10 output 16 component 1 x=3e+19 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 7.31337e+13 )
+  logged: V1 rkf45_step 1 Fe liquid below P0 out point 10 output 16 component 2 x=6e+08 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 6.79099e+16 )
+  logged: V1 rkf45_step 1 Fe liquid below P0 out point 10 output 16 component 3 x=300000 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 9.90352e+18 )
+  logged: V1 rkf45_step 1 Fe liquid below P0 out point 10 output 16 component 4 x=3000 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.18842e+42 )
+  logged: V1 rkf45_step 1 Fe liquid below P0 out point 10 output 16 component 5 x=-3e-20 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.58456e+38 )
+  logged: V1 rkf45_step 1 Fe liquid below P0 out point 10 output 16 component 6 x=2e-16 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 4.75369e+46 )
+  logged: V1 rkf45_step 1 Fe liquid below P0 out point 10 output 16 component 7 x=3e-25 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 7.92282e-06 )
+  logged: V1 rkf45_step 1 Fe liquid below P0 out point 10 output 16 component 8 x=5e+27 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 7.92282e+22 )
+  logged: V1 rkf45_step 1 Fe liquid below P0 out point 10 output 16 component 9 x=0.6 fd=7.92282e+28 ad=7.92282e+28 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 4.75369e+22 )
+  logged: V1 rkf45_step 1 Fe liquid below P0 out point 10 output 16 component 10 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 4.75369e+22 )
+  logged: V1 rkf45_step 1 Fe liquid below P0 out point 10 output 16 component 11 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 4.75369e+22 )
+  logged: V1 rkf45_step 1 Fe liquid below P0 out point 10 output 16 component 12 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 4.75369e+22 )
+  logged: V1 rkf45_step 1 Fe liquid below P0 out point 10 output 16 component 13 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 4.75369e+22 )
+  logged: V1 rkf45_step 1 Fe liquid below P0 out point 10 output 16 component 14 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 4.75369e+22 )
+  logged: V1 rkf45_step 1 Fe liquid below P0 out point 10 output 16 component 15 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 4.75369e+22 )
+  logged: V1 rkf45_step 1 Fe liquid below P0 out point 10 output 16 component 16 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:352: MESSAGE: V1 max rel err 1.46674e-08 (rkf45_step 1 Fe liquid below P0 out, 11 points, 7 outputs)
+
+===============================================================================
+[doctest] test cases:     1 |     1 passed | 0 failed | 2 skipped
+[doctest] assertions: 20944 | 20944 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_rkf45_step -tc='V2 dot-product: *'
+uid below P0 in point 1 <ybar,ydot>=2.71199e+44 <xbar,xdot>=2.71199e+44 tangent rounding d=5.84281e-16
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 7.86247e+32 )
+  logged: V2 rkf45_step 1 Fe liquid below P0 in point 2 <ybar,ydot>=7.86247e+44 <xbar,xdot>=7.86247e+44 tangent rounding d=1.00768e-15
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 8.68035e+32 )
+  logged: V2 rkf45_step 1 Fe liquid below P0 in point 3 <ybar,ydot>=-8.68035e+44 <xbar,xdot>=-8.68035e+44 tangent rounding d=1.82546e-16
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.96141e+28 <= 3.25889e+32 )
+  logged: V2 rkf45_step 1 Fe liquid below P0 in point 4 <ybar,ydot>=3.25889e+44 <xbar,xdot>=3.25889e+44 tangent rounding d=0
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 7.92282e+28 <= 5.72823e+32 )
+  logged: V2 rkf45_step 1 Fe liquid below P0 in point 5 <ybar,ydot>=-5.72823e+44 <xbar,xdot>=-5.72823e+44 tangent rounding d=4.14935e-16
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 2.23518e+32 )
+  logged: V2 rkf45_step 1 Fe liquid below P0 in point 6 <ybar,ydot>=-2.23518e+44 <xbar,xdot>=-2.23518e+44 tangent rounding d=1.94953e-15
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6.33825e+29 <= 2.94991e+33 )
+  logged: V2 rkf45_step 1 Fe liquid below P0 in point 7 <ybar,ydot>=2.94991e+45 <xbar,xdot>=2.94991e+45 tangent rounding d=2.14862e-16
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.26765e+30 <= 3.73825e+33 )
+  logged: V2 rkf45_step 1 Fe liquid below P0 in point 8 <ybar,ydot>=3.73825e+45 <xbar,xdot>=3.73825e+45 tangent rounding d=0
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6.33825e+29 <= 1.52336e+33 )
+  logged: V2 rkf45_step 1 Fe liquid below P0 in point 9 <ybar,ydot>=-1.52336e+45 <xbar,xdot>=-1.52336e+45 tangent rounding d=6.24104e-16
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 1.26765e+30 (rkf45_step 1 Fe liquid below P0 in, condition factor 1)
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.58456e+29 <= 9.11662e+32 )
+  logged: V2 rkf45_step 1 Fe liquid below P0 out point 0 <ybar,ydot>=-9.11662e+44 <xbar,xdot>=-9.11662e+44 tangent rounding d=8.69052e-16
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.70443e+30 <= 2.76001e+33 )
+  logged: V2 rkf45_step 1 Fe liquid below P0 out point 1 <ybar,ydot>=-2.76001e+45 <xbar,xdot>=-2.76001e+45 tangent rounding d=5.97081e-15
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6.33825e+29 <= 3.4248e+33 )
+  logged: V2 rkf45_step 1 Fe liquid below P0 out point 2 <ybar,ydot>=-3.4248e+45 <xbar,xdot>=-3.4248e+45 tangent rounding d=1.85069e-16
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.11296e+31 <= 4.24251e+34 )
+  logged: V2 rkf45_step 1 Fe liquid below P0 out point 3 <ybar,ydot>=4.24251e+46 <xbar,xdot>=4.24251e+46 tangent rounding d=2.5099e-15
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.5353e+30 <= 1.29339e+34 )
+  logged: V2 rkf45_step 1 Fe liquid below P0 out point 4 <ybar,ydot>=-1.29339e+46 <xbar,xdot>=-1.29339e+46 tangent rounding d=5.88058e-16
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.26765e+30 <= 6.41494e+33 )
+  logged: V2 rkf45_step 1 Fe liquid below P0 out point 5 <ybar,ydot>=-6.41494e+45 <xbar,xdot>=-6.41494e+45 tangent rounding d=5.92827e-16
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.16913e+29 <= 6.31734e+32 )
+  logged: V2 rkf45_step 1 Fe liquid below P0 out point 6 <ybar,ydot>=-6.31734e+44 <xbar,xdot>=-6.31734e+44 tangent rounding d=1.00331e-15
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.26765e+30 <= 5.71656e+33 )
+  logged: V2 rkf45_step 1 Fe liquid below P0 out point 7 <ybar,ydot>=5.71656e+45 <xbar,xdot>=5.71656e+45 tangent rounding d=4.43501e-16
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 9.50738e+30 <= 5.15305e+33 )
+  logged: V2 rkf45_step 1 Fe liquid below P0 out point 8 <ybar,ydot>=5.15305e+45 <xbar,xdot>=5.15305e+45 tangent rounding d=5.412e-15
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.5353e+30 <= 2.10089e+34 )
+  logged: V2 rkf45_step 1 Fe liquid below P0 out point 9 <ybar,ydot>=2.10089e+46 <xbar,xdot>=2.10089e+46 tangent rounding d=8.44743e-16
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 8.11296e+31 (rkf45_step 1 Fe liquid below P0 out, condition factor 1)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 148 | 148 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_rkf45_step -tc='V3 contract: *'
+1 Fe liquid below P0 out point 9
+          slot 10 io=true .v=6.72937e+29 expected=6.72937e+29
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 1 Fe liquid below P0 out point 9
+          slot 11 io=true .v=7.35278e+29 expected=7.35278e+29
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 1 Fe liquid below P0 out point 9
+          slot 12 io=true .v=2.47588e+30 expected=2.47588e+30
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 1 Fe liquid below P0 out point 9
+          slot 13 io=true .v=-3.97738e+28 expected=-3.97738e+28
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 1 Fe liquid below P0 out point 9
+          slot 14 io=true .v=3.23098e+29 expected=3.23098e+29
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 1 Fe liquid below P0 out point 9
+          slot 15 io=true .v=2.16134e+31 expected=2.16134e+31
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 1 Fe liquid below P0 out point 9
+          slot 16 io=true .v=7.13053e+29 expected=7.13053e+29
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 1 Fe liquid below P0 out point 9
+          slot 0 io=false xbar1=3653.56 xbar2=7307.12
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 1 Fe liquid below P0 out point 9
+          slot 1 io=false xbar1=-1.72097e+08 xbar2=-3.44194e+08
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 1 Fe liquid below P0 out point 9
+          slot 2 io=false xbar1=1.1446e+23 xbar2=2.28921e+23
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 1 Fe liquid below P0 out point 9
+          slot 3 io=false xbar1=-7.54828e+23 xbar2=-1.50966e+24
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 1 Fe liquid below P0 out point 9
+          slot 4 io=false xbar1=-8.71188e+27 xbar2=-1.74238e+28
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 1 Fe liquid below P0 out point 9
+          slot 5 io=false xbar1=4.88384e+41 xbar2=9.76768e+41
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 1 Fe liquid below P0 out point 9
+          slot 6 io=false xbar1=-3.2206e+42 xbar2=-6.4412e+42
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 1 Fe liquid below P0 out point 9
+          slot 7 io=false xbar1=-3.71707e+46 xbar2=-7.43413e+46
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 1 Fe liquid below P0 out point 9
+          slot 8 io=false xbar1=-3653.56 xbar2=-7307.12
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 1 Fe liquid below P0 out point 9
+          slot 9 io=false xbar1=9.15883e+30 xbar2=1.83177e+31
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 1 Fe liquid below P0 out point 9
+          slot 10 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 1 Fe liquid below P0 out point 9
+          slot 11 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 1 Fe liquid below P0 out point 9
+          slot 12 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 1 Fe liquid below P0 out point 9
+          slot 13 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 1 Fe liquid below P0 out point 9
+          slot 14 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 1 Fe liquid below P0 out point 9
+          slot 15 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 1 Fe liquid below P0 out point 9
+          slot 16 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_step-full-r3/tests/adjoint/verify.hpp:443: MESSAGE: V3 ok (rkf45_step 1 Fe liquid below P0 out)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 5032 | 5032 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: evolve_step (adjoint not derived yet)
+PENDING: integrate_layer (adjoint not derived yet)
+PENDING: shot_residual (adjoint not derived yet)
+registry OK

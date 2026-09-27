@@ -1,0 +1,370 @@
+$ cmake --build build -j
+[  2%] Built target adjoint_chain
+[  5%] Built target test_core
+[  6%] Built target test_math
+[  8%] Built target adjoint_burgers_steps
+[ 10%] Built target adjoint_ba_reproj
+[ 12%] Built target adjoint_attenuate
+[ 13%] Built target adjoint_ba_weight
+[ 15%] Built target adjoint_eos_density
+[ 17%] Built target adjoint_debye3
+[ 19%] Built target adjoint_clamp_pow
+[ 22%] Built target adjoint_eos_press
+[ 22%] Built target adjoint_eos_dP
+[ 25%] Built target adjoint_f_example
+[ 26%] Built target adjoint_eos_dTdm
+[ 29%] Built target adjoint_gmm_loglik
+[ 29%] Built target adjoint_gmm_beta
+[ 31%] Built target adjoint_gmm_log_wishart
+[ 36%] Built target adjoint_exponential_tail
+[ 37%] Built target adjoint_lambert_w
+[ 37%] Built target adjoint_lambert_w_host
+[ 39%] Built target adjoint_hydro_rhs
+[ 43%] Built target adjoint_lorenz_rk4
+[ 43%] Built target adjoint_llsq_term
+[ 45%] Built target adjoint_libor_pathwise
+[ 47%] Built target adjoint_ode_rk4_step
+[ 48%] Built target adjoint_mode8_loglik
+[ 50%] Built target adjoint_rational
+[ 52%] Built target adjoint_poly
+[ 55%] Built target adjoint_piecewise_mix
+[ 58%] Built target adjoint_rkf45_step
+[ 58%] Built target adjoint_rkf45_hnew
+[ 60%] Built target adjoint_ring_fractions
+[ 62%] Built target adjoint_roe_flux
+[ 64%] Built target adjoint_sf_substeps
+[ 65%] Built target adjoint_stencil_inplace
+[ 67%] Built target primal_debye3
+[ 69%] Built target primal_burgers_steps
+[ 71%] Built target primal_eos_dP
+[ 76%] Built target primal_eos_press
+[ 76%] Built target primal_eos_dTdm
+[ 76%] Built target primal_eos_density
+[ 78%] Built target primal_evolve_step
+[ 80%] Built target primal_hydro_rhs
+[ 83%] Built target primal_libor_pathwise
+[ 85%] Built target primal_mode8_loglik
+[ 89%] Built target primal_rkf45_hnew
+[ 89%] Built target primal_lorenz_rk4
+[ 91%] Built target primal_integrate_layer
+[ 91%] Built target primal_piecewise_mix
+[ 93%] Built target primal_rkf45_step
+[ 95%] Built target primal_roe_flux
+[ 97%] Built target primal_stencil_inplace
+[100%] Built target primal_shot_residual
+
+$ adjoint_rkf45_step -tc='V1 finite difference: *'
+ged: V1 rkf45_step 6 PPv out point 9 output 15 component 15 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.02912e-06 )
+  logged: V1 rkf45_step 6 PPv out point 9 output 15 component 16 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.04959e-14 <= 2.40433e-06 )
+  logged: V1 rkf45_step 6 PPv out point 9 output 16 component 0 x=2 fd=-0.000373829 ad=-0.000373829 tangent rounding r=6.14255e-16
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.83675e-11 <= 0.00590888 )
+  logged: V1 rkf45_step 6 PPv out point 9 output 16 component 1 x=0.000244141 fd=3.35012 ad=3.35012 tangent rounding r=8.88178e-16
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.72504e-12 <= 3.84693e-06 )
+  logged: V1 rkf45_step 6 PPv out point 9 output 16 component 2 x=0.9 fd=-0.00332406 ad=-0.00332406 tangent rounding r=4.58401e-16
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.25656e-11 <= 1.13145e-06 )
+  logged: V1 rkf45_step 6 PPv out point 9 output 16 component 3 x=1.53 fd=0.813043 ad=0.813043 tangent rounding r=6.66134e-16
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.29403e-13 <= 1.47959e-06 )
+  logged: V1 rkf45_step 6 PPv out point 9 output 16 component 4 x=1.5 fd=-0.0595776 ad=-0.0595776 tangent rounding r=7.42462e-16
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.80124e-14 <= 1.92346e-06 )
+  logged: V1 rkf45_step 6 PPv out point 9 output 16 component 5 x=-0.7 fd=-1.08004e-07 ad=-1.08004e-07 tangent rounding r=5.86544e-16
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.3084e-15 <= 1e-06 )
+  logged: V1 rkf45_step 6 PPv out point 9 output 16 component 6 x=3 fd=2.35256e-05 ad=2.35256e-05 tangent rounding r=7.80592e-16
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.61944e-14 <= 1.92346e-06 )
+  logged: V1 rkf45_step 6 PPv out point 9 output 16 component 7 x=0.4 fd=-1.72392e-06 ad=-1.72392e-06 tangent rounding r=1.51794e-15
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.03571e-15 <= 1.20216e-06 )
+  logged: V1 rkf45_step 6 PPv out point 9 output 16 component 8 x=4 fd=0.000373829 ad=0.000373829 tangent rounding r=1.62901e-16
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 6.37788e-31 <= 1e-06 )
+  logged: V1 rkf45_step 6 PPv out point 9 output 16 component 9 x=5.5 fd=0 ad=6.37788e-31 tangent rounding r=6.37744e-31
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 5.77039e-06 )
+  logged: V1 rkf45_step 6 PPv out point 9 output 16 component 10 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 5.77039e-06 )
+  logged: V1 rkf45_step 6 PPv out point 9 output 16 component 11 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 5.77039e-06 )
+  logged: V1 rkf45_step 6 PPv out point 9 output 16 component 12 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 5.77039e-06 )
+  logged: V1 rkf45_step 6 PPv out point 9 output 16 component 13 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 5.77039e-06 )
+  logged: V1 rkf45_step 6 PPv out point 9 output 16 component 14 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 5.77039e-06 )
+  logged: V1 rkf45_step 6 PPv out point 9 output 16 component 15 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 5.77039e-06 )
+  logged: V1 rkf45_step 6 PPv out point 9 output 16 component 16 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:352: MESSAGE: V1 max rel err 7.9432e-09 (rkf45_step 6 PPv out, 10 points, 7 outputs)
+
+===============================================================================
+[doctest] test cases:     1 |     1 passed | 0 failed | 2 skipped
+[doctest] assertions: 16660 | 16660 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_rkf45_step -tc='V2 dot-product: *'
+0.0733 <xbar,xdot>=-40.0733 tangent rounding d=3.54622e-16
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.33067e-16 <= 1e-12 )
+  logged: V2 rkf45_step 6 PPv in point 2 <ybar,ydot>=0.635435 <xbar,xdot>=0.635435 tangent rounding d=6.66134e-16
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 2.35284e-12 )
+  logged: V2 rkf45_step 6 PPv in point 3 <ybar,ydot>=2.35284 <xbar,xdot>=2.35284 tangent rounding d=3.77492e-16
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 rkf45_step 6 PPv in point 4 <ybar,ydot>=-0.86549 <xbar,xdot>=-0.86549 tangent rounding d=6.66134e-16
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.66454e-15 <= 4.14094e-12 )
+  logged: V2 rkf45_step 6 PPv in point 5 <ybar,ydot>=4.14094 <xbar,xdot>=4.14094 tangent rounding d=4.28974e-16
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1.89659e-12 )
+  logged: V2 rkf45_step 6 PPv in point 6 <ybar,ydot>=-1.89659 <xbar,xdot>=-1.89659 tangent rounding d=2.34152e-16
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.77556e-16 <= 1e-12 )
+  logged: V2 rkf45_step 6 PPv in point 7 <ybar,ydot>=0.25628 <xbar,xdot>=0.25628 tangent rounding d=3.88578e-16
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.77636e-15 <= 5.98793e-12 )
+  logged: V2 rkf45_step 6 PPv in point 8 <ybar,ydot>=5.98793 <xbar,xdot>=5.98793 tangent rounding d=4.44984e-16
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 rkf45_step 6 PPv in point 9 <ybar,ydot>=-0.0586344 <xbar,xdot>=-0.0586344 tangent rounding d=1.249e-16
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 rkf45_step 6 PPv in point 10 <ybar,ydot>=0.176452 <xbar,xdot>=0.176452 tangent rounding d=1.66533e-16
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 2.66454e-15 (rkf45_step 6 PPv in, condition factor 1)
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 1.96651e-12 )
+  logged: V2 rkf45_step 6 PPv out point 0 <ybar,ydot>=1.96651 <xbar,xdot>=1.96651 tangent rounding d=7.9039e-16
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1.51971e-12 )
+  logged: V2 rkf45_step 6 PPv out point 1 <ybar,ydot>=1.51971 <xbar,xdot>=1.51971 tangent rounding d=0
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 rkf45_step 6 PPv out point 2 <ybar,ydot>=-0.450508 <xbar,xdot>=-0.450508 tangent rounding d=3.88578e-16
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 4.30901e-12 )
+  logged: V2 rkf45_step 6 PPv out point 3 <ybar,ydot>=-4.30901 <xbar,xdot>=-4.30901 tangent rounding d=2.06121e-16
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 2.32044e-12 )
+  logged: V2 rkf45_step 6 PPv out point 4 <ybar,ydot>=-2.32044 <xbar,xdot>=-2.32044 tangent rounding d=3.82763e-16
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.66454e-15 <= 4.182e-12 )
+  logged: V2 rkf45_step 6 PPv out point 5 <ybar,ydot>=4.182 <xbar,xdot>=4.182 tangent rounding d=1.27429e-15
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 4.30569e-12 )
+  logged: V2 rkf45_step 6 PPv out point 6 <ybar,ydot>=4.30569 <xbar,xdot>=4.30569 tangent rounding d=1.23768e-15
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1.72773e-12 )
+  logged: V2 rkf45_step 6 PPv out point 7 <ybar,ydot>=1.72773 <xbar,xdot>=1.72773 tangent rounding d=3.85555e-16
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.42109e-14 <= 5.76967e-11 )
+  logged: V2 rkf45_step 6 PPv out point 8 <ybar,ydot>=57.6967 <xbar,xdot>=57.6967 tangent rounding d=4.92605e-16
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.996e-16 <= 1e-12 )
+  logged: V2 rkf45_step 6 PPv out point 9 <ybar,ydot>=-0.232822 <xbar,xdot>=-0.232822 tangent rounding d=2.22045e-16
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 2.41482e-12 )
+  logged: V2 rkf45_step 6 PPv out point 10 <ybar,ydot>=-2.41482 <xbar,xdot>=-2.41482 tangent rounding d=3.67802e-16
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 1.42109e-14 (rkf45_step 6 PPv out, condition factor 1)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 144 | 144 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_rkf45_step -tc='V3 contract: *'
+  logged: V3 rkf45_step 6 PPv out point 10
+          slot 8 io=false .v=4 expected=4
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 6 PPv out point 10
+          slot 9 io=false .v=0.5 expected=0.5
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 6 PPv out point 10
+          slot 10 io=true .v=1.19971 expected=1.19971
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 6 PPv out point 10
+          slot 11 io=true .v=2.041 expected=2.041
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 6 PPv out point 10
+          slot 12 io=true .v=1.00013 expected=1.00013
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 6 PPv out point 10
+          slot 13 io=true .v=-0.572087 expected=-0.572087
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 6 PPv out point 10
+          slot 14 io=true .v=1.92654 expected=1.92654
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 6 PPv out point 10
+          slot 15 io=true .v=0.242495 expected=0.242495
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 6 PPv out point 10
+          slot 16 io=true .v=6.18519 expected=6.18519
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 6 PPv out point 10
+          slot 0 io=false xbar1=0.541358 xbar2=1.08272
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 6 PPv out point 10
+          slot 1 io=false xbar1=-3.14101 xbar2=-6.28201
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 6 PPv out point 10
+          slot 2 io=false xbar1=6.24054 xbar2=12.4811
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 6 PPv out point 10
+          slot 3 io=false xbar1=0.0869492 xbar2=0.173898
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 6 PPv out point 10
+          slot 4 io=false xbar1=-0.754881 xbar2=-1.50976
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 6 PPv out point 10
+          slot 5 io=false xbar1=0.00036116 xbar2=0.00072232
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 6 PPv out point 10
+          slot 6 io=false xbar1=5.03324e-06 xbar2=1.00665e-05
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 6 PPv out point 10
+          slot 7 io=false xbar1=-4.36859e-05 xbar2=-8.73717e-05
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 6 PPv out point 10
+          slot 8 io=false xbar1=-0.541358 xbar2=-1.08272
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 6 PPv out point 10
+          slot 9 io=false xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 6 PPv out point 10
+          slot 10 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 6 PPv out point 10
+          slot 11 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 6 PPv out point 10
+          slot 12 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 6 PPv out point 10
+          slot 13 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 6 PPv out point 10
+          slot 14 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 6 PPv out point 10
+          slot 15 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 6 PPv out point 10
+          slot 16 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_step-full-r4/tests/adjoint/verify.hpp:443: MESSAGE: V3 ok (rkf45_step 6 PPv out)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 4896 | 4896 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: evolve_step (adjoint not derived yet)
+PENDING: integrate_layer (adjoint not derived yet)
+PENDING: shot_residual (adjoint not derived yet)
+registry OK

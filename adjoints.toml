@@ -385,12 +385,14 @@ reviewer_notes = "Exact mirror of hydro_rhs: dir branch recorded in b1, eos_dens
 [[function]]
 name           = "rkf45_step"
 forward        = "src/forward/tierC/rkf45_step.hpp"
-forward_sha256 = ""
+forward_sha256 = "f161a4d2ca63884435188189e649c7b368301bc465768226aeb1eab29adbb3a6"
 adjoint        = "src/adjoint/rkf45_step_adj.hpp"
 test           = "tests/adjoint/test_rkf45_step.cpp"
 depends_on     = ["hydro_rhs"]
 shared         = []
-status         = "pending"
+status         = "verified"
+verified_at    = "2026-09-27"
+reviewer_notes = "Exact mirror of rkf45_step (6 finiteness guards recorded in b2..b7, hydro_rhs_adj at mirrored positions, plain-T value views for array args, err from .v with no reverse); V1/V2/V3 pass on phases 0,1,2,5,6 \u00d7 both dir arms; one format finding: TBR line lists output slots and a closing item that names nothing. [installed from study run C/rkf45_step/full/r0]"
 
 [[function]]
 name           = "rkf45_hnew"

@@ -332,7 +332,7 @@ depends_on     = ["debye3"]
 shared         = []
 status         = "verified"
 verified_at    = "2026-09-27"
-reviewer_notes = "Two recorded-bool branch chains (3-arm cold curve, electronic Pth) and two composite debye3 calls on SSA leaves th/th0 mirror exactly; V1/V2/V3 pass on all 7 phase specs, with points on both sides of debye3's x=4 switch; one TBR format nit (line 17: grouped locals and prose items). [installed from study run C/eos_press/full/r0]"
+reviewer_notes = "Seven-phase MAGRATHEA P(\u03c1,T) adjoint is an exact mirror (phase-table constants in single-assignment form, branches recorded in b0\u2013b2, two debye3_adj calls at mirrored positions). V1/V2/V3 pass on all 7 phases, with V1 points at least 0.14 g/cm\u00b3 from debye3's \u0398/T=4 region boundary. One TBR format finding: a prose item and lumped constants on the TBR line. [installed from study run C/eos_press/full/r0]"
 
 [[function]]
 name           = "eos_dP"

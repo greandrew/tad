@@ -6,118 +6,71 @@
 #include "src/forward/tierC/eos_press.hpp"
 #include "src/adjoint/eos_press_adj.hpp"
 
-// eos_press(rho, T, phase): rho, T differentiated; phase is R7 and fixed per spec, one spec per phase 0-6 (each phase
-// takes one arm of the cold-curve chain: BM3 for 2-4, Vinet for 0, 1, 5, Keane for 6; the electronic Pth arm for 1).
-// An id outside 0-6 gives NaN in f and f_adj; V1/V3 cannot compare NaN, so it is not tested.
-// Domains: physical densities around each phase's reference density rho0 = mmol / V0 (all > 0, so eta, x > 0 for
-// pow / log) and temperatures T >= 300 K (T >= T0 = 1811 K for Fe liquid).
-// Source-level branches depend on phase only, so there is no kink in (rho, T). Inside debye3 the arm switch at argument 4
-// (Chebyshev -> exp-sum) is crossed by Theta/T0 and Theta/T for Brg (rho ~ 4.55 at T0 = 300) and PPv (rho ~ 5.28);
-// both arms approximate the same analytic D3 to ~1e-16, so the switch is below V1's resolution (as debye3's own
-// exp-sum count changes are, test_debye3.cpp). Hand-chosen points nevertheless sit on each side of it, well beyond
-// 10h (h_rho = 6.1e-6 * 6.5 = 4e-5 for Brg, 4.2e-5 for PPv). For phases 0-4, Theta/T <= 3.95 on the domain, so both
-// debye3 calls stay on the Chebyshev arm. Hand-chosen points also include rho0 (eta = 1) and the domain corners.
+// eos_press(rho, T, phase): rho (g/cm^3) and T (K) differentiated; phase is an R7 control integer, so it is not a
+// driver argument: each case fixes it in the wrapper lambdas below (ids 0-6; an unknown id gives NaN, which V3 cannot
+// compare, so it is not tested). The eqn / electronic branches are decided by the phase alone, so within one case
+// they are not kinks. Domains follow MAGRATHEA's range for each phase (golden rows of tests/primal/test_eos_press.cpp):
+// rho from the zero-pressure density rho0 = mmol / V0 up to deep-interior compression, T from 300 K.
+// The only value-dependent switches are debye3's regions, at r = Theta/T and r0 = Theta/T0 equal to 4 (Chebyshev |
+// exp-sum; x_series and 35.35 are not reached: Theta < 10^4 K, T >= 300 K) and its exp-sum count flips. D3 is
+// continuous across them to double rounding (GSL's region formulas agree to ~1e-16 relative, the dropped exp-sum term
+// is ~1e-308), a jump far below V1's resolution at the step h = eps^(1/3) * max(|x|, D) (DESIGN §9, as for the
+// count flips in test_debye3.cpp). V1 hand points still keep r0 on each side of 4 with a margin >> 10h in rho
+// (10h <= 2.1e-3 g/cm^3); V2/V3 add a point with rho near the r0 = 4 crossing at T = T0 = 300 K (there r = r0),
+// Theta(rho) estimated from the phase's Grüneisen / Debye parameters, and for PPv one near r = 4 at high rho.
+// Also in both lists: the reference state (rho0, T0), where Eth = Eth0 exactly and the BM3 cold curve vanishes.
 namespace {
 
-constexpr double mFe = 55.845;
-constexpr double mSi = 28.0855;
-constexpr double mMg = 24.305;
-constexpr double mO = 15.999;
-constexpr double rho0_fe_hcp = 8.43;
-constexpr double rho0_fe_liq = mFe / 7.957;
-constexpr double rho0_fo = (2 * mMg + mSi + 4 * mO) / 43.67;
-constexpr double rho0_wds = (2 * mMg + mSi + 4 * mO) / 40.54;
-constexpr double rho0_rwd = (2 * mMg + mSi + 4 * mO) / 39.5;
-constexpr double rho0_brg = (mMg + mSi + 3 * mO) / 25.206;
-constexpr double rho0_ppv = (mMg + mSi + 3 * mO) / 24.73;
-
-const aad::verify::spec<2> spec_fe_hcp{
-    "eos_press phase 0 Fe hcp (Vinet)",
-    {{8.5, 14.0}, {300.0, 6000.0}},
-    {{8.5, 300.0}, {14.0, 6000.0}, {11.0, 2500.0}, {rho0_fe_hcp, 300.0}},
-    {{8.5, 300.0}, {14.0, 6000.0}, {rho0_fe_hcp, 300.0}},
+struct phase_case {
+    const char* name;
+    int phase;
+    double rho_lo, rho_hi, T_lo, T_hi;
+    std::vector<std::array<double, 2>> v1;
+    std::vector<std::array<double, 2>> v23;
 };
 
-const aad::verify::spec<2> spec_fe_liq{
-    "eos_press phase 1 Fe liquid (Vinet, electronic)",
-    {{7.0, 12.5}, {1811.0, 8000.0}},
-    {{7.0, 1811.0}, {12.5, 8000.0}, {10.0, 4000.0}, {rho0_fe_liq, 1811.0}},
-    {{7.0, 1811.0}, {12.5, 8000.0}, {rho0_fe_liq, 1811.0}},
+const phase_case cases[] = {
+    {"eos_press 0 Fe hcp", 0, 8.0, 23.0, 300.0, 4000.0,
+     {{8.43, 300.0}, {12.0, 1500.0}, {21.0, 300.0}, {23.0, 300.0}},
+     {{8.43, 300.0}, {12.0, 1500.0}, {22.39, 300.0}, {23.0, 306.25}}},
+    {"eos_press 1 Fe liquid", 1, 7.0, 22.0, 300.0, 5000.0,
+     {{7.0183486238532113, 1811.0}, {12.0, 300.0}, {21.349932416960669, 3200.0}},
+     {{7.0183486238532113, 1811.0}, {12.0, 300.0}, {21.349932416960669, 3200.0}}},
+    {"eos_press 2 Fo", 2, 3.2, 6.8, 300.0, 4000.0,
+     {{3.2216968170368672, 300.0}, {4.2, 300.0}, {4.5, 300.0}, {6.0, 2000.0}},
+     {{3.2216968170368672, 300.0}, {4.360, 300.0}, {6.0, 2000.0}}},
+    {"eos_press 3 Wds", 3, 3.4, 7.3, 300.0, 4000.0,
+     {{3.4704366058214107, 300.0}, {4.5, 300.0}, {4.9, 300.0}, {6.5, 2500.0}},
+     {{3.4704366058214107, 300.0}, {4.6908, 300.0}, {6.5, 2500.0}}},
+    {"eos_press 4 Rwd", 4, 3.5, 7.5, 300.0, 4000.0,
+     {{3.5618101265822784, 300.0}, {4.3, 300.0}, {4.9, 300.0}, {6.5, 2500.0}},
+     {{3.5618101265822784, 300.0}, {4.5697, 300.0}, {6.5, 2500.0}}},
+    {"eos_press 5 Brg", 5, 3.9, 8.4, 300.0, 4000.0,
+     {{3.9826826945965248, 300.0}, {4.3, 300.0}, {4.8, 300.0}, {7.0, 3000.0}},
+     {{3.9826826945965248, 300.0}, {4.5446, 300.0}, {7.0, 3000.0}}},
+    {"eos_press 6 PPv", 6, 4.0, 35.0, 300.0, 4000.0,
+     {{4.0593408815204208, 300.0}, {5.0, 300.0}, {5.6, 300.0}, {34.72134444091779, 2629.8994293511628}},
+     {{4.0593408815204208, 300.0}, {5.2845, 300.0}, {35.0, 1912.5}, {34.72134444091779, 2629.8994293511628}}},
 };
 
-const aad::verify::spec<2> spec_fo{
-    "eos_press phase 2 Fo (BM3)",
-    {{3.2, 4.2}, {300.0, 2500.0}},
-    {{4.2, 300.0}, {3.2, 2500.0}, {3.7, 1500.0}, {rho0_fo, 300.0}},
-    {{4.2, 300.0}, {3.2, 2500.0}, {rho0_fo, 300.0}},
-};
-
-const aad::verify::spec<2> spec_wds{
-    "eos_press phase 3 Wds (BM3)",
-    {{3.4, 4.4}, {300.0, 2500.0}},
-    {{4.4, 300.0}, {3.4, 2500.0}, {3.9, 1500.0}, {rho0_wds, 300.0}},
-    {{4.4, 300.0}, {3.4, 2500.0}, {rho0_wds, 300.0}},
-};
-
-const aad::verify::spec<2> spec_rwd{
-    "eos_press phase 4 Rwd (BM3)",
-    {{3.5, 4.4}, {300.0, 2500.0}},
-    {{4.4, 300.0}, {3.5, 2500.0}, {4.0, 1500.0}, {rho0_rwd, 300.0}},
-    {{4.4, 300.0}, {3.5, 2500.0}, {rho0_rwd, 300.0}},
-};
-
-const aad::verify::spec<2> spec_brg{
-    "eos_press phase 5 Brg (Vinet)",
-    {{4.0, 6.5}, {300.0, 5000.0}},
-    {   // Theta/T0 and Theta/T: (4.2, 300) both ~3.6 Chebyshev; (5.5, 300) both ~5.05 exp-sum;
-        // (5.5, 1000) Theta/T0 exp-sum, Theta/T ~1.5 Chebyshev; (6.5, 5000) Theta/T0 ~6.1 exp-sum
-        {4.2, 300.0}, {5.5, 300.0}, {5.5, 1000.0}, {6.5, 5000.0}, {rho0_brg, 300.0}},
-    {{4.2, 300.0}, {5.5, 300.0}, {5.5, 1000.0}, {6.5, 5000.0}, {rho0_brg, 300.0}},
-};
-
-const aad::verify::spec<2> spec_ppv{
-    "eos_press phase 6 PPv (Keane)",
-    {{4.8, 7.0}, {300.0, 5000.0}},
-    {   // (5.0, 300) Theta/T0 ~3.7 Chebyshev; (6.0, 300) ~4.6 exp-sum; (7.0, 300) ~5.5 exp-sum; (6.0, 2000) mixed
-        {5.0, 300.0}, {6.0, 300.0}, {7.0, 300.0}, {6.0, 2000.0}, {4.8, 5000.0}},
-    {{5.0, 300.0}, {6.0, 300.0}, {7.0, 300.0}, {6.0, 2000.0}, {rho0_ppv, 300.0}},
-};
-
-template <int P>
-auto forward() {
-    return [](auto rho, auto T) { return eos_press(rho, T, P); };
+auto forward_at(const phase_case& c) {
+    return [ph = c.phase](auto rho, auto T) { return eos_press(rho, T, ph); };
 }
-template <int P>
-auto adjoint() {
-    return [](aad::ad<double>& rho, aad::ad<double>& T, aad::ad<double>& y) { eos_press_adj(rho, T, P, y); };
+auto adjoint_at(const phase_case& c) {
+    return [ph = c.phase](aad::ad<double>& rho, aad::ad<double>& T, aad::ad<double>& y) { eos_press_adj(rho, T, ph, y); };
+}
+aad::verify::spec<2> make_spec(const phase_case& c) {
+    return aad::verify::spec<2>{c.name, {{c.rho_lo, c.rho_hi}, {c.T_lo, c.T_hi}}, c.v1, c.v23};
 }
 
 }  // namespace
 
 TEST_CASE("V1 finite difference: eos_press") {
-    ::aad::verify::v1(spec_fe_hcp, forward<0>(), adjoint<0>());
-    ::aad::verify::v1(spec_fe_liq, forward<1>(), adjoint<1>());
-    ::aad::verify::v1(spec_fo, forward<2>(), adjoint<2>());
-    ::aad::verify::v1(spec_wds, forward<3>(), adjoint<3>());
-    ::aad::verify::v1(spec_rwd, forward<4>(), adjoint<4>());
-    ::aad::verify::v1(spec_brg, forward<5>(), adjoint<5>());
-    ::aad::verify::v1(spec_ppv, forward<6>(), adjoint<6>());
+    for (const auto& c : cases) ::aad::verify::v1(make_spec(c), forward_at(c), adjoint_at(c));
 }
 TEST_CASE("V2 dot-product: eos_press") {
-    ::aad::verify::v2(spec_fe_hcp, forward<0>(), adjoint<0>());
-    ::aad::verify::v2(spec_fe_liq, forward<1>(), adjoint<1>());
-    ::aad::verify::v2(spec_fo, forward<2>(), adjoint<2>());
-    ::aad::verify::v2(spec_wds, forward<3>(), adjoint<3>());
-    ::aad::verify::v2(spec_rwd, forward<4>(), adjoint<4>());
-    ::aad::verify::v2(spec_brg, forward<5>(), adjoint<5>());
-    ::aad::verify::v2(spec_ppv, forward<6>(), adjoint<6>());
+    for (const auto& c : cases) ::aad::verify::v2(make_spec(c), forward_at(c), adjoint_at(c));
 }
 TEST_CASE("V3 contract: eos_press") {
-    ::aad::verify::v3(spec_fe_hcp, forward<0>(), adjoint<0>());
-    ::aad::verify::v3(spec_fe_liq, forward<1>(), adjoint<1>());
-    ::aad::verify::v3(spec_fo, forward<2>(), adjoint<2>());
-    ::aad::verify::v3(spec_wds, forward<3>(), adjoint<3>());
-    ::aad::verify::v3(spec_rwd, forward<4>(), adjoint<4>());
-    ::aad::verify::v3(spec_brg, forward<5>(), adjoint<5>());
-    ::aad::verify::v3(spec_ppv, forward<6>(), adjoint<6>());
+    for (const auto& c : cases) ::aad::verify::v3(make_spec(c), forward_at(c), adjoint_at(c));
 }

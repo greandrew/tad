@@ -31,10 +31,16 @@ for i in "${!levels[@]}"; do
   ctest --test-dir build --output-on-failure > "study/results/runs/C/level$lv.ctest.log" 2>&1 \
     || { echo "[tierC] host tests failed after level $lv (study/results/runs/C/level$lv.ctest.log)" >&2; exit 3; }
   python3 tools/check_stale.py
-  git add adjoints.toml src/adjoint tests/adjoint study/results/runs/C
+  # batch.log stays uncommitted until the end: the batch appends to it on every run, and a tracked, modified
+  # file would mark every later run's record git_dirty (it did for levels 2-3 before this fix).
+  git add adjoints.toml src/adjoint tests/adjoint
+  git add $(git ls-files --others --exclude-standard study/results/runs/C | grep -v '/batch.log$') 2>/dev/null || true
   git commit -q -m "study(C2): Tier C level $lv — ${names[*]}: 5 repeats each, lowest verified repeat installed
 
 Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>"
   echo "[tierC] level $lv committed: $(git log --oneline -1)"
 done
+git add -f study/results/runs/C/batch.log && git commit -q -m "study(C2): Tier C batch log
+
+Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>" || true
 echo "[tierC] all levels done"

@@ -666,6 +666,10 @@ def scan_transcripts(cwd: Path, sid: str, deny_rules: list[str], run_dir: Path) 
                     violations.append(f"{sid[:8]} {agent} {tool} {json.dumps(inp)[:200]}")
                     continue
                 for s in _strings_of(tool, inp):
+                    if tool not in PATH_TOOLS:
+                        # the same exemption for a command naming the session's own tool-results file
+                        # (e.g. grep over it): drop those mentions before matching (amendment 2026-09-27)
+                        s = re.sub(re.escape(own_results) + r"(/[^\s\"';|&)]*)?", "", s)
                     cand = [s]
                     if tool in PATH_TOOLS:
                         cand.append(str((rec_cwd / s).resolve()) if not s.startswith("/") else str(Path(s).resolve()))

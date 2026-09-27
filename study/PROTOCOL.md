@@ -671,3 +671,16 @@ study/results/gradbench/                                         GradBench run o
   refused the call and the file was not in the snapshot, so nothing was read, and its adjoint passes the
   harness and hidden tests. It is not re-run: the attempt is the agent's behaviour, and the paper reports
   it. The pointer and every other `study/` path in files that reach snapshots are removed (`fbe06a4`).
+- 2026-09-27 (Session C2, level 3; experimenter's decisions): (1) **`eos_dP_fd` failed 5/5** (15 REJECTs;
+  every reviewer: the adjoint text is right, DESIGN §9's fixed V1/V2 tolerances cannot be met — the
+  derivative of a difference quotient cancels terms of size |∂P|/h, V2 ≈ 1e-9 against 1e-12, f<double> too
+  noisy for V1). The records stay as data. MAGRATHEA's numerical EOS partials are replaced by analytic
+  ∂P/∂ρ, ∂P/∂T of the same EOS (a documented modification, like the exact boundaries); the new function's
+  hidden test is written and the affected hidden tests re-frozen before their runs. (2) **Blinding
+  exemption extended:** a session's own `tool-results` file named by any tool (here `grep` in Bash), not
+  only `Read`, is not a violation — the same data as the A3 exemption; `eos_dP_fd` r1 re-scanned
+  (blinding_violation → failed); re-scanning every Tier A–C record changes no other verdict. (3) **git_dirty:**
+  `run_tierC.sh` committed `study/results/runs/C/batch.log` after level 1, and the batch appends to it, so
+  every later record (eos_press r1–r4, eos_dP_fd r1–r4) reads `git_dirty = true`. That log was the only
+  dirty file and `study/` is stripped from every snapshot, so no snapshot differed from its commit; the
+  records are not re-run. The log is now committed only at the end.

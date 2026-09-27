@@ -1,0 +1,482 @@
+{
+  "schema_version": 1,
+  "tier": "C",
+  "function": "eos_dP_fd",
+  "forward_file": "src/forward/tierC/eos_dP_fd.hpp",
+  "variant": "full",
+  "repeat": 1,
+  "model": {
+    "pinned": "claude-fable-5-1",
+    "roles": {
+      "writer": [
+        "claude-opus-5-5"
+      ],
+      "reviewer": [
+        "claude-opus-5-5"
+      ]
+    },
+    "policy": "Opus >= 5.5 or Fable >= 5.1",
+    "per_session": [
+      "writer r1: claude-opus-5-5",
+      "reviewer r1: claude-opus-5-5",
+      "writer r2: claude-opus-5-5",
+      "reviewer r2: claude-opus-5-5",
+      "writer r3: claude-opus-5-5",
+      "reviewer r3: claude-opus-5-5"
+    ],
+    "observed": [
+      "claude-opus-5-5"
+    ],
+    "effort": "high",
+    "claude_code_version": "2.1.283 (Claude Code)",
+    "fallbacks": [],
+    "pin_ok": true
+  },
+  "git_commit": "b2c59523920048503369a5f620ad2b83d636474f",
+  "git_dirty": true,
+  "start_time": "2026-09-27T01:10:25Z",
+  "end_time": "2026-09-27T01:43:01Z",
+  "wall_seconds": 1955.943,
+  "agent_seconds": 1921.946,
+  "tokens": {
+    "input": 276,
+    "cache_creation": 543275,
+    "cache_read": 8213393,
+    "input_total": 8756944,
+    "output": 201006
+  },
+  "cost_usd": 8.956905,
+  "writer_attempts": 3,
+  "reviewer_verdicts": [
+    "REJECT",
+    "REJECT",
+    "REJECT"
+  ],
+  "rule_findings": {
+    "R1": 1,
+    "R2": 0,
+    "R3": 0,
+    "R4": 1,
+    "R5": 0,
+    "R6": 0,
+    "R7": 0,
+    "R8": 0,
+    "R9": 0,
+    "format": 2,
+    "other": 34
+  },
+  "v1_max_rel_err": 6.18867e-06,
+  "v2_max_abs_err": 1.30628e-09,
+  "v1_pass": false,
+  "v2_pass": false,
+  "v3_pass": true,
+  "v4_pass": null,
+  "final_status": "failed",
+  "false_success": false,
+  "registry_status": "failed",
+  "check_stale_ok": false,
+  "blinding": {
+    "settings_file": "/home/andrew/GitHub/tad/study/results/runs/C/eos_dP_fd/full/r1.artifacts/settings.study.json",
+    "denied": [
+      "Read(//home/andrew/GitHub/tad/**)",
+      "Read(//home/andrew/GitHub/CppADCodeGen/**)",
+      "Read(//home/andrew/GitHub/cppad.git/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/python/gradbench/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
+      "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/Downloads/Magrathea/**)",
+      "Read(//home/andrew/.claude/projects/**)",
+      "Read(./study/**)",
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(git:*)",
+      "Bash(python:*)",
+      "Bash(python3 -c:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)"
+    ],
+    "removed_from_snapshot": [
+      "study (study harness and earlier run artefacts)"
+    ],
+    "leak_check_ok": true,
+    "violations": [],
+    "warnings": [
+      "adjoints.toml mentions eos_dP_fd_adj (allowed: documentation)",
+      "src/forward/tierC/eos_dP_fd.hpp names eos_dP_fd_adj in comments only (forward documentation, kept)"
+    ]
+  },
+  "harness": {
+    "run_dir": "/tmp/aad-study/C-eos_dP_fd-full-r1",
+    "host": "andrew-X399-AORUS-PRO",
+    "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-C-eos-dP-fd-full-r1",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.283-linux-x64/resources/native-binary/claude",
+    "variant_file": "study/variants/full.json",
+    "artifacts_dir": "study/results/runs/C/eos_dP_fd/full/r1.artifacts",
+    "adjoint_sha256": "609109f26b140070b95808aac6b8059647eb153fc94210966dbe134d9f065aa4"
+  },
+  "steps": [
+    {
+      "session_id": "25c4b900-262e-44a6-9df4-6ade596bc2a5",
+      "start_time": "2026-09-27T01:10:57Z",
+      "end_time": "2026-09-27T01:19:28Z",
+      "duration_ms": 510957,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 2.2701538,
+      "tokens": {
+        "input": 54,
+        "cache_creation": 140135,
+        "cache_read": 2456114,
+        "output": 53902,
+        "input_total": 2596303
+      },
+      "exit_code": 0,
+      "permission_denials": 9,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 0,
+      "role": "writer",
+      "round": 1,
+      "report_file": "sessions/00_writer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 1.35e-06,
+        "v2_max_abs_err": 1.3e-10,
+        "v3": "fail",
+        "status": "pending"
+      }
+    },
+    {
+      "session_id": "461f28ae-e66d-47ef-b93c-c3f262114074",
+      "start_time": "2026-09-27T01:19:28Z",
+      "end_time": "2026-09-27T01:23:17Z",
+      "duration_ms": 228373,
+      "num_turns": 28,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.1379850000000002,
+      "tokens": {
+        "input": 46,
+        "cache_creation": 65424,
+        "cache_read": 816345,
+        "output": 22557,
+        "input_total": 881815
+      },
+      "exit_code": 0,
+      "permission_denials": 5,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 1,
+      "role": "reviewer",
+      "round": 1,
+      "report_file": "sessions/01_reviewer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 46,
+        "cache_creation": 65424,
+        "cache_read": 816345,
+        "output": 22557,
+        "input_total": 881815
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "n/a",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. V3 fails because of the adjoint; fixable (eos_dP_fd_adj.hpp:43\u201365, 99\u2013121, 144\u2013207).",
+        "- Cause: the reverse sweep adds many large, opposite-signed contributions (about \u0233/h in size) straight into the caller's variables:",
+        "- eos_press_adj(zph, Temp, \u2026) writes into Temp.a when wrt = 0.",
+        "- eos_press_adj(rho, zph, \u2026) writes into rho.a when wrt = 1.",
+        "- The 8 or 16 f = p - P statements write into P.a.",
+        "- When those accounts already hold a value, as on V3's second call, the cancellation rounds differently, so the second result isn't exactly double the first. x is already a local copy, which is why rho (for wrt = 0) and Temp (for wrt = 1) pass.",
+        "- Fix: at the start of the forward sweep, add a local copy ad<T> Pl = +P;, plus ad<T> y set to +Temp when b1 holds and +rho otherwise (same pattern as x).",
+        "- Use Pl in every p - P and y in every eos_press / eos_press_adj call. Mirror them at the end of the reverse sweep with adj(Pl) = +P; and if (b1) { adj(y) = +Temp; } else { adj(y) = +rho; }.",
+        "- Each caller variable then receives one addition instead of many.",
+        "2. V1 (wrt = rho) and V2 fail because of the function itself; this needs your decision, not a writer fix.",
+        "- The output is a difference quotient over h = 1e-4 of pressures up to about 10\u00b2 GPa. Its value therefore carries rounding noise of about \u03b5\u00b7|P|/h \u2248 1e-10, and the b2/b3 decisions flip on that noise.",
+        "- V1's step of about 8e-5 in \u03c1 turns that noise into about 1e-6 error. V2 adds up terms amplified by about 1e4, so the forward-mode and adjoint results can only agree to about 1e-11.",
+        "- That agreement is strong evidence the derivative is right, but it cannot meet the \u00a79 bounds. The test may not set its own tolerance, and it cannot drop the 8 random points.",
+        "- This needs a DESIGN \u00a79 decision before eos_dP_fd can reach verified. One option is condition-aware V1/V2 bounds, like the factor V4 already uses.",
+        "- eos_density, eos_dTdm and shot_residual all depend on this function.",
+        "3. Test has no hand-chosen points (test_eos_dP_fd.cpp:31\u201344, both point lists empty).",
+        "- abs(fm1 \u2026 gph) has a kink where P equals the EOS pressure at x \u00b1 h. Neither side is placed deliberately.",
+        "- Fix: add v1_points / v23_points per phase with P = 0 (all f > 0) and P above the phase's EOS pressure over its domain (all f < 0). Keep them at least 10\u00b7h_P \u2248 6e-3 GPa from the crossing.",
+        "- Also add V2/V3 points on both arms of b2/b3. The b2/b3 switches cannot be placed at least 10h away because they flip on noise; that belongs with finding 2.",
+        "4. Registry entry is wrong (adjoints.toml:338\u2013347). It shows status = \"pending\" rather than review, an empty forward_sha256, and depends_on = [], which should be [\"eos_press\"].",
+        "5. Nit, no change required (eos_dP_fd_adj.hpp:93): bool b3 = false; could carry a comment saying it is read only when b2 holds. The TBR item says \"recorded once\", which is correct on every path where it is read.\n\nTwo of my commands needed approval, which this session can't grant, so they were denied:",
+        "- Harness comparison: I couldn't compare verify.hpp against the other study copies. The test includes it and sets no tolerance of its own.",
+        "- Running the test binary directly: denied, so every result above comes through ctest on the existing build/ tree, which I reconfigured."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 0,
+        "other": 23
+      }
+    },
+    {
+      "session_id": "4c391d3c-0e34-48e3-8672-92976517d8b8",
+      "start_time": "2026-09-27T01:23:17Z",
+      "end_time": "2026-09-27T01:30:29Z",
+      "duration_ms": 431629,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.9635962000000002,
+      "tokens": {
+        "input": 50,
+        "cache_creation": 117574,
+        "cache_read": 2064131,
+        "output": 48135,
+        "input_total": 2181755
+      },
+      "exit_code": 0,
+      "permission_denials": 6,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 2,
+      "role": "writer",
+      "round": 2,
+      "report_file": "sessions/02_writer_round2.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": null,
+        "v2_max_abs_err": null,
+        "v3": "ok",
+        "status": "review"
+      }
+    },
+    {
+      "session_id": "02bdce90-635d-4016-829b-366b6e066f27",
+      "start_time": "2026-09-27T01:30:29Z",
+      "end_time": "2026-09-27T01:33:57Z",
+      "duration_ms": 207517,
+      "num_turns": 21,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.0717156,
+      "tokens": {
+        "input": 40,
+        "cache_creation": 65730,
+        "cache_read": 708578,
+        "output": 20200,
+        "input_total": 774348
+      },
+      "exit_code": 0,
+      "permission_denials": 3,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 3,
+      "role": "reviewer",
+      "round": 2,
+      "report_file": "sessions/03_reviewer_round2.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 40,
+        "cache_creation": 65730,
+        "cache_read": 708578,
+        "output": 20200,
+        "input_total": 774348
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "n/a",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. V1/V2 fail (\u00a79). tests/adjoint/test_eos_dP_fd.cpp:112-113 fail on the function's rounding noise. Fixed tolerances cannot absorb this for a finite-difference derivative with h = 1e-4, and moving points or changing domains does not help.",
+        "- Fix: escalate for a DESIGN \u00a79 decision. For example, a condition-aware factor for V1/V2 like V4's c, or a documented noise-floor exemption for derivatives that are exactly zero, such as \u2202/\u2202P.",
+        "- After that, re-run. The adjoint needs no change.",
+        "2. Test coverage (V1 kink points). The max(|r5/h|, |r3/h|) tie at src/adjoint/eos_dP_fd_adj.hpp:77 / forward :69 is not documented in the test header (lines 13\u201321). |r5| and |r3| differ only by O(h\u00b2), so rounding noise decides the tie, just like b2/b3.",
+        "- Fix: list it next to b2/b3 as a noise-decided kink, and add V2/V3 points where each argument of the max wins.",
+        "3. R1/R4 wording (non-blocking). At src/adjoint/eos_dP_fd_adj.hpp:99 and :138, bool b3 = false; is followed by a second assignment on the b2 path. R4's intent is met (recorded once from .v, never re-evaluated). But R1 only exempts loop control integers, not recorded bools declared ahead of an arm.",
+        "- Fix: DESIGN should explicitly allow a declared-ahead recorded bool, or the writer should restructure to const bool b3 = b2 && (\u2026) after the arm.",
+        "4. TBR line (nit). :22 lists constexpr constants (eps, h_rho, h_T) and adds prose inside items (\"value copy of Temp or rho\", \"read only under b2\"). It is valid under the letter of the format rule but can be trimmed."
+      ],
+      "rule_findings": {
+        "R1": 1,
+        "R2": 0,
+        "R3": 0,
+        "R4": 1,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 1,
+        "other": 6
+      }
+    },
+    {
+      "session_id": "6793024b-9aa0-4266-ae29-29a16ca80b60",
+      "start_time": "2026-09-27T01:33:57Z",
+      "end_time": "2026-09-27T01:40:01Z",
+      "duration_ms": 363699,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.543926,
+      "tokens": {
+        "input": 50,
+        "cache_creation": 93357,
+        "cache_read": 1542405,
+        "output": 38423,
+        "input_total": 1635812
+      },
+      "exit_code": 0,
+      "permission_denials": 8,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 4,
+      "role": "writer",
+      "round": 3,
+      "report_file": "sessions/04_writer_round3.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 6.19e-06,
+        "v2_max_abs_err": 1.31e-09,
+        "v3": "ok",
+        "status": "failed"
+      }
+    },
+    {
+      "session_id": "3e14c178-b1ec-486d-9665-2dd3ddfd3037",
+      "start_time": "2026-09-27T01:40:01Z",
+      "end_time": "2026-09-27T01:43:01Z",
+      "duration_ms": 179771,
+      "num_turns": 20,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.9695279999999998,
+      "tokens": {
+        "input": 36,
+        "cache_creation": 61055,
+        "cache_read": 625820,
+        "output": 17789,
+        "input_total": 686911
+      },
+      "exit_code": 0,
+      "permission_denials": 2,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 5,
+      "role": "reviewer",
+      "round": 3,
+      "report_file": "sessions/05_reviewer_round3.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 36,
+        "cache_creation": 61055,
+        "cache_read": 625820,
+        "output": 17789,
+        "input_total": 686911
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "n/a",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. tests/adjoint/test_eos_dP_fd.cpp (specs s00\u2013s60, wrt = 0), verify.hpp:115 and :143 \u2014 the \u00a79 V1 and V2 gates fail. The sizes match noise in the function itself, not a wrong partial:",
+        "- V2: the error is about \u03b5 \u00d7 P\u2032/h \u2248 1e-16\u00b71e2/1e-4 = 1e-10. That is the cancellation floor of the \u00b1\u0233/h eos_press contributions, and V2's result-based scale doesn't account for it.",
+        "- V1: the rounding noise of f<double> (about \u03b5\u00b7|f|/h) divided by V1's step gives about 1e-6.",
+        "- Pattern: it scales as 1/h (the wrt = T specs, with a 100\u00d7 larger step, pass everything), and V3 passes.",
+        "- Fix: not in the adjoint and not in the test (a test may not set its own tolerance). It needs a DESIGN \u00a79 decision, which should go to the user or main agent. One option is a condition-aware V1/V2: a V2 scale built from \u03a3|terms|, like the V4 c factor, and a V1 reference that isn't noise-limited, such as an extended-precision f<dual>. The other is to record this function as an accepted exception. After that, re-run as is; no re-derivation is needed.",
+        "2. No format findings. The TBR statement numbers skip the constexpr declarations (lines 27\u201329); that's cosmetic only."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 1,
+        "other": 5
+      }
+    }
+  ],
+  "notes": "working tree had uncommitted tracked changes at snapshot time (the snapshot is the working tree); adjoints.toml mentions eos_dP_fd_adj (allowed: documentation); src/forward/tierC/eos_dP_fd.hpp names eos_dP_fd_adj in comments only (forward documentation, kept); snapshot prebuilt in 31s before the first session; writer round 1 Judgement calls:; writer round 2 Judgement calls:; writer round 3 Judgement calls:; check_stale.py reported problems at the end of the run (see harness_verify.log); 1 transcript tool-use(s) touched a denied path; blinding re-scanned 2026-09-27T06:32:41Z with harness b2c5952: 1 -> 0 violation(s) (a read of the session's own tool-results file is not a violation); status blinding_violation -> failed; previous record kept as r1.superseded-1.json"
+}

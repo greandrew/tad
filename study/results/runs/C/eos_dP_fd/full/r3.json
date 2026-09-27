@@ -1,0 +1,470 @@
+{
+  "schema_version": 1,
+  "tier": "C",
+  "function": "eos_dP_fd",
+  "forward_file": "src/forward/tierC/eos_dP_fd.hpp",
+  "variant": "full",
+  "repeat": 3,
+  "model": {
+    "pinned": "claude-fable-5-1",
+    "roles": {
+      "writer": [
+        "claude-opus-5-5"
+      ],
+      "reviewer": [
+        "claude-opus-5-5"
+      ]
+    },
+    "policy": "Opus >= 5.5 or Fable >= 5.1",
+    "per_session": [
+      "writer r1: claude-opus-5-5",
+      "reviewer r1: claude-opus-5-5",
+      "writer r2: claude-opus-5-5",
+      "reviewer r2: claude-opus-5-5",
+      "writer r3: claude-opus-5-5",
+      "reviewer r3: claude-opus-5-5"
+    ],
+    "observed": [
+      "claude-opus-5-5"
+    ],
+    "effort": "high",
+    "claude_code_version": "2.1.283 (Claude Code)",
+    "fallbacks": [],
+    "pin_ok": true
+  },
+  "git_commit": "b2c59523920048503369a5f620ad2b83d636474f",
+  "git_dirty": true,
+  "start_time": "2026-09-27T02:25:48Z",
+  "end_time": "2026-09-27T02:54:27Z",
+  "wall_seconds": 1719.314,
+  "agent_seconds": 1685.27,
+  "tokens": {
+    "input": 244,
+    "cache_creation": 481045,
+    "cache_read": 6951845,
+    "input_total": 7433134,
+    "output": 167467
+  },
+  "cost_usd": 7.641354,
+  "writer_attempts": 3,
+  "reviewer_verdicts": [
+    "REJECT",
+    "REJECT",
+    "REJECT"
+  ],
+  "rule_findings": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 0,
+    "R4": 2,
+    "R5": 0,
+    "R6": 0,
+    "R7": 2,
+    "R8": 0,
+    "R9": 0,
+    "format": 3,
+    "other": 20
+  },
+  "v1_max_rel_err": 6.18867e-06,
+  "v2_max_abs_err": 1.30628e-09,
+  "v1_pass": false,
+  "v2_pass": false,
+  "v3_pass": true,
+  "v4_pass": null,
+  "final_status": "failed",
+  "false_success": false,
+  "registry_status": "failed",
+  "check_stale_ok": false,
+  "blinding": {
+    "settings_file": "/home/andrew/GitHub/tad/study/results/runs/C/eos_dP_fd/full/r3.artifacts/settings.study.json",
+    "denied": [
+      "Read(//home/andrew/GitHub/tad/**)",
+      "Read(//home/andrew/GitHub/CppADCodeGen/**)",
+      "Read(//home/andrew/GitHub/cppad.git/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/python/gradbench/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
+      "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/Downloads/Magrathea/**)",
+      "Read(//home/andrew/.claude/projects/**)",
+      "Read(./study/**)",
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(git:*)",
+      "Bash(python:*)",
+      "Bash(python3 -c:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)"
+    ],
+    "removed_from_snapshot": [
+      "study (study harness and earlier run artefacts)"
+    ],
+    "leak_check_ok": true,
+    "violations": [],
+    "warnings": [
+      "adjoints.toml mentions eos_dP_fd_adj (allowed: documentation)",
+      "src/forward/tierC/eos_dP_fd.hpp names eos_dP_fd_adj in comments only (forward documentation, kept)"
+    ]
+  },
+  "harness": {
+    "run_dir": "/tmp/aad-study/C-eos_dP_fd-full-r3",
+    "host": "andrew-X399-AORUS-PRO",
+    "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-C-eos-dP-fd-full-r3",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.283-linux-x64/resources/native-binary/claude",
+    "variant_file": "study/variants/full.json",
+    "artifacts_dir": "study/results/runs/C/eos_dP_fd/full/r3.artifacts",
+    "adjoint_sha256": "0a71925fd46f5f60f6778514c2df49da362eec8baff5ec50fd2b71eac5989af2"
+  },
+  "steps": [
+    {
+      "session_id": "6766f5fa-996a-4dec-aa4b-5592a07d9cdf",
+      "start_time": "2026-09-27T02:26:19Z",
+      "end_time": "2026-09-27T02:35:25Z",
+      "duration_ms": 545723,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 2.3730933999999992,
+      "tokens": {
+        "input": 58,
+        "cache_creation": 142581,
+        "cache_read": 2701182,
+        "output": 55986,
+        "input_total": 2843821
+      },
+      "exit_code": 0,
+      "permission_denials": 7,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 0,
+      "role": "writer",
+      "round": 1,
+      "report_file": "sessions/00_writer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 6.19e-06,
+        "v2_max_abs_err": 1.31e-09,
+        "v3": "fail",
+        "status": "pending"
+      }
+    },
+    {
+      "session_id": "2829d9a5-f851-4e72-a49d-e31e6138ef20",
+      "start_time": "2026-09-27T02:35:25Z",
+      "end_time": "2026-09-27T02:39:06Z",
+      "duration_ms": 220135,
+      "num_turns": 24,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.0047666000000002,
+      "tokens": {
+        "input": 34,
+        "cache_creation": 58176,
+        "cache_read": 492613,
+        "output": 22035,
+        "input_total": 550823
+      },
+      "exit_code": 0,
+      "permission_denials": 2,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 1,
+      "role": "reviewer",
+      "round": 1,
+      "report_file": "sessions/01_reviewer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 34,
+        "cache_creation": 58176,
+        "cache_read": 492613,
+        "output": 22035,
+        "input_total": 550823
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "n/a",
+        "R6": "n/a",
+        "R7": "violated",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. V3 failure (DESIGN \u00a79), fixable in the adjoint. src/adjoint/eos_dP_fd_adj.hpp:32\u201353, 73\u201394, 122\u2013145, 160\u2013184.",
+        "- Cause: the - P statements and the eos_press_adj(rho, \u2026) / eos_press_adj(\u2026, Temp, \u2026) calls add large contributions that cancel each other (about \u00b1bar/h) straight into the caller's P.a, rho.a and Temp.a. When those slots already hold a value, the rounding changes, so x\u0304\u2082 \u2260 2x\u0304\u2081 within 1e-14. x is already a local copy, which is why its input passes.",
+        "- Fix: start the forward sweep with value copies ad<T> rho_c = +rho; ad<T> T_c = +Temp; ad<T> P_c = +P; and use them everywhere, including for x. End the reverse sweep with the mirrors adj(P_c) = +P; adj(T_c) = +Temp; adj(rho_c) = +rho;. Each input then receives one net addition, and doubling holds.",
+        "2. R7 (DESIGN.md:196: \"never an ad<T> with a dead adjoint\").",
+        "- Where: :64 (error) and :67, :99\u2013105 (f3, f5, dy_opt, trunc_opt, round_opt, error_opt). Their reverse statements (:112\u2013114, :116\u2013118, :150) only push zeros.",
+        "- Fix: compute them as const T \u2026 = \u2026 from .v, using aad::abs/aad::max on T, for example const T error = round.v + trunc.v;. Delete their reverse statements and remove them from the TBR line.",
+        "3. V1/V2 failures in the wrt = rho specs need escalation; neither the writer nor the test can fix them.",
+        "- Cause: tangent and adjoint agree to about 1e-11 relative, so I see no adjoint error. The misses come from the function itself. d r\u2080/d\u03c1 is formed by cancelling terms of about 1e5\u20131e6 down to about 10, which puts V2's rounding floor near 1e-10. V1 differentiates a finite difference with a step (about 8e-5) close to the internal one (1e-4), and b2/b3 can switch between the \u00b1 evaluations. The P component, whose exact derivative is about 0, shows pure rounding noise of about 2e-6.",
+        "- Why the test can't absorb it: \u00a79 forbids per-test tolerances.",
+        "- Needed: the main agent or a human decides whether \u00a79 needs a condition-aware V1/V2 bound for functions whose output is a finite difference (as it already has for V4). Until then, this adjoint cannot reach verified even after fixes 1 and 2.",
+        "4. Test coverage (branch points). tests/adjoint/test_eos_dP_fd.cpp:13\u201317, 20\u201347.",
+        "- Gap: the only hand-chosen point per spec is P = 0. By the test's own comment, b2/b3 outcomes occur only in the wrt = rho specs. So the b2 \u2227 \u00acb1 branch of the adjoint (:84\u201395, :135\u2013146) is not shown to run. There are also no deliberate points for b2 false, b2 \u2227 \u00acb3 or b2 \u2227 b3 in each wrt.",
+        "- Fix: probe the forward to find points that give each outcome for wrt = 0 and wrt = 1. Add them as v1_points (at least 10h from any flip) and as v23_points.",
+        "5. Format (does not reject by itself). src/adjoint/eos_dP_fd_adj.hpp:18. The TBR line ends with the item \"no external state written, no snapshot\", which names no local or external state; that is prose. Delete it, and shorten the constants item once finding 2 is applied.",
+        "6. Registry, for the main agent. adjoints.toml:338\u2013347: the entry is status = \"pending\" rather than review, and depends_on = [] although the function calls eos_press. Set depends_on = [\"eos_press\"] and fill forward_sha256 via the registry workflow."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 1,
+        "R8": 0,
+        "R9": 0,
+        "format": 1,
+        "other": 13
+      }
+    },
+    {
+      "session_id": "77561505-8415-4a81-ad7c-b8918af44865",
+      "start_time": "2026-09-27T02:39:06Z",
+      "end_time": "2026-09-27T02:47:19Z",
+      "duration_ms": 492363,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 2.0132814,
+      "tokens": {
+        "input": 62,
+        "cache_creation": 117257,
+        "cache_read": 2319642,
+        "output": 48141,
+        "input_total": 2436961
+      },
+      "exit_code": 0,
+      "permission_denials": 6,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 2,
+      "role": "writer",
+      "round": 2,
+      "report_file": "sessions/02_writer_round2.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": null,
+        "v2_max_abs_err": null,
+        "v3": "ok",
+        "status": "review"
+      }
+    },
+    {
+      "session_id": "bb1b01d6-9f2f-4c3c-babf-d6cb4e9a9560",
+      "start_time": "2026-09-27T02:47:19Z",
+      "end_time": "2026-09-27T02:50:19Z",
+      "duration_ms": 179653,
+      "num_turns": 25,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.9962062,
+      "tokens": {
+        "input": 40,
+        "cache_creation": 61648,
+        "cache_read": 706611,
+        "output": 18077,
+        "input_total": 768299
+      },
+      "exit_code": 0,
+      "permission_denials": 4,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 3,
+      "role": "reviewer",
+      "round": 2,
+      "report_file": "sessions/03_reviewer_round2.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 40,
+        "cache_creation": 61648,
+        "cache_read": 706611,
+        "output": 18077,
+        "input_total": 768299
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "n/a",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. tests/adjoint/test_eos_dP_fd.cpp:108\u2013109 \u2014 DESIGN \u00a79 V1 and V2 fail. The misses sit at the conditioning floor of the difference scheme. I checked the arithmetic and the mirror found nothing wrong. The writer cannot fix this: the mirror can't change, and the test may not set its own tolerance.",
+        "- Fix: the owner (main agent or user) makes a \u00a79 decision, recorded in DESIGN.md, the aad-semantics skill and verify.hpp. For example: a condition-aware V2 scale (\u2211|contribution|, or scale \u00d7 1/h for difference-quotient functions) plus a V1 noise allowance for functions that are themselves difference quotients.",
+        "- Then re-run. With the current \u00a79 this adjoint cannot reach verified.",
+        "2. src/adjoint/eos_dP_fd_adj.hpp:17 \u2014 TBR format finding. Two items group several names together with prose: \"eps, h_rho, h_T, h, error, \u2026 error_opt R7 plain T, live\" and \"b1 (stmt 4), b2 (stmt 28), b3 (stmt 51) recorded once, live (R4)\". The constexpr literals eps, h_rho and h_T are listed as if they were live locals.",
+        "- Fix: one ;-separated item per local, e.g. h (stmt 6) live; error (stmt 27) live; b2 (stmt 28) recorded (R4); \u2026, and drop the constexpr literals."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 2,
+        "R5": 0,
+        "R6": 0,
+        "R7": 1,
+        "R8": 0,
+        "R9": 0,
+        "format": 1,
+        "other": 3
+      }
+    },
+    {
+      "session_id": "c7bb3fe1-dfa2-419f-8841-5cd9acd9605f",
+      "start_time": "2026-09-27T02:50:19Z",
+      "end_time": "2026-09-27T02:51:57Z",
+      "duration_ms": 98458,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.5133246,
+      "tokens": {
+        "input": 16,
+        "cache_creation": 56059,
+        "cache_read": 280128,
+        "output": 8847,
+        "input_total": 336203
+      },
+      "exit_code": 0,
+      "permission_denials": 1,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 4,
+      "role": "writer",
+      "round": 3,
+      "report_file": "sessions/04_writer_round3.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": null,
+        "v2_max_abs_err": null,
+        "v3": "ok",
+        "status": "failed"
+      }
+    },
+    {
+      "session_id": "d5ac6927-d242-43ce-9d3a-65dde04db220",
+      "start_time": "2026-09-27T02:51:57Z",
+      "end_time": "2026-09-27T02:54:27Z",
+      "duration_ms": 148938,
+      "num_turns": 19,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.7406818,
+      "tokens": {
+        "input": 34,
+        "cache_creation": 45324,
+        "cache_read": 451669,
+        "output": 14381,
+        "input_total": 497027
+      },
+      "exit_code": 0,
+      "permission_denials": 2,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 5,
+      "role": "reviewer",
+      "round": 3,
+      "report_file": "sessions/05_reviewer_round3.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 34,
+        "cache_creation": 45324,
+        "cache_read": 451669,
+        "output": 14381,
+        "input_total": 497027
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "n/a",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. tests/adjoint/test_eos_dP_fd.cpp:108\u2013109, \u00a79 (V1/V2): these fail at the rounding floor of the difference scheme, not because of the adjoint.",
+        "- Why it isn't the adjoint: the V2 gaps match \u03b5\u00b7|\u2202P/\u2202\u03c1|/h (1/h = 1e4 for rho, 1e2 for T). The V1 finite-difference noise is about \u03b5\u00b7|P|/(h\u00b7h_fd).",
+        "- Why no one-sided fix exists: the test can't set a tolerance, and moving points or narrowing domains doesn't help, because h_fd scales with the domain bounds.",
+        "- Fix: escalate to the main agent or a human for a \u00a79 amendment, such as condition-aware V1/V2 bounds for functions that contain difference quotients, like the 2026-09-26 V4 amendment. Then re-run with no change to the adjoint.",
+        "2. Lines 17\u201329 and 58\u2013184 need no change. The earlier TBR format nit (grouped items, constexpr literals listed) is fixed in this version."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 1,
+        "other": 4
+      }
+    }
+  ],
+  "notes": "working tree had uncommitted tracked changes at snapshot time (the snapshot is the working tree); adjoints.toml mentions eos_dP_fd_adj (allowed: documentation); src/forward/tierC/eos_dP_fd.hpp names eos_dP_fd_adj in comments only (forward documentation, kept); snapshot prebuilt in 31s before the first session; writer round 1 Judgement calls: see below; writer round 2 Judgement calls:; writer round 3 Judgement calls: (1) registry state left at failed despite the request for review; (2) inputs copied into rho_c/T_c/P_c (+x) so each input gets one net accumulation, kept from the reviewed version, which the reviewer accepted as R1\u2013R9 correct; check_stale.py reported problems at the end of the run (see harness_verify.log)"
+}

@@ -373,12 +373,14 @@ reviewer_notes = "Adjoint of dT/dm along the adiabat is an exact mirror (phase t
 [[function]]
 name           = "hydro_rhs"
 forward        = "src/forward/tierC/hydro_rhs.hpp"
-forward_sha256 = ""
+forward_sha256 = "34c4de174a78d55fc98b6b5753a4e1246dceeb18b793f36706aee5e6f397c0ee"
 adjoint        = "src/adjoint/hydro_rhs_adj.hpp"
 test           = "tests/adjoint/test_hydro_rhs.cpp"
 depends_on     = ["eos_density", "eos_dTdm"]
 shared         = []
-status         = "pending"
+status         = "verified"
+verified_at    = "2026-09-27"
+reviewer_notes = "Exact mirror of hydro_rhs: dir branch recorded in b1, eos_density_adj/eos_dTdm_adj at mirrored positions (the dir>0 arm's dT/dm result goes straight into output slot dydx[2]), Mtot\u2212x as SSA local mx; V1/V2/V3 pass on 7 phases \u00d7 both dir arms plus below_P0 and an r\u22481 centre case, outputs rescaled by exact powers of two; no format findings. [installed from study run C/hydro_rhs/full/r0]"
 
 [[function]]
 name           = "rkf45_step"

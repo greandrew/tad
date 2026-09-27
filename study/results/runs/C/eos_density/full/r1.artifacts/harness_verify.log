@@ -1,0 +1,364 @@
+$ cmake --build build -j
+[  3%] Built target test_core
+[  3%] Built target adjoint_attenuate
+[  5%] Built target test_math
+[  9%] Built target adjoint_ba_reproj
+[  9%] Built target adjoint_ba_weight
+[ 11%] Built target adjoint_burgers_steps
+[ 13%] Built target adjoint_clamp_pow
+[ 15%] Built target adjoint_debye3
+[ 18%] Built target adjoint_eos_press
+[ 19%] Built target adjoint_eos_density
+[ 23%] Built target adjoint_f_example
+[ 23%] Built target adjoint_exponential_tail
+[ 27%] Built target adjoint_gmm_beta
+[ 27%] Built target adjoint_chain
+[ 30%] Built target adjoint_gmm_loglik
+[ 31%] Built target adjoint_eos_dP
+[ 33%] Built target adjoint_gmm_log_wishart
+[ 38%] Built target adjoint_lambert_w
+[ 39%] Built target adjoint_libor_pathwise
+[ 41%] Built target adjoint_llsq_term
+[ 41%] Built target adjoint_lambert_w_host
+[ 43%] Built target adjoint_lorenz_rk4
+[ 45%] Built target adjoint_mode8_loglik
+[ 48%] Built target adjoint_poly
+[ 49%] Built target adjoint_piecewise_mix
+[ 51%] Built target adjoint_ode_rk4_step
+[ 53%] Built target adjoint_rational
+[ 55%] Built target adjoint_rkf45_hnew
+[ 59%] Built target adjoint_stencil_inplace
+[ 61%] Built target primal_burgers_steps
+[ 64%] Built target primal_debye3
+[ 67%] Built target adjoint_roe_flux
+[ 67%] Built target adjoint_ring_fractions
+[ 67%] Built target adjoint_sf_substeps
+[ 71%] Built target primal_evolve_step
+[ 71%] Built target primal_eos_dTdm
+[ 77%] Built target primal_eos_density
+[ 77%] Built target primal_hydro_rhs
+[ 77%] Built target primal_eos_dP
+[ 79%] Built target primal_mode8_loglik
+[ 81%] Built target primal_eos_press
+[ 83%] Built target primal_lorenz_rk4
+[ 85%] Built target primal_integrate_layer
+[ 88%] Built target primal_piecewise_mix
+[ 89%] Built target primal_rkf45_hnew
+[ 92%] Built target primal_libor_pathwise
+[ 93%] Built target primal_rkf45_step
+[ 96%] Built target primal_shot_residual
+[ 97%] Built target primal_stencil_inplace
+[100%] Built target primal_roe_flux
+
+$ adjoint_eos_density -tc='V1 finite difference: *'
+ * r) ) is correct!
+  values: CHECK( 3.18947e-24 <= 1e-06 )
+  logged: V1 eos_density 6 PPv guess point 3 component 0 x=2.48616e+12 fd=6.15221e-13 ad=6.15221e-13 tangent rounding r=1.18931e-20
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.24556e-14 <= 1e-06 )
+  logged: V1 eos_density 6 PPv guess point 3 component 1 x=467.692 fd=-3.36547e-05 ad=-3.36547e-05 tangent rounding r=1.35525e-20
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.11559e-15 <= 1e-06 )
+  logged: V1 eos_density 6 PPv guess point 3 component 2 x=6.84543 fd=5.11559e-15 ad=3.69047e-25 tangent rounding r=6.77589e-21
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.57193e-23 <= 1e-06 )
+  logged: V1 eos_density 6 PPv guess point 4 component 0 x=1.36097e+12 fd=8.28978e-13 ad=8.28978e-13 tangent rounding r=1.60276e-20
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.7395e-17 <= 1e-06 )
+  logged: V1 eos_density 6 PPv guess point 4 component 1 x=2634.06 fd=-6.51554e-05 ad=-6.51554e-05 tangent rounding r=2.71051e-20
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.11559e-15 <= 1e-06 )
+  logged: V1 eos_density 6 PPv guess point 4 component 2 x=5.62399 fd=-5.11559e-15 ad=1.06129e-21 tangent rounding r=7.83743e-21
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 7.41151e-24 <= 1e-06 )
+  logged: V1 eos_density 6 PPv guess point 5 component 0 x=1.83123e+12 fd=7.19776e-13 ad=7.19776e-13 tangent rounding r=3.48417e-21
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.09437e-16 <= 1e-06 )
+  logged: V1 eos_density 6 PPv guess point 5 component 1 x=2194.74 fd=-5.80288e-05 ad=-5.80288e-05 tangent rounding r=3.38813e-20
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.11559e-15 <= 1e-06 )
+  logged: V1 eos_density 6 PPv guess point 5 component 2 x=5.67965 fd=5.11559e-15 ad=-9.12953e-23 tangent rounding r=6.86759e-21
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.09421e-23 <= 1e-06 )
+  logged: V1 eos_density 6 PPv guess point 6 component 0 x=1.1234e+12 fd=8.77609e-13 ad=8.77609e-13 tangent rounding r=1.63518e-21
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.80672e-16 <= 1e-06 )
+  logged: V1 eos_density 6 PPv guess point 6 component 1 x=1464.47 fd=-6.67591e-05 ad=-6.67591e-05 tangent rounding r=5.42101e-20
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.02312e-14 <= 1e-06 )
+  logged: V1 eos_density 6 PPv guess point 6 component 2 x=6.68529 fd=1.02312e-14 ad=9.59878e-24 tangent rounding r=1.01548e-20
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.06375e-24 <= 1e-06 )
+  logged: V1 eos_density 6 PPv guess point 7 component 0 x=2.25485e+12 fd=6.68113e-13 ad=6.68113e-13 tangent rounding r=4.31102e-21
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.50112e-17 <= 1e-06 )
+  logged: V1 eos_density 6 PPv guess point 7 component 1 x=3771.93 fd=-5.55199e-05 ad=-5.55199e-05 tangent rounding r=2.71051e-20
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.11559e-15 <= 1e-06 )
+  logged: V1 eos_density 6 PPv guess point 7 component 2 x=6.01503 fd=5.11559e-15 ad=2.62447e-31 tangent rounding r=3.38813e-21
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.35904e-23 <= 1e-06 )
+  logged: V1 eos_density 6 PPv guess point 8 component 0 x=1.29125e+12 fd=8.10227e-13 ad=8.10227e-13 tangent rounding r=2.65767e-20
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.16269e-14 <= 1e-06 )
+  logged: V1 eos_density 6 PPv guess point 8 component 1 x=436.921 fd=-4.40671e-05 ad=-4.40671e-05 tangent rounding r=3.38813e-20
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.41499e-33 <= 1e-06 )
+  logged: V1 eos_density 6 PPv guess point 8 component 2 x=5.51656 fd=0 ad=-1.41499e-33 tangent rounding r=5.42101e-20
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:170: MESSAGE: V1 max rel err 3.16269e-14 (eos_density 6 PPv guess, 9 points)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 441 | 441 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_eos_density -tc='V2 dot-product: *'
+/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 6.77626e-21 (eos_density 5 Brg guess, condition factor 1)
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.11758e-22 <= 1e-12 )
+  logged: V2 eos_density 6 PPv default point 0 <ybar,ydot>=1.40127e-06 <xbar,xdot>=1.40127e-06 tangent rounding d=6.35275e-22
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.47033e-22 <= 1e-12 )
+  logged: V2 eos_density 6 PPv default point 1 <ybar,ydot>=-4.72263e-06 <xbar,xdot>=-4.72263e-06 tangent rounding d=4.23516e-21
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 eos_density 6 PPv default point 2 <ybar,ydot>=-1.16552e-06 <xbar,xdot>=-1.16552e-06 tangent rounding d=1.05879e-21
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.38813e-21 <= 1e-12 )
+  logged: V2 eos_density 6 PPv default point 3 <ybar,ydot>=6.90414e-06 <xbar,xdot>=6.90414e-06 tangent rounding d=2.71051e-20
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.35525e-20 <= 1e-12 )
+  logged: V2 eos_density 6 PPv default point 4 <ybar,ydot>=-3.36814e-05 <xbar,xdot>=-3.36814e-05 tangent rounding d=1.35525e-20
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6.77626e-21 <= 1e-12 )
+  logged: V2 eos_density 6 PPv default point 5 <ybar,ydot>=-1.51994e-05 <xbar,xdot>=-1.51994e-05 tangent rounding d=5.0822e-21
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.47033e-22 <= 1e-12 )
+  logged: V2 eos_density 6 PPv default point 6 <ybar,ydot>=-6.90286e-06 <xbar,xdot>=-6.90286e-06 tangent rounding d=1.69407e-21
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.27055e-21 <= 1e-12 )
+  logged: V2 eos_density 6 PPv default point 7 <ybar,ydot>=2.90402e-06 <xbar,xdot>=2.90402e-06 tangent rounding d=4.23516e-22
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6.77626e-21 <= 1e-12 )
+  logged: V2 eos_density 6 PPv default point 8 <ybar,ydot>=4.84419e-05 <xbar,xdot>=4.84419e-05 tangent rounding d=2.03288e-20
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11385e-19 <= 1e-12 )
+  logged: V2 eos_density 6 PPv default point 9 <ybar,ydot>=-2.97001e-06 <xbar,xdot>=-2.97001e-06 tangent rounding d=1.37219e-19
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 1.11385e-19 (eos_density 6 PPv default, condition factor 1)
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 eos_density 6 PPv guess point 0 <ybar,ydot>=5.37479e-06 <xbar,xdot>=5.37479e-06 tangent rounding d=2.5411e-21
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.69407e-21 <= 1e-12 )
+  logged: V2 eos_density 6 PPv guess point 1 <ybar,ydot>=-4.21465e-06 <xbar,xdot>=-4.21465e-06 tangent rounding d=2.5411e-21
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 eos_density 6 PPv guess point 2 <ybar,ydot>=-5.12517e-05 <xbar,xdot>=-5.12517e-05 tangent rounding d=3.38813e-20
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6.77626e-21 <= 1e-12 )
+  logged: V2 eos_density 6 PPv guess point 3 <ybar,ydot>=1.66257e-05 <xbar,xdot>=1.66257e-05 tangent rounding d=6.77626e-21
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6.77626e-21 <= 1e-12 )
+  logged: V2 eos_density 6 PPv guess point 4 <ybar,ydot>=1.55548e-05 <xbar,xdot>=1.55548e-05 tangent rounding d=6.77626e-21
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.0822e-21 <= 1e-12 )
+  logged: V2 eos_density 6 PPv guess point 5 <ybar,ydot>=-1.16867e-05 <xbar,xdot>=-1.16867e-05 tangent rounding d=2.20229e-20
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 eos_density 6 PPv guess point 6 <ybar,ydot>=1.5609e-05 <xbar,xdot>=1.5609e-05 tangent rounding d=0
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.29396e-23 <= 1e-12 )
+  logged: V2 eos_density 6 PPv guess point 7 <ybar,ydot>=-1.58362e-07 <xbar,xdot>=-1.58362e-07 tangent rounding d=1.82112e-20
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.47033e-22 <= 1e-12 )
+  logged: V2 eos_density 6 PPv guess point 8 <ybar,ydot>=-5.08746e-06 <xbar,xdot>=-5.08746e-06 tangent rounding d=3.38813e-21
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 6.77626e-21 (eos_density 6 PPv guess, condition factor 1)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 156 | 156 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_eos_density -tc='V3 contract: *'
+alues: CHECK( true )
+  logged: V3 eos_density 6 PPv guess point 6 ybar=-0.887818
+          y.v=5.32552 f(x)=5.32552
+          input 2
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 6 PPv guess point 6 ybar=-0.887818
+          y.v=5.32552 f(x)=5.32552
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 6 PPv guess point 6 ybar=-0.887818
+          y.v=5.32552 f(x)=5.32552
+          input 0 xbar1=-7.79157e-13 xbar2=-1.55831e-12
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 6 PPv guess point 6 ybar=-0.887818
+          y.v=5.32552 f(x)=5.32552
+          input 1 xbar1=5.92699e-05 xbar2=0.00011854
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 6 PPv guess point 6 ybar=-0.887818
+          y.v=5.32552 f(x)=5.32552
+          input 2 xbar1=-8.51437e-24 xbar2=-1.70287e-23
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:234: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 6 PPv guess point 7 ybar=-0.983027
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:238: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 6 PPv guess point 7 ybar=-0.983027
+          y.v=6.04391 f(x)=6.04391
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 6 PPv guess point 7 ybar=-0.983027
+          y.v=6.04391 f(x)=6.04391
+          input 0
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 6 PPv guess point 7 ybar=-0.983027
+          y.v=6.04391 f(x)=6.04391
+          input 1
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 6 PPv guess point 7 ybar=-0.983027
+          y.v=6.04391 f(x)=6.04391
+          input 2
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 6 PPv guess point 7 ybar=-0.983027
+          y.v=6.04391 f(x)=6.04391
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 6 PPv guess point 7 ybar=-0.983027
+          y.v=6.04391 f(x)=6.04391
+          input 0 xbar1=-6.56773e-13 xbar2=-1.31355e-12
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 6 PPv guess point 7 ybar=-0.983027
+          y.v=6.04391 f(x)=6.04391
+          input 1 xbar1=5.45775e-05 xbar2=0.000109155
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 6 PPv guess point 7 ybar=-0.983027
+          y.v=6.04391 f(x)=6.04391
+          input 2 xbar1=-1.4997e-31 xbar2=-2.99939e-31
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:234: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 6 PPv guess point 8 ybar=0.874043
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:238: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 6 PPv guess point 8 ybar=0.874043
+          y.v=5.41583 f(x)=5.41583
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 6 PPv guess point 8 ybar=0.874043
+          y.v=5.41583 f(x)=5.41583
+          input 0
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 6 PPv guess point 8 ybar=0.874043
+          y.v=5.41583 f(x)=5.41583
+          input 1
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 6 PPv guess point 8 ybar=0.874043
+          y.v=5.41583 f(x)=5.41583
+          input 2
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 6 PPv guess point 8 ybar=0.874043
+          y.v=5.41583 f(x)=5.41583
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 6 PPv guess point 8 ybar=0.874043
+          y.v=5.41583 f(x)=5.41583
+          input 0 xbar1=7.40386e-13 xbar2=1.48077e-12
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 6 PPv guess point 8 ybar=0.874043
+          y.v=5.41583 f(x)=5.41583
+          input 1 xbar1=-3.99026e-05 xbar2=-7.98052e-05
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 6 PPv guess point 8 ybar=0.874043
+          y.v=5.41583 f(x)=5.41583
+          input 2 xbar1=1.76288e-30 xbar2=3.52576e-30
+
+/tmp/aad-study/C-eos_density-full-r1/tests/adjoint/verify.hpp:261: MESSAGE: V3 ok (eos_density 6 PPv guess)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 1404 | 1404 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: eos_dTdm (adjoint not derived yet)
+PENDING: hydro_rhs (adjoint not derived yet)
+PENDING: rkf45_step (adjoint not derived yet)
+PENDING: evolve_step (adjoint not derived yet)
+PENDING: integrate_layer (adjoint not derived yet)
+PENDING: shot_residual (adjoint not derived yet)
+registry OK

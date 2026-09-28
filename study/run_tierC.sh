@@ -34,7 +34,7 @@ for i in "${!levels[@]}"; do
   python3 tools/check_stale.py
   # batch.log stays uncommitted until the end: the batch appends to it on every run, and a tracked, modified
   # file would mark every later run's record git_dirty (it did for levels 2-3 before this fix).
-  git add adjoints.toml src/adjoint tests/adjoint
+  git add adjoints.toml src/adjoint tests/adjoint "study/results/runs/C/level$lv.ctest.log"
   git add $(git ls-files --others --exclude-standard study/results/runs/C | grep -v '/batch.log$') 2>/dev/null || true
   git commit -q -m "study(C2): Tier C level $lv — ${names[*]}: 5 repeats each, lowest verified repeat installed
 

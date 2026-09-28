@@ -1,0 +1,23 @@
+{
+  "removed": [
+    "study (study harness and earlier run artefacts)",
+    "src/adjoint/evolve_step_adj.hpp (target adjoint)",
+    "tests/adjoint/test_evolve_step.cpp (target test)",
+    "src/adjoint/integrate_layer_adj.hpp (dependent adjoint of evolve_step)",
+    "tests/adjoint/test_integrate_layer.cpp (test of dependent integrate_layer)",
+    "src/adjoint/shot_residual_adj.hpp (dependent adjoint of integrate_layer)",
+    "tests/adjoint/test_shot_residual.cpp (test of dependent shot_residual)"
+  ],
+  "warnings": [
+    "adjoints.toml mentions evolve_step_adj (allowed: documentation)",
+    "dependent integrate_layer removed and set pending (its adjoint calls evolve_step_adj)",
+    "src/forward/tierC/evolve_step.hpp names evolve_step_adj in comments only (forward documentation, kept)",
+    "adjoints.toml mentions integrate_layer_adj (allowed: documentation)",
+    "dependent shot_residual removed and set pending (its adjoint calls integrate_layer_adj)",
+    "src/forward/tierC/integrate_layer.hpp names integrate_layer_adj in comments only (forward documentation, kept)",
+    "adjoints.toml mentions shot_residual_adj (allowed: documentation)",
+    "src/forward/tierC/shot_residual.hpp names shot_residual_adj in comments only (forward documentation, kept)"
+  ],
+  "leak_check_ok": true,
+  "leaks": []
+}

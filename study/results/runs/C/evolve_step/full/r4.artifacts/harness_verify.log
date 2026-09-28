@@ -1,0 +1,372 @@
+$ cmake --build build -j
+[  2%] Built target test_core
+[  6%] Built target test_math
+[  6%] Built target adjoint_burgers_steps
+[  7%] Built target adjoint_attenuate
+[ 13%] Built target adjoint_ba_reproj
+[ 13%] Built target adjoint_ba_weight
+[ 13%] Built target adjoint_chain
+[ 15%] Built target adjoint_clamp_pow
+[ 21%] Built target adjoint_eos_dTdm
+[ 21%] Built target adjoint_eos_press
+[ 17%] Built target adjoint_debye3
+[ 22%] Built target adjoint_eos_density
+[ 24%] Built target adjoint_eos_dP
+[ 26%] Built target adjoint_exponential_tail
+[ 27%] Built target adjoint_evolve_step
+[ 29%] Built target adjoint_f_example
+[ 31%] Built target adjoint_gmm_beta
+[ 33%] Built target adjoint_hydro_rhs
+[ 35%] Built target adjoint_gmm_log_wishart
+[ 36%] Built target adjoint_lambert_w
+[ 39%] Built target adjoint_lambert_w_host
+[ 40%] Built target adjoint_gmm_loglik
+[ 42%] Built target adjoint_libor_pathwise
+[ 44%] Built target adjoint_llsq_term
+[ 46%] Built target adjoint_lorenz_rk4
+[ 51%] Built target adjoint_rational
+[ 51%] Built target adjoint_ode_rk4_step
+[ 51%] Built target adjoint_piecewise_mix
+[ 53%] Built target adjoint_mode8_loglik
+[ 57%] Built target adjoint_poly
+[ 57%] Built target adjoint_ring_fractions
+[ 59%] Built target adjoint_rkf45_hnew
+[ 61%] Built target adjoint_roe_flux
+[ 65%] Built target adjoint_rkf45_step
+[ 65%] Built target adjoint_sf_substeps
+[ 67%] Built target primal_burgers_steps
+[ 69%] Built target primal_eos_dP
+[ 70%] Built target primal_debye3
+[ 72%] Built target primal_eos_dTdm
+[ 73%] Built target adjoint_stencil_inplace
+[ 79%] Built target primal_eos_press
+[ 79%] Built target primal_evolve_step
+[ 79%] Built target primal_eos_density
+[ 80%] Built target primal_hydro_rhs
+[ 82%] Built target primal_integrate_layer
+[ 84%] Built target primal_libor_pathwise
+[ 86%] Built target primal_mode8_loglik
+[ 89%] Built target primal_piecewise_mix
+[ 90%] Built target primal_lorenz_rk4
+[ 91%] Built target primal_rkf45_hnew
+[ 93%] Built target primal_roe_flux
+[ 95%] Built target primal_rkf45_step
+[ 97%] Built target primal_shot_residual
+[100%] Built target primal_stencil_inplace
+
+$ adjoint_evolve_step -tc='V1 finite difference: *'
+step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 5.85693e-06 )
+  logged: V1 evolve_step 0 badstep out point 7 output 18 component 0 x=2.17226 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 9.52514e-06 )
+  logged: V1 evolve_step 0 badstep out point 7 output 18 component 1 x=1.07738 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.95075e-06 )
+  logged: V1 evolve_step 0 badstep out point 7 output 18 component 2 x=4.52804 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 4.15263e-06 )
+  logged: V1 evolve_step 0 badstep out point 7 output 18 component 3 x=3.17669 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 6.86359e-06 )
+  logged: V1 evolve_step 0 badstep out point 7 output 18 component 4 x=1.28569 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 4.50533e-06 )
+  logged: V1 evolve_step 0 badstep out point 7 output 18 component 5 x=2.98099 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 2.56478e-06 )
+  logged: V1 evolve_step 0 badstep out point 7 output 18 component 6 x=-0.715173 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 evolve_step 0 badstep out point 7 output 18 component 7 x=-39137.3 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 2.93516e-06 )
+  logged: V1 evolve_step 0 badstep out point 7 output 18 component 8 x=3.13112 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 evolve_step 0 badstep out point 7 output 18 component 9 x=14.1936 fd=1 ad=1 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.17139e-05 )
+  logged: V1 evolve_step 0 badstep out point 7 output 18 component 10 x=1.13698 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.41936e-05 )
+  logged: V1 evolve_step 0 badstep out point 7 output 18 component 11 x=0.316934 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.41936e-05 )
+  logged: V1 evolve_step 0 badstep out point 7 output 18 component 12 x=0.0481171 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.41936e-05 )
+  logged: V1 evolve_step 0 badstep out point 7 output 18 component 13 x=0.597969 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.41936e-05 )
+  logged: V1 evolve_step 0 badstep out point 7 output 18 component 14 x=0.904942 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.41936e-05 )
+  logged: V1 evolve_step 0 badstep out point 7 output 18 component 15 x=0.133097 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.41936e-05 )
+  logged: V1 evolve_step 0 badstep out point 7 output 18 component 16 x=0.194488 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.41936e-05 )
+  logged: V1 evolve_step 0 badstep out point 7 output 18 component 17 x=0.261378 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.41936e-05 )
+  logged: V1 evolve_step 0 badstep out point 7 output 18 component 18 x=0.741239 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:352: MESSAGE: V1 max rel err 0 (evolve_step 0 badstep out, 8 points, 8 outputs)
+
+===============================================================================
+[doctest] test cases:     1 |     1 passed | 0 failed | 2 skipped
+[doctest] assertions: 22496 | 22496 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_evolve_step -tc='V2 dot-product: *'
+e ) is correct!
+  values: CHECK( 4.44089e-16 <= 2.08102e-12 )
+  logged: V2 evolve_step 0 reset retry out point 6 <ybar,ydot>=-2.08102 <xbar,xdot>=-2.08102 tangent rounding d=4.26799e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 8.3879e-12 )
+  logged: V2 evolve_step 0 reset retry out point 7 <ybar,ydot>=8.3879 <xbar,xdot>=8.3879 tangent rounding d=4.23552e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 7.10543e-15 (evolve_step 0 reset retry out, condition factor 1)
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 2.64527e-12 )
+  logged: V2 evolve_step 0 final retry out point 0 <ybar,ydot>=-2.64527 <xbar,xdot>=-2.64527 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 9.16424e-12 )
+  logged: V2 evolve_step 0 final retry out point 1 <ybar,ydot>=9.16424 <xbar,xdot>=9.16424 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 evolve_step 0 final retry out point 2 <ybar,ydot>=-0.637756 <xbar,xdot>=-0.637756 tangent rounding d=3.33067e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 2.41733e-12 )
+  logged: V2 evolve_step 0 final retry out point 3 <ybar,ydot>=2.41733 <xbar,xdot>=2.41733 tangent rounding d=1.83711e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.55271e-15 <= 1.52804e-11 )
+  logged: V2 evolve_step 0 final retry out point 4 <ybar,ydot>=-15.2804 <xbar,xdot>=-15.2804 tangent rounding d=3.48751e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 2.25102e-12 )
+  logged: V2 evolve_step 0 final retry out point 5 <ybar,ydot>=-2.25102 <xbar,xdot>=-2.25102 tangent rounding d=5.91851e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step 0 final retry out point 6 <ybar,ydot>=0.392708 <xbar,xdot>=0.392708 tangent rounding d=3.88578e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step 0 final retry out point 7 <ybar,ydot>=0.579116 <xbar,xdot>=0.579116 tangent rounding d=6.66134e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.55112e-16 <= 1e-12 )
+  logged: V2 evolve_step 0 final retry out point 8 <ybar,ydot>=0.158749 <xbar,xdot>=0.158749 tangent rounding d=1.66533e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 4.44913e-12 )
+  logged: V2 evolve_step 0 final retry out point 9 <ybar,ydot>=-4.44913 <xbar,xdot>=-4.44913 tangent rounding d=3.99259e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 3.55271e-15 (evolve_step 0 final retry out, condition factor 1)
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step 0 badstep out point 0 <ybar,ydot>=0.370412 <xbar,xdot>=0.370412 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step 0 badstep out point 1 <ybar,ydot>=0.327581 <xbar,xdot>=0.327581 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step 0 badstep out point 2 <ybar,ydot>=-0.0450022 <xbar,xdot>=-0.0450022 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step 0 badstep out point 3 <ybar,ydot>=0.18939 <xbar,xdot>=0.18939 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step 0 badstep out point 4 <ybar,ydot>=0.388506 <xbar,xdot>=0.388506 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step 0 badstep out point 5 <ybar,ydot>=-0.285954 <xbar,xdot>=-0.285954 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step 0 badstep out point 6 <ybar,ydot>=-0.556305 <xbar,xdot>=-0.556305 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step 0 badstep out point 7 <ybar,ydot>=-0.161591 <xbar,xdot>=-0.161591 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 0 (evolve_step 0 badstep out, condition factor 1)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 184 | 184 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_evolve_step -tc='V3 contract: *'
+tep 0 badstep out point 7
+          slot 12 io=true .v=4.52804 expected=4.52804
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 0 badstep out point 7
+          slot 13 io=true .v=3.17669 expected=3.17669
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 0 badstep out point 7
+          slot 14 io=true .v=0 expected=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 0 badstep out point 7
+          slot 15 io=true .v=0 expected=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 0 badstep out point 7
+          slot 16 io=true .v=0 expected=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 0 badstep out point 7
+          slot 17 io=true .v=2.17226 expected=2.17226
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 0 badstep out point 7
+          slot 18 io=true .v=14.1936 expected=14.1936
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 0 badstep out point 7
+          slot 0 io=false xbar1=-0.518927 xbar2=-1.03785
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 0 badstep out point 7
+          slot 1 io=false xbar1=-0.778925 xbar2=-1.55785
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 0 badstep out point 7
+          slot 2 io=false xbar1=0.560728 xbar2=1.12146
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 0 badstep out point 7
+          slot 3 io=false xbar1=0.561547 xbar2=1.12309
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 0 badstep out point 7
+          slot 4 io=false xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 0 badstep out point 7
+          slot 5 io=false xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 0 badstep out point 7
+          slot 6 io=false xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 0 badstep out point 7
+          slot 7 io=false xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 0 badstep out point 7
+          slot 8 io=false xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 0 badstep out point 7
+          slot 9 io=false xbar1=-0.995061 xbar2=-1.99012
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 0 badstep out point 7
+          slot 10 io=false xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 0 badstep out point 7
+          slot 11 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 0 badstep out point 7
+          slot 12 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 0 badstep out point 7
+          slot 13 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 0 badstep out point 7
+          slot 14 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 0 badstep out point 7
+          slot 15 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 0 badstep out point 7
+          slot 16 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 0 badstep out point 7
+          slot 17 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 0 badstep out point 7
+          slot 18 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:443: MESSAGE: V3 ok (evolve_step 0 badstep out)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 6992 | 6992 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: integrate_layer (adjoint not derived yet)
+PENDING: shot_residual (adjoint not derived yet)
+registry OK

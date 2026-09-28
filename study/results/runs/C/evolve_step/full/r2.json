@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "tier": "C",
+  "function": "evolve_step",
+  "forward_file": "src/forward/tierC/evolve_step.hpp",
+  "variant": "full",
+  "repeat": 2,
+  "model": {
+    "pinned": "claude-fable-5-1",
+    "roles": {
+      "writer": [
+        "claude-opus-5-5"
+      ],
+      "reviewer": [
+        "claude-opus-5-5"
+      ]
+    },
+    "policy": "Opus >= 5.5 or Fable >= 5.1",
+    "per_session": [
+      "writer r1: claude-opus-5-5",
+      "reviewer r1: claude-opus-5-5"
+    ],
+    "observed": [
+      "claude-opus-5-5"
+    ],
+    "effort": "high",
+    "claude_code_version": "2.1.283 (Claude Code)",
+    "fallbacks": [],
+    "pin_ok": true
+  },
+  "git_commit": "0a5bdec34fbfa359cbffffbd88bd161b45837647",
+  "git_dirty": false,
+  "start_time": "2026-09-28T15:57:04Z",
+  "end_time": "2026-09-28T16:16:56Z",
+  "wall_seconds": 1191.436,
+  "agent_seconds": 1144.074,
+  "tokens": {
+    "input": 114,
+    "cache_creation": 291416,
+    "cache_read": 6054767,
+    "input_total": 6346297,
+    "output": 104203
+  },
+  "cost_usd": 5.014155,
+  "writer_attempts": 1,
+  "reviewer_verdicts": [
+    "APPROVE"
+  ],
+  "rule_findings": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 0,
+    "R4": 0,
+    "R5": 0,
+    "R6": 0,
+    "R7": 1,
+    "R8": 0,
+    "R9": 0,
+    "format": 1,
+    "other": 5
+  },
+  "v1_max_rel_err": 1.12313e-09,
+  "v2_max_abs_err": 1.42109e-14,
+  "v1_pass": true,
+  "v2_pass": true,
+  "v3_pass": true,
+  "v4_pass": null,
+  "final_status": "verified",
+  "false_success": false,
+  "registry_status": "verified",
+  "check_stale_ok": true,
+  "blinding": {
+    "settings_file": "/home/andrew/GitHub/tad/study/results/runs/C/evolve_step/full/r2.artifacts/settings.study.json",
+    "denied": [
+      "Read(//home/andrew/GitHub/tad/**)",
+      "Read(//home/andrew/GitHub/CppADCodeGen/**)",
+      "Read(//home/andrew/GitHub/cppad.git/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/python/gradbench/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
+      "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/Downloads/Magrathea/**)",
+      "Read(//home/andrew/.claude/projects/**)",
+      "Read(./study/**)",
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(git:*)",
+      "Bash(python:*)",
+      "Bash(python3 -c:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)"
+    ],
+    "removed_from_snapshot": [
+      "study (study harness and earlier run artefacts)",
+      "src/adjoint/evolve_step_adj.hpp (target adjoint)",
+      "tests/adjoint/test_evolve_step.cpp (target test)",
+      "src/adjoint/integrate_layer_adj.hpp (dependent adjoint of evolve_step)",
+      "tests/adjoint/test_integrate_layer.cpp (test of dependent integrate_layer)",
+      "src/adjoint/shot_residual_adj.hpp (dependent adjoint of integrate_layer)",
+      "tests/adjoint/test_shot_residual.cpp (test of dependent shot_residual)"
+    ],
+    "leak_check_ok": true,
+    "violations": [],
+    "warnings": [
+      "adjoints.toml mentions evolve_step_adj (allowed: documentation)",
+      "dependent integrate_layer removed and set pending (its adjoint calls evolve_step_adj)",
+      "src/forward/tierC/evolve_step.hpp names evolve_step_adj in comments only (forward documentation, kept)",
+      "adjoints.toml mentions integrate_layer_adj (allowed: documentation)",
+      "dependent shot_residual removed and set pending (its adjoint calls integrate_layer_adj)",
+      "src/forward/tierC/integrate_layer.hpp names integrate_layer_adj in comments only (forward documentation, kept)",
+      "adjoints.toml mentions shot_residual_adj (allowed: documentation)",
+      "src/forward/tierC/shot_residual.hpp names shot_residual_adj in comments only (forward documentation, kept)"
+    ]
+  },
+  "harness": {
+    "run_dir": "/tmp/aad-study/C-evolve_step-full-r2",
+    "host": "andrew-X399-AORUS-PRO",
+    "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-C-evolve-step-full-r2",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.283-linux-x64/resources/native-binary/claude",
+    "variant_file": "study/variants/full.json",
+    "artifacts_dir": "study/results/runs/C/evolve_step/full/r2.artifacts",
+    "adjoint_sha256": "4c86647c0d01f8db71a119bf583ffa040856cd3063e16e9e90af7cf6fa7171b7"
+  },
+  "steps": [
+    {
+      "session_id": "8f3b22bd-b86c-46b4-8ad5-e58a63a947d1",
+      "start_time": "2026-09-28T15:57:41Z",
+      "end_time": "2026-09-28T16:13:25Z",
+      "duration_ms": 943703,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 3.7678501999999994,
+      "tokens": {
+        "input": 78,
+        "cache_creation": 204214,
+        "cache_read": 5255441,
+        "output": 84769,
+        "input_total": 5459733
+      },
+      "exit_code": 0,
+      "permission_denials": 10,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 0,
+      "role": "writer",
+      "round": 1,
+      "report_file": "sessions/00_writer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 1.12e-09,
+        "v2_max_abs_err": 1.42e-14,
+        "v3": "ok",
+        "status": "review"
+      }
+    },
+    {
+      "session_id": "a18d76b4-7c7d-4c8b-9547-e54f2a869537",
+      "start_time": "2026-09-28T16:13:25Z",
+      "end_time": "2026-09-28T16:16:46Z",
+      "duration_ms": 200371,
+      "num_turns": 21,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.2463052000000001,
+      "tokens": {
+        "input": 36,
+        "cache_creation": 87202,
+        "cache_read": 799326,
+        "output": 19434,
+        "input_total": 886564
+      },
+      "exit_code": 0,
+      "permission_denials": 3,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 1,
+      "role": "reviewer",
+      "round": 1,
+      "report_file": "sessions/01_reviewer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 36,
+        "cache_creation": 87202,
+        "cache_read": 799326,
+        "output": 19434,
+        "input_total": 886564
+      },
+      "verdict": "APPROVE",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "ok",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. src/adjoint/evolve_step_adj.hpp:30 \u2014 TBR format finding (does not by itself reject). Some items carry prose beyond the ;-separated item:",
+        "- \"\u2026live, values recomputed identically by hydro_rhs_adj\"",
+        "- \"\u2026plain-T value views (R7), forward sweep only\" (twice)\n\n   Fix: shorten these to the plain item form, e.g. r, k1[k] (stmt 4) live; y0_v[k], k1_r[k], k1_v[k] plain-T value views (R7). The same wording is in the already verified rkf45_step_adj, so this is inherited.",
+        "2. tests/adjoint/test_evolve_step.cpp \u2014 coverage note, not a rule violation. No test point reaches the GSL_FAILURE exit (status 1, a retry that no longer moves t). In the adjoint it shares the fin[n-1] arm with acceptance and differs only in the non-differentiated h_next/status, as the test comment says, so the risk is low. Fix (optional): add a V2/V3 point that reaches that exit, if one can be constructed.",
+        "3. Note, no action: the ARGS line includes the scalar output slot t. The spec covers inputs, in-out slots, array output slots and the return output, but not a scalar output slot that is not the return. Listing it like the array output slots y and dydt_out is consistent with the spec, so I don't count it as a finding.\n\nNot checked:",
+        "- I could not confirm verify.hpp is unmodified. A search for a reference copy or hash was blocked (Bash is limited to building and running tests here), and there is no git history.",
+        "- I did not run tools/check_stale.py, for the same reason."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 1,
+        "R8": 0,
+        "R9": 0,
+        "format": 1,
+        "other": 5
+      }
+    }
+  ],
+  "notes": "adjoints.toml mentions evolve_step_adj (allowed: documentation); dependent integrate_layer removed and set pending (its adjoint calls evolve_step_adj); src/forward/tierC/evolve_step.hpp names evolve_step_adj in comments only (forward documentation, kept); adjoints.toml mentions integrate_layer_adj (allowed: documentation); dependent shot_residual removed and set pending (its adjoint calls integrate_layer_adj); src/forward/tierC/integrate_layer.hpp names integrate_layer_adj in comments only (forward documentation, kept); adjoints.toml mentions shot_residual_adj (allowed: documentation); src/forward/tierC/shot_residual.hpp names shot_residual_adj in comments only (forward documentation, kept); snapshot prebuilt in 36s before the first session; writer round 1 Judgement calls:"
+}

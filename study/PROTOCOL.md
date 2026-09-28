@@ -729,3 +729,10 @@ study/results/gradbench/                                         GradBench run o
   (`evolve_step`, `integrate_layer`, `shot_residual`), whose pass rates the bug determined; their layer-3
   records move to `study/results/layer3/runs/C/`. Levels 1–6 and Tier B are not rerun: no statement of
   theirs reaches a non-finite partial, so the change cannot alter their adjoints or verdicts.
+- 2026-09-28 (harness fix, before the layer-4 rerun of Tier C levels 7–9): the snapshot stripped only
+  *direct* dependents of the target (adjoints calling `<name>_adj`). Re-deriving a mid-chain function with
+  its dependents installed left `shot_residual_adj` (which calls `integrate_layer_adj`) in the snapshot of
+  `evolve_step`, and the snapshot did not build (five aborted attempts, no records). Dependents are now
+  stripped transitively (`studylib.make_snapshot`, step 4); the first pass never met this because the
+  higher levels were not yet installed. `study/results/runs/C/batch.log` is no longer tracked (a tracked
+  log that the batch appends to marks later records `git_dirty`); the script commits a dated copy at the end.

@@ -41,7 +41,8 @@ for i in "${!levels[@]}"; do
 Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>"
   echo "[tierC] level $lv committed: $(git log --oneline -1)"
 done
-git add -f study/results/runs/C/batch.log && git commit -q -m "study(C2): Tier C batch log
+cp study/results/runs/C/batch.log "study/results/runs/C/batch-$(date +%Y%m%d-%H%M).log"
+git add study/results/runs/C/batch-*.log && git commit -q -m "study(C2): Tier C batch log
 
 Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>" || true
 echo "[tierC] all levels done"

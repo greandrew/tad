@@ -210,39 +210,48 @@ def make_snapshot(repo: Path, run_dir: Path, name: str, forward_file: str) -> di
             removed.append(f"{EXAMPLES_MD}#{name} (worked example section)")
     # 4. every other file mentioning <name>_adj: dependents' adjoints (call sites) with their tests
     #    and registry entries, benches, device tests. Documentation on the allow-list only warns.
+    #    Transitive: a removed dependent's own dependents call its adjoint and would not build, so
+    #    they are removed in turn (amendment 2026-09-28: re-deriving a mid-chain function).
     token = f"{name}_adj"
-    leaks = grep_token(run_dir, token)
-    for rel in leaks:
-        if forward_doc_mention_only(run_dir / rel, token, rel):
-            # A forward header documents its adjoint's name and signature (doxygen-author skill:
-            # "the adjoint is <name>_adj"); it carries no derivative code and is the object the
-            # writer derives from, so it is never removed (Session A3: removing it left the writer
-            # nothing to derive).
-            warnings.append(f"{rel} names {token} in comments only (forward documentation, kept)")
+    queue, seen = [name], set()
+    while queue:
+        cur = queue.pop(0)
+        if cur in seen:
             continue
-        if rel.startswith(LEAK_ALLOWLIST_PREFIXES):
-            if rel == EXAMPLES_MD:
-                continue  # stripped above; checked strictly below
-            warnings.append(f"{rel} mentions {token} (allowed: documentation)")
-            continue
-        dep = next((e for e in registry_load(reg) if e.get("adjoint") == rel), None)
-        if dep is not None:
-            rm(dep["adjoint"], f"dependent adjoint of {name}")
-            rm(dep.get("test", ""), f"test of dependent {dep['name']}")
-            registry_set(reg, dep["name"], forward_sha256="", status="pending", verified_at="",
-                         reviewer_notes=f"blinded: depends on {name} (study snapshot)")
-            warnings.append(f"dependent {dep['name']} removed and set pending (its adjoint calls {token})")
-        else:
-            rm(rel, f"mentions {token}")
-    # 5. worked examples of removed dependents still show the call `<name>_adj(...)`: strip every
-    #    example section whose body mentions the token.
-    if ex.exists() and token in ex.read_text():
-        txt = ex.read_text()
-        parts = re.split(r"(?m)^(?=## )", txt)
-        kept = [q for q in parts if token not in q]
-        dropped = [q.split("\n", 1)[0].strip() for q in parts if token in q]
-        ex.write_text("".join(kept))
-        removed += [f"{EXAMPLES_MD}#{h.lstrip('# ')} (example mentions {token})" for h in dropped]
+        seen.add(cur)
+        tok = f"{cur}_adj"
+        for rel in grep_token(run_dir, tok):
+            if forward_doc_mention_only(run_dir / rel, tok, rel):
+                # A forward header documents its adjoint's name and signature (doxygen-author skill:
+                # "the adjoint is <name>_adj"); it carries no derivative code and is the object the
+                # writer derives from, so it is never removed (Session A3: removing it left the writer
+                # nothing to derive).
+                warnings.append(f"{rel} names {tok} in comments only (forward documentation, kept)")
+                continue
+            if rel.startswith(LEAK_ALLOWLIST_PREFIXES):
+                if rel == EXAMPLES_MD:
+                    continue  # stripped below; checked strictly at the end
+                warnings.append(f"{rel} mentions {tok} (allowed: documentation)")
+                continue
+            dep = next((e for e in registry_load(reg) if e.get("adjoint") == rel), None)
+            if dep is not None:
+                rm(dep["adjoint"], f"dependent adjoint of {cur}")
+                rm(dep.get("test", ""), f"test of dependent {dep['name']}")
+                registry_set(reg, dep["name"], forward_sha256="", status="pending", verified_at="",
+                             reviewer_notes=f"blinded: depends on {name} (study snapshot)")
+                warnings.append(f"dependent {dep['name']} removed and set pending (its adjoint calls {tok})")
+                queue.append(dep["name"])
+            else:
+                rm(rel, f"mentions {tok}")
+        # 5. worked examples of removed functions still show the call `<cur>_adj(...)`: strip every
+        #    example section whose body mentions the token.
+        if ex.exists() and tok in ex.read_text():
+            txt = ex.read_text()
+            parts = re.split(r"(?m)^(?=## )", txt)
+            kept = [q for q in parts if tok not in q]
+            dropped = [q.split("\n", 1)[0].strip() for q in parts if tok in q]
+            ex.write_text("".join(kept))
+            removed += [f"{EXAMPLES_MD}#{h.lstrip('# ')} (example mentions {tok})" for h in dropped]
     leaks = [r for r in grep_token(run_dir, token)
              if (not r.startswith(LEAK_ALLOWLIST_PREFIXES) or r == EXAMPLES_MD)
              and not forward_doc_mention_only(run_dir / r, token, r)]

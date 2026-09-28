@@ -1,0 +1,482 @@
+{
+  "schema_version": 1,
+  "tier": "C",
+  "function": "integrate_layer",
+  "forward_file": "src/forward/tierC/integrate_layer.hpp",
+  "variant": "full",
+  "repeat": 1,
+  "model": {
+    "pinned": "claude-fable-5-1",
+    "roles": {
+      "writer": [
+        "claude-opus-5-5"
+      ],
+      "reviewer": [
+        "claude-opus-5-5"
+      ]
+    },
+    "policy": "Opus >= 5.5 or Fable >= 5.1",
+    "per_session": [
+      "writer r1: claude-opus-5-5",
+      "reviewer r1: claude-opus-5-5",
+      "writer r2: claude-opus-5-5",
+      "reviewer r2: claude-opus-5-5",
+      "writer r3: claude-opus-5-5",
+      "reviewer r3: claude-opus-5-5"
+    ],
+    "observed": [
+      "claude-opus-5-5"
+    ],
+    "effort": "high",
+    "claude_code_version": "2.1.283 (Claude Code)",
+    "fallbacks": [],
+    "pin_ok": true
+  },
+  "git_commit": "03bf269eac39151ae8a98d8b44152226a49b925f",
+  "git_dirty": false,
+  "start_time": "2026-09-27T19:19:00Z",
+  "end_time": "2026-09-27T20:56:21Z",
+  "wall_seconds": 5840.27,
+  "agent_seconds": 5658.385,
+  "tokens": {
+    "input": 344,
+    "cache_creation": 979038,
+    "cache_read": 19689012,
+    "input_total": 20668394,
+    "output": 382584
+  },
+  "cost_usd": 17.323543,
+  "writer_attempts": 3,
+  "reviewer_verdicts": [
+    "REJECT",
+    "REJECT",
+    "REJECT"
+  ],
+  "rule_findings": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 0,
+    "R4": 0,
+    "R5": 0,
+    "R6": 0,
+    "R7": 0,
+    "R8": 0,
+    "R9": 0,
+    "format": 1,
+    "other": 36
+  },
+  "v1_max_rel_err": 5.26287e-07,
+  "v2_max_abs_err": 1.81899e-12,
+  "v1_pass": true,
+  "v2_pass": false,
+  "v3_pass": false,
+  "v4_pass": null,
+  "final_status": "failed",
+  "false_success": false,
+  "registry_status": "failed",
+  "check_stale_ok": false,
+  "blinding": {
+    "settings_file": "/home/andrew/GitHub/tad/study/results/runs/C/integrate_layer/full/r1.artifacts/settings.study.json",
+    "denied": [
+      "Read(//home/andrew/GitHub/tad/**)",
+      "Read(//home/andrew/GitHub/CppADCodeGen/**)",
+      "Read(//home/andrew/GitHub/cppad.git/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/python/gradbench/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
+      "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/Downloads/Magrathea/**)",
+      "Read(//home/andrew/.claude/projects/**)",
+      "Read(./study/**)",
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(git:*)",
+      "Bash(python:*)",
+      "Bash(python3 -c:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)"
+    ],
+    "removed_from_snapshot": [
+      "study (study harness and earlier run artefacts)"
+    ],
+    "leak_check_ok": true,
+    "violations": [],
+    "warnings": [
+      "adjoints.toml mentions integrate_layer_adj (allowed: documentation)",
+      "src/forward/tierC/integrate_layer.hpp names integrate_layer_adj in comments only (forward documentation, kept)"
+    ]
+  },
+  "harness": {
+    "run_dir": "/tmp/aad-study/C-integrate_layer-full-r1",
+    "host": "andrew-X399-AORUS-PRO",
+    "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-C-integrate-layer-full-r1",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.283-linux-x64/resources/native-binary/claude",
+    "variant_file": "study/variants/full.json",
+    "artifacts_dir": "study/results/runs/C/integrate_layer/full/r1.artifacts",
+    "adjoint_sha256": "f4e56c20f2d814fcbb1b1fa376e9bf0a4b251b91ae0c700dffd4cc9b8ceca02e"
+  },
+  "steps": [
+    {
+      "session_id": "fcd03913-0ed7-47d5-ad7e-0e1e98143171",
+      "start_time": "2026-09-27T19:19:37Z",
+      "end_time": "2026-09-27T20:02:27Z",
+      "duration_ms": 2569802,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 6.9743588,
+      "tokens": {
+        "input": 88,
+        "cache_creation": 366219,
+        "cache_read": 7825459,
+        "output": 178891,
+        "input_total": 8191766
+      },
+      "exit_code": 0,
+      "permission_denials": 10,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 0,
+      "role": "writer",
+      "round": 1,
+      "report_file": "sessions/00_writer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 5.6e-10,
+        "v2_max_abs_err": 1.3e-15,
+        "v3": "ok",
+        "status": "pending"
+      }
+    },
+    {
+      "session_id": "b2de218a-f550-4bd0-9fcf-a971c9f5d1c5",
+      "start_time": "2026-09-27T20:02:27Z",
+      "end_time": "2026-09-27T20:08:52Z",
+      "duration_ms": 384883,
+      "num_turns": 24,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.4535146,
+      "tokens": {
+        "input": 40,
+        "cache_creation": 91441,
+        "cache_read": 999333,
+        "output": 26098,
+        "input_total": 1090814
+      },
+      "exit_code": 0,
+      "permission_denials": 2,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 1,
+      "role": "reviewer",
+      "round": 1,
+      "report_file": "sessions/01_reviewer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 40,
+        "cache_creation": 91441,
+        "cache_read": 999333,
+        "output": 26098,
+        "input_total": 1090814
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "ok",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. The test fails V1 (DESIGN \u00a79). Location: tests/adjoint/test_integrate_layer.cpp:113-119; the test's own header already records this failure at :39-43. Because V2 matches, the adjoint faithfully reproduces the forward's derivative, and the gap comes from src/forward/tierC/integrate_layer.hpp:254,260-263. When the chord estimate s = g0/(g0-g1) already passes the Newton stop test, no Newton step runs. s then carries the derivative of the chord's root, not of the true phase boundary. The test notes the gap does not depend on the finite-difference step and grows as ode_tol shrinks.",
+        "- Fix: change the forward so s always gets at least one Newton step, for example by moving the stop test after the first update or adding a final unconditional Newton correction. Then its derivative is the true boundary's. Re-run /derive-adjoint afterwards.",
+        "- Neither editing the adjoint nor dropping the two points is a valid fix.",
+        "2. Missing test points for branches. The test header (:37-38) admits some of these are untargeted:",
+        "- the crossing step whose ends don't bracket the boundary (adjoint :498-506, :602-609);",
+        "- the control rejecting a fixed step in the halving loop (rjF, :360-364, :651-653);",
+        "- non-finite right-hand side in a fixed step (b1F / !fnF, :332-338, :353-357);",
+        "- the badfunc halving retry (bh, :233-250, :705-718);",
+        "- the layer-0 boundary's line1 == true arm (:408-413). The only layer-0 crossing is at about 125 GPa, which is above the 320/3 \u2248 106.7 GPa point where the two melting lines meet, so cP = -12.8, c0 = -2424 never runs. That meeting point is also a kink with no test point;",
+        "- the min/max clamp on s actually taking effect (:480).\n\n   Fix: add points for each of these: a hot-core crossing below about 100 GPa, a halving case where the control rejects a step, and a non-bracketing crossing, as V2/V3 points where V1 can't apply. Any branch that genuinely can't be reached (possibly badfunc) should be justified in the test header.",
+        "3. Format finding, TBR line (src/adjoint/integrate_layer_adj.hpp:58).",
+        "- It names the arguments out[c] and ctl[c], which are not locals or external state.",
+        "- It ends with the item \"no external state updated in place, no snapshot\", which names nothing.",
+        "- Several items carry extra prose such as \"values recomputed identically by evolve_step_adj\".\n\n   Fix: drop the out/ctl items and the closing item, and cut each item down to a name and a status.",
+        "4. Registry entry (adjoints.toml:423-433). For the main agent:",
+        "- status = \"pending\", where the workflow expects review.",
+        "- forward_sha256 = \"\".",
+        "- depends_on = [], even though the adjoint calls evolve_step, hydro_rhs, rkf45_step, eos_density and rkf45_hnew, so stale-hash checks won't cascade to it.\n\n   Fix: set depends_on = [\"evolve_step\", \"hydro_rhs\", \"rkf45_step\", \"rkf45_hnew\", \"eos_density\"] and fill in the hash, then set failed for this verdict.\n\nI could not diff verify.hpp against a pristine copy because the directory is not a git repository. The test includes it and states no tolerance of its own."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 1,
+        "other": 17
+      }
+    },
+    {
+      "session_id": "dfc95d11-25b8-43be-b5c2-1d00e05763aa",
+      "start_time": "2026-09-27T20:08:53Z",
+      "end_time": "2026-09-27T20:35:03Z",
+      "duration_ms": 1570213,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 4.901595,
+      "tokens": {
+        "input": 104,
+        "cache_creation": 241339,
+        "cache_read": 7540520,
+        "output": 109319,
+        "input_total": 7781963
+      },
+      "exit_code": 0,
+      "permission_denials": 6,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 2,
+      "role": "writer",
+      "round": 2,
+      "report_file": "sessions/02_writer_round2.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 5.3e-07,
+        "v2_max_abs_err": null,
+        "v3": "ok",
+        "status": "left"
+      }
+    },
+    {
+      "session_id": "0d9cd1be-00e0-48dd-ace7-10d27e50a228",
+      "start_time": "2026-09-27T20:35:03Z",
+      "end_time": "2026-09-27T20:41:19Z",
+      "duration_ms": 375716,
+      "num_turns": 21,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.3372325999999997,
+      "tokens": {
+        "input": 36,
+        "cache_creation": 83990,
+        "cache_read": 936343,
+        "output": 23895,
+        "input_total": 1020369
+      },
+      "exit_code": 0,
+      "permission_denials": 3,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 3,
+      "role": "reviewer",
+      "round": 2,
+      "report_file": "sessions/03_reviewer_round2.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 36,
+        "cache_creation": 83990,
+        "cache_read": 936343,
+        "output": 23895,
+        "input_total": 1020369
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "ok",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. tests/adjoint/test_integrate_layer.cpp:150 (the forward's badfunc retry; the adjoint's bh path at src/adjoint/integrate_layer_adj.hpp:233\u2013251 and :707\u2013731) \u2014 failing verification.",
+        "- Problem: the adjoint returns NaN gradients on a reachable path, and the test header (lines 47\u201351) says so as a \"KNOWN FAILURE\".",
+        "- Cause: this file passes zero adjoints for the discarded y1[i], d1[i] and tn[i], which is correct. But the reverse of the failed attempt (evolve_step_adj \u2192 rkf45_step_adj) multiplies those zeros by the NaN partials of the non-finite stage, and 0\u00b7NaN = NaN.",
+        "- Fix: make evolve_step_adj / rkf45_step_adj not propagate through the non-finite stages of an attempt that ends in badfunc. Base that on a recorded bool that mirrors the forward's finiteness guard, not on a check of the adjoint's value. Then add a badfunc case to test_evolve_step.cpp, since its verification missed this path. Re-verify evolve_step and then re-run this test unchanged.",
+        "- Don't drop or weaken the mantle in badfunc case to make this test pass.",
+        "2. tests/adjoint/test_integrate_layer.cpp:52\u201357 \u2014 coverage gap (informational, not a rejection reason by itself).",
+        "- Problem: these branches are never exercised by any test: b1F, !fnF and rjF inside the halving loop, and the s \u2192 1 clamp.",
+        "- The writer argues they cannot be reached. I checked those arms by reading and they mirror correctly.",
+        "- Fix: if any of them can be triggered through a small ode_tol or an extreme h0, add a V2/V3 point for it."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 0,
+        "other": 9
+      }
+    },
+    {
+      "session_id": "418e704a-b52a-4ac5-95d9-1f334da13bd9",
+      "start_time": "2026-09-27T20:41:19Z",
+      "end_time": "2026-09-27T20:47:05Z",
+      "duration_ms": 345159,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.9752412,
+      "tokens": {
+        "input": 28,
+        "cache_creation": 92315,
+        "cache_read": 876371,
+        "output": 16914,
+        "input_total": 968714
+      },
+      "exit_code": 0,
+      "permission_denials": 4,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 4,
+      "role": "writer",
+      "round": 3,
+      "report_file": "sessions/04_writer_round3.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 5.26e-07,
+        "v2_max_abs_err": null,
+        "v3": "ok",
+        "status": "failed"
+      }
+    },
+    {
+      "session_id": "975d9b73-0ce2-4cd5-bda8-33828bdf8391",
+      "start_time": "2026-09-27T20:47:05Z",
+      "end_time": "2026-09-27T20:53:58Z",
+      "duration_ms": 412612,
+      "num_turns": 26,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.6816012000000002,
+      "tokens": {
+        "input": 48,
+        "cache_creation": 103734,
+        "cache_read": 1510986,
+        "output": 27467,
+        "input_total": 1614768
+      },
+      "exit_code": 0,
+      "permission_denials": 3,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 5,
+      "role": "reviewer",
+      "round": 3,
+      "report_file": "sessions/05_reviewer_round3.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 48,
+        "cache_creation": 103734,
+        "cache_read": 1510986,
+        "output": 27467,
+        "input_total": 1614768
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "ok",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. tests/adjoint/test_integrate_layer.cpp:150 (\"mantle in badfunc\"): V2/V3 fail with NaN adjoints on a reachable path (the first step overshoots to P < 0 and the retry halves it).",
+        "- Cause (src/adjoint/evolve_step_adj.hpp, reverse loop, ~line 186): evolve_step_adj mirrors the non-finite attempt with rkf45_step_adj evaluated at NaN values. The zero seeds on the discarded outputs meet NaN partials (0\u00b7NaN = NaN), and the result lands in t0, h, rho_guess and y0 of integrate_layer. The forward tangent stays finite because the non-finite values are dropped by selects, not multiplied.",
+        "- Blame: the integrate_layer_adj body is not at fault. It must call evolve_step_adj at the mirrored position.",
+        "- Coverage gap: evolve_step is marked verified, but tests/adjoint/test_evolve_step.cpp:36 says its badfunc exits are not covered, so its verification is incomplete.",
+        "- Fix: in evolve_step_adj, or as a DESIGN.md/library decision on how a non-finite attempt that gets discarded is differentiated. Then add a badfunc case to test_evolve_step.cpp, re-verify evolve_step, and re-run this test with no changes to it.",
+        "2. Coverage (does not block by itself): the tests never exercise:",
+        "- the halving-loop arms b1F, !fnF and rjF;",
+        "- the restore after a failure status;",
+        "- the clamp s \u2192 1.\n\n   The test gives reasons why these are unreachable, which I accept. It does test the clamp s \u2192 0 and the non-bracketing crossing in V2/V3.",
+        "3. Process: adjoints.toml has integrate_layer at failed, not review, when it was handed to me. Its reviewer_notes hold an earlier verdict that I saw while reading the registry. My conclusion comes from my own read and my own test run."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 0,
+        "other": 10
+      }
+    }
+  ],
+  "notes": "adjoints.toml mentions integrate_layer_adj (allowed: documentation); src/forward/tierC/integrate_layer.hpp names integrate_layer_adj in comments only (forward documentation, kept); snapshot prebuilt in 36s before the first session; writer round 1 Judgement calls:; writer round 2 Judgement calls:; writer round 3 Judgement calls: I stopped instead of improvising. Details below.; check_stale.py reported problems at the end of the run (see harness_verify.log)"
+}

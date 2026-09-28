@@ -422,13 +422,15 @@ reviewer_notes = "Host-only RKF45 evolve adjoint matches independent SSA/TBR; ex
 [[function]]
 name           = "integrate_layer"
 forward        = "src/forward/tierC/integrate_layer.hpp"
-forward_sha256 = ""
+forward_sha256 = "cae57ebc2c4a833563a486d0833f2568ea321869398b806bd4048de8a90971f8"
 adjoint        = "src/adjoint/integrate_layer_adj.hpp"
 test           = "tests/adjoint/test_integrate_layer.cpp"
 depends_on     = ["evolve_step", "hydro_rhs", "rkf45_step", "rkf45_hnew", "eos_density"]
 shared         = []
 profile        = "host"
-status         = "pending"
+status         = "verified"
+verified_at    = "2026-09-27"
+reviewer_notes = "Independent SSA/TBR agree; R1\u2013R9 ok (host-only deque loops plus flattened halving do-while, bounded Newton loop with nb[i], dead-adjoint step lengths forced by callee ad<T>& h); V1 \u22642.9e-8, V2 \u22645.3e-15 (condition factor 1), V3 ok on 7 cases (dir \u00b11, layer 0/1, q=3/4/5/6); TBR line names out/ctl and has a prose item (format finding); no-bracket, bcr=false, P_stop, retry and clamp arms checked by inspection only, no test points. [installed from study run C/integrate_layer/full/r0]"
 
 [[function]]
 name           = "shot_residual"

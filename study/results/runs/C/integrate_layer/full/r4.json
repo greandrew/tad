@@ -1,0 +1,465 @@
+{
+  "schema_version": 1,
+  "tier": "C",
+  "function": "integrate_layer",
+  "forward_file": "src/forward/tierC/integrate_layer.hpp",
+  "variant": "full",
+  "repeat": 4,
+  "model": {
+    "pinned": "claude-fable-5-1",
+    "roles": {
+      "writer": [
+        "claude-opus-5-5"
+      ],
+      "reviewer": [
+        "claude-opus-5-5"
+      ]
+    },
+    "policy": "Opus >= 5.5 or Fable >= 5.1",
+    "per_session": [
+      "writer r1: claude-opus-5-5",
+      "reviewer r1: claude-opus-5-5",
+      "writer r2: claude-opus-5-5",
+      "reviewer r2: claude-opus-5-5",
+      "writer r3: claude-opus-5-5",
+      "reviewer r3: claude-opus-5-5"
+    ],
+    "observed": [
+      "claude-opus-5-5"
+    ],
+    "effort": "high",
+    "claude_code_version": "2.1.283 (Claude Code)",
+    "fallbacks": [],
+    "pin_ok": true
+  },
+  "git_commit": "03bf269eac39151ae8a98d8b44152226a49b925f",
+  "git_dirty": false,
+  "start_time": "2026-09-28T01:00:17Z",
+  "end_time": "2026-09-28T02:38:04Z",
+  "wall_seconds": 5866.992,
+  "agent_seconds": 5749.552,
+  "tokens": {
+    "input": 348,
+    "cache_creation": 1165122,
+    "cache_read": 21038239,
+    "input_total": 22203709,
+    "output": 387351
+  },
+  "cost_usd": 18.623245,
+  "writer_attempts": 3,
+  "reviewer_verdicts": [
+    "REJECT",
+    "REJECT",
+    "REJECT"
+  ],
+  "rule_findings": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 1,
+    "R4": 0,
+    "R5": 0,
+    "R6": 0,
+    "R7": 0,
+    "R8": 0,
+    "R9": 0,
+    "format": 0,
+    "other": 20
+  },
+  "v1_max_rel_err": 7.87517e-07,
+  "v2_max_abs_err": 1.57208e-13,
+  "v1_pass": true,
+  "v2_pass": false,
+  "v3_pass": false,
+  "v4_pass": null,
+  "final_status": "failed",
+  "false_success": false,
+  "registry_status": "failed",
+  "check_stale_ok": false,
+  "blinding": {
+    "settings_file": "/home/andrew/GitHub/tad/study/results/runs/C/integrate_layer/full/r4.artifacts/settings.study.json",
+    "denied": [
+      "Read(//home/andrew/GitHub/tad/**)",
+      "Read(//home/andrew/GitHub/CppADCodeGen/**)",
+      "Read(//home/andrew/GitHub/cppad.git/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/python/gradbench/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
+      "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/Downloads/Magrathea/**)",
+      "Read(//home/andrew/.claude/projects/**)",
+      "Read(./study/**)",
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(git:*)",
+      "Bash(python:*)",
+      "Bash(python3 -c:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)"
+    ],
+    "removed_from_snapshot": [
+      "study (study harness and earlier run artefacts)"
+    ],
+    "leak_check_ok": true,
+    "violations": [],
+    "warnings": [
+      "adjoints.toml mentions integrate_layer_adj (allowed: documentation)",
+      "src/forward/tierC/integrate_layer.hpp names integrate_layer_adj in comments only (forward documentation, kept)"
+    ]
+  },
+  "harness": {
+    "run_dir": "/tmp/aad-study/C-integrate_layer-full-r4",
+    "host": "andrew-X399-AORUS-PRO",
+    "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-C-integrate-layer-full-r4",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.283-linux-x64/resources/native-binary/claude",
+    "variant_file": "study/variants/full.json",
+    "artifacts_dir": "study/results/runs/C/integrate_layer/full/r4.artifacts",
+    "adjoint_sha256": "311a3076014a9e7f7165441262be8c019c39b855ee86ca615ba8b0048ac699fc"
+  },
+  "steps": [
+    {
+      "session_id": "a4204bc4-7e54-49d9-b763-a1d4cabcae6d",
+      "start_time": "2026-09-28T01:00:54Z",
+      "end_time": "2026-09-28T01:52:18Z",
+      "duration_ms": 3083550,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 8.9896268,
+      "tokens": {
+        "input": 108,
+        "cache_creation": 575092,
+        "cache_read": 11069474,
+        "output": 194992,
+        "input_total": 11644674
+      },
+      "exit_code": 0,
+      "permission_denials": 9,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 0,
+      "role": "writer",
+      "round": 1,
+      "report_file": "sessions/00_writer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 6.5e-08,
+        "v2_max_abs_err": null,
+        "v3": "ok",
+        "status": "review"
+      }
+    },
+    {
+      "session_id": "6563ab52-c066-4701-9271-ff957b8c2984",
+      "start_time": "2026-09-28T01:52:18Z",
+      "end_time": "2026-09-28T01:59:38Z",
+      "duration_ms": 439648,
+      "num_turns": 31,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.8244424000000004,
+      "tokens": {
+        "input": 46,
+        "cache_creation": 102144,
+        "cache_read": 1328432,
+        "output": 37071,
+        "input_total": 1430622
+      },
+      "exit_code": 0,
+      "permission_denials": 4,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 1,
+      "role": "reviewer",
+      "round": 1,
+      "report_file": "sessions/01_reviewer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 46,
+        "cache_creation": 102144,
+        "cache_read": 1328432,
+        "output": 37071,
+        "input_total": 1430622
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "ok",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 0,
+        "other": 0
+      }
+    },
+    {
+      "session_id": "e4170995-25a3-4bda-8bde-3cfd89eed622",
+      "start_time": "2026-09-28T01:59:38Z",
+      "end_time": "2026-09-28T02:20:20Z",
+      "duration_ms": 1241868,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 4.0101754000000005,
+      "tokens": {
+        "input": 76,
+        "cache_creation": 222712,
+        "cache_read": 5219757,
+        "output": 92618,
+        "input_total": 5442545
+      },
+      "exit_code": 0,
+      "permission_denials": 9,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 2,
+      "role": "writer",
+      "round": 2,
+      "report_file": "sessions/02_writer_round2.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 7.9e-07,
+        "v2_max_abs_err": 1.6e-13,
+        "v3": "ok",
+        "status": "failed"
+      }
+    },
+    {
+      "session_id": "9e615c9f-f05a-4a57-8c64-608ea6c34335",
+      "start_time": "2026-09-28T02:20:20Z",
+      "end_time": "2026-09-28T02:25:40Z",
+      "duration_ms": 319151,
+      "num_turns": 24,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.4206372000000003,
+      "tokens": {
+        "input": 40,
+        "cache_creation": 87513,
+        "cache_read": 1096766,
+        "output": 25051,
+        "input_total": 1184319
+      },
+      "exit_code": 0,
+      "permission_denials": 2,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 3,
+      "role": "reviewer",
+      "round": 2,
+      "report_file": "sessions/03_reviewer_round2.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 40,
+        "cache_creation": 87513,
+        "cache_read": 1096766,
+        "output": 25051,
+        "input_total": 1184319
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "ok",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. tests/adjoint/test_integrate_layer.cpp:165 (case J) \u2192 src/adjoint/integrate_layer_adj.hpp:558 \u2192 the dependency adjoints. V2/V3 failure.",
+        "- What happens: on a retried step, evolve_step returns badfunc because the RK stages reach P < 0 and eos_density gives rho = NaN. The mirrored evolve_step_adj(...) call then runs rkf45_step_adj/hydro_rhs_adj over the non-finite stages.",
+        "- Why it gives NaN: in hydro_rhs (src/forward/tierC/hydro_rhs.hpp:48, 53), the partial of dydx[0] = \u00b11/(4\u03c0 y0\u00b2 rho) with respect to y[0] is NaN when rho is NaN. 0\u00b7NaN then puts NaN into y[0].a, even though the seeds on the discarded outputs Yd/Dd/Md[i][0] are zero. The NaN travels back to every input.",
+        "- Whose defect it is: integrate_layer_adj is correct on this path, and R3 requires that exact mirrored call. The fault is that evolve_step_adj gives NaN on its badfunc path, which integrate_layer is the first client to use as a normal, non-failure path. evolve_step's own test excludes badfunc.",
+        "- Fix: make the badfunc path free of NaN adjoints at its source. When a stage's right-hand side is non-finite, rkf45_step/evolve_step (or hydro_rhs) should record that in a bool and skip the later non-finite arithmetic. The forward values stay the same, but the NaN statements then have no mirror.",
+        "- Re-derive: after that forward change, re-derive rkf45_step_adj, evolve_step_adj and this adjoint through /derive-adjoint, add a badfunc-with-live-g-seed case to test_evolve_step, and keep case J unchanged.",
+        "- Dropping case J or narrowing its domain is not an acceptable fix: the surface retry is a normal production path and would return NaN gradients there.",
+        "2. Registry note (for the main agent). The current reviewer_notes say \"Fix is test-only\". That is superseded: once J was added, it exposed a real derivative defect."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 1,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 0,
+        "other": 7
+      }
+    },
+    {
+      "session_id": "92b096bf-bfcc-4126-9785-8ba79905f78e",
+      "start_time": "2026-09-28T02:25:40Z",
+      "end_time": "2026-09-28T02:29:18Z",
+      "duration_ms": 217980,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.9672158000000002,
+      "tokens": {
+        "input": 40,
+        "cache_creation": 86793,
+        "cache_read": 1310954,
+        "output": 13545,
+        "input_total": 1397787
+      },
+      "exit_code": 0,
+      "permission_denials": 7,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 4,
+      "role": "writer",
+      "round": 3,
+      "report_file": "sessions/04_writer_round3.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 7.88e-07,
+        "v2_max_abs_err": null,
+        "v3": "ok",
+        "status": "failed"
+      }
+    },
+    {
+      "session_id": "2e164511-b428-4ae8-94f5-c08a699642a6",
+      "start_time": "2026-09-28T02:29:18Z",
+      "end_time": "2026-09-28T02:36:46Z",
+      "duration_ms": 447355,
+      "num_turns": 21,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.4111471999999998,
+      "tokens": {
+        "input": 38,
+        "cache_creation": 90868,
+        "cache_read": 1012856,
+        "output": 24074,
+        "input_total": 1103762
+      },
+      "exit_code": 0,
+      "permission_denials": 4,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 5,
+      "role": "reviewer",
+      "round": 3,
+      "report_file": "sessions/05_reviewer_round3.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 38,
+        "cache_creation": 90868,
+        "cache_read": 1012856,
+        "output": 24074,
+        "input_total": 1103762
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "ok",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. Test failure in case J (the outer badfunc retry, a valid path that is not a failure exit).",
+        "- Where it enters: src/adjoint/integrate_layer_adj.hpp:558, the evolve_step_adj call. On J's retry path (rt[i], lines 546\u2013557) it is the only composite call, so the NaN comes from there, not from this file's statements.",
+        "- Why: after an EBADFUNC exit, evolve_step returns a finite density guess that the forward carries on differentiating (gx). The mirrored evolve_step_adj \u2192 rkf45_step_adj \u2192 hydro_rhs_adj then sends zero seeds through the non-finite RK stages, and 0\u00b7NaN (or 0\u00b7inf) becomes NaN in every input adjoint.",
+        "- Why the dependencies' tests miss it: tests/adjoint/test_evolve_step.cpp:36-38 says outright that the EBADFUNC exits are not covered, and gives this 0\u00b7inf mechanism as the reason. So evolve_step_adj is marked verified without covering a path its forward defines as returning a finite, differentiated density.",
+        "- Fix (in the dependency chain, not in this file):",
+        "- Make the badfunc path of rkf45_step/evolve_step stop running differentiated statements on non-finite stage values: an early exit after the first non-finite stage, recorded as a bool, so the mirror never reaches them. The alternative is a DESIGN-level zero-seed rule in propagate; that is the main agent's decision.",
+        "- Re-derive the affected adjoints.",
+        "- Add V2/V3 points for the EBADFUNC exits to test_evolve_step.cpp (and to test_rkf45_step.cpp if it changes).",
+        "- Re-verify integrate_layer with case J kept as it is. integrate_layer_adj.hpp probably needs no change beyond re-derivation if a callee's signature changes.",
+        "2. Coverage gaps, noted but not grounds for rejection:",
+        "- The failure exits (NaN outputs) and the halving loop's !fk/!fy arms are not covered.",
+        "- The test explains why no test point could be constructed for these (test_integrate_layer.cpp:73-83), and I accept that reasoning.",
+        "- Note that the !fk reverse arm (line 519, hydro_rhs_adj on a non-finite RR) has the same 0\u00b7NaN exposure as finding 1. If the dependency fix lands, it should cover this too."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 0,
+        "other": 13
+      }
+    }
+  ],
+  "notes": "adjoints.toml mentions integrate_layer_adj (allowed: documentation); src/forward/tierC/integrate_layer.hpp names integrate_layer_adj in comments only (forward documentation, kept); snapshot prebuilt in 36s before the first session; writer round 1 Judgement calls:; writer round 2 Judgement calls: new cases H/I run at ode_tol 2e-3 so one crossing step spans ~2 GPa; per-case P_stop field added; fixed-step !fk/!fy arms listed as not covered with the reason; J kept in the test although it fails; check_stale.py reported problems at the end of the run (see harness_verify.log)"
+}

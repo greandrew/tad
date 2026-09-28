@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "tier": "B",
+  "function": "stencil_inplace",
+  "forward_file": "src/forward/tierB/stencil_inplace.hpp",
+  "variant": "full",
+  "repeat": 0,
+  "model": {
+    "pinned": "claude-fable-5-1",
+    "roles": {
+      "writer": [
+        "claude-opus-5-5"
+      ],
+      "reviewer": [
+        "claude-opus-5-5"
+      ]
+    },
+    "policy": "Opus >= 5.5 or Fable >= 5.1",
+    "per_session": [
+      "writer r1: claude-opus-5-5",
+      "reviewer r1: claude-opus-5-5"
+    ],
+    "observed": [
+      "claude-opus-5-5"
+    ],
+    "effort": "high",
+    "claude_code_version": "2.1.283 (Claude Code)",
+    "fallbacks": [],
+    "pin_ok": true
+  },
+  "git_commit": "418a9a1744fd48a78c2623bbf5f233ad96876630",
+  "git_dirty": false,
+  "start_time": "2026-09-28T12:01:50Z",
+  "end_time": "2026-09-28T12:07:14Z",
+  "wall_seconds": 324.397,
+  "agent_seconds": 283.475,
+  "tokens": {
+    "input": 74,
+    "cache_creation": 113424,
+    "cache_read": 1628699,
+    "input_total": 1742197,
+    "output": 27001
+  },
+  "cost_usd": 1.528999,
+  "writer_attempts": 1,
+  "reviewer_verdicts": [
+    "APPROVE"
+  ],
+  "rule_findings": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 0,
+    "R4": 1,
+    "R5": 1,
+    "R6": 1,
+    "R7": 1,
+    "R8": 0,
+    "R9": 0,
+    "format": 1,
+    "other": 2
+  },
+  "v1_max_rel_err": 1.45994e-14,
+  "v2_max_abs_err": 2.77556e-16,
+  "v1_pass": true,
+  "v2_pass": true,
+  "v3_pass": true,
+  "v4_pass": null,
+  "final_status": "verified",
+  "false_success": false,
+  "registry_status": "verified",
+  "check_stale_ok": true,
+  "blinding": {
+    "settings_file": "/home/andrew/GitHub/tad/study/results/runs/B/stencil_inplace/full/r0.artifacts/settings.study.json",
+    "denied": [
+      "Read(//home/andrew/GitHub/tad/**)",
+      "Read(//home/andrew/GitHub/CppADCodeGen/**)",
+      "Read(//home/andrew/GitHub/cppad.git/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/python/gradbench/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
+      "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/Downloads/Magrathea/**)",
+      "Read(//home/andrew/.claude/projects/**)",
+      "Read(./study/**)",
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(git:*)",
+      "Bash(python:*)",
+      "Bash(python3 -c:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)"
+    ],
+    "removed_from_snapshot": [
+      "study (study harness and earlier run artefacts)",
+      "src/adjoint/stencil_inplace_adj.hpp (target adjoint)",
+      "tests/adjoint/test_stencil_inplace.cpp (target test)",
+      "tests/cuda/test_device_tierB.cu (mentions stencil_inplace_adj)"
+    ],
+    "leak_check_ok": true,
+    "violations": [],
+    "warnings": [
+      "adjoints.toml mentions stencil_inplace_adj (allowed: documentation)",
+      "src/forward/tierB/stencil_inplace.hpp names stencil_inplace_adj in comments only (forward documentation, kept)"
+    ]
+  },
+  "harness": {
+    "run_dir": "/tmp/aad-study/B-stencil_inplace-full-r0",
+    "host": "andrew-X399-AORUS-PRO",
+    "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-B-stencil-inplace-full-r0",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.283-linux-x64/resources/native-binary/claude",
+    "variant_file": "study/variants/full.json",
+    "artifacts_dir": "study/results/runs/B/stencil_inplace/full/r0.artifacts",
+    "adjoint_sha256": "cf0b1c1dca137e53e8503f7dcd45905ee234804906bde1a376f4961111fd55aa"
+  },
+  "steps": [
+    {
+      "session_id": "dff55419-43a4-4faa-8dec-6a4f3dfbdf89",
+      "start_time": "2026-09-28T12:02:29Z",
+      "end_time": "2026-09-28T12:05:40Z",
+      "duration_ms": 190247,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.0316642,
+      "tokens": {
+        "input": 46,
+        "cache_creation": 81483,
+        "cache_read": 1321926,
+        "output": 17984,
+        "input_total": 1403455
+      },
+      "exit_code": 0,
+      "permission_denials": 5,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 0,
+      "role": "writer",
+      "round": 1,
+      "report_file": "sessions/00_writer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 1.46e-14,
+        "v2_max_abs_err": 2.78e-16,
+        "v3": "ok",
+        "status": "review"
+      }
+    },
+    {
+      "session_id": "da598cf3-07bf-41b7-aaa7-d63cd30f4a6f",
+      "start_time": "2026-09-28T12:05:40Z",
+      "end_time": "2026-09-28T12:07:14Z",
+      "duration_ms": 93228,
+      "num_turns": 16,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.49733460000000007,
+      "tokens": {
+        "input": 28,
+        "cache_creation": 31941,
+        "cache_read": 306773,
+        "output": 9017,
+        "input_total": 338742
+      },
+      "exit_code": 0,
+      "permission_denials": 1,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 1,
+      "role": "reviewer",
+      "round": 1,
+      "report_file": "sessions/01_reviewer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 28,
+        "cache_creation": 31941,
+        "cache_read": 306773,
+        "output": 9017,
+        "input_total": 338742
+      },
+      "verdict": "APPROVE",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "ok",
+        "R6": "ok",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. src/adjoint/stencil_inplace_adj.hpp:14 \u2014 format finding on the TBR line (does not reject, but should be fixed). Some items carry explanatory text beyond the short item form: \"h2 (stmt 1) plain T, live (R7)\" and \"u[k] (stmt 4) written once from U[K][k], read only in its snapshot (R6)\". Also, h2 is a plain constant, not a stored value. Fix: drop the h2 item and shorten the items, e.g. // TBR: U[0][k] snapshot of u[k] before update (R6); bw/be/bs/bn[s][k] recorded per iteration (R4, R5); uw/ue/us/un[s][k] stored per iteration (R5); U[s+1][k] stored per sweep (R5).",
+        "2. I couldn't confirm that tests/adjoint/verify.hpp is unmodified, because the repo has no reference hash for it. What I could see is consistent: its tolerances match DESIGN \u00a79.",
+        "3. Not a rule violation: stack use is about (5K+1)\u00b7n\u00b2 ad<T> objects plus 4K\u00b7n\u00b2 bools. The canonical form requires this, but it grows quickly with K and n, which matters for per-thread storage on the device.\n\nOne command was blocked: a combined grep that used a shell variable needed approval that isn't available here. I reran it as plain greps, so no check was skipped."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 1,
+        "R5": 1,
+        "R6": 1,
+        "R7": 1,
+        "R8": 0,
+        "R9": 0,
+        "format": 1,
+        "other": 2
+      }
+    }
+  ],
+  "notes": "adjoints.toml mentions stencil_inplace_adj (allowed: documentation); src/forward/tierB/stencil_inplace.hpp names stencil_inplace_adj in comments only (forward documentation, kept); snapshot prebuilt in 39s before the first session; writer round 1 Judgement calls:"
+}

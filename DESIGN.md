@@ -60,9 +60,15 @@ y.v = e.value();          // right-to-left: value
 ```
 T bar = y.a;              // read the incoming adjoint of y ...
 y.a   = T(0);             // ... and consume it (adjoint of an overwrite)
-e.propagate(bar);         // left-to-right: each leaf does  x_i.a += (∂e/∂x_i) * bar
+if (bar != T(0))          // a zero seed pushes nothing: the partials are not evaluated
+    e.propagate(bar);     // left-to-right: each leaf does  x_i.a += (∂e/∂x_i) * bar
 // y.v is NOT touched     // reverse sweep never modifies values
 ```
+**Zero seeds.** A statement whose output adjoint is zero contributes nothing, so its partials are
+never evaluated. This matters where the forward computes work it then discards — an adaptive
+step rejected because its state is non-finite, a branch value overwritten: the mirror of that
+work carries zero seeds, and `0 · NaN = NaN` would otherwise poison every leaf it touches. For
+finite partials the skip changes no result (it adds `±0`).
 
 Leaf rules: an `ad<T>` leaf's `propagate(bar)` is `a += bar`. A plain `T` leaf is a constant:
 `propagate` is a no-op. Node partials are evaluated at the **current** leaf values, which is why
@@ -378,3 +384,4 @@ DESIGN.md           this file (the spec); docs/decisions.md is the log
 - 2026-09-26 R5 relaxed: besides fixed trip counts, *bounded* loops (run-time count under a compile-time cap `NMAX`, recorded in an `int n` as R4 records a `bool`; host and device) and *host-only* functions (`AAD_HOST`, registry `profile = "host"`, uncapped loops with per-iteration state in `std::deque<ad<T>>`; no V4). Fixed-count loops are the bounded form with `n = N`, so existing adjoints are unaffected (§1, §4, §5, §8, §9).
 - 2026-09-27 V1 and V2 condition-aware (layer 3): V1's reference difference is taken on `f<long double>`, its scale gains the unit-invariant term `|f(x)|/D_i`, and its bound the same-path tangent rounding `10·r_i`; V2's bound is `max(1e-12, 10·d)·scale`, d the tangent's own rounding measured on the same execution path as the linearity defect `ẏ(ẋ) − ẏ(u) − ẏ(ẋ−u)`; `long double` scalar forms on host (§7). Reason: a real application's functions (MAGRATHEA, Tier C) carry tangents through ~1,400 adaptive steps (rounding 1e-11–5e-10) and cgs magnitudes (derivatives up to 1e24 of arguments with elasticity 1e-14), so the fixed bounds rejected correct adjoints. A `long double` V2 reference was tried and rejected: adaptive code takes a different step sequence in `long double`, so it is a different program. Same principle as V4's condition factor; every earlier adjoint test runs at d ≤ 1e-13 (bound unchanged) (§7, §9).
 - 2026-09-27 Non-differentiated outputs (layer 3, §4, R7): `scalar_t<S>&` in the forward, assigned from `aad::value(...)`, plain `T&` in the adjoint, no reverse statement, not checked by V1–V3. Reason: at tight tolerances an adaptive integrator's error estimate is rounding and its suggested next step inherits that noise, so their derivatives are meaningless and fail V1/V2 even for a correct adjoint (Tier C `rkf45_step`, `evolve_step`, `integrate_layer`).
+- 2026-09-28 Zero seeds push nothing (layer 4, §3): `adj(y) = e` skips `e.propagate` when the consumed seed is exactly 0. Reason: Tier C's adaptive integrator discards non-finite attempts (P < 0 gives ρ = NaN) and retries; the mirrored discarded work carried zero seeds through NaN partials and poisoned the input adjoints (5 of 7 failed Tier C runs). No finite result changes.

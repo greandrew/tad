@@ -12,7 +12,7 @@ Source of truth is `DESIGN.md`; this is the working summary. If they disagree, D
 | Statement | Effect on `.v` | Effect on `.a` |
 |---|---|---|
 | `y = e;` | `y.v = e.value()` | none |
-| `adj(y) = e;` | none | `bar = y.a; y.a = 0; each leaf x_i: x_i.a += (∂e/∂x_i)·bar` |
+| `adj(y) = e;` | none | `bar = y.a; y.a = 0; if bar ≠ 0, each leaf x_i: x_i.a += (∂e/∂x_i)·bar` |
 
 - Partials are evaluated at the leaves' **current** values. The forward sweep must leave every
   leaf holding the value it had when its statement ran → SSA (R1), no aliasing (R2).

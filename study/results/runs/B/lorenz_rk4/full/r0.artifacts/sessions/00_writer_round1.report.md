@@ -1,0 +1,15 @@
+## lorenz_rk4_adj
+Files: written `/tmp/aad-study/B-lorenz_rk4-full-r0/src/adjoint/lorenz_rk4_adj.hpp` and `/tmp/aad-study/B-lorenz_rk4-full-r0/tests/adjoint/test_lorenz_rk4.cpp`; changed `/tmp/aad-study/B-lorenz_rk4-full-r0/adjoints.toml` (status `pending` → `review`, hash `6eda1b43…` recorded by `--update`)
+SSA: 0 `h = T(lorenz_dt)` (plain T, R7; comes from `constexpr double lorenz_dt = 0.025`) · 1 `x[0] = +x0` · 2 `y[0] = +y0` · 3 `z[0] = +z0` · fixed loop `n = 0 … N-1` (template trip count, R5): 4 `k1x[n] = sigma*(y[n]-x[n])` · 5 `k1y[n] = x[n]*(rho-z[n]) - y[n]` · 6 `k1z[n] = x[n]*y[n] - beta*z[n]` · 7–9 `x2/y2/z2[n] = x/y/z[n] + T(0.5)*h*k1·[n]` · 10–12 `k2x/k2y/k2z[n]` from `x2,y2,z2` · 13–15 `x3/y3/z3[n] = x/y/z[n] + T(0.5)*h*k2·[n]` · 16–18 `k3·[n]` from `x3,y3,z3` · 19–21 `x4/y4/z4[n] = x/y/z[n] + h*k3·[n]` · 22–24 `k4·[n]` from `x4,y4,z4` · 25–27 `x/y/z[n+1] = x/y/z[n] + h/T(6)*(k1·[n] + T(2)*k2·[n] + T(2)*k3·[n] + k4·[n])` · 28 `out = +z[N]`. The reverse sweep is exactly this list mirrored: `adj(out)`, then the loop `n = N-1 … 0` with statements 27 → 4, then `adj(z[0])`, `adj(y[0])`, `adj(x[0])`.
+TBR: `h` is a plain-T R7 constant that is never reassigned. `x[n]`, `y[n]`, `z[n]` and all 21 stage locals (`k1x[n]` … `k4z[n]`) are stored per step (R5). No external state is written, so nothing needs a snapshot (R6). There are no branches and no calls to other registered functions.
+Args: x0: private, y0: private, z0: private, sigma: uniform, rho: uniform, beta: uniform
+Depends on: none
+Tests: V1 max rel err 1.20916e-09 (N32, 11 points) / 2.05757e-14 (N1) | V2 max abs err 1.55431e-15 (N32, condition factor 1) / 1.11022e-16 (N1) | V3 ok (N32, N1)
+Status: review
+Judgement calls:
+- **Uniform parameters:** I classed sigma, rho and beta as *uniform*. They are model parameters of the kind DESIGN §8 calls "a constant being calibrated", so the natural kernel shares one value across all threads. If they are ever passed per thread they are *private* instead. This changes only the ARGS line and the kernel wrapper, not the body. `shared = []` either way.
+- **`h` on the TBR line:** I listed the plain local `h` as an R7 constant. I left out `constexpr lorenz_dt` and any "no snapshot" wording, because burgers_steps got a format finding for a constexpr constant and a prose item on its TBR line. The `constexpr` declaration sits inside the forward sweep, as in libor_pathwise.
+- **Test cases:** the forward's `N` has no default, so the test checks N = 32 (the documented T = 0.8) and N = 1. It calls the `v1`/`v2`/`v3` drivers directly, because `AAD_VERIFY_ADJOINT` cannot paste a template argument.
+- **Test points:** the function is polynomial, so there are no kinks to avoid. The origin (a fixed point) is in the V2/V3 list only.
+
+`check_stale.py` reports `registry OK`, with no `STALE (transitive)` dependents. Nothing was committed.

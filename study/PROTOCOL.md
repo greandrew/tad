@@ -714,3 +714,18 @@ study/results/gradbench/                                         GradBench run o
   re-frozen (§13). **Reruns on layer 3:** Tier C from level 1 (the layer-2 records of levels 1–3 move to
   `study/results/layer2/runs/C/`) and Tier B `full` (layer-2 records to `study/results/layer2/runs/B/`), so
   every tier used in Tier D pairs on one layer; Tier A stays layer 1.
+- 2026-09-28 (after Tier C C2 on layer 3; experimenter's decision): **layer 4 — zero seeds push nothing**
+  (DESIGN.md §3, decision log; `aad-semantics`; `include/aad/ad.hpp`): `adj(y) = e` skips `e.propagate`
+  when the consumed seed is exactly 0. Cause: `integrate_layer` failed 3/5 and `shot_residual` 3/5 on layer
+  3; the reviewers traced 5 of the 7 Tier C failures to NaN adjoints on reachable paths where the forward
+  discards a non-finite attempt (P < 0 gives ρ = NaN) and retries — the mirrored discarded work carries
+  zero seeds through NaN partials (0 · NaN = NaN), in the installed dependency `evolve_step_adj`, which
+  the writers could not fix. Rebuilt against the fixed library in a scratch copy (records untouched), the
+  failed repeats' own adjoints and tests pass: `integrate_layer` r2, r4 and `shot_residual` r2, r3, r4;
+  `integrate_layer` r1 still fails V2 (a genuine adjoint error, also caught by its hidden test). No finite
+  result changes: 58/58 host tests and both CUDA trees pass. Layer-3 results (Tier C 53/60 verified,
+  hidden tests 59/60; Tier B 30/30, hidden 30/30) stay as data. The frozen Tier C hidden tests never reach
+  the non-finite retry path (a recorded coverage gap). **Rerun on layer 4:** Tier C levels 7–9
+  (`evolve_step`, `integrate_layer`, `shot_residual`), whose pass rates the bug determined; their layer-3
+  records move to `study/results/layer3/runs/C/`. Levels 1–6 and Tier B are not rerun: no statement of
+  theirs reaches a non-finite partial, so the change cannot alter their adjoints or verdicts.

@@ -20,8 +20,9 @@ levels=(
   "integrate_layer"
   "shot_residual"
 )
+start="${1:-1}"   # first level to run (levels below are assumed installed and committed)
 for i in "${!levels[@]}"; do
-  lv=$((i + 1)); names=(${levels[$i]}); targets=()
+  lv=$((i + 1)); [ "$lv" -lt "$start" ] && continue; names=(${levels[$i]}); targets=()
   for n in "${names[@]}"; do targets+=("$F/$n.hpp::$n"); done
   echo "[tierC] level $lv: ${names[*]}"
   [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "[tierC] tree not clean before level $lv" >&2; exit 2; }

@@ -1,0 +1,353 @@
+$ cmake --build build -j
+[  2%] Built target test_core
+[  6%] Built target adjoint_ba_reproj
+[  6%] Built target test_math
+[  9%] Built target adjoint_attenuate
+[  9%] Built target adjoint_ba_weight
+[ 11%] Built target adjoint_burgers_steps
+[ 12%] Built target adjoint_chain
+[ 14%] Built target adjoint_eos_dTdm
+[ 15%] Built target adjoint_eos_dP
+[ 17%] Built target adjoint_clamp_pow
+[ 19%] Built target adjoint_debye3
+[ 21%] Built target adjoint_eos_density
+[ 26%] Built target adjoint_exponential_tail
+[ 27%] Built target adjoint_evolve_step
+[ 27%] Built target adjoint_eos_press
+[ 29%] Built target adjoint_f_example
+[ 30%] Built target adjoint_gmm_beta
+[ 32%] Built target adjoint_gmm_loglik
+[ 34%] Built target adjoint_gmm_log_wishart
+[ 37%] Built target adjoint_hydro_rhs
+[ 37%] Built target adjoint_lambert_w_host
+[ 39%] Built target adjoint_lambert_w
+[ 41%] Built target adjoint_integrate_layer
+[ 42%] Built target adjoint_libor_pathwise
+[ 44%] Built target adjoint_lorenz_rk4
+[ 46%] Built target adjoint_llsq_term
+[ 48%] Built target adjoint_mode8_loglik
+[ 50%] Built target adjoint_ode_rk4_step
+[ 52%] Built target adjoint_poly
+[ 55%] Built target adjoint_piecewise_mix
+[ 55%] Built target adjoint_rational
+[ 57%] Built target adjoint_rkf45_step
+[ 58%] Built target adjoint_rkf45_hnew
+[ 60%] Built target adjoint_roe_flux
+[ 62%] Built target adjoint_ring_fractions
+[ 68%] Built target primal_burgers_steps
+[ 68%] Built target adjoint_sf_substeps
+[ 68%] Built target adjoint_stencil_inplace
+[ 69%] Built target adjoint_shot_residual
+[ 71%] Built target primal_debye3
+[ 74%] Built target primal_eos_dTdm
+[ 74%] Built target primal_eos_dP
+[ 79%] Built target primal_eos_press
+[ 79%] Built target primal_hydro_rhs
+[ 81%] Built target primal_evolve_step
+[ 81%] Built target primal_eos_density
+[ 83%] Built target primal_integrate_layer
+[ 85%] Built target primal_libor_pathwise
+[ 87%] Built target primal_rkf45_hnew
+[ 89%] Built target primal_lorenz_rk4
+[ 90%] Built target primal_mode8_loglik
+[ 92%] Built target primal_piecewise_mix
+[ 96%] Built target primal_shot_residual
+[ 96%] Built target primal_rkf45_step
+[ 97%] Built target primal_roe_flux
+[100%] Built target primal_stencil_inplace
+
+$ adjoint_shot_residual -tc='V1 finite difference: *'
+= 1e-06 )
+  logged: V1 shot_residual mantle fit, P0 1 GPa point 7 output 5 component 6 x=0.492583 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual mantle fit, P0 1 GPa point 7 output 5 component 7 x=0.655601 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 4.23229e-07 <= 5.81954e-06 )
+  logged: V1 shot_residual mantle fit, P0 1 GPa point 7 output 6 component 0 x=1.19686 fd=5.81954 ad=5.81954 tangent rounding r=7.99361e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.35845e-11 <= 1e-06 )
+  logged: V1 shot_residual mantle fit, P0 1 GPa point 7 output 6 component 1 x=1.49921 fd=0.62169 ad=0.62169 tangent rounding r=2.33147e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.16037e-14 <= 1e-06 )
+  logged: V1 shot_residual mantle fit, P0 1 GPa point 7 output 6 component 2 x=1.11056 fd=0.00231193 ad=0.00231193 tangent rounding r=1.40773e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.64341e-07 <= 2.86254e-06 )
+  logged: V1 shot_residual mantle fit, P0 1 GPa point 7 output 6 component 3 x=0.99711 fd=-2.86254 ad=-2.86254 tangent rounding r=2.66454e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.54025e-11 <= 1e-06 )
+  logged: V1 shot_residual mantle fit, P0 1 GPa point 7 output 6 component 4 x=0.178272 fd=-0.32206 ad=-0.32206 tangent rounding r=1.11022e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual mantle fit, P0 1 GPa point 7 output 6 component 5 x=0.817562 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual mantle fit, P0 1 GPa point 7 output 6 component 6 x=0.492583 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual mantle fit, P0 1 GPa point 7 output 6 component 7 x=0.655601 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.22661e-07 <= 1.42346e-06 )
+  logged: V1 shot_residual mantle fit, P0 1 GPa point 7 output 7 component 0 x=1.19686 fd=1.42346 ad=1.42346 tangent rounding r=1.9984e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 6.2788e-12 <= 1e-06 )
+  logged: V1 shot_residual mantle fit, P0 1 GPa point 7 output 7 component 1 x=1.49921 fd=0.0709453 ad=0.0709453 tangent rounding r=9.99201e-16
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 4.06897e-12 <= 1e-06 )
+  logged: V1 shot_residual mantle fit, P0 1 GPa point 7 output 7 component 2 x=1.11056 fd=0.449571 ad=0.449571 tangent rounding r=9.4369e-16
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 7.54855e-08 <= 1e-06 )
+  logged: V1 shot_residual mantle fit, P0 1 GPa point 7 output 7 component 3 x=0.99711 fd=-0.708518 ad=-0.708518 tangent rounding r=5.55112e-16
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.96377e-12 <= 1e-06 )
+  logged: V1 shot_residual mantle fit, P0 1 GPa point 7 output 7 component 4 x=0.178272 fd=-0.156723 ad=-0.156723 tangent rounding r=3.05311e-16
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual mantle fit, P0 1 GPa point 7 output 7 component 5 x=0.817562 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual mantle fit, P0 1 GPa point 7 output 7 component 6 x=0.492583 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual mantle fit, P0 1 GPa point 7 output 7 component 7 x=0.655601 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:352: MESSAGE: V1 max rel err 2.23791e-07 (shot_residual mantle fit, P0 1 GPa, 8 points, 3 outputs)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 672 | 672 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_shot_residual -tc='V2 dot-product: *'
+) is correct!
+  values: CHECK( 3.9968e-15 <= 2.96558e-12 )
+  logged: V2 shot_residual fitting-mass shift point 2 <ybar,ydot>=-2.96558 <xbar,xdot>=-2.96558 tangent rounding d=7.48739e-16
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.44249e-14 <= 3.51269e-12 )
+  logged: V2 shot_residual fitting-mass shift point 3 <ybar,ydot>=3.51269 <xbar,xdot>=3.51269 tangent rounding d=1.51709e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 shot_residual fitting-mass shift point 4 <ybar,ydot>=-0.168051 <xbar,xdot>=-0.168051 tangent rounding d=9.71445e-16
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.55271e-15 <= 2.3431e-12 )
+  logged: V2 shot_residual fitting-mass shift point 5 <ybar,ydot>=-2.3431 <xbar,xdot>=-2.3431 tangent rounding d=5.68591e-16
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.66454e-15 <= 3.88843e-12 )
+  logged: V2 shot_residual fitting-mass shift point 6 <ybar,ydot>=3.88843 <xbar,xdot>=3.88843 tangent rounding d=5.71039e-16
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.9968e-15 <= 1.21651e-12 )
+  logged: V2 shot_residual fitting-mass shift point 7 <ybar,ydot>=-1.21651 <xbar,xdot>=-1.21651 tangent rounding d=2.73789e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 2.31586e-12 )
+  logged: V2 shot_residual fitting-mass shift point 8 <ybar,ydot>=2.31586 <xbar,xdot>=2.31586 tangent rounding d=1.15056e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.9968e-15 <= 1.60572e-12 )
+  logged: V2 shot_residual fitting-mass shift point 9 <ybar,ydot>=-1.60572 <xbar,xdot>=-1.60572 tangent rounding d=2.48911e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.16493e-15 <= 1e-12 )
+  logged: V2 shot_residual fitting-mass shift point 10 <ybar,ydot>=0.0923117 <xbar,xdot>=0.0923117 tangent rounding d=6.35603e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 2.44249e-14 (shot_residual fitting-mass shift, condition factor 1)
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 1.38345e-12 )
+  logged: V2 shot_residual mantle fit, P0 1 GPa point 0 <ybar,ydot>=-1.38345 <xbar,xdot>=-1.38345 tangent rounding d=1.92601e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.33227e-14 <= 2.49224e-12 )
+  logged: V2 shot_residual mantle fit, P0 1 GPa point 1 <ybar,ydot>=-2.49224 <xbar,xdot>=-2.49224 tangent rounding d=2.31646e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.44329e-15 <= 1e-12 )
+  logged: V2 shot_residual mantle fit, P0 1 GPa point 2 <ybar,ydot>=-0.397115 <xbar,xdot>=-0.397115 tangent rounding d=1.33227e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.66454e-15 <= 1.79159e-12 )
+  logged: V2 shot_residual mantle fit, P0 1 GPa point 3 <ybar,ydot>=-1.79159 <xbar,xdot>=-1.79159 tangent rounding d=9.915e-16
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.06859e-15 <= 1e-12 )
+  logged: V2 shot_residual mantle fit, P0 1 GPa point 4 <ybar,ydot>=-0.0407075 <xbar,xdot>=-0.0407075 tangent rounding d=8.04912e-16
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.37668e-14 <= 2.0348e-12 )
+  logged: V2 shot_residual mantle fit, P0 1 GPa point 5 <ybar,ydot>=2.0348 <xbar,xdot>=2.0348 tangent rounding d=3.49195e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.55431e-15 <= 1e-12 )
+  logged: V2 shot_residual mantle fit, P0 1 GPa point 6 <ybar,ydot>=-0.855957 <xbar,xdot>=-0.855957 tangent rounding d=2.55351e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 7.10543e-15 <= 4.03925e-12 )
+  logged: V2 shot_residual mantle fit, P0 1 GPa point 7 <ybar,ydot>=4.03925 <xbar,xdot>=4.03925 tangent rounding d=4.39774e-16
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 7.4607e-14 <= 2.61912e-11 )
+  logged: V2 shot_residual mantle fit, P0 1 GPa point 8 <ybar,ydot>=-26.1912 <xbar,xdot>=-26.1912 tangent rounding d=5.56146e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6.73026e-11 <= 1.06606e-08 )
+  logged: V2 shot_residual mantle fit, P0 1 GPa point 9 <ybar,ydot>=10660.6 <xbar,xdot>=10660.6 tangent rounding d=1.21146e-14
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 6.73026e-11 (shot_residual mantle fit, P0 1 GPa, condition factor 1)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 34 | 34 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_shot_residual -tc='V3 contract: *'
+ESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual mantle fit, P0 1 GPa point 8
+          slot 0 io=false xbar1=6.71743 xbar2=13.4349
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual mantle fit, P0 1 GPa point 8
+          slot 1 io=false xbar1=-72.1273 xbar2=-144.255
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual mantle fit, P0 1 GPa point 8
+          slot 2 io=false xbar1=-46.5429 xbar2=-93.0858
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual mantle fit, P0 1 GPa point 8
+          slot 3 io=false xbar1=-0.952322 xbar2=-1.90464
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual mantle fit, P0 1 GPa point 8
+          slot 4 io=false xbar1=1.45266 xbar2=2.90531
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual mantle fit, P0 1 GPa point 8
+          slot 5 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual mantle fit, P0 1 GPa point 8
+          slot 6 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual mantle fit, P0 1 GPa point 8
+          slot 7 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual mantle fit, P0 1 GPa point 9
+          slot 0 io=false .v=1.16933 expected=1.16933
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual mantle fit, P0 1 GPa point 9
+          slot 1 io=false .v=0.098765 expected=0.098765
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual mantle fit, P0 1 GPa point 9
+          slot 2 io=false .v=1.19147 expected=1.19147
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual mantle fit, P0 1 GPa point 9
+          slot 3 io=false .v=1 expected=1
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual mantle fit, P0 1 GPa point 9
+          slot 4 io=false .v=0.325 expected=0.325
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual mantle fit, P0 1 GPa point 9
+          slot 5 io=true .v=0.0664303 expected=0.0664303
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual mantle fit, P0 1 GPa point 9
+          slot 6 io=true .v=-5.64877 expected=-5.64877
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual mantle fit, P0 1 GPa point 9
+          slot 7 io=true .v=-9.64169 expected=-9.64169
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual mantle fit, P0 1 GPa point 9
+          slot 0 io=false xbar1=30.2858 xbar2=60.5716
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual mantle fit, P0 1 GPa point 9
+          slot 1 io=false xbar1=26245.7 xbar2=52491.4
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual mantle fit, P0 1 GPa point 9
+          slot 2 io=false xbar1=26921.8 xbar2=53843.6
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual mantle fit, P0 1 GPa point 9
+          slot 3 io=false xbar1=-103.857 xbar2=-207.715
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual mantle fit, P0 1 GPa point 9
+          slot 4 io=false xbar1=8.65558 xbar2=17.3112
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual mantle fit, P0 1 GPa point 9
+          slot 5 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual mantle fit, P0 1 GPa point 9
+          slot 6 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual mantle fit, P0 1 GPa point 9
+          slot 7 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:443: MESSAGE: V3 ok (shot_residual mantle fit, P0 1 GPa)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 544 | 544 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+registry OK

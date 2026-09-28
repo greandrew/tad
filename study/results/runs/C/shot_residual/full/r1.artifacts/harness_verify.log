@@ -1,0 +1,351 @@
+$ cmake --build build -j
+[  2%] Built target test_core
+[  4%] Built target test_math
+[  7%] Built target adjoint_burgers_steps
+[  7%] Built target adjoint_attenuate
+[  9%] Built target adjoint_chain
+[ 10%] Built target adjoint_ba_reproj
+[ 12%] Built target adjoint_ba_weight
+[ 14%] Built target adjoint_clamp_pow
+[ 15%] Built target adjoint_eos_dTdm
+[ 17%] Built target adjoint_debye3
+[ 20%] Built target adjoint_evolve_step
+[ 22%] Built target adjoint_eos_press
+[ 24%] Built target adjoint_eos_dP
+[ 25%] Built target adjoint_f_example
+[ 27%] Built target adjoint_exponential_tail
+[ 28%] Built target adjoint_eos_density
+[ 30%] Built target adjoint_gmm_beta
+[ 34%] Built target adjoint_gmm_log_wishart
+[ 36%] Built target adjoint_integrate_layer
+[ 36%] Built target adjoint_gmm_loglik
+[ 38%] Built target adjoint_lambert_w
+[ 39%] Built target adjoint_hydro_rhs
+[ 40%] Built target adjoint_libor_pathwise
+[ 42%] Built target adjoint_lambert_w_host
+[ 44%] Built target adjoint_llsq_term
+[ 46%] Built target adjoint_mode8_loglik
+[ 48%] Built target adjoint_lorenz_rk4
+[ 49%] Built target adjoint_piecewise_mix
+[ 52%] Built target adjoint_ode_rk4_step
+[ 55%] Built target adjoint_rational
+[ 55%] Built target adjoint_ring_fractions
+[ 56%] Built target adjoint_rkf45_hnew
+[ 58%] Built target adjoint_poly
+[ 60%] Built target adjoint_rkf45_step
+[ 62%] Built target adjoint_roe_flux
+[ 64%] Built target adjoint_sf_substeps
+[ 67%] Built target adjoint_stencil_inplace
+[ 67%] Built target adjoint_shot_residual
+[ 71%] Built target primal_debye3
+[ 71%] Built target primal_burgers_steps
+[ 72%] Built target primal_eos_dP
+[ 75%] Built target primal_eos_press
+[ 76%] Built target primal_eos_density
+[ 78%] Built target primal_hydro_rhs
+[ 80%] Built target primal_libor_pathwise
+[ 82%] Built target primal_integrate_layer
+[ 84%] Built target primal_eos_dTdm
+[ 86%] Built target primal_evolve_step
+[ 86%] Built target primal_mode8_loglik
+[ 88%] Built target primal_lorenz_rk4
+[ 92%] Built target primal_piecewise_mix
+[ 92%] Built target primal_rkf45_hnew
+[ 94%] Built target primal_roe_flux
+[ 95%] Built target primal_shot_residual
+[ 97%] Built target primal_stencil_inplace
+[100%] Built target primal_rkf45_step
+
+$ adjoint_shot_residual -tc='V1 finite difference: *'
+it 1 GPa surface point 7 output 5 component 6 x=0.0964216 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual core fit 1 GPa surface point 7 output 5 component 7 x=0.334635 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 6.57249e-07 <= 4.87945e-06 )
+  logged: V1 shot_residual core fit 1 GPa surface point 7 output 6 component 0 x=1.20484 fd=4.87945 ad=4.87945 tangent rounding r=3.55271e-15
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.34098e-11 <= 1e-06 )
+  logged: V1 shot_residual core fit 1 GPa surface point 7 output 6 component 1 x=1.50994 fd=0.613952 ad=0.613952 tangent rounding r=7.77156e-16
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 8.00998e-13 <= 1e-06 )
+  logged: V1 shot_residual core fit 1 GPa surface point 7 output 6 component 2 x=0.751251 fd=0.0210947 ad=0.0210947 tangent rounding r=1.16226e-15
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.46475e-07 <= 2.46189e-06 )
+  logged: V1 shot_residual core fit 1 GPa surface point 7 output 6 component 3 x=1.03308 fd=-2.46189 ad=-2.46189 tangent rounding r=8.88178e-16
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.88788e-11 <= 1e-06 )
+  logged: V1 shot_residual core fit 1 GPa surface point 7 output 6 component 4 x=0.313135 fd=0.5658 ad=0.5658 tangent rounding r=7.77156e-16
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual core fit 1 GPa surface point 7 output 6 component 5 x=0.960174 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual core fit 1 GPa surface point 7 output 6 component 6 x=0.0964216 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual core fit 1 GPa surface point 7 output 6 component 7 x=0.334635 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 4.23297e-08 <= 1e-06 )
+  logged: V1 shot_residual core fit 1 GPa surface point 7 output 7 component 0 x=1.20484 fd=0.659602 ad=0.659602 tangent rounding r=5.55112e-16
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 7.05461e-12 <= 1e-06 )
+  logged: V1 shot_residual core fit 1 GPa surface point 7 output 7 component 1 x=1.50994 fd=0.0445052 ad=0.0445052 tangent rounding r=4.02456e-16
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.97814e-11 <= 1e-06 )
+  logged: V1 shot_residual core fit 1 GPa surface point 7 output 7 component 2 x=0.751251 fd=0.363399 ad=0.363399 tangent rounding r=1.60982e-15
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.7068e-08 <= 1e-06 )
+  logged: V1 shot_residual core fit 1 GPa surface point 7 output 7 component 3 x=1.03308 fd=-0.340166 ad=-0.340166 tangent rounding r=1.11022e-16
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.51929e-12 <= 1.91644e-06 )
+  logged: V1 shot_residual core fit 1 GPa surface point 7 output 7 component 4 x=0.313135 fd=0.0521198 ad=0.0521198 tangent rounding r=2.35922e-16
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual core fit 1 GPa surface point 7 output 7 component 5 x=0.960174 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual core fit 1 GPa surface point 7 output 7 component 6 x=0.0964216 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual core fit 1 GPa surface point 7 output 7 component 7 x=0.334635 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:352: MESSAGE: V1 max rel err 2.56536e-07 (shot_residual core fit 1 GPa surface, 8 points, 3 outputs)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 648 | 648 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_shot_residual -tc='V2 dot-product: *'
+-r1/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 1e-12 )
+  logged: V2 shot_residual mantle fit point 1 <ybar,ydot>=0.322118 <xbar,xdot>=0.322118 tangent rounding d=4.44089e-16
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.33227e-15 <= 1.31931e-12 )
+  logged: V2 shot_residual mantle fit point 2 <ybar,ydot>=-1.31931 <xbar,xdot>=-1.31931 tangent rounding d=2.35625e-15
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6.66134e-16 <= 1.9409e-12 )
+  logged: V2 shot_residual mantle fit point 3 <ybar,ydot>=-1.9409 <xbar,xdot>=-1.9409 tangent rounding d=6.86417e-16
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.10862e-15 <= 3.32879e-12 )
+  logged: V2 shot_residual mantle fit point 4 <ybar,ydot>=-3.32879 <xbar,xdot>=-3.32879 tangent rounding d=8.00451e-16
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 shot_residual mantle fit point 5 <ybar,ydot>=0.300551 <xbar,xdot>=0.300551 tangent rounding d=1.11022e-16
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.77556e-17 <= 1e-12 )
+  logged: V2 shot_residual mantle fit point 6 <ybar,ydot>=0.0744325 <xbar,xdot>=0.0744325 tangent rounding d=8.32667e-17
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.15463e-14 <= 5.18327e-12 )
+  logged: V2 shot_residual mantle fit point 7 <ybar,ydot>=5.18327 <xbar,xdot>=5.18327 tangent rounding d=6.8542e-16
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.62315e-11 <= 1.36765e-09 )
+  logged: V2 shot_residual mantle fit point 8 <ybar,ydot>=276.25 <xbar,xdot>=276.25 tangent rounding d=4.95077e-13
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6.66134e-16 <= 1e-12 )
+  logged: V2 shot_residual mantle fit point 9 <ybar,ydot>=-0.752196 <xbar,xdot>=-0.752196 tangent rounding d=6.66134e-16
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 8.62315e-11 (shot_residual mantle fit, condition factor 4.95077)
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.77316e-15 <= 2.45667e-12 )
+  logged: V2 shot_residual core fit 1 GPa surface point 0 <ybar,ydot>=2.45667 <xbar,xdot>=2.45667 tangent rounding d=9.03844e-16
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.23512e-15 <= 1e-12 )
+  logged: V2 shot_residual core fit 1 GPa surface point 1 <ybar,ydot>=0.0930141 <xbar,xdot>=0.0930141 tangent rounding d=2.10942e-15
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 5.36009e-12 )
+  logged: V2 shot_residual core fit 1 GPa surface point 2 <ybar,ydot>=-5.36009 <xbar,xdot>=-5.36009 tangent rounding d=3.31405e-16
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.10942e-15 <= 1e-12 )
+  logged: V2 shot_residual core fit 1 GPa surface point 3 <ybar,ydot>=0.764631 <xbar,xdot>=0.764631 tangent rounding d=3.21965e-15
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.14679e-15 <= 1e-12 )
+  logged: V2 shot_residual core fit 1 GPa surface point 4 <ybar,ydot>=0.0155371 <xbar,xdot>=0.0155371 tangent rounding d=1.14492e-15
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.77316e-15 <= 1e-12 )
+  logged: V2 shot_residual core fit 1 GPa surface point 5 <ybar,ydot>=-0.0212669 <xbar,xdot>=-0.0212669 tangent rounding d=1.43774e-14
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 1e-12 )
+  logged: V2 shot_residual core fit 1 GPa surface point 6 <ybar,ydot>=-0.347844 <xbar,xdot>=-0.347844 tangent rounding d=4.996e-16
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.66454e-15 <= 2.64166e-12 )
+  logged: V2 shot_residual core fit 1 GPa surface point 7 <ybar,ydot>=2.64166 <xbar,xdot>=2.64166 tangent rounding d=6.72439e-16
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.76215e-12 <= 2.36281e-10 )
+  logged: V2 shot_residual core fit 1 GPa surface point 8 <ybar,ydot>=236.281 <xbar,xdot>=236.281 tangent rounding d=1.61185e-14
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.77476e-14 <= 2.30522e-12 )
+  logged: V2 shot_residual core fit 1 GPa surface point 9 <ybar,ydot>=2.30522 <xbar,xdot>=2.30522 tangent rounding d=1.23293e-14
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 1.76215e-12 (shot_residual core fit 1 GPa surface, condition factor 1)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 31 | 31 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_shot_residual -tc='V3 contract: *'
+)
+  logged: V3 shot_residual core fit 1 GPa surface point 8
+          slot 0 io=false xbar1=-92.3796 xbar2=-184.759
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual core fit 1 GPa surface point 8
+          slot 1 io=false xbar1=1466.14 xbar2=2932.27
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual core fit 1 GPa surface point 8
+          slot 2 io=false xbar1=2166.13 xbar2=4332.25
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual core fit 1 GPa surface point 8
+          slot 3 io=false xbar1=22.4918 xbar2=44.9836
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual core fit 1 GPa surface point 8
+          slot 4 io=false xbar1=-10.6564 xbar2=-21.3128
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual core fit 1 GPa surface point 8
+          slot 5 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual core fit 1 GPa surface point 8
+          slot 6 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual core fit 1 GPa surface point 8
+          slot 7 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual core fit 1 GPa surface point 9
+          slot 0 io=false .v=1.19209 expected=1.19209
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual core fit 1 GPa surface point 9
+          slot 1 io=false .v=0.454747 expected=0.454747
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual core fit 1 GPa surface point 9
+          slot 2 io=false .v=0.488281 expected=0.488281
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual core fit 1 GPa surface point 9
+          slot 3 io=false .v=1 expected=1
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual core fit 1 GPa surface point 9
+          slot 4 io=false .v=0.325 expected=0.325
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual core fit 1 GPa surface point 9
+          slot 5 io=true .v=-0.0109525 expected=-0.0109525
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual core fit 1 GPa surface point 9
+          slot 6 io=true .v=-1.45379 expected=-1.45379
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual core fit 1 GPa surface point 9
+          slot 7 io=true .v=0.17104 expected=0.17104
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual core fit 1 GPa surface point 9
+          slot 0 io=false xbar1=0.313541 xbar2=0.627081
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual core fit 1 GPa surface point 9
+          slot 1 io=false xbar1=-48.9683 xbar2=-97.9367
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual core fit 1 GPa surface point 9
+          slot 2 io=false xbar1=-60.0636 xbar2=-120.127
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual core fit 1 GPa surface point 9
+          slot 3 io=false xbar1=1.42484 xbar2=2.84969
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual core fit 1 GPa surface point 9
+          slot 4 io=false xbar1=-0.250495 xbar2=-0.50099
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual core fit 1 GPa surface point 9
+          slot 5 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual core fit 1 GPa surface point 9
+          slot 6 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual core fit 1 GPa surface point 9
+          slot 7 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r1/tests/adjoint/verify.hpp:443: MESSAGE: V3 ok (shot_residual core fit 1 GPa surface)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 496 | 496 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+registry OK

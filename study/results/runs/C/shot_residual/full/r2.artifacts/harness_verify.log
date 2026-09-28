@@ -1,0 +1,357 @@
+$ cmake --build build -j
+[  3%] Built target test_core
+[  4%] Built target test_math
+[  6%] Built target adjoint_evolve_step
+[  8%] Built target adjoint_ba_weight
+[ 11%] Built target adjoint_ba_reproj
+[ 11%] Built target adjoint_attenuate
+[ 12%] Built target adjoint_chain
+[ 14%] Built target adjoint_clamp_pow
+[ 16%] Built target adjoint_burgers_steps
+[ 18%] Built target adjoint_eos_dP
+[ 19%] Built target adjoint_eos_dTdm
+[ 21%] Built target adjoint_exponential_tail
+[ 25%] Built target adjoint_eos_press
+[ 25%] Built target adjoint_eos_density
+[ 27%] Built target adjoint_debye3
+[ 28%] Built target adjoint_hydro_rhs
+[ 29%] Built target adjoint_f_example
+[ 31%] Built target adjoint_gmm_log_wishart
+[ 36%] Built target adjoint_gmm_beta
+[ 37%] Built target adjoint_integrate_layer
+[ 38%] Built target adjoint_lambert_w
+[ 39%] Built target adjoint_gmm_loglik
+[ 42%] Built target adjoint_libor_pathwise
+[ 42%] Built target adjoint_lambert_w_host
+[ 46%] Built target adjoint_lorenz_rk4
+[ 46%] Built target adjoint_llsq_term
+[ 50%] Built target adjoint_piecewise_mix
+[ 51%] Built target adjoint_ode_rk4_step
+[ 51%] Built target adjoint_mode8_loglik
+[ 55%] Built target adjoint_rational
+[ 55%] Built target adjoint_poly
+[ 56%] Built target adjoint_rkf45_hnew
+[ 59%] Built target adjoint_rkf45_step
+[ 60%] Built target adjoint_ring_fractions
+[ 62%] Built target adjoint_roe_flux
+[ 64%] Built target adjoint_sf_substeps
+[ 68%] Built target primal_debye3
+[ 68%] Built target adjoint_stencil_inplace
+[ 70%] Built target primal_burgers_steps
+[ 71%] Built target primal_eos_dP
+[ 77%] Built target primal_eos_press
+[ 77%] Built target primal_eos_density
+[ 77%] Built target primal_eos_dTdm
+[ 79%] Built target primal_evolve_step
+[ 80%] Built target primal_hydro_rhs
+[ 82%] Built target primal_libor_pathwise
+[ 84%] Built target primal_lorenz_rk4
+[ 86%] Built target adjoint_shot_residual
+[ 87%] Built target primal_integrate_layer
+[ 90%] Built target primal_mode8_loglik
+[ 90%] Built target primal_piecewise_mix
+[ 92%] Built target primal_rkf45_hnew
+[ 94%] Built target primal_shot_residual
+[ 95%] Built target primal_roe_flux
+[ 97%] Built target primal_stencil_inplace
+[100%] Built target primal_rkf45_step
+
+$ adjoint_shot_residual -tc='V1 finite difference: *'
+r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual liquid centre point 7 output 5 component 6 x=0.3296 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual liquid centre point 7 output 5 component 7 x=0.117169 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.18404e-06 <= 7.2762e-06 )
+  logged: V1 shot_residual liquid centre point 7 output 6 component 0 x=1.16717 fd=7.2762 ad=7.2762 tangent rounding r=3.55271e-15
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 8.6703e-11 <= 1e-06 )
+  logged: V1 shot_residual liquid centre point 7 output 6 component 1 x=0.992474 fd=0.734377 ad=0.734377 tangent rounding r=1.88738e-15
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 6.274e-12 <= 1e-06 )
+  logged: V1 shot_residual liquid centre point 7 output 6 component 2 x=1.08922 fd=0.0332258 ad=0.0332258 tangent rounding r=7.63278e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.51176e-06 <= 3.08428e-06 )
+  logged: V1 shot_residual liquid centre point 7 output 6 component 3 x=1.0166 fd=-3.08428 ad=-3.08428 tangent rounding r=1.77636e-15
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.28703e-09 <= 1.23457e-06 )
+  logged: V1 shot_residual liquid centre point 7 output 6 component 4 x=0.326521 fd=1.23457 ad=1.23457 tangent rounding r=8.88178e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual liquid centre point 7 output 6 component 5 x=0.436087 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual liquid centre point 7 output 6 component 6 x=0.3296 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual liquid centre point 7 output 6 component 7 x=0.117169 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 9.69119e-08 <= 1e-06 )
+  logged: V1 shot_residual liquid centre point 7 output 7 component 0 x=1.16717 fd=0.455279 ad=0.455279 tangent rounding r=2.22045e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 6.98196e-12 <= 1e-06 )
+  logged: V1 shot_residual liquid centre point 7 output 7 component 1 x=0.992474 fd=0.0197873 ad=0.0197873 tangent rounding r=1.63064e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 4.38748e-12 <= 1e-06 )
+  logged: V1 shot_residual liquid centre point 7 output 7 component 2 x=1.08922 fd=0.108465 ad=0.108465 tangent rounding r=8.32667e-17
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.07959e-07 <= 1e-06 )
+  logged: V1 shot_residual liquid centre point 7 output 7 component 3 x=1.0166 fd=-0.192686 ad=-0.192686 tangent rounding r=1.38778e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 4.07569e-10 <= 2.60248e-06 )
+  logged: V1 shot_residual liquid centre point 7 output 7 component 4 x=0.326521 fd=0.0671054 ad=0.0671054 tangent rounding r=1.11022e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual liquid centre point 7 output 7 component 5 x=0.436087 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual liquid centre point 7 output 7 component 6 x=0.3296 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual liquid centre point 7 output 7 component 7 x=0.117169 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:352: MESSAGE: V1 max rel err 7.20233e-07 (shot_residual liquid centre, 8 points, 3 outputs)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 672 | 672 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_shot_residual -tc='V2 dot-product: *'
+ent rounding d=1.90644e-11
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: ERROR: CHECK( err <= bound * scale ) is NOT correct!
+  values: CHECK( nan <= 9.46443e-11 )
+  logged: V2 shot_residual Earth fc 0.325 point 13 <ybar,ydot>=64.724 <xbar,xdot>=nan tangent rounding d=1.46227e-13
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 3.27832e-12 (shot_residual Earth fc 0.325, condition factor 611.212)
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.4869e-14 <= 9.21666e-12 )
+  logged: V2 shot_residual fc 0.2 shifted fitting mass point 0 <ybar,ydot>=-9.21666 <xbar,xdot>=-9.21666 tangent rounding d=9.63666e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 1e-12 )
+  logged: V2 shot_residual fc 0.2 shifted fitting mass point 1 <ybar,ydot>=0.677399 <xbar,xdot>=0.677399 tangent rounding d=1.11022e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.88738e-15 <= 1e-12 )
+  logged: V2 shot_residual fc 0.2 shifted fitting mass point 2 <ybar,ydot>=0.330214 <xbar,xdot>=0.330214 tangent rounding d=5.55112e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 shot_residual fc 0.2 shifted fitting mass point 3 <ybar,ydot>=-0.278322 <xbar,xdot>=-0.278322 tangent rounding d=1.55431e-15
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-15 <= 4.55154e-12 )
+  logged: V2 shot_residual fc 0.2 shifted fitting mass point 4 <ybar,ydot>=4.55154 <xbar,xdot>=4.55154 tangent rounding d=1.5611e-15
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.66454e-15 <= 2.50249e-12 )
+  logged: V2 shot_residual fc 0.2 shifted fitting mass point 5 <ybar,ydot>=-2.50249 <xbar,xdot>=-2.50249 tangent rounding d=3.54918e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.9952e-15 <= 1.78184e-12 )
+  logged: V2 shot_residual fc 0.2 shifted fitting mass point 6 <ybar,ydot>=-1.78184 <xbar,xdot>=-1.78184 tangent rounding d=2.74153e-15
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.84236e-12 )
+  logged: V2 shot_residual fc 0.2 shifted fitting mass point 7 <ybar,ydot>=1.84236 <xbar,xdot>=1.84236 tangent rounding d=2.1694e-15
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6.21725e-15 <= 6.08304e-12 )
+  logged: V2 shot_residual fc 0.2 shifted fitting mass point 8 <ybar,ydot>=-6.08304 <xbar,xdot>=-6.08304 tangent rounding d=5.84036e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 2.4869e-14 (shot_residual fc 0.2 shifted fitting mass, condition factor 1)
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.44249e-15 <= 1e-12 )
+  logged: V2 shot_residual liquid centre point 0 <ybar,ydot>=-0.599648 <xbar,xdot>=-0.599648 tangent rounding d=2.9976e-15
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.60423e-16 <= 1e-12 )
+  logged: V2 shot_residual liquid centre point 1 <ybar,ydot>=-0.0997055 <xbar,xdot>=-0.0997055 tangent rounding d=2.28983e-15
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 1e-12 )
+  logged: V2 shot_residual liquid centre point 2 <ybar,ydot>=0.697736 <xbar,xdot>=0.697736 tangent rounding d=1.44329e-15
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.55271e-15 <= 2.87047e-12 )
+  logged: V2 shot_residual liquid centre point 3 <ybar,ydot>=2.87047 <xbar,xdot>=2.87047 tangent rounding d=6.18839e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.10862e-15 <= 2.94629e-12 )
+  logged: V2 shot_residual liquid centre point 4 <ybar,ydot>=-2.94629 <xbar,xdot>=-2.94629 tangent rounding d=4.52185e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.9984e-15 <= 1e-12 )
+  logged: V2 shot_residual liquid centre point 5 <ybar,ydot>=-0.97295 <xbar,xdot>=-0.97295 tangent rounding d=5.55112e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.77636e-15 <= 2.15164e-12 )
+  logged: V2 shot_residual liquid centre point 6 <ybar,ydot>=2.15164 <xbar,xdot>=2.15164 tangent rounding d=2.47674e-15
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.55271e-15 <= 2.04247e-12 )
+  logged: V2 shot_residual liquid centre point 7 <ybar,ydot>=2.04247 <xbar,xdot>=2.04247 tangent rounding d=4.34855e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 3.55271e-15 (shot_residual liquid centre, condition factor 1)
+
+===============================================================================
+[doctest] test cases:  1 |  0 passed | 1 failed | 2 skipped
+[doctest] assertions: 31 | 30 passed | 1 failed |
+[doctest] Status: FAILURE!
+
+$ adjoint_shot_residual -tc='V3 contract: *'
+id centre point 6
+          slot 7 io=true .v=0.874486 expected=0.874486
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual liquid centre point 6
+          slot 0 io=false xbar1=-7.09732 xbar2=-14.1946
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual liquid centre point 6
+          slot 1 io=false xbar1=-0.537552 xbar2=-1.0751
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual liquid centre point 6
+          slot 2 io=false xbar1=0.056027 xbar2=0.112054
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual liquid centre point 6
+          slot 3 io=false xbar1=2.85218 xbar2=5.70436
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual liquid centre point 6
+          slot 4 io=false xbar1=-1.48195 xbar2=-2.96391
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual liquid centre point 6
+          slot 5 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual liquid centre point 6
+          slot 6 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual liquid centre point 6
+          slot 7 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual liquid centre point 7
+          slot 0 io=false .v=1.16717 expected=1.16717
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual liquid centre point 7
+          slot 1 io=false .v=0.992474 expected=0.992474
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual liquid centre point 7
+          slot 2 io=false .v=1.08922 expected=1.08922
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual liquid centre point 7
+          slot 3 io=false .v=1.0166 expected=1.0166
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual liquid centre point 7
+          slot 4 io=false .v=0.326521 expected=0.326521
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual liquid centre point 7
+          slot 5 io=true .v=0.0385716 expected=0.0385716
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual liquid centre point 7
+          slot 6 io=true .v=-0.0240245 expected=-0.0240245
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual liquid centre point 7
+          slot 7 io=true .v=0.87183 expected=0.87183
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual liquid centre point 7
+          slot 0 io=false xbar1=-2.77719 xbar2=-5.55438
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual liquid centre point 7
+          slot 1 io=false xbar1=-0.508636 xbar2=-1.01727
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual liquid centre point 7
+          slot 2 io=false xbar1=-0.109662 xbar2=-0.219324
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual liquid centre point 7
+          slot 3 io=false xbar1=1.4177 xbar2=2.8354
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual liquid centre point 7
+          slot 4 io=false xbar1=-0.120383 xbar2=-0.240765
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual liquid centre point 7
+          slot 5 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual liquid centre point 7
+          slot 6 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual liquid centre point 7
+          slot 7 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:443: MESSAGE: V3 ok (shot_residual liquid centre)
+
+===============================================================================
+[doctest] test cases:   1 |   0 passed | 1 failed | 2 skipped
+[doctest] assertions: 496 | 492 passed | 4 failed |
+[doctest] Status: FAILURE!
+
+$ python3 tools/check_stale.py
+FAILED: shot_residual (REJECT: mirror exact (R2–R9 ok, V1 ≤ 7.7e-7), but V2/V3 still fail with NaN x̄ (Pc, Tc, M, fc) at the reachable bx point small_Pc (point 13), from integrate_layer_adj's P_stop exit, which has not been re-derived; also R1: plain ph_/Mprev/Tprev/Mnext/Pnext/Tnext/rho1_v/rho_surf/rs_o0_v locals get dead defaults (adj.hpp:56–59) and are then reassigned. Make them single-assignment and reopen integrate_layer.)

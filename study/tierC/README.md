@@ -13,6 +13,7 @@ functions live in `src/forward/tierC/`, their primal regression tests in `tests/
 | `golden/golden_gen.cpp`, `golden/run_golden.sh` | runs MAGRATHEA at the D6 points (tight and default tolerances) with dumps on, replays sampled evolve states through GSL's rkf45 step and standard control, calls the originals at synthetic points, and the Mode 8 likelihood at 52 points |
 | `golden/make_tests.py` | selects rows from the golden data and writes the 11 `tests/primal/test_<name>.cpp` (numbers only) |
 | `tierC_check.cpp` | `tierC_check equiv` (whole-model equivalence), `tierC_check q6` (dual through `shot_residual`, implicit dR/dθ), `tierC_counts counts` (brief §8 counts at θ, θ ± h) |
+| `grad/tierC_grad.cpp`, `grad/instrument_counts.py`, `grad/summarise.py` | `log_likelihood_gradient(θ)` from the installed adjoints, its validation and timing (`make grad`; results in `GRADIENT.md`) |
 | `faithful/` | the forward headers of commit 58b9137 (switch at the end of MAGRATHEA's crossing step); `build/tierC_check_faithful q6` reproduces the documented derivative error |
 
 ## Build and run

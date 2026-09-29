@@ -395,6 +395,8 @@ item holds except the experimenter's review of the C3 judgement calls. V4 amendm
 
 ### Session C4 — Stage B, TRAPPIST-1 f (after Gate C)
 
+*The session prompt with C3's lessons is `study/C4_PROMPT.md` (2026-09-29); the text below is the paper-level description.*
+
 > Stage B of the brief: three layers (core, mantle, hydrosphere), no atmosphere, θ = (M, f_core, f_mantle)
 > with f_water = 1 − f_core − f_mantle (and a logit/softmax parameterisation for optimisation), following
 > Rice et al. (2025): `water_legacy` hydrosphere (analytic EOS: Valencia water, Feistel & Wagner Ice Ih,

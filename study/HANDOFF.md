@@ -14,7 +14,7 @@ not yet pushed). Read this, then `study/PROTOCOL.md` (§13 and the Amendments fr
 | C1 Tier C setup | done | MAGRATHEA assessment, extraction (12 functions, `src/forward/tierC/`), primal regression, hidden tests (frozen `522e54c5…`), spec `study/tierC_spec.md` |
 | C2 Tier C derivations | done | all 12 verified and installed (levels 1–6 on layer 3: 44/45; levels 7–9 on layer 4: 15/15); hidden 60/60; end-to-end ∇θ log 𝓛 from the agents' adjoints; `study/results/tierC.md` |
 | C3 complete Tier C Stage A | done | corrected Mode 8 chain vs L-BFGS MAP; per-function, whole-gradient and baseline timing; V4 10/10 (amended criterion); Gate C item by item; `study/results/tierC.md` |
-| **C4 Stage B (TRAPPIST-1 f)** | **next, after you review the C3 judgement calls** | prompt in `study/PAPER_PROMPTS.md` |
+| **C4 Stage B (TRAPPIST-1 f)** | **next, after you review the C3 judgement calls** | prompt: **`study/C4_PROMPT.md`** (paste it as the first message) |
 | D1, D2, W | open | Tier D size: 6 Tier B + 12 Tier C functions |
 
 ## Tier C in brief (details: `study/results/tierC.md`, `study/tierC/GRADIENT.md`)
@@ -51,6 +51,25 @@ not yet pushed). Read this, then `study/PROTOCOL.md` (§13 and the Amendments fr
     miscompiles (suspected) the eos_dP-chain kernels when a leaf is in global memory — reproducer `study/tierC/cuda_repro/`; the
     test is built with `-G`, Tier C device timing is off.
 - **Cost so far:** Tier C ≈ $490 over layers 2–4 (C3 ran no agents); Tier B reruns ≈ $100.
+
+## What C4 must know from C3 (all in `study/C4_PROMPT.md`)
+
+- **Cost of a Stage B solve.** R is smooth only at fit 1e-12 / ODE 1e-14, at ≈ 20 s per solve (Stage A: 0.7 s at 1e-9 / 1e-12).
+  A C3-sized chain (4 × 5000 steps) would take ≈ 28 h per chain. Decide one tolerance per use (derivation tests, domain checks,
+  MAP, sampler) at the checkpoint; HMC/NUTS on the AD gradient is allowed.
+- **Simplex faces.** f_core = 0 exactly fails the two-layer solve (a massless core; Mode 8's −1e9 path took 13 % of its clamped
+  proposals there). Stage B has three faces, including f_water → 0. Parameterise by log-ratio/softmax for optimisation; say what
+  samplers and V1 stencils do at the faces.
+- **Hidden tests.** Close C2's gap: reach the non-finite retry paths (V2/V3 at least).
+- **`water_legacy`** passes through `Ice_Dummy` (II/III/V), which flags even Rice's median model as status 1.
+- **Tools.**
+  - CoDiPack needs an adapter per new forward in `study/baselines/tierC/codi_adapt.hpp`, and fails on `?:` with two expression
+    types.
+  - Enzyme cannot differentiate `integrate_layer`.
+  - `cuda_test_device_tierC` is built with `-G`; device timing is off while the nvcc fault stands.
+  - The C3 tools (`infer/`, `prof/`, `run_perf_tierC.sh`, `functions_tierC.hpp`) take new entries directly.
+- **Where adjoint time goes.** 56 % of a `shot_residual_adj` call is recompute of the EOS leaves. A third layer adds leaves and
+  steps, not call depth, so expect a similar ratio.
 
 ## Layers (each an amendment; Tier D pairs on the latest)
 
@@ -99,9 +118,8 @@ not yet pushed). Read this, then `study/PROTOCOL.md` (§13 and the Amendments fr
 ## Open issues
 
 - [ ] **Gate C, last item:** review the eleven C3 judgement calls at the end of `study/results/tierC.md`; every other item holds.
-- [ ] **C4** Stage B after that review. Consider for Stage B: Enzyme cannot differentiate `integrate_layer`; the tapeless cost
-      grows with call depth (a third layer adds no level, but the hydrosphere EOS adds leaves); device V4 needs `-G` until the nvcc
-      fault is resolved.
+- [ ] **C4** Stage B after that review: `study/C4_PROMPT.md`. Its Part 1 stops at a checkpoint (configuration against Rice et al.,
+      functions and stale adjoints, massless layers, tolerances and cost, hidden tests, auditor, run cost).
 - [ ] **nvcc 13.0 fault:** report upstream with `study/tierC/cuda_repro/` (or re-test on a newer toolkit); until then Tier C device
       timing is not reported.
 - [ ] `study/tierB_report.py` still globs `perf/B-repeats`, which moved to `study/results/layer1/perf/B-repeats/` (regenerating

@@ -1,0 +1,13 @@
+points 18, all solves ok True, rounds [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], all adjoints/gradients finite True
+AD (adj3) vs: -lambda-seeded adjoint 5.6e-15, dual3 1.1e-14, dual implicit 9.2e-15; J rows vs columns 1.5e-14
+central differences of the full solve, |g_fd - g_ad| / |g_ad|: max (median) over the 18 points
+  h = 1e-02: 0.00048 (0.00017)
+  h = 1e-03: 4.5e-06 (1.7e-06)
+  h = 1e-04: 6.4e-07 (3.4e-07)
+  h = 1e-05: 6.4e-07 (3.5e-07)
+  h = 1e-06: 7.3e-07 (3.3e-07)
+  h = 1e-07: 1.6e-06 (7.9e-07)
+  h = 1e-08: 2.3e-05 (1e-05)
+directional (90 directions, h 1e-4): max |D_fd - D_ad| / (|g|·|du|) = 6.3e-07
+counts (evolve badfunc, layer non-finite retry, fixed-step badfunc, stage density non-finite, extrap in, extrap out): [0, 0, 0, 0, 0, 0]
+

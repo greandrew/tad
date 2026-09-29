@@ -7,40 +7,34 @@
 #include "src/adjoint/integrate_layer_adj.hpp"
 
 #include <array>
+#include <cmath>
 #include <type_traits>
 #include <vector>
 
-// integrate_layer(m0, y0[3], h0, rho0, m_end, Mtot, P_stop, ode_tol, dir, layer, phase0, out[4], ctl[4]): m0, y0 = (r cm,
-// P microbar, T K), h0 (g), rho0 (g/cm^3), m_end and Mtot (g) differentiated; P_stop, ode_tol, dir, layer and phase0 are
-// R7, fixed per case in the wrapper lambdas; ctl is the non-differentiated output (DESIGN §4, R7), not checked. Four
-// differentiated outputs, so the `_io` drivers run on a flat argument list: 0 m0, 1-3 y0, 4 h0, 5 rho0, 6 m_end, 7 Mtot
-// (pure inputs), 8-11 out = (m, r, P, T) (output slots, io mask true; written once, never read: pre-state ignored,
-// domain [0, 1] arbitrary, adjoint 0 on exit).
-// Units: every argument and output in a power-of-two unit U per case (exact rescaling), so V1's relative criterion
-// judges derivatives of order one; domains and points are declared in cgs and divided by U in make_spec.
-// Cases: short layer segments (tens of steps). One golden MAGRATHEA segment that stays in one phase (mantle Si PPv,
-// inside-out, test_integrate_layer.cpp primal row 77, at ode_tol 1e-12); an inside-out Fe hcp core segment; mantle
-// segments crossing each mantle phase-boundary formula of the crossing step: Si PPv (q = 6, outside-in Brg -> PPv), Brg
-// (q = 5, the quadratic term cTT; outside-in Rwd -> Brg and inside-out Brg -> Rwd), Rwd (q = 4, outside-in Wds -> Rwd)
-// and Wds (q = 3, outside-in Ol -> Wds, which then also crosses into Rwd). Every random point of a mantle crossing case
-// crosses; across the points the crossing runs both with and without the halving do-while (the crossing step longer /
-// not longer than ME ode_tol), the chord and the Newton test on the step fraction. The boundary position is
-// differentiated (a continuous function of the inputs), so a crossing is not a kink.
-// ode_tol of the crossing cases is 1e-11. The derivative is taken at the executed step sequence (the forward's
-// contract), so V1's difference quotient also sees the omitted response of the step control, which grows with ode_tol.
-// The crossing step is at most ME ode_tol long, so its chord divides by a boundary-function difference g1 - g0 of only
-// 1e2-1e4 ulps of the function's terms at ode_tol <= 1e-12, and the tangent of f<double> carries that rounding (it
-// differs from the tangent of f<long double>, which agrees with V1's difference quotient, by up to 1e-5 relative at
-// 1e-12 and 2e-4 at 1e-14 on the core melting line). 1e-11 keeps both below V1's resolution on the mantle boundaries.
-// The core melting line (layer-0 formula, both binding lines) is crossed at the V2/V3 points of the core case only:
-// there the omitted step-control response alone is 3e4-1.5e5 ode_tol relative (measured against f<long double>'s
-// tangent), and with the rounding term the sum stays near 1.4e-6 at every ode_tol from 3e-12 to 1e-10, at V1's
-// resolution; V2 checks the adjoint against f<dual>, which drops the same dependence (test_evolve_step.cpp precedent
-// for retries). The random points of the core case stay in Fe hcp (at least 80 K below the melting line at the end).
-// Not covered: the failure exits (no phase, a fixed step failing below hmax/10, a right-hand side not finite at the
-// smallest step) set every output to NaN, a constant; the retry after GSL_EBADFUNC halves the step on values, and a
-// non-finite right-hand side leaves non-finite values in the reverse sweep of the callee (test_evolve_step.cpp precedent).
-// The P_stop exit ends the integration at a grid point chosen by the step control (a loop-count kink for V1).
+// integrate_layer(m0, y0[3], h0, rho0, m_end, Mtot, P_stop, ode_tol, dir, layer, phase0, out[4], ctl[4]). Differentiated:
+// m0, y0 = (r cm, P microbar, T K), h0, rho0 (g/cm^3), m_end, Mtot (g). P_stop, ode_tol, dir, layer and phase0 are R7 and
+// fixed per case in the wrapper lambdas; ctl is a non-differentiated output (DESIGN §4, R7), not checked. Flat `_io`
+// argument list: 0 m0, 1-3 y0, 4 h0, 5 rho0, 6 m_end, 7 Mtot (pure inputs), 8-11 out = (m, r, P, T) at the end (output
+// slots, io mask true; written once, never read: pre-state ignored, domain [0, 1] arbitrary, adjoint 0 on exit).
+// Units: every argument and output is expressed in a power-of-two unit (exact rescaling), per case the power of two
+// nearest the middle of the argument's domain (outputs: m_end, r, P, T), so derivatives are O(1) and V1's floor is
+// meaningful (test_evolve_step.cpp precedent).
+// Paths. The random domains of each case keep the phase at y0 equal to phase0, the end state >= 0.3 GPa / 50 K from every
+// phase boundary, and the end mass at m_end (final-step clip) or, in the P_stop case, at the step that passes P_stop.
+// The step-size control is not differentiated (the forward's documented derivative, taken at the executed step sequence),
+// so V1 holds only to about 300 ode_tol relative (integrate_layer.hpp), below V1's 1e-6 at 1e-10 (the outside-in core
+// crossing does not reach it: see there). A layer that ends at P_stop ends where the step control put the grid, so P_stop
+// exits are V2/V3 points. Where the
+// phase-boundary halving loop keeps a different set of grid points at x +- h the boundary point it finds is the same
+// root to the tolerance of its tiny fixed steps, so that is not a kink; the boundary Newton's recorded count converges
+// to 1e-13 of g's terms, a count flip below V1 resolution (DESIGN §9).
+// Cases: mantle Brg -> Rwd inside-out and Rwd -> Brg outside-in, core Fe hcp -> Fe liquid inside-out (each with the
+// halving loop and the cut of the crossing step), core liquid outside-in, mantle Brg and Fo single phase, mantle Brg one
+// clipped step at ode_tol 1e-4; V2/V3 hand points: the core liquid -> hcp crossing outside-in, a first step h0 <= hmax
+// that crosses the Brg boundary at once (no halving loop), a first step with no bracket (switch at the end of the step),
+// the Brg -> Rwd crossing at 1e-4 (the boundary Newton loop iterates), a layer stopped by P_stop, and a surface layer
+// whose first attempts reach P < 0 (badfunc, the step halved and retried by the layer loop). Not reached: a fixed step of
+// the halving loop rejected by the control or non-finite, and the failure exits (their outputs are NaN, no V1-V3 check).
 namespace {
 
 constexpr int NA = 12;
@@ -52,9 +46,8 @@ struct lcase {
     int layer;
     int phase0;
     double P_stop;
-    double tol;
-    double U[NA];
-    aad::verify::range dom[8];   // cgs domains of the eight inputs
+    double ode_tol;
+    aad::verify::range dom[8];   // cgs: m0, r, P, T, h0, rho0, m_end, Mtot
     std::vector<pt> v1;          // cgs, outputs 0
     std::vector<pt> v23;         // cgs, outputs 0
 };
@@ -64,111 +57,136 @@ pt P8(double m0, double r, double P, double T, double h0, double rho0, double m_
     return pt{m0, r, P, T, h0, rho0, m_end, Mtot, 0, 0, 0, 0};
 }
 
+double pow2_near(double lo, double hi) { return std::exp2(std::round(std::log2(0.5 * (std::fabs(lo) + std::fabs(hi))))); }
+
+std::array<double, NA> units(const lcase& c) {
+    std::array<double, NA> U{};
+    for (int i = 0; i < 8; ++i) U[i] = pow2_near(c.dom[i].lo, c.dom[i].hi);
+    U[8] = U[6];
+    U[9] = U[1];
+    U[10] = U[2];
+    U[11] = U[3];
+    return U;
+}
+
 std::vector<lcase> make_cases() {
     std::vector<lcase> cs;
-    // golden segment: mantle, Si PPv throughout
-    cs.push_back(lcase{"integrate_layer mantle PPv in", +1, 1, 6, 1e5, 1e-12,
-                       {0x1p90, 0x1p28, 0x1p40, 0x1p9, 0x1p77, 0x1p3, 0x1p90, 0x1p92, 0x1p90, 0x1p28, 0x1p40, 0x1p9},
-                       {{1.1215e27, 1.1235e27}, {2.74e8, 2.77e8}, {1.58e12, 1.62e12}, {420.0, 500.0}, {1.1e23, 1.4e23},
-                        {5.6, 5.9}, {1.1237e27, 1.1241e27}, {5.5e27, 5.7e27}},
-                       {P8(1.1227736e27, 275642000.75224197, 1597890242263.7283, 457.25394462927494, 1.2310070383013952e23,
-                           5.7601749411686614, 1.1238963736e27, 5.613868e27)},
+    constexpr double ME = 5.9722e27;
+    // mantle, inside-out: Brg (5) at ~30 GPa, 2000 K to Rwd (4) at ~21.4 GPa (boundaries 22.6 and 20.4 GPa). V2/V3 hand
+    // points: Brg 10 microbar above its boundary (22.48 GPa at 2000 K) with h0 = 1e17 <= hmax = 6e17 g (dP ~ -30
+    // microbar): the first step crosses, dm <= hmax, so the crossing step is cut without the halving loop; y0 in Rwd (21
+    // GPa) with phase0 = 5 and h0 = 1e17: the first step "changes" the phase, the Brg curve does not change sign over it
+    // (no bracket), so the switch stays at the end of the step.
+    cs.push_back(lcase{"integrate_layer mantle Brg-Rwd in", +1, 1, 5, 1e6, 1e-10,
+                       {{3.49e27, 3.51e27}, {4.95e8, 5.05e8}, {2.98e11, 3.02e11}, {1950, 2050}, {5e23, 2e24}, {4.2, 4.6},
+                        {3.79e27, 3.81e27}, {5.9e27, 6.1e27}},
+                       {P8(3.5e27, 5e8, 3e11, 2000, 1e24, 4.4247, 3.8e27, ME)},
+                       {P8(3.5e27, 5e8, 224800000010.0, 2000, 1e17, 4.3, 3.6e27, ME),
+                        P8(3.5e27, 5e8, 2.1e11, 2000, 1e17, 4.2, 3.6e27, ME)}});
+    // mantle, outside-in: Rwd (4) at ~21 GPa, 1900 K to Brg (5) at ~34 GPa
+    cs.push_back(lcase{"integrate_layer mantle Rwd-Brg out", -1, 1, 4, 1e15, 1e-10,
+                       {{1.49e27, 1.51e27}, {5.25e8, 5.35e8}, {2.08e11, 2.12e11}, {1870, 1930}, {5e23, 2e24}, {3.6, 4.0},
+                        {1.89e27, 1.91e27}, {5.9e27, 6.1e27}},
+                       {P8(1.5e27, 5.3e8, 2.1e11, 1900, 1e24, 3.7915, 1.9e27, ME)},
                        {}});
-    // core, inside-out: Fe hcp at the random points (V1); across the melting line (the crossing's layer-0 formula,
-    // binding line 13.7 P + 2328 at the first two V2/V3 points, 12.8 P + 2424 (line1) at the third, near 100 GPa)
-    cs.push_back(lcase{"integrate_layer core hcp in", +1, 0, 0, 1e5, 1e-11,
-                       {0x1p89, 0x1p27, 0x1p41, 0x1p12, 0x1p80, 0x1p4, 0x1p89, 0x1p92, 0x1p89, 0x1p27, 0x1p41, 0x1p12},
-                       {{4.9e26, 5.1e26}, {1.45e8, 1.55e8}, {2.0e12, 2.05e12}, {4900.0, 4950.0}, {5e23, 1.5e24},
-                        {12.5, 13.5}, {5.3e26, 5.35e26}, {5.8e27, 6.2e27}},
-                       {},
-                       {P8(5.0e26, 1.5e8, 2.02e12, 5020.0, 1e24, 13.0, 5.95e26, 6e27),
-                        P8(4.95e26, 1.0e8, 2.03e12, 5010.0, 1e24, 13.0, 5.28e26, 6e27),
-                        P8(1.5e27, 2.95e8, 1.005e12, 3700.0, 1e24, 11.5, 1.64e27, 6e27)}});
-    // mantle, outside-in: Brg -> Si PPv (q = 6)
-    cs.push_back(lcase{"integrate_layer mantle Brg->PPv out", -1, 1, 5, 1e15, 1e-11,
-                       {0x1p91, 0x1p28, 0x1p40, 0x1p9, 0x1p80, 0x1p3, 0x1p91, 0x1p92, 0x1p91, 0x1p28, 0x1p40, 0x1p9},
-                       {{3.4e27, 3.6e27}, {2.9e8, 3.1e8}, {1.08e12, 1.11e12}, {420.0, 500.0}, {1e24, 3e24},
-                        {5.0, 6.0}, {3.7e27, 3.75e27}, {5.5e27, 5.7e27}},
-                       {},
+    // core, inside-out: Fe hcp (0) at ~330 GPa, 6700 K to Fe liquid (1) at ~297 GPa
+    cs.push_back(lcase{"integrate_layer core hcp-liquid in", +1, 0, 0, 1e6, 1e-10,
+                       {{4.9e25, 5.1e25}, {0.99e8, 1.01e8}, {3.28e12, 3.32e12}, {6650, 6750}, {5e23, 2e24}, {13.0, 14.0},
+                        {1.95e26, 2.05e26}, {5.9e27, 6.1e27}},
+                       {P8(5e25, 1e8, 3.3e12, 6700, 1e24, 13.5, 2e26, ME)},
                        {}});
-    // mantle, outside-in: Rwd -> Brg (q = 5, quadratic boundary)
-    cs.push_back(lcase{"integrate_layer mantle Rwd->Brg out", -1, 1, 4, 1e15, 1e-11,
-                       {0x1p89, 0x1p29, 0x1p38, 0x1p9, 0x1p80, 0x1p2, 0x1p90, 0x1p92, 0x1p90, 0x1p29, 0x1p38, 0x1p9},
-                       {{5.8e26, 6.2e26}, {5.6e8, 5.8e8}, {2.28e11, 2.33e11}, {420.0, 500.0}, {1e24, 3e24},
-                        {3.8, 4.2}, {7.4e26, 7.6e26}, {5.8e27, 6.2e27}},
+    // core, outside-in (m = Mtot - enclosed mass): Fe liquid (1) at ~297 GPa, 6500 K, single phase over ~9 GPa (the
+    // melting line 13.7 P + 2328 K stays >= 35 K below T). V2/V3 hand point: on to Fe hcp (0) at ~330 GPa (halving loop,
+    // cut, Newton). That crossing is not a V1 point: the core's boundary curve is in K with terms ~1e4 K and changes by
+    // only ~1e-6 K over a crossing step hc <= hmax = ME ode_tol at 1e-10, so the chord s = g0 / (g0 - g1) (the Newton
+    // test already holds there) carries the rounding of g0 - g1, ~1e-5 relative and growing as 1/ode_tol, into the
+    // switch position's derivative, while the undifferentiated step response grows as ode_tol. The forward's own
+    // derivative (f<dual>) then differs from FD by 1e-6 - 1e-5 (observed 5e-5 at 1e-12, 3e-6 at 1e-10, 9e-6 at 3e-10,
+    // 1e-5 at 1e-9); V2 agrees with it to 1e-14 throughout.
+    cs.push_back(lcase{"integrate_layer core liquid out", -1, 0, 1, 1e15, 1e-10,
+                       {{5.7715e27, 5.7735e27}, {1.54e8, 1.56e8}, {2.96e12, 2.98e12}, {6470, 6530}, {5e23, 2e24},
+                        {12.5, 13.5}, {5.816e27, 5.818e27}, {5.971e27, 5.974e27}},
+                       {P8(5.7722e27, 1.55e8, 2.97e12, 6500, 1e24, 13.0, 5.817e27, 5.9722e27)},
+                       {P8(5.7722e27, 1.55e8, 2.97e12, 6500, 1e24, 13.0, 5.921e27, 5.9722e27)}});
+    // mantle, inside-out, single phase (Brg) to m_end at ~28.5 GPa, above P_stop = 25 GPa. V2/V3 hand point: m_end far
+    // beyond, the layer stops at the first grid point with P <= P_stop. Its mass is where the step control put the grid,
+    // which the derivative at the executed step sequence does not follow (integrate_layer.hpp), so it is not a V1 point.
+    cs.push_back(lcase{"integrate_layer mantle Brg P_stop in", +1, 1, 5, 2.5e11, 1e-10,
+                       {{3.49e27, 3.51e27}, {4.95e8, 5.05e8}, {2.98e11, 3.02e11}, {1950, 2050}, {5e23, 2e24}, {4.2, 4.6},
+                        {3.55e27, 3.56e27}, {5.9e27, 6.1e27}},
                        {},
-                       {}});
-    // mantle, inside-out: Brg -> Rwd (q = 5)
-    cs.push_back(lcase{"integrate_layer mantle Brg->Rwd in", +1, 1, 5, 1e5, 1e-11,
-                       {0x1p92, 0x1p29, 0x1p38, 0x1p9, 0x1p80, 0x1p2, 0x1p92, 0x1p92, 0x1p92, 0x1p29, 0x1p38, 0x1p9},
-                       {{5.28e27, 5.32e27}, {5.6e8, 5.8e8}, {2.43e11, 2.46e11}, {420.0, 500.0}, {1e24, 3e24},
-                        {4.0, 4.5}, {5.36e27, 5.38e27}, {5.8e27, 6.2e27}},
+                       {P8(3.5e27, 5e8, 3e11, 2000, 1e24, 4.4247, 4.5e27, ME)}});
+    // mantle, inside-out, Fo (2) at ~5 GPa, 1600 K, single phase to m_end (P_stop = 0.2 GPa not reached). V2/V3 hand
+    // point: Fo at 0.5 GPa near the surface, h0 = 5e25 g reaches P < 0 (rho = NaN): evolve_step returns badfunc, the layer
+    // loop halves the step and retries with a recomputed start derivative until a grid point has P <= P_stop.
+    cs.push_back(lcase{"integrate_layer mantle Fo / badfunc retry in", +1, 1, 2, 2e9, 1e-10,
+                       {{5.0e27, 5.02e27}, {6.0e8, 6.1e8}, {4.9e10, 5.1e10}, {1590, 1610}, {5e23, 2e24}, {3.2, 3.5},
+                        {5.1e27, 5.12e27}, {5.9e27, 6.1e27}},
                        {},
-                       {}});
-    // mantle, outside-in: Wds -> Rwd (q = 4)
-    cs.push_back(lcase{"integrate_layer mantle Wds->Rwd out", -1, 1, 3, 1e15, 1e-11,
-                       {0x1p89, 0x1p29, 0x1p37, 0x1p9, 0x1p80, 0x1p2, 0x1p89, 0x1p92, 0x1p89, 0x1p29, 0x1p37, 0x1p9},
-                       {{3.8e26, 4.2e26}, {5.9e8, 6.1e8}, {1.1e11, 1.13e11}, {420.0, 500.0}, {1e24, 3e24},
-                        {3.6, 4.0}, {5.4e26, 5.6e26}, {5.8e27, 6.2e27}},
+                       {P8(5.9555e27, 6.3e8, 5e9, 1600, 5e25, 3.3, 6.05e27, 6.1e27)}});
+    // mantle, inside-out, Brg, coarse tolerance 1e-4: random points are one step clipped at m_end (m_end - m0 < h0), so
+    // no control-chosen step length enters. V2/V3 hand point: the Brg -> Rwd crossing at 1e-4, where the crossing step
+    // (hc <= hmax = 6e23 g) is long enough that the chord misses the boundary by more than the Newton test allows, so the
+    // bounded Newton loop on the step fraction iterates (at ode_tol <= 1e-6 the chord already passes the test).
+    cs.push_back(lcase{"integrate_layer mantle Brg coarse / Newton in", +1, 1, 5, 1e6, 1e-4,
+                       {{3.49e27, 3.51e27}, {4.95e8, 5.05e8}, {2.98e11, 3.02e11}, {1950, 2050}, {3e25, 4e25}, {4.2, 4.6},
+                        {3.515e27, 3.518e27}, {5.9e27, 6.1e27}},
                        {},
-                       {}});
-    // mantle, outside-in: Ol -> Wds (q = 3), then Wds -> Rwd
-    cs.push_back(lcase{"integrate_layer mantle Ol->Wds out", -1, 1, 2, 1e15, 1e-11,
-                       {0x1p88, 0x1p29, 0x1p36, 0x1p9, 0x1p80, 0x1p2, 0x1p89, 0x1p92, 0x1p89, 0x1p29, 0x1p36, 0x1p9},
-                       {{2.8e26, 3.2e26}, {6.0e8, 6.2e8}, {9.8e10, 1.01e11}, {420.0, 500.0}, {1e24, 3e24},
-                        {3.3, 3.6}, {4.4e26, 4.6e26}, {5.8e27, 6.2e27}},
-                       {},
-                       {}});
+                       {P8(3.5e27, 5e8, 3e11, 2000, 1e24, 4.4247, 3.8e27, ME)}});
     return cs;
 }
 
 aad::verify::io_spec<NA> make_spec(const lcase& c) {
+    const auto U = units(c);
     aad::verify::io_spec<NA> sp{c.name, {}, {}, {}, {}};
     for (int i = 0; i < NA; ++i) {
         sp.io[i] = (i >= 8);
-        sp.domain[i] = (i >= 8) ? aad::verify::range{0.0, 1.0} : aad::verify::range{c.dom[i].lo / c.U[i], c.dom[i].hi / c.U[i]};
+        sp.domain[i] = (i >= 8) ? aad::verify::range{0, 1} : aad::verify::range{c.dom[i].lo / U[i], c.dom[i].hi / U[i]};
     }
-    auto scale = [&](pt p) { for (int i = 0; i < 8; ++i) p[i] /= c.U[i]; return p; };
+    auto scale = [&](pt p) { for (int i = 0; i < 8; ++i) p[i] /= U[i]; return p; };
     for (const auto& p : c.v1) sp.v1_points.push_back(scale(p));
     for (const auto& p : c.v23) sp.v23_points.push_back(scale(p));
     return sp;
 }
 
+// Forward on double / long double / dual: unscale the inputs, call, rescale the outputs.
 auto forward_at(const lcase& c) {
-    return [c](auto& m0, auto& r, auto& P, auto& T, auto& h0, auto& rho0, auto& me, auto& Mt, auto& om, auto& orr, auto& oP,
-               auto& oT) {
+    return [c, U = units(c)](auto& m0, auto& r, auto& P, auto& T, auto& h0, auto& rho0, auto& m_end, auto& Mtot, auto& om,
+                             auto& orr, auto& oP, auto& oT) {
         using S = std::remove_reference_t<decltype(m0)>;
-        const S y0[3] = {S(c.U[1]) * r, S(c.U[2]) * P, S(c.U[3]) * T};
-        S o[4];
+        const S y0[3] = {S(U[1]) * r, S(U[2]) * P, S(U[3]) * T};
+        S out[4];
         aad::scalar_t<S> ctl[4];
-        integrate_layer(S(c.U[0]) * m0, y0, S(c.U[4]) * h0, S(c.U[5]) * rho0, S(c.U[6]) * me, S(c.U[7]) * Mt, S(c.P_stop),
-                        S(c.tol), c.dir, c.layer, c.phase0, o, ctl);
-        om = S(1.0 / c.U[8]) * o[0];
-        orr = S(1.0 / c.U[9]) * o[1];
-        oP = S(1.0 / c.U[10]) * o[2];
-        oT = S(1.0 / c.U[11]) * o[3];
+        integrate_layer(S(U[0]) * m0, y0, S(U[4]) * h0, S(U[5]) * rho0, S(U[6]) * m_end, S(U[7]) * Mtot, S(c.P_stop),
+                        S(c.ode_tol), c.dir, c.layer, c.phase0, out, ctl);
+        om = S(1.0 / U[8]) * out[0];
+        orr = S(1.0 / U[9]) * out[1];
+        oP = S(1.0 / U[10]) * out[2];
+        oT = S(1.0 / U[11]) * out[3];
     };
 }
 
+// Adjoint: the same unit changes on ad<double> (test code only): input values times U, output seeds times 1/U;
+// input adjoints accumulate times U, output values reported times 1/U, output adjoints (0 on exit) copied back.
 auto adjoint_at(const lcase& c) {
-    return [c](auto&... a) {
+    return [c, U = units(c)](auto&... a) {
         aad::ad<double>* s[NA] = {&a...};
-        aad::ad<double> m0(c.U[0] * s[0]->v), h0(c.U[4] * s[4]->v), rho0(c.U[5] * s[5]->v), me(c.U[6] * s[6]->v),
-            Mt(c.U[7] * s[7]->v);
-        aad::ad<double> y0[3], o[4];
-        for (int i = 0; i < 3; ++i) y0[i].v = c.U[1 + i] * s[1 + i]->v;
-        for (int i = 0; i < 4; ++i) o[i].a = s[8 + i]->a / c.U[8 + i];
+        aad::ad<double> m0(U[0] * s[0]->v), h0(U[4] * s[4]->v), rho0(U[5] * s[5]->v), m_end(U[6] * s[6]->v),
+            Mtot(U[7] * s[7]->v);
+        aad::ad<double> y0[3], out[4];
+        for (int i = 0; i < 3; ++i) y0[i].v = U[1 + i] * s[1 + i]->v;
+        for (int i = 0; i < 4; ++i) out[i].a = s[8 + i]->a / U[8 + i];
         double ctl[4];
-        integrate_layer_adj(m0, y0, h0, rho0, me, Mt, c.P_stop, c.tol, c.dir, c.layer, c.phase0, o, ctl);
-        s[0]->a += c.U[0] * m0.a;
-        for (int i = 0; i < 3; ++i) s[1 + i]->a += c.U[1 + i] * y0[i].a;
-        s[4]->a += c.U[4] * h0.a;
-        s[5]->a += c.U[5] * rho0.a;
-        s[6]->a += c.U[6] * me.a;
-        s[7]->a += c.U[7] * Mt.a;
+        integrate_layer_adj(m0, y0, h0, rho0, m_end, Mtot, c.P_stop, c.ode_tol, c.dir, c.layer, c.phase0, out, ctl);
+        s[0]->a += U[0] * m0.a;
+        for (int i = 0; i < 3; ++i) s[1 + i]->a += U[1 + i] * y0[i].a;
+        s[4]->a += U[4] * h0.a;
+        s[5]->a += U[5] * rho0.a;
+        s[6]->a += U[6] * m_end.a;
+        s[7]->a += U[7] * Mtot.a;
         for (int i = 0; i < 4; ++i) {
-            s[8 + i]->v = o[i].v / c.U[8 + i];
-            s[8 + i]->a = o[i].a;
+            s[8 + i]->v = out[i].v / U[8 + i];
+            s[8 + i]->a = out[i].a;
         }
     };
 }

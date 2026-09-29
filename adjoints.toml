@@ -429,8 +429,8 @@ depends_on     = ["evolve_step", "hydro_rhs", "rkf45_step", "rkf45_hnew", "eos_d
 shared         = []
 profile        = "host"
 status         = "verified"
-verified_at    = "2026-09-27"
-reviewer_notes = "Independent SSA/TBR agree; R1\u2013R9 ok (host-only deque loops plus flattened halving do-while, bounded Newton loop with nb[i], dead-adjoint step lengths forced by callee ad<T>& h); V1 \u22642.9e-8, V2 \u22645.3e-15 (condition factor 1), V3 ok on 7 cases (dir \u00b11, layer 0/1, q=3/4/5/6); TBR line names out/ctl and has a prose item (format finding); no-bracket, bcr=false, P_stop, retry and clamp arms checked by inspection only, no test points. [installed from study run C/integrate_layer/full/r0]"
+verified_at    = "2026-09-28"
+reviewer_notes = "Matches my independent SSA/TBR/ARGS; R1\u2013R9 clean, TBR/ARGS in format; host-only deque loops (layer, halving) and bounded Newton loop (nb_max) mirrored exactly; V1 \u2264 9.0e-7, V2 \u2264 1.1e-14 (factor 1), V3 ok on all 7 cases; halving-loop reject/non-finite arms checked by inspection only (not reachable by the tests). [installed from study run C/integrate_layer/full/r0]"
 
 [[function]]
 name           = "shot_residual"

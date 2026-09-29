@@ -1,0 +1,347 @@
+$ cmake --build build -j
+[  2%] Built target test_core
+[  6%] Built target adjoint_attenuate
+[  6%] Built target adjoint_ba_reproj
+[  7%] Built target adjoint_ba_weight
+[ 14%] Built target adjoint_debye3
+[ 14%] Built target adjoint_clamp_pow
+[ 14%] Built target adjoint_eos_dP
+[ 14%] Built target adjoint_burgers_steps
+[ 16%] Built target adjoint_chain
+[ 19%] Built target test_math
+[ 20%] Built target adjoint_eos_dTdm
+[ 22%] Built target adjoint_eos_density
+[ 27%] Built target adjoint_eos_press
+[ 27%] Built target adjoint_evolve_step
+[ 27%] Built target adjoint_exponential_tail
+[ 29%] Built target adjoint_f_example
+[ 31%] Built target adjoint_gmm_beta
+[ 34%] Built target adjoint_gmm_loglik
+[ 34%] Built target adjoint_lambert_w_host
+[ 38%] Built target adjoint_hydro_rhs
+[ 38%] Built target adjoint_integrate_layer
+[ 43%] Built target adjoint_libor_pathwise
+[ 43%] Built target adjoint_gmm_log_wishart
+[ 43%] Built target adjoint_lambert_w
+[ 45%] Built target adjoint_llsq_term
+[ 48%] Built target adjoint_lorenz_rk4
+[ 49%] Built target adjoint_mode8_loglik
+[ 50%] Built target adjoint_ode_rk4_step
+[ 56%] Built target adjoint_piecewise_mix
+[ 56%] Built target adjoint_poly
+[ 56%] Built target adjoint_rational
+[ 59%] Built target adjoint_rkf45_hnew
+[ 59%] Built target adjoint_rkf45_step
+[ 61%] Built target adjoint_ring_fractions
+[ 63%] Built target adjoint_roe_flux
+[ 67%] Built target primal_burgers_steps
+[ 67%] Built target adjoint_stencil_inplace
+[ 70%] Built target primal_eos_density
+[ 75%] Built target primal_eos_dP
+[ 75%] Built target primal_eos_dTdm
+[ 76%] Built target primal_debye3
+[ 75%] Built target adjoint_sf_substeps
+[ 78%] Built target primal_eos_press
+[ 83%] Built target primal_evolve_step
+[ 83%] Built target primal_hydro_rhs
+[ 86%] Built target primal_lorenz_rk4
+[ 86%] Built target primal_integrate_layer
+[ 87%] Built target primal_libor_pathwise
+[ 89%] Built target primal_mode8_loglik
+[ 91%] Built target primal_piecewise_mix
+[ 93%] Built target primal_rkf45_hnew
+[ 94%] Built target primal_rkf45_step
+[ 96%] Built target primal_roe_flux
+[100%] Built target primal_shot_residual
+[100%] Built target primal_stencil_inplace
+
+$ adjoint_integrate_layer -tc='V1 finite difference: *'
+ component 6 x=0.907876 fd=-1.16072 ad=-1.16072 tangent rounding r=2.22045e-16
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.26159e-06 )
+  logged: V1 integrate_layer mantle phase0 mismatch in point 8 output 10 component 7 x=1.13371 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.45222e-06 )
+  logged: V1 integrate_layer mantle phase0 mismatch in point 8 output 10 component 8 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.45222e-06 )
+  logged: V1 integrate_layer mantle phase0 mismatch in point 8 output 10 component 9 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.45222e-06 )
+  logged: V1 integrate_layer mantle phase0 mismatch in point 8 output 10 component 10 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.45222e-06 )
+  logged: V1 integrate_layer mantle phase0 mismatch in point 8 output 10 component 11 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 7.20084e-12 <= 1e-06 )
+  logged: V1 integrate_layer mantle phase0 mismatch in point 8 output 11 component 0 x=0.906969 fd=0.0832917 ad=0.0832917 tangent rounding r=1.52656e-16
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.50298e-14 <= 1e-06 )
+  logged: V1 integrate_layer mantle phase0 mismatch in point 8 output 11 component 1 x=1.02685 fd=0.000294528 ad=0.000294528 tangent rounding r=2.00035e-16
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.17724e-15 <= 1e-06 )
+  logged: V1 integrate_layer mantle phase0 mismatch in point 8 output 11 component 2 x=1.45327 fd=3.75377e-05 ad=3.75377e-05 tangent rounding r=1.6385e-16
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.21965e-15 <= 1e-06 )
+  logged: V1 integrate_layer mantle phase0 mismatch in point 8 output 11 component 3 x=0.446537 fd=0.999829 ad=0.999829 tangent rounding r=3.33067e-16
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.51736e-12 <= 3.59826e-06 )
+  logged: V1 integrate_layer mantle phase0 mismatch in point 8 output 11 component 4 x=0.101827 fd=-3.51736e-12 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.17825e-41 <= 1e-06 )
+  logged: V1 integrate_layer mantle phase0 mismatch in point 8 output 11 component 5 x=0.720022 fd=0 ad=2.17825e-41 tangent rounding r=3.86475e-41
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.85621e-12 <= 1e-06 )
+  logged: V1 integrate_layer mantle phase0 mismatch in point 8 output 11 component 6 x=0.907876 fd=-0.0833751 ad=-0.0833751 tangent rounding r=4.16334e-17
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 integrate_layer mantle phase0 mismatch in point 8 output 11 component 7 x=1.13371 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 integrate_layer mantle phase0 mismatch in point 8 output 11 component 8 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 integrate_layer mantle phase0 mismatch in point 8 output 11 component 9 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 integrate_layer mantle phase0 mismatch in point 8 output 11 component 10 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 integrate_layer mantle phase0 mismatch in point 8 output 11 component 11 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:352: MESSAGE: V1 max rel err 8.03083e-11 (integrate_layer mantle phase0 mismatch in, 9 points, 4 outputs)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 3504 | 3504 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_integrate_layer -tc='V2 dot-product: *'
+ntegrate_layer mantle Fo-Wds newton out point 0 <ybar,ydot>=0.973982 <xbar,xdot>=0.973982 tangent rounding d=7.77156e-16
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 integrate_layer mantle Fo-Wds newton out point 1 <ybar,ydot>=-0.384331 <xbar,xdot>=-0.384331 tangent rounding d=1.11022e-16
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.33067e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle Fo-Wds newton out point 2 <ybar,ydot>=0.352974 <xbar,xdot>=0.352974 tangent rounding d=6.10623e-16
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.16334e-17 <= 1e-12 )
+  logged: V2 integrate_layer mantle Fo-Wds newton out point 3 <ybar,ydot>=0.0603992 <xbar,xdot>=0.0603992 tangent rounding d=1.11022e-16
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6.93889e-18 <= 1e-12 )
+  logged: V2 integrate_layer mantle Fo-Wds newton out point 4 <ybar,ydot>=-0.0414134 <xbar,xdot>=-0.0414134 tangent rounding d=3.40006e-16
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 integrate_layer mantle Fo-Wds newton out point 5 <ybar,ydot>=0.420729 <xbar,xdot>=0.420729 tangent rounding d=1.11022e-16
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle Fo-Wds newton out point 6 <ybar,ydot>=0.5965 <xbar,xdot>=0.5965 tangent rounding d=1.11022e-16
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 integrate_layer mantle Fo-Wds newton out point 7 <ybar,ydot>=-0.461502 <xbar,xdot>=-0.461502 tangent rounding d=1.66533e-16
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.27676e-15 <= 1e-12 )
+  logged: V2 integrate_layer mantle Fo-Wds newton out point 8 <ybar,ydot>=0.222453 <xbar,xdot>=0.222453 tangent rounding d=1.11022e-16
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 1.27676e-15 (integrate_layer mantle Fo-Wds newton out, condition factor 1)
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6.66134e-16 <= 1.74245e-12 )
+  logged: V2 integrate_layer core graze clamp in point 0 <ybar,ydot>=-1.74245 <xbar,xdot>=-1.74245 tangent rounding d=2.54864e-16
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6.02185e-13 <= 7.80615e-12 )
+  logged: V2 integrate_layer core graze clamp in point 1 <ybar,ydot>=7.80615 <xbar,xdot>=7.80615 tangent rounding d=9.60298e-14
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6.11067e-13 <= 1.09292e-11 )
+  logged: V2 integrate_layer core graze clamp in point 2 <ybar,ydot>=10.9292 <xbar,xdot>=10.9292 tangent rounding d=7.63903e-14
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.59712e-13 <= 3.27116e-11 )
+  logged: V2 integrate_layer core graze clamp in point 3 <ybar,ydot>=-6.88582 <xbar,xdot>=-6.88582 tangent rounding d=4.75057e-13
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 9.10383e-15 <= 1e-12 )
+  logged: V2 integrate_layer core graze clamp in point 4 <ybar,ydot>=-0.302443 <xbar,xdot>=-0.302443 tangent rounding d=8.32667e-14
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.05009e-13 <= 7.09726e-12 )
+  logged: V2 integrate_layer core graze clamp in point 5 <ybar,ydot>=7.09726 <xbar,xdot>=7.09726 tangent rounding d=3.3914e-14
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.0731e-13 <= 2.38121e-11 )
+  logged: V2 integrate_layer core graze clamp in point 6 <ybar,ydot>=6.39509 <xbar,xdot>=6.39509 tangent rounding d=3.72349e-13
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.5091e-14 <= 8.9595e-12 )
+  logged: V2 integrate_layer core graze clamp in point 7 <ybar,ydot>=0.958064 <xbar,xdot>=0.958064 tangent rounding d=8.9595e-13
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.21503e-12 <= 3.40198e-11 )
+  logged: V2 integrate_layer core graze clamp in point 8 <ybar,ydot>=34.0198 <xbar,xdot>=34.0198 tangent rounding d=4.51141e-14
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 integrate_layer core graze clamp in point 9 <ybar,ydot>=0.534328 <xbar,xdot>=0.534328 tangent rounding d=4.44089e-16
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 1.21503e-12 (integrate_layer core graze clamp in, condition factor 8.9595)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 137 | 137 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_integrate_layer -tc='V3 contract: *'
+lot 0 io=false .v=0.100974 expected=0.100974
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core graze clamp in point 9
+          slot 1 io=false .v=0.525266 expected=0.525266
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core graze clamp in point 9
+          slot 2 io=false .v=0.66575 expected=0.66575
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core graze clamp in point 9
+          slot 3 io=false .v=3.28218 expected=3.28218
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core graze clamp in point 9
+          slot 4 io=false .v=4.1359 expected=4.1359
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core graze clamp in point 9
+          slot 5 io=false .v=1.3125 expected=1.3125
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core graze clamp in point 9
+          slot 6 io=false .v=0.109052 expected=0.109052
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core graze clamp in point 9
+          slot 7 io=false .v=1.20563 expected=1.20563
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core graze clamp in point 9
+          slot 8 io=true .v=0.109052 expected=0.109052
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core graze clamp in point 9
+          slot 9 io=true .v=0.540094 expected=0.540094
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core graze clamp in point 9
+          slot 10 io=true .v=0.650727 expected=0.650727
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core graze clamp in point 9
+          slot 11 io=true .v=3.26219 expected=3.26219
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core graze clamp in point 9
+          slot 0 io=false xbar1=-1.95604 xbar2=-3.91208
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core graze clamp in point 9
+          slot 1 io=false xbar1=-1.06263 xbar2=-2.12526
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core graze clamp in point 9
+          slot 2 io=false xbar1=-1.01738 xbar2=-2.03475
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core graze clamp in point 9
+          slot 3 io=false xbar1=-0.856729 xbar2=-1.71346
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core graze clamp in point 9
+          slot 4 io=false xbar1=0.000222921 xbar2=0.000445841
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core graze clamp in point 9
+          slot 5 io=false xbar1=-1.45781e-33 xbar2=-2.91562e-33
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core graze clamp in point 9
+          slot 6 io=false xbar1=2.85086 xbar2=5.70173
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core graze clamp in point 9
+          slot 7 io=false xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core graze clamp in point 9
+          slot 8 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core graze clamp in point 9
+          slot 9 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core graze clamp in point 9
+          slot 10 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core graze clamp in point 9
+          slot 11 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r3/tests/adjoint/verify.hpp:443: MESSAGE: V3 ok (integrate_layer core graze clamp in)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 3288 | 3288 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: shot_residual (adjoint not derived yet)
+registry OK

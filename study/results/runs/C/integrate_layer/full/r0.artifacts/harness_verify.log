@@ -1,0 +1,338 @@
+$ cmake --build build -j
+[  2%] Built target test_core
+[  3%] Built target adjoint_attenuate
+[  6%] Built target adjoint_ba_reproj
+[  8%] Built target test_math
+[ 10%] Built target adjoint_clamp_pow
+[ 11%] Built target adjoint_ba_weight
+[ 13%] Built target adjoint_burgers_steps
+[ 15%] Built target adjoint_eos_dTdm
+[ 16%] Built target adjoint_debye3
+[ 18%] Built target adjoint_chain
+[ 20%] Built target adjoint_eos_press
+[ 21%] Built target adjoint_eos_dP
+[ 23%] Built target adjoint_eos_density
+[ 25%] Built target adjoint_evolve_step
+[ 27%] Built target adjoint_exponential_tail
+[ 29%] Built target adjoint_gmm_loglik
+[ 30%] Built target adjoint_gmm_log_wishart
+[ 31%] Built target adjoint_lambert_w_host
+[ 34%] Built target adjoint_gmm_beta
+[ 36%] Built target adjoint_libor_pathwise
+[ 39%] Built target adjoint_hydro_rhs
+[ 39%] Built target adjoint_f_example
+[ 41%] Built target adjoint_lambert_w
+[ 44%] Built target adjoint_integrate_layer
+[ 45%] Built target adjoint_llsq_term
+[ 49%] Built target adjoint_mode8_loglik
+[ 49%] Built target adjoint_lorenz_rk4
+[ 51%] Built target adjoint_piecewise_mix
+[ 52%] Built target adjoint_ode_rk4_step
+[ 54%] Built target adjoint_poly
+[ 56%] Built target adjoint_rational
+[ 60%] Built target adjoint_rkf45_hnew
+[ 61%] Built target adjoint_ring_fractions
+[ 61%] Built target adjoint_roe_flux
+[ 64%] Built target adjoint_sf_substeps
+[ 65%] Built target adjoint_rkf45_step
+[ 67%] Built target adjoint_stencil_inplace
+[ 71%] Built target primal_eos_dP
+[ 72%] Built target primal_debye3
+[ 74%] Built target primal_eos_dTdm
+[ 76%] Built target primal_burgers_steps
+[ 76%] Built target primal_eos_density
+[ 80%] Built target primal_eos_press
+[ 80%] Built target primal_evolve_step
+[ 82%] Built target primal_hydro_rhs
+[ 84%] Built target primal_integrate_layer
+[ 85%] Built target primal_libor_pathwise
+[ 87%] Built target primal_piecewise_mix
+[ 91%] Built target primal_lorenz_rk4
+[ 91%] Built target primal_mode8_loglik
+[ 95%] Built target primal_rkf45_hnew
+[ 96%] Built target primal_roe_flux
+[ 96%] Built target primal_rkf45_step
+[ 98%] Built target primal_shot_residual
+[100%] Built target primal_stencil_inplace
+
+$ adjoint_integrate_layer -tc='V1 finite difference: *'
+ate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 integrate_layer mantle Brg coarse / Newton in point 7 output 10 component 7 x=1.20569 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.06916e-06 )
+  logged: V1 integrate_layer mantle Brg coarse / Newton in point 7 output 10 component 8 x=0.324329 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.06916e-06 )
+  logged: V1 integrate_layer mantle Brg coarse / Newton in point 7 output 10 component 9 x=0.145773 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.06916e-06 )
+  logged: V1 integrate_layer mantle Brg coarse / Newton in point 7 output 10 component 10 x=0.0221514 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.06916e-06 )
+  logged: V1 integrate_layer mantle Brg coarse / Newton in point 7 output 10 component 11 x=0.515774 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.99081e-12 <= 1e-06 )
+  logged: V1 integrate_layer mantle Brg coarse / Newton in point 7 output 11 component 0 x=1.41361 fd=0.251001 ad=0.251001 tangent rounding r=1.11022e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.30192e-12 <= 1.01601e-06 )
+  logged: V1 integrate_layer mantle Brg coarse / Newton in point 7 output 11 component 1 x=0.934642 fd=0.00705232 ad=0.00705232 tangent rounding r=2.34188e-17
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.01433e-15 <= 1e-06 )
+  logged: V1 integrate_layer mantle Brg coarse / Newton in point 7 output 11 component 2 x=1.0864 fd=0.000591826 ad=0.000591826 tangent rounding r=9.21572e-18
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.33147e-15 <= 1e-06 )
+  logged: V1 integrate_layer mantle Brg coarse / Newton in point 7 output 11 component 3 x=0.957347 fd=0.998056 ad=0.998056 tangent rounding r=1.11022e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 integrate_layer mantle Brg coarse / Newton in point 7 output 11 component 4 x=0.847948 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.05518e-31 <= 1e-06 )
+  logged: V1 integrate_layer mantle Brg coarse / Newton in point 7 output 11 component 5 x=1.11639 fd=0 ad=-1.05518e-31 tangent rounding r=3.99151e-32
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 6.67411e-12 <= 1.34519e-06 )
+  logged: V1 integrate_layer mantle Brg coarse / Newton in point 7 output 11 component 6 x=0.710075 fd=-0.504335 ad=-0.504335 tangent rounding r=1.11022e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 integrate_layer mantle Brg coarse / Newton in point 7 output 11 component 7 x=1.20569 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 integrate_layer mantle Brg coarse / Newton in point 7 output 11 component 8 x=0.324329 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 integrate_layer mantle Brg coarse / Newton in point 7 output 11 component 9 x=0.145773 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 integrate_layer mantle Brg coarse / Newton in point 7 output 11 component 10 x=0.0221514 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 integrate_layer mantle Brg coarse / Newton in point 7 output 11 component 11 x=0.515774 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:352: MESSAGE: V1 max rel err 5.47617e-11 (integrate_layer mantle Brg coarse / Newton in, 8 points, 4 outputs)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 2880 | 2880 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_integrate_layer -tc='V2 dot-product: *'
+grate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 2.66254e-12 )
+  logged: V2 integrate_layer mantle Fo / badfunc retry in point 0 <ybar,ydot>=-2.66254 <xbar,xdot>=-2.66254 tangent rounding d=3.33583e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.33067e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle Fo / badfunc retry in point 1 <ybar,ydot>=-0.982804 <xbar,xdot>=-0.982804 tangent rounding d=6.66134e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.48938e-12 )
+  logged: V2 integrate_layer mantle Fo / badfunc retry in point 2 <ybar,ydot>=1.48938 <xbar,xdot>=1.48938 tangent rounding d=4.47257e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.77636e-15 <= 1.12785e-11 )
+  logged: V2 integrate_layer mantle Fo / badfunc retry in point 3 <ybar,ydot>=-11.2785 <xbar,xdot>=-11.2785 tangent rounding d=3.14997e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.33067e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle Fo / badfunc retry in point 4 <ybar,ydot>=-0.290871 <xbar,xdot>=-0.290871 tangent rounding d=1.11022e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.32907e-15 <= 1.12974e-11 )
+  logged: V2 integrate_layer mantle Fo / badfunc retry in point 5 <ybar,ydot>=11.2974 <xbar,xdot>=11.2974 tangent rounding d=1.57236e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.32907e-15 <= 1.23083e-11 )
+  logged: V2 integrate_layer mantle Fo / badfunc retry in point 6 <ybar,ydot>=-12.3083 <xbar,xdot>=-12.3083 tangent rounding d=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 7.77156e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle Fo / badfunc retry in point 7 <ybar,ydot>=0.478044 <xbar,xdot>=0.478044 tangent rounding d=2.44249e-15
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle Fo / badfunc retry in point 8 <ybar,ydot>=0.6841 <xbar,xdot>=0.6841 tangent rounding d=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 5.32907e-15 (integrate_layer mantle Fo / badfunc retry in, condition factor 1)
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 2.87972e-12 )
+  logged: V2 integrate_layer mantle Brg coarse / Newton in point 0 <ybar,ydot>=2.87972 <xbar,xdot>=2.87972 tangent rounding d=3.08425e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 2.54282e-12 )
+  logged: V2 integrate_layer mantle Brg coarse / Newton in point 1 <ybar,ydot>=-2.54282 <xbar,xdot>=-2.54282 tangent rounding d=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.84733e-12 )
+  logged: V2 integrate_layer mantle Brg coarse / Newton in point 2 <ybar,ydot>=-1.84733 <xbar,xdot>=-1.84733 tangent rounding d=2.40395e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle Brg coarse / Newton in point 3 <ybar,ydot>=0.948358 <xbar,xdot>=0.948358 tangent rounding d=1.11022e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1.28828e-12 )
+  logged: V2 integrate_layer mantle Brg coarse / Newton in point 4 <ybar,ydot>=-1.28828 <xbar,xdot>=-1.28828 tangent rounding d=3.44714e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle Brg coarse / Newton in point 5 <ybar,ydot>=-0.580321 <xbar,xdot>=-0.580321 tangent rounding d=1.11022e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.66454e-15 <= 4.55254e-12 )
+  logged: V2 integrate_layer mantle Brg coarse / Newton in point 6 <ybar,ydot>=4.55254 <xbar,xdot>=4.55254 tangent rounding d=5.85285e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.33227e-15 <= 2.74964e-12 )
+  logged: V2 integrate_layer mantle Brg coarse / Newton in point 7 <ybar,ydot>=2.74964 <xbar,xdot>=2.74964 tangent rounding d=1.61508e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.249e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle Brg coarse / Newton in point 8 <ybar,ydot>=0.0781945 <xbar,xdot>=0.0781945 tangent rounding d=5.55112e-17
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 2.66454e-15 (integrate_layer mantle Brg coarse / Newton in, condition factor 1)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 62 | 62 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_integrate_layer -tc='V3 contract: *'
+        slot 1 io=false .v=0.931323 expected=0.931323
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Brg coarse / Newton in point 8
+          slot 2 io=false .v=1.09139 expected=1.09139
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Brg coarse / Newton in point 8
+          slot 3 io=false .v=0.976562 expected=0.976562
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Brg coarse / Newton in point 8
+          slot 4 io=false .v=0.0258494 expected=0.0258494
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Brg coarse / Newton in point 8
+          slot 5 io=false .v=1.10617 expected=1.10617
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Brg coarse / Newton in point 8
+          slot 6 io=false .v=0.767404 expected=0.767404
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Brg coarse / Newton in point 8
+          slot 7 io=false .v=1.20608 expected=1.20608
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Brg coarse / Newton in point 8
+          slot 8 io=true .v=0.767404 expected=0.767404
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Brg coarse / Newton in point 8
+          slot 9 io=true .v=0.971062 expected=0.971062
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Brg coarse / Newton in point 8
+          slot 10 io=true .v=0.780061 expected=0.780061
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Brg coarse / Newton in point 8
+          slot 11 io=true .v=0.944519 expected=0.944519
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Brg coarse / Newton in point 8
+          slot 0 io=false xbar1=2.07037 xbar2=4.14074
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Brg coarse / Newton in point 8
+          slot 1 io=false xbar1=0.0819818 xbar2=0.163964
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Brg coarse / Newton in point 8
+          slot 2 io=false xbar1=0.72853 xbar2=1.45706
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Brg coarse / Newton in point 8
+          slot 3 io=false xbar1=0.55881 xbar2=1.11762
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Brg coarse / Newton in point 8
+          slot 4 io=false xbar1=1.81559e-13 xbar2=3.63118e-13
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Brg coarse / Newton in point 8
+          slot 5 io=false xbar1=-9.73768e-35 xbar2=-1.94754e-34
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Brg coarse / Newton in point 8
+          slot 6 io=false xbar1=-3.75646 xbar2=-7.51292
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Brg coarse / Newton in point 8
+          slot 7 io=false xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Brg coarse / Newton in point 8
+          slot 8 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Brg coarse / Newton in point 8
+          slot 9 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Brg coarse / Newton in point 8
+          slot 10 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Brg coarse / Newton in point 8
+          slot 11 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:443: MESSAGE: V3 ok (integrate_layer mantle Brg coarse / Newton in)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 1488 | 1488 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: shot_residual (adjoint not derived yet)
+registry OK

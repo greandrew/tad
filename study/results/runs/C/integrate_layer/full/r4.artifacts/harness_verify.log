@@ -1,0 +1,349 @@
+$ cmake --build build -j
+[  2%] Built target test_core
+[  3%] Built target adjoint_attenuate
+[  6%] Built target test_math
+[  9%] Built target adjoint_ba_weight
+[  9%] Built target adjoint_ba_reproj
+[ 11%] Built target adjoint_burgers_steps
+[ 12%] Built target adjoint_clamp_pow
+[ 15%] Built target adjoint_debye3
+[ 16%] Built target adjoint_chain
+[ 21%] Built target adjoint_eos_dTdm
+[ 21%] Built target adjoint_eos_density
+[ 22%] Built target adjoint_eos_press
+[ 24%] Built target adjoint_exponential_tail
+[ 28%] Built target adjoint_evolve_step
+[ 28%] Built target adjoint_eos_dP
+[ 29%] Built target adjoint_f_example
+[ 35%] Built target adjoint_gmm_beta
+[ 35%] Built target adjoint_integrate_layer
+[ 35%] Built target adjoint_gmm_loglik
+[ 37%] Built target adjoint_hydro_rhs
+[ 38%] Built target adjoint_gmm_log_wishart
+[ 39%] Built target adjoint_lambert_w_host
+[ 41%] Built target adjoint_llsq_term
+[ 43%] Built target adjoint_lambert_w
+[ 45%] Built target adjoint_lorenz_rk4
+[ 47%] Built target adjoint_libor_pathwise
+[ 49%] Built target adjoint_ode_rk4_step
+[ 50%] Built target adjoint_mode8_loglik
+[ 55%] Built target adjoint_rational
+[ 55%] Built target adjoint_poly
+[ 57%] Built target adjoint_ring_fractions
+[ 62%] Built target adjoint_rkf45_step
+[ 62%] Built target adjoint_roe_flux
+[ 62%] Built target adjoint_rkf45_hnew
+[ 65%] Built target adjoint_piecewise_mix
+[ 65%] Built target adjoint_sf_substeps
+[ 67%] Built target adjoint_stencil_inplace
+[ 71%] Built target primal_burgers_steps
+[ 71%] Built target primal_eos_dP
+[ 73%] Built target primal_eos_dTdm
+[ 77%] Built target primal_eos_density
+[ 87%] Built target primal_debye3
+[ 87%] Built target primal_lorenz_rk4
+[ 87%] Built target primal_evolve_step
+[ 87%] Built target primal_eos_press
+[ 87%] Built target primal_libor_pathwise
+[ 89%] Built target primal_integrate_layer
+[ 89%] Built target primal_mode8_loglik
+[ 87%] Built target primal_hydro_rhs
+[ 92%] Built target primal_rkf45_hnew
+[ 93%] Built target primal_piecewise_mix
+[ 96%] Built target primal_rkf45_step
+[ 96%] Built target primal_roe_flux
+[ 99%] Built target primal_shot_residual
+[100%] Built target primal_stencil_inplace
+
+$ adjoint_integrate_layer -tc='V1 finite difference: *'
+.81671 ad=1.81671 tangent rounding r=2.22045e-16
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.11177e-09 <= 1.57468e-06 )
+  logged: V1 integrate_layer Fe liquid-hcp out point 7 output 10 component 7 x=1.20744 fd=1.50625 ad=1.50625 tangent rounding r=1.77636e-15
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.90803e-06 )
+  logged: V1 integrate_layer Fe liquid-hcp out point 7 output 10 component 8 x=0.0907707 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.90803e-06 )
+  logged: V1 integrate_layer Fe liquid-hcp out point 7 output 10 component 9 x=0.315994 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.90803e-06 )
+  logged: V1 integrate_layer Fe liquid-hcp out point 7 output 10 component 10 x=0.576717 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.90803e-06 )
+  logged: V1 integrate_layer Fe liquid-hcp out point 7 output 10 component 11 x=0.489242 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.07823e-08 <= 1.79926e-06 )
+  logged: V1 integrate_layer Fe liquid-hcp out point 7 output 11 component 0 x=4.03723 fd=-1.79926 ad=-1.79926 tangent rounding r=1.11022e-15
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 4.72711e-06 <= 5.28616e-06 )
+  logged: V1 integrate_layer Fe liquid-hcp out point 7 output 11 component 1 x=0.927829 fd=-1.09711 ad=-1.09711 tangent rounding r=4.44089e-16
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.45222e-06 <= 3.0229e-06 )
+  logged: V1 integrate_layer Fe liquid-hcp out point 7 output 11 component 2 x=1.64064 fd=0.134689 ad=0.134687 tangent rounding r=1.11022e-15
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.52724e-07 <= 1.0456e-06 )
+  logged: V1 integrate_layer Fe liquid-hcp out point 7 output 11 component 3 x=4.74268 fd=0.869806 ad=0.869806 tangent rounding r=3.33067e-15
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 8.86249e-06 <= 9.99883e-06 )
+  logged: V1 integrate_layer Fe liquid-hcp out point 7 output 11 component 4 x=0.446621 fd=-8.86232e-06 ad=1.72188e-10 tangent rounding r=7.18168e-16
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.62115e-28 <= 1e-06 )
+  logged: V1 integrate_layer Fe liquid-hcp out point 7 output 11 component 5 x=12.8608 fd=0 ad=-3.62115e-28 tangent rounding r=3.61696e-28
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.09375e-10 <= 1.49035e-06 )
+  logged: V1 integrate_layer Fe liquid-hcp out point 7 output 11 component 6 x=4.19824 fd=1.49035 ad=1.49035 tangent rounding r=4.44089e-16
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 4.7923e-08 <= 4.09552e-06 )
+  logged: V1 integrate_layer Fe liquid-hcp out point 7 output 11 component 7 x=1.20744 fd=1.23566 ad=1.23566 tangent rounding r=1.55431e-15
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 4.9625e-06 )
+  logged: V1 integrate_layer Fe liquid-hcp out point 7 output 11 component 8 x=0.0907707 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 4.9625e-06 )
+  logged: V1 integrate_layer Fe liquid-hcp out point 7 output 11 component 9 x=0.315994 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 4.9625e-06 )
+  logged: V1 integrate_layer Fe liquid-hcp out point 7 output 11 component 10 x=0.576717 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 4.9625e-06 )
+  logged: V1 integrate_layer Fe liquid-hcp out point 7 output 11 component 11 x=0.489242 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:352: MESSAGE: V1 max rel err 8.94243e-07 (integrate_layer Fe liquid-hcp out, 8 points, 4 outputs)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 2352 | 2352 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_integrate_layer -tc='V2 dot-product: *'
+mp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.66533e-16 <= 1e-12 )
+  logged: V2 integrate_layer PPv-Brg in Newton point 6 <ybar,ydot>=0.139926 <xbar,xdot>=0.139926 tangent rounding d=1.66533e-16
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.32667e-17 <= 1e-12 )
+  logged: V2 integrate_layer PPv-Brg in Newton point 7 <ybar,ydot>=-0.240002 <xbar,xdot>=-0.240002 tangent rounding d=2.77556e-16
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 7.70217e-16 (integrate_layer PPv-Brg in Newton, condition factor 1)
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1e-12 )
+  logged: V2 integrate_layer Fe liquid-hcp out Newton point 0 <ybar,ydot>=0.419753 <xbar,xdot>=0.419753 tangent rounding d=7.21645e-16
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.88578e-16 <= 1e-12 )
+  logged: V2 integrate_layer Fe liquid-hcp out Newton point 1 <ybar,ydot>=-0.409686 <xbar,xdot>=-0.409686 tangent rounding d=4.44089e-16
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.94289e-16 <= 1e-12 )
+  logged: V2 integrate_layer Fe liquid-hcp out Newton point 2 <ybar,ydot>=0.208278 <xbar,xdot>=0.208278 tangent rounding d=1.11022e-16
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-15 <= 1e-12 )
+  logged: V2 integrate_layer Fe liquid-hcp out Newton point 3 <ybar,ydot>=0.832855 <xbar,xdot>=0.832855 tangent rounding d=6.66134e-16
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.77556e-16 <= 1e-12 )
+  logged: V2 integrate_layer Fe liquid-hcp out Newton point 4 <ybar,ydot>=0.0790486 <xbar,xdot>=0.0790486 tangent rounding d=7.21645e-16
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 4.38505e-12 )
+  logged: V2 integrate_layer Fe liquid-hcp out Newton point 5 <ybar,ydot>=4.38505 <xbar,xdot>=4.38505 tangent rounding d=2.02547e-16
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.33227e-15 <= 2.7799e-12 )
+  logged: V2 integrate_layer Fe liquid-hcp out Newton point 6 <ybar,ydot>=-2.7799 <xbar,xdot>=-2.7799 tangent rounding d=3.19501e-16
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1e-12 )
+  logged: V2 integrate_layer Fe liquid-hcp out Newton point 7 <ybar,ydot>=0.301355 <xbar,xdot>=0.301355 tangent rounding d=0
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 1.33227e-15 (integrate_layer Fe liquid-hcp out Newton, condition factor 1)
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.66533e-16 <= 1e-12 )
+  logged: V2 integrate_layer Fo surface retry point 0 <ybar,ydot>=-0.256246 <xbar,xdot>=-0.256246 tangent rounding d=1.66533e-16
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 integrate_layer Fo surface retry point 1 <ybar,ydot>=0.303897 <xbar,xdot>=0.303897 tangent rounding d=5.55112e-17
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.06853e-12 )
+  logged: V2 integrate_layer Fo surface retry point 2 <ybar,ydot>=1.06853 <xbar,xdot>=1.06853 tangent rounding d=2.07804e-16
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 1e-12 )
+  logged: V2 integrate_layer Fo surface retry point 3 <ybar,ydot>=0.549677 <xbar,xdot>=0.549677 tangent rounding d=2.22045e-16
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1e-12 )
+  logged: V2 integrate_layer Fo surface retry point 4 <ybar,ydot>=-0.790289 <xbar,xdot>=-0.790289 tangent rounding d=2.22045e-16
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1.63273e-12 )
+  logged: V2 integrate_layer Fo surface retry point 5 <ybar,ydot>=-1.63273 <xbar,xdot>=-1.63273 tangent rounding d=2.71991e-16
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.33067e-16 <= 1e-12 )
+  logged: V2 integrate_layer Fo surface retry point 6 <ybar,ydot>=-0.993722 <xbar,xdot>=-0.993722 tangent rounding d=5.55112e-16
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.01842e-16 <= 1e-12 )
+  logged: V2 integrate_layer Fo surface retry point 7 <ybar,ydot>=0.0240128 <xbar,xdot>=0.0240128 tangent rounding d=2.22045e-16
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 4.44089e-16 (integrate_layer Fo surface retry, condition factor 1)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 89 | 89 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_integrate_layer -tc='V3 contract: *'
+ values: CHECK( true )
+  logged: V3 integrate_layer Fo surface retry point 7
+          slot 0 io=false .v=4.69072 expected=4.69072
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer Fo surface retry point 7
+          slot 1 io=false .v=2.35132 expected=2.35132
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer Fo surface retry point 7
+          slot 2 io=false .v=0.0181354 expected=0.0181354
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer Fo surface retry point 7
+          slot 3 io=false .v=0.389536 expected=0.389536
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer Fo surface retry point 7
+          slot 4 io=false .v=0.81771 expected=0.81771
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer Fo surface retry point 7
+          slot 5 io=false .v=3.30367 expected=3.30367
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer Fo surface retry point 7
+          slot 6 io=false .v=4.82386 expected=4.82386
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer Fo surface retry point 7
+          slot 7 io=false .v=1.20642 expected=1.20642
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer Fo surface retry point 7
+          slot 8 io=true .v=4.77454 expected=4.77454
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer Fo surface retry point 7
+          slot 9 io=true .v=2.37492 expected=2.37492
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer Fo surface retry point 7
+          slot 10 io=true .v=6.47984e-09 expected=6.47984e-09
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer Fo surface retry point 7
+          slot 11 io=true .v=0.38335 expected=0.38335
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer Fo surface retry point 7
+          slot 0 io=false xbar1=0.894203 xbar2=1.78841
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer Fo surface retry point 7
+          slot 1 io=false xbar1=0.977934 xbar2=1.95587
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer Fo surface retry point 7
+          slot 2 io=false xbar1=0.712746 xbar2=1.42549
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer Fo surface retry point 7
+          slot 3 io=false xbar1=0.972024 xbar2=1.94405
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer Fo surface retry point 7
+          slot 4 io=false xbar1=0.000922501 xbar2=0.001845
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer Fo surface retry point 7
+          slot 5 io=false xbar1=1.91058e-30 xbar2=3.82116e-30
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer Fo surface retry point 7
+          slot 6 io=false xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer Fo surface retry point 7
+          slot 7 io=false xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer Fo surface retry point 7
+          slot 8 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer Fo surface retry point 7
+          slot 9 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer Fo surface retry point 7
+          slot 10 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer Fo surface retry point 7
+          slot 11 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r4/tests/adjoint/verify.hpp:443: MESSAGE: V3 ok (integrate_layer Fo surface retry)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 2136 | 2136 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: shot_residual (adjoint not derived yet)
+registry OK

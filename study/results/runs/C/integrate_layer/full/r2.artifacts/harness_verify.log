@@ -1,0 +1,354 @@
+$ cmake --build build -j
+[  3%] Built target adjoint_ba_weight
+[  4%] Built target adjoint_attenuate
+[  6%] Built target test_core
+[  8%] Built target adjoint_clamp_pow
+[  9%] Built target adjoint_burgers_steps
+[ 12%] Built target adjoint_chain
+[ 12%] Built target test_math
+[ 14%] Built target adjoint_ba_reproj
+[ 16%] Built target adjoint_debye3
+[ 20%] Built target adjoint_eos_dP
+[ 20%] Built target adjoint_eos_density
+[ 22%] Built target adjoint_eos_dTdm
+[ 23%] Built target adjoint_eos_press
+[ 25%] Built target adjoint_evolve_step
+[ 29%] Built target adjoint_f_example
+[ 29%] Built target adjoint_gmm_beta
+[ 31%] Built target adjoint_gmm_log_wishart
+[ 32%] Built target adjoint_exponential_tail
+[ 36%] Built target adjoint_hydro_rhs
+[ 36%] Built target adjoint_gmm_loglik
+[ 38%] Built target adjoint_integrate_layer
+[ 40%] Built target adjoint_lambert_w
+[ 43%] Built target adjoint_lambert_w_host
+[ 43%] Built target adjoint_libor_pathwise
+[ 45%] Built target adjoint_llsq_term
+[ 47%] Built target adjoint_lorenz_rk4
+[ 49%] Built target adjoint_mode8_loglik
+[ 50%] Built target adjoint_ode_rk4_step
+[ 52%] Built target adjoint_piecewise_mix
+[ 56%] Built target adjoint_poly
+[ 56%] Built target adjoint_rational
+[ 57%] Built target adjoint_rkf45_hnew
+[ 59%] Built target adjoint_rkf45_step
+[ 62%] Built target adjoint_roe_flux
+[ 63%] Built target adjoint_ring_fractions
+[ 66%] Built target adjoint_sf_substeps
+[ 67%] Built target adjoint_stencil_inplace
+[ 69%] Built target primal_burgers_steps
+[ 71%] Built target primal_eos_dP
+[ 75%] Built target primal_eos_dTdm
+[ 75%] Built target primal_evolve_step
+[ 77%] Built target primal_debye3
+[ 81%] Built target primal_integrate_layer
+[ 81%] Built target primal_libor_pathwise
+[ 82%] Built target primal_eos_press
+[ 84%] Built target primal_hydro_rhs
+[ 86%] Built target primal_mode8_loglik
+[ 87%] Built target primal_eos_density
+[ 93%] Built target primal_piecewise_mix
+[ 93%] Built target primal_rkf45_hnew
+[ 93%] Built target primal_lorenz_rk4
+[ 94%] Built target primal_rkf45_step
+[ 96%] Built target primal_stencil_inplace
+[ 98%] Built target primal_roe_flux
+[100%] Built target primal_shot_residual
+
+$ adjoint_integrate_layer -tc='V1 finite difference: *'
+rrect!
+  values: CHECK( 1.27308e-10 <= 0.00245199 )
+  logged: V1 integrate_layer core golden in point 7 output 10 component 6 x=0.000880893 fd=-14.2308 ad=-14.2308 tangent rounding r=1.44418e-12
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 3.26932e-06 )
+  logged: V1 integrate_layer core golden in point 7 output 10 component 7 x=1.20635 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 3.9614e-06 )
+  logged: V1 integrate_layer core golden in point 7 output 10 component 8 x=0.458303 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 3.9614e-06 )
+  logged: V1 integrate_layer core golden in point 7 output 10 component 9 x=0.542268 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 3.9614e-06 )
+  logged: V1 integrate_layer core golden in point 7 output 10 component 10 x=0.392073 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 3.9614e-06 )
+  logged: V1 integrate_layer core golden in point 7 output 10 component 11 x=0.154879 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0.230375 <= 6.99993e+06 )
+  logged: V1 integrate_layer core golden in point 7 output 11 component 0 x=7.74631e-14 fd=-4071.83 ad=-4072.06 tangent rounding r=3.63798e-12
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.34148e-07 <= 0.0135065 )
+  logged: V1 integrate_layer core golden in point 7 output 11 component 1 x=4.36992e-05 fd=2.96737e-05 ad=2.98079e-05 tangent rounding r=2.54924e-12
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.15763e-13 <= 1e-06 )
+  logged: V1 integrate_layer core golden in point 7 output 11 component 2 x=3.98021 fd=0.000142287 ad=0.000142287 tangent rounding r=1.27861e-12
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.10703e-15 <= 1e-06 )
+  logged: V1 integrate_layer core golden in point 7 output 11 component 3 x=0.594531 fd=0.998634 ad=0.998634 tangent rounding r=1.95188e-12
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0.00333004 <= 220851 )
+  logged: V1 integrate_layer core golden in point 7 output 11 component 4 x=2.5095e-12 fd=0.00333004 ad=2.21964e-41 tangent rounding r=1.30144e-41
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 6.55663e-48 <= 1e-06 )
+  logged: V1 integrate_layer core golden in point 7 output 11 component 5 x=14.7577 fd=0 ad=6.55663e-48 tangent rounding r=1.14119e-61
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 7.0467e-12 <= 0.000367496 )
+  logged: V1 integrate_layer core golden in point 7 output 11 component 6 x=0.000880893 fd=-0.61286 ad=-0.61286 tangent rounding r=3.71148e-13
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 integrate_layer core golden in point 7 output 11 component 7 x=1.20635 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 integrate_layer core golden in point 7 output 11 component 8 x=0.458303 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 integrate_layer core golden in point 7 output 11 component 9 x=0.542268 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 integrate_layer core golden in point 7 output 11 component 10 x=0.392073 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 integrate_layer core golden in point 7 output 11 component 11 x=0.154879 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:352: MESSAGE: V1 max rel err 1.72077e-10 (integrate_layer core golden in, 8 points, 4 outputs)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 4368 | 4368 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_integrate_layer -tc='V2 dot-product: *'
+bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle golden out point 1 <ybar,ydot>=0.530447 <xbar,xdot>=0.530447 tangent rounding d=1.11022e-16
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.249e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle golden out point 2 <ybar,ydot>=0.116761 <xbar,xdot>=0.116761 tangent rounding d=3.60822e-16
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle golden out point 3 <ybar,ydot>=0.312794 <xbar,xdot>=0.312794 tangent rounding d=2.77556e-16
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.996e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle golden out point 4 <ybar,ydot>=-0.14991 <xbar,xdot>=-0.14991 tangent rounding d=3.88578e-16
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle golden out point 5 <ybar,ydot>=-0.244683 <xbar,xdot>=-0.244683 tangent rounding d=8.32667e-17
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 integrate_layer mantle golden out point 6 <ybar,ydot>=0.285162 <xbar,xdot>=0.285162 tangent rounding d=1.11022e-16
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle golden out point 7 <ybar,ydot>=-0.954596 <xbar,xdot>=-0.954596 tangent rounding d=2.22045e-16
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.66454e-15 <= 3.26337e-12 )
+  logged: V2 integrate_layer mantle golden out point 8 <ybar,ydot>=3.26337 <xbar,xdot>=3.26337 tangent rounding d=1.36083e-15
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 2.66454e-15 (integrate_layer mantle golden out, condition factor 1)
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.18279e-11 <= 3.83794e-08 )
+  logged: V2 integrate_layer core golden in point 0 <ybar,ydot>=-38379.4 <xbar,xdot>=-38379.4 tangent rounding d=1.51664e-15
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.82077e-11 <= 5.67225e-08 )
+  logged: V2 integrate_layer core golden in point 1 <ybar,ydot>=-56722.5 <xbar,xdot>=-56722.5 tangent rounding d=2.05237e-15
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.16415e-10 <= 2.82231e-08 )
+  logged: V2 integrate_layer core golden in point 2 <ybar,ydot>=-28223.1 <xbar,xdot>=-28223.1 tangent rounding d=6.44504e-16
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.36424e-11 <= 4.66978e-09 )
+  logged: V2 integrate_layer core golden in point 3 <ybar,ydot>=4669.78 <xbar,xdot>=4669.78 tangent rounding d=3.70047e-15
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.81899e-12 <= 9.14109e-09 )
+  logged: V2 integrate_layer core golden in point 4 <ybar,ydot>=9141.09 <xbar,xdot>=9141.09 tangent rounding d=1.39293e-15
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.45697e-11 <= 1.8143e-08 )
+  logged: V2 integrate_layer core golden in point 5 <ybar,ydot>=-18143 <xbar,xdot>=-18143 tangent rounding d=2.00517e-15
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.73115e-11 <= 3.13854e-08 )
+  logged: V2 integrate_layer core golden in point 6 <ybar,ydot>=31385.4 <xbar,xdot>=31385.4 tangent rounding d=8.11391e-16
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.09139e-11 <= 2.73214e-08 )
+  logged: V2 integrate_layer core golden in point 7 <ybar,ydot>=-27321.4 <xbar,xdot>=-27321.4 tangent rounding d=3.19571e-15
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.36557e-11 <= 1.90158e-08 )
+  logged: V2 integrate_layer core golden in point 8 <ybar,ydot>=19015.8 <xbar,xdot>=19015.8 tangent rounding d=1.14788e-15
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 integrate_layer core golden in point 9 <ybar,ydot>=0.0297161 <xbar,xdot>=0.0297161 tangent rounding d=4.44089e-16
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.64313e-14 <= 2.15378e-12 )
+  logged: V2 integrate_layer core golden in point 10 <ybar,ydot>=2.15378 <xbar,xdot>=2.15378 tangent rounding d=4.74239e-15
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 1.16415e-10 (integrate_layer core golden in, condition factor 1)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 103 | 103 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_integrate_layer -tc='V3 contract: *'
+slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core golden in point 10
+          slot 0 io=false .v=1.29247 expected=1.29247
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core golden in point 10
+          slot 1 io=false .v=1.11759 expected=1.11759
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core golden in point 10
+          slot 2 io=false .v=0.909495 expected=0.909495
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core golden in point 10
+          slot 3 io=false .v=3.60352 expected=3.60352
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core golden in point 10
+          slot 4 io=false .v=1.03398 expected=1.03398
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core golden in point 10
+          slot 5 io=false .v=10.5 expected=10.5
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core golden in point 10
+          slot 6 io=false .v=1.37325 expected=1.37325
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core golden in point 10
+          slot 7 io=false .v=1.21169 expected=1.21169
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core golden in point 10
+          slot 8 io=true .v=1.37325 expected=1.37325
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core golden in point 10
+          slot 9 io=true .v=1.14855 expected=1.14855
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core golden in point 10
+          slot 10 io=true .v=0.816355 expected=0.816355
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core golden in point 10
+          slot 11 io=true .v=3.49424 expected=3.49424
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core golden in point 10
+          slot 0 io=false xbar1=-0.302045 xbar2=-0.60409
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core golden in point 10
+          slot 1 io=false xbar1=0.876541 xbar2=1.75308
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core golden in point 10
+          slot 2 io=false xbar1=-1.62763 xbar2=-3.25527
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core golden in point 10
+          slot 3 io=false xbar1=1.42732 xbar2=2.85465
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core golden in point 10
+          slot 4 io=false xbar1=5.61519e-09 xbar2=1.12304e-08
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core golden in point 10
+          slot 5 io=false xbar1=8.99152e-34 xbar2=1.7983e-33
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core golden in point 10
+          slot 6 io=false xbar1=-0.542521 xbar2=-1.08504
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core golden in point 10
+          slot 7 io=false xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core golden in point 10
+          slot 8 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core golden in point 10
+          slot 9 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core golden in point 10
+          slot 10 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer core golden in point 10
+          slot 11 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:443: MESSAGE: V3 ok (integrate_layer core golden in)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 2472 | 2472 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: shot_residual (adjoint not derived yet)
+registry OK

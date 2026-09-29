@@ -11,6 +11,7 @@
 #include "study/bench/functions.hpp"
 #include "study/bench/functions_tierA.hpp"
 #include "study/bench/functions_tierB.hpp"
+#include "study/bench/functions_tierC.hpp"
 #include "bench/gradbench/aad/aad_tool.hpp"   // run_with_stack
 
 #include <algorithm>
@@ -54,14 +55,16 @@ struct host_visitor {
         if constexpr (requires { Fn::points; }) N = std::min<std::size_t>(N, Fn::points);   // Tier A: large calls
         std::mt19937_64 g(0x57ad1e5ull ^ std::hash<std::string>{}(Fn::name));
         std::vector<double> x(N * NI), y(N * NO), grad(N * NI);
-        for (std::size_t p = 0; p < N; ++p)
-            for (int i = 0; i < NI; ++i) {
+        for (std::size_t p = 0; p < N; ++p) {
+            if constexpr (requires { Fn::sample(g, p, x.data()); }) { Fn::sample(g, p, &x[p * NI]); continue; }   // Tier C: consistent states
+            else for (int i = 0; i < NI; ++i) {
                 double lo, hi;
                 if constexpr (requires { Fn::domain(0, lo, hi); }) Fn::domain(i, lo, hi);
                 else { lo = Fn::lo[i]; hi = Fn::hi[i]; }
                 std::uniform_real_distribution<double> u(lo, hi);
                 x[p * NI + i] = u(g);
             }
+        }
         auto pass_primal = [&] {
             for (std::size_t p = 0; p < N; ++p) Fn::primal(&x[p * NI], &y[p * NO]);
         };
@@ -112,6 +115,8 @@ int main(int argc, char** argv) {
         study::tierA::study_functions_tierA(v);
         study::tierB::study_functions_tierB(v);
         study::tierB::study_functions_tierB_host(v);
+        study::tierC::study_functions_tierC(v);
+        study::tierC::study_functions_tierC_host(v);
     });
     return 0;
 }

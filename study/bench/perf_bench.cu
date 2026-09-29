@@ -7,6 +7,7 @@
 //   perf_bench_cuda [--points N] [--runs R] [--warmups W] [name ...]
 #include "study/bench/functions.hpp"
 #include "study/bench/functions_tierB.hpp"   // Tier B: one thread per point at the default sizes
+#include "study/bench/functions_tierC.hpp"   // Tier C: the nine AAD_HD functions (host-only composites excluded)
 
 #include <cuda_runtime.h>
 #include <algorithm>
@@ -64,14 +65,16 @@ struct device_visitor {
         const std::size_t N = opt.points;
         std::mt19937_64 g(0x57ad1e5ull ^ std::hash<std::string>{}(Fn::name));
         std::vector<double> x(N * NI);
-        for (std::size_t p = 0; p < N; ++p)
-            for (int i = 0; i < NI; ++i) {
+        for (std::size_t p = 0; p < N; ++p) {
+            if constexpr (requires { Fn::sample(g, p, x.data()); }) { Fn::sample(g, p, &x[p * NI]); continue; }   // Tier C: consistent states
+            else for (int i = 0; i < NI; ++i) {
                 double lo, hi;
                 if constexpr (requires { Fn::domain(0, lo, hi); }) Fn::domain(i, lo, hi);
                 else { lo = Fn::lo[i]; hi = Fn::hi[i]; }
                 std::uniform_real_distribution<double> u(lo, hi);
                 x[p * NI + i] = u(g);
             }
+        }
         double *dx, *dy, *dg;
         aad::ad<double>* ds = nullptr;
         if constexpr (requires { Fn::n_slots; }) CUDA_CHECK(cudaMalloc(&ds, N * Fn::n_slots * sizeof(aad::ad<double>)));
@@ -147,5 +150,6 @@ int main(int argc, char** argv) {
     }
     study::study_functions(v);
     study::tierB::study_functions_tierB(v);
+    study::tierC::study_functions_tierC(v);
     return 0;
 }

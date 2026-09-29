@@ -44,6 +44,18 @@ $(BUILD)/tierC_counts: tierC_check.cpp $(GOLD_OBJ) $(BUILD)/gold/globals.o $(TIE
 $(BUILD)/tierC_check_faithful: tierC_check.cpp $(MAG_OBJ) $(BUILD)/orig/globals.o $(wildcard faithful/src/forward/tierC/*.hpp)
 	$(CXX) $(DRVFLAGS) -DTIERC_FAITHFUL -I$(MAG)/src -I$(REPO)/include -Ifaithful -I$(REPO) $(filter %.cpp %.o,$^) -o $@ $(LIBS)
 
+# log_likelihood_gradient (study/tierC/grad): -O2 as the brief's timing protocol; the counts build uses a
+# copy of the forward headers with event counters (grad/instrument_counts.py; numerics unchanged)
+GRADFLAGS := -std=c++20 -O2 -Wall -Wextra
+ADJ_HDR := $(wildcard $(REPO)/src/adjoint/*.hpp)
+$(BUILD)/tierC_grad: grad/tierC_grad.cpp $(MAG_OBJ) $(BUILD)/orig/globals.o $(TIERC_HDR) $(ADJ_HDR)
+	$(CXX) $(GRADFLAGS) -I$(MAG)/src -I$(REPO)/include -I$(REPO) $(filter %.cpp %.o,$^) -o $@ $(LIBS)
+$(BUILD)/instr/stamp: grad/instrument_counts.py $(TIERC_HDR)
+	python3 grad/instrument_counts.py $(REPO) $(BUILD)/instr && touch $@
+$(BUILD)/tierC_grad_counts: grad/tierC_grad.cpp $(MAG_OBJ) $(BUILD)/orig/globals.o $(BUILD)/instr/stamp $(ADJ_HDR)
+	$(CXX) $(GRADFLAGS) -DTIERC_GRAD_COUNTS -I$(MAG)/src -I$(REPO)/include -I$(BUILD)/instr -I$(REPO) $(filter %.cpp %.o,$^) -o $@ $(LIBS)
+grad: $(BUILD)/tierC_grad $(BUILD)/tierC_grad_counts
+
 clean:
 	rm -rf $(BUILD)
-.PHONY: all clean
+.PHONY: all clean grad

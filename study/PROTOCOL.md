@@ -736,3 +736,22 @@ study/results/gradbench/                                         GradBench run o
   stripped transitively (`studylib.make_snapshot`, step 4); the first pass never met this because the
   higher levels were not yet installed. `study/results/runs/C/batch.log` is no longer tracked (a tracked
   log that the batch appends to marks later records `git_dirty`); the script commits a dated copy at the end.
+- 2026-09-29 (Session C3, experimenter's decisions on Tier C V4): (1) **V4 for functions calling §7 math is
+  condition-aware without contraction too** (DESIGN.md §9 and decision log; `aad-semantics`, `verify-adjoint`
+  in the same change): bound max(1e-14, 10·d_s)·c, d_s the largest host V2 split defect over the test's
+  points, c as before (1 with `--fmad=false`). Reason: on the `--fmad=false` tree `eos_press` deviated from the
+  host by 1.4e-13, `eos_dP` by 2.4e-13 (∂/∂ρ) and 2.9e-12 (∂/∂T), `eos_density` by 2.7e-14 — device math is not
+  glibc in the last bit and these partials cancel — while their in-kernel V2/V3 passed and their own host
+  split defects are 1.1e-13, 2.4e-13, 5.9e-12, 3.1e-15. The old criterion ("c on nofmad" would not have
+  helped: `eos_press`'s tangent deviates only 9.8e-15) cannot separate that from a wrong adjoint. Like the
+  2026-09-26 V4 amendment it edits the frozen layer's text only for the device check, which no derivation
+  session runs; arithmetic-only functions stay bitwise and every earlier device test passes under the fixed
+  bound, which implies the new one. (2) **nvcc 13.0 device fault, reported, not fixed:** built at NVVM
+  -O2/-O3 (the default), the V4 kernels of `eos_dP` (∂/∂ρ), `eos_density`, `eos_dTdm`, `hydro_rhs` and
+  `rkf45_step` fault with an illegal address (compute-sanitizer: invalid local read in
+  `aad::detail::push`); `study/tierC/cuda_repro/` reduces it to one `eos_dP_adj` call whose `Temp` leaf lives in
+  global memory, which faults at -O2/-O3 and runs, equal to the host to 2e-15, at `-Xcicc -O0/-O1`, `-G` or with
+  thread-local leaves. Host builds of the same calls are clean under gcc and clang ASan (use-after-scope),
+  UBSan and valgrind. Classified as a suspected NVVM code-generation bug (not proven; no other installed
+  toolkit supports C++20). `cuda_test_device_tierC` is built with `-G` (`tests/CMakeLists.txt`); device timing
+  of Tier C (`study/bench`, `perf_bench_cuda`) is off by default for the same reason.

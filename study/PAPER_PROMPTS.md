@@ -348,8 +348,64 @@ derivatives with limited intervention.
 **Gate C:** every Stage A function verified; every repeat passes its hidden test; the assembled
 forward matches MAGRATHEA at the nominal points; the AD gradient sits on the finite-difference
 plateau for every parameter and every directional check agrees; L-BFGS reaches the region Mode 8's
-chain finds; judgement calls reviewed by you. Stage B (C3: three layers, TRAPPIST-1 f) only after
+chain finds; judgement calls reviewed by you. Stage B (C4: three layers, TRAPPIST-1 f) only after
 Gate C.
+
+*Status 2026-09-29: C1 and C2's derivations are done (all 12 functions verified; hidden 60/60;
+∇θ log 𝓛 from the agents' adjoints validated at 18 points, `study/results/tierC.md`). The functions differ
+from C1's plan (`eos_dP` replaced `eos_dP_fd`; `evolve_step` added) and the layer is 4 — see
+`study/HANDOFF.md`. C3 completes Stage A.*
+
+### Session C3 — complete Tier C Stage A
+
+> Read `study/HANDOFF.md`, `study/tierC_spec.md` and `study/results/tierC.md` first. Branch `Paper_TierC`;
+> start from a clean tree. The installed Tier C adjoints and `study/tierC/grad/` (`log_likelihood_gradient`)
+> are the objects under test; do not re-derive anything and do not change the frozen layer (`.claude/`,
+> DESIGN.md, `include/aad/`, `tests/adjoint/verify.hpp`) without asking me for an amendment.
+>
+> 1. **Inference demonstration (brief §10).** Make a comparison copy of Mode 8's sampler in `study/tierC/`
+>    with the mass double-count corrected (the chain's target is L·N(M_obs, σ_M) in the original; the
+>    copy samples the stated posterior — say exactly what you changed). With the TRAPPIST-1 f observations
+>    of `run/mode8.cfg` (M = 1.039 ± 0.031, R = 1.045 ± 0.013), two layers, the tightened tolerances and fixed
+>    seeds: (a) run the corrected Metropolis–Hastings chain long enough for a stable posterior mean and
+>    covariance (report ESS); (b) find the MAP by L-BFGS (or BFGS) on −log p = −log 𝓛 − log prior using
+>    `log_likelihood_gradient`, from ≥ 3 starts, in an unconstrained parameterisation of f_core ∈ (0, 1)
+>    (logit) rather than clipping; report iterations, function and gradient evaluations, wall time and the
+>    optimum; (c) compare the MAP with the chain's mode and the local curvature (Hessian by central
+>    differences of the AD gradient) with the chain's covariance. Also report the original (uncorrected)
+>    chain's result, to show what the double count does. Plot the chain with the MAP marked.
+> 2. **Performance (brief §13, PROTOCOL §8).** On the installed adjoints: `study/bench`-style host timing of
+>    each Tier C function (adjoint / primal, median of 20 after 3 warm-ups) and of the whole gradient
+>    (T_grad / T_primal, against a centred-difference gradient), every verified repeat timed for the three
+>    composites; peak memory of the host-only adjoints (`std::deque` storage). Baselines on the same
+>    forward headers, gradients checked against aad's first: CoDiPack (tape; record tape size) and Enzyme
+>    where it differentiates the function correctly, on the g++/clang × `-O2`/`-O3` matrix, ratios within one
+>    build. If Enzyme or CoDiPack cannot handle a host-only function (templates, `std::deque`, the GSL
+>    driver), say why and time what they can. Discuss the 10× cost of `shot_residual_adj` (recompute at every
+>    composite call) with a measurement of where the time goes.
+> 3. **V4** for the `AAD_HD` Tier C functions (`debye3`, `rkf45_hnew`, `mode8_loglik`, `eos_press`,
+>    `eos_dP`, `eos_density`, `eos_dTdm`, `hydro_rhs`, `rkf45_step`) in `tests/cuda/test_device_tierC.cu`,
+>    gating on `build-cuda-nofmad` and reporting the default-FMA tree with its condition factors.
+> 4. **Report and gate.** Extend `study/tierC_report.py` with the inference, performance, baseline and V4
+>    sections; regenerate `study/results/tierC.md`; check Gate C item by item and tell me which items hold.
+>    Record judgement calls. Commit per step; update `study/HANDOFF.md` at the end.
+
+### Session C4 — Stage B, TRAPPIST-1 f (after Gate C)
+
+> Stage B of the brief: three layers (core, mantle, hydrosphere), no atmosphere, θ = (M, f_core, f_mantle)
+> with f_water = 1 − f_core − f_mantle (and a logit/softmax parameterisation for optimisation), following
+> Rice et al. (2025): `water_legacy` hydrosphere (analytic EOS: Valencia water, Feistel & Wagner Ice Ih,
+> Bezacier Ice VI/VII, Grande Ice X; its `Ice_Dummy` region flagged), 218 K surface, `study/tierC_assessment.md`
+> §8. Plan first and stop at a checkpoint: the new forward functions (hydrosphere EOS and phase diagram,
+> changes to `shot_residual` for a third layer), which existing functions change (and so which installed
+> adjoints become stale and must be re-derived), the massless-layer branch at f_water → 0, the tolerances
+> Stage B needs (assessment: fit 1e-12 / ODE 1e-14, ≈ 20 s per solve — say whether that is acceptable for
+> V1 and for inference), and the hidden-test design. Run the forward-code audit (`study/auditor/`) on the
+> new functions first if I have approved it by then. Then extract, test against MAGRATHEA, freeze hidden
+> tests, run the derivations leaves first with `study/run_tierC.sh`, validate the three-parameter gradient
+> as in C2, and repeat the C3 inference on TRAPPIST-1 f, comparing the water mass fraction with Rice et al.
+> (16.2 % ± 9.9 % with broad core fraction; 6.9 % ± 2.0 % with an Earth-like mantle-to-core ratio) and
+> stating every difference in model assumptions.
 
 ---
 

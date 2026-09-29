@@ -1,86 +1,92 @@
-# aad study handoff after Tier B
+# aad study handoff — Tier C derivations done, Tier C completion next
 
-2026-09-26 · Andrew Green · living copy (still shows the state after Tier A): https://claude.ai/code/artifact/1b842a9b-69a0-4ef1-96e7-2275e7b03857
+2026-09-29 · Andrew Green · branch `Paper_TierC` of `greandrew/tad` (tracks `origin/Paper_TierC`, local commits
+not yet pushed). Read this, then `study/PROTOCOL.md` (§13 and the Amendments from 2026-09-26 on) and
+`study/tierC_spec.md` before touching Tier C.
 
 ## Where things stand
 
-Tiers A and B are finished and Gates A and B are met. All work is on branch `Paper_TierA` of `greandrew/tad`; it is not pushed and has no pull request.
-
 | Session | Status | What it produced |
 | --- | --- | --- |
-| A1–A3 GradBench | done | 7 forward functions for gmm, ba, ode, llsq; 35/35 runs verified; `study/results/tierA.md` |
-| B1 Tier B forwards | done | 6 forwards in `src/forward/tierB/`, primal tests `tests/primal/`, frozen hidden tests `study/hidden_tests/tierB/`, spec `study/tierB_spec.md`, PROTOCOL §12 |
-| B2 Tier B runs | done | 30/30 verified, 30/30 first-attempt APPROVE, 30/30 pass the hidden tests; $47; r0 installed; V4; bench; baseline matrix; `study/results/tierB.md` |
-| B3 Tier B `full` rerun on layer 2 | done | 29/30 verified, 30/30 first-attempt APPROVE, 30/30 hidden pass, 1 blinding violation (attempted, refused); $47.74; `study/results/tierB_layers.md` |
-| C1 Tier C: MAGRATHEA assessment, extraction, hidden tests | done | 12 functions in `src/forward/tierC/` (pending); spec `study/tierC_spec.md`; exact phase boundaries (implicit dR/dθ within 2.5e-7 of finite differences; faithful port 2.1 %/1.0 % off); hidden tests frozen (`909b8e28…`) |
-| C2 Tier C runs, domain checks, performance | derivations done | 12 functions verified (levels 1–6 layer 3: 44/45; levels 7–9 layer 4: 15/15); hidden 60/60; ∇ log 𝓛 from the agents' adjoints within 3–7e-7 of finite differences at 18 points, 1.58× a solve; `study/results/tierC.md`. Open: MAP vs Mode 8, baselines, V4, Stage B |
-| D1, D2, W | open | |
+| A1–A3 GradBench | done (layer 1) | 7 forwards; 35/35 verified; `study/results/tierA.md` |
+| B1–B2 Tier B | done (layer 1) | 6 forwards, hidden tests, 30/30 verified; installed r0 adjoints, bench, baseline matrix; `study/results/tierB.md` |
+| B3 Tier B `full` reruns | done | layer 2: 29/30 (1 blinding violation); layer 3: 30/30, hidden 30/30; `study/results/tierB_layers.md` |
+| C1 Tier C setup | done | MAGRATHEA assessment, extraction (12 functions, `src/forward/tierC/`), primal regression, hidden tests (frozen `522e54c5…`), spec `study/tierC_spec.md` |
+| C2 Tier C derivations | done | all 12 verified and installed (levels 1–6 on layer 3: 44/45; levels 7–9 on layer 4: 15/15); hidden 60/60; end-to-end ∇θ log 𝓛 from the agents' adjoints; `study/results/tierC.md` |
+| **C3 complete Tier C Stage A** | **next** | MAP vs Mode 8, performance and baselines, V4, Gate C (prompt in `study/PAPER_PROMPTS.md`) |
+| C4 Stage B (TRAPPIST-1 f) | open | after Gate C (prompt in `study/PAPER_PROMPTS.md`) |
+| D1, D2, W | open | Tier D size: 6 Tier B + 12 Tier C functions |
 
-## Tier A and B results in brief
+## Tier C in brief (details: `study/results/tierC.md`, `study/tierC/GRADIENT.md`)
 
-| | Tier A (GradBench) | Tier B (classic kernels) |
+- **Target:** MAGRATHEA (`Huang-CL/Magrathea@4c560f36`, MIT; clone at `~/Downloads/Magrathea`, denied to
+  sessions), Stage A: two-layer planet radius and the Mode 8 log-likelihood, θ = (M, f_core). Brief:
+  `study/tierC_brief.md` (verbatim); assessment: `study/tierC_assessment.md`.
+- **Functions** (dependency levels): `debye3`, `rkf45_hnew`, `mode8_loglik` · `eos_press` · `eos_dP` ·
+  `eos_density`, `eos_dTdm` · `hydro_rhs` · `rkf45_step` · `evolve_step` (host-only) · `integrate_layer`
+  (host-only) · `shot_residual` (host-only). Installed: the lowest verified repeat of each.
+- **Gradient:** `study/tierC/grad/tierC_grad.cpp` — solve with MAGRATHEA's Brent + GSL hybrids on
+  `shot_residual<double>`, implicit rule (3×3 Jᵀλ), one `shot_residual_adj` call + `mode8_loglik_adj`. At
+  the 18 D6 points: vs central differences 3–7e-7 (plateau h = 1e-4…1e-6), vs dual 1e-14, 90 directions
+  6.3e-7; no non-finite path taken; 1.58× a solve (centred differences 4.06×); one `shot_residual_adj` =
+  10.3 primal shots.
+- **Modifications of MAGRATHEA** (spec D3): exact phase-boundary location; analytic EOS partials;
+  non-differentiated step-size controller; templated GSL ports (GPL-3.0-or-later); implicit shooting
+  derivative in the driver. Primal vs MAGRATHEA ≤ 1.1e-13 in R.
+- **Findings for the paper:** finite-difference partials unverifiable under fixed §9 bounds (5/5 failed);
+  §9's fixed bounds reject correct adjoints of a real application (→ layer 3); replay of discarded non-finite
+  work poisons adjoints (5 of 7 layer-3 failures, reviewers traced it; → layer 4); the frozen hidden tests
+  miss that path; the faithful port's derivative is 1–2 % off at phase boundaries.
+- **Cost so far:** Tier C ≈ $490 over layers 2–4; Tier B reruns ≈ $100.
+
+## Layers (each an amendment; Tier D pairs on the latest)
+
+| layer | change | runs on it |
 | --- | --- | --- |
-| Runs verified | 35/35 | 30/30, and 30/30 pass the experimenter's hidden tests |
-| First-attempt APPROVE | 31/35 (REJECTs: R7 dead adjoints ×4, one ARGS class) | 30/30 (findings: TBR-line format only) |
-| Cost | $45.58, about 4 min per run | $47, 3–9 min per run |
-| vs CoDiPack | aad 2.7–3.3× faster (GradBench, g++ -O2) | aad faster in 27 of 28 matrix cells, 1.3–12.6×; LIBOR Nmat 40 at g++ -O2 is 0.71 (g++ does not inline one `aad::exp` node) |
-| vs Enzyme | faster on ba, within 1.7× on gmm, llsq | level on Lorenz and Roe; Enzyme faster on stencil (0.37), piecewise (0.75), Burgers at clang -O3 (0.60); Enzyme's LIBOR gradient wrong in every optimised build |
-
-Findings the paper must discuss: the reviewer approved the `T(0)`-initialised `ad<T>` accumulator in 7/7 Tier B occurrences but rejected it in 4/5 Tier A ones (R7 inconsistency); `roe_flux` writers split 3 shared-scattered / 2 private on the ARGS class, all approved (R9 exercised, unplanned); every `stencil_inplace` adjoint records index-only grid-edge conditions as branches (correct, costly).
+| 1 | original DESIGN | Tier A; Tier B (B2) |
+| 2 | R5: bounded and host-only loops | Tier B rerun; Tier C levels 1–3 first pass |
+| 3 | V1/V2 condition-aware (same-path rounding, `long double` V1 reference, unit-invariant floor); non-differentiated outputs (`scalar_t`, `aad::value`) | Tier B rerun (30/30); Tier C levels 1–6 (installed) |
+| 4 | zero seeds push nothing (`adj(y) = e` skips `propagate` when the seed is 0) | Tier C levels 7–9 (installed) |
 
 ## Decisions the next session must respect
 
-Each is recorded as an amendment in `study/PROTOCOL.md`; do not undo one without a new amendment.
-
-1. **Model pin.** The `full` variant pins writer and reviewer to `claude-opus-5-5`; a Fable writer is only ever a separate variant.
-2. **Frozen agentic layer.** `.claude/` and DESIGN.md do not change between tiers. Two exceptions so far: V4 under FMA contraction is condition-aware (DESIGN.md §9, 2026-09-26), a device check no derivation session runs; and **layer 2** (2026-09-26): R5 allows bounded loops (run-time count under a cap `NMAX`, recorded in an `int`) and host-only functions (`AAD_HOST`, uncapped loops, `std::deque` storage). Tiers A and B ran on layer 1; Tier B `full` is rerun on layer 2 (layer-1 records in `study/results/layer1/`).
-3. **Hidden tests.** Each tier's functions get experimenter-written hidden tests under `study/hidden_tests/tier<X>/`, frozen by `SHA256SUMS` (hash in PROTOCOL) before the first run; `study/hidden_verify.py` runs them on every repeat.
-4. **Dependencies.** The harness does not derive dependencies: leaves first, install the lowest verified repeat verbatim, commit, then the composite.
-5. **Clean tree; side work under a denied directory.** Never edit tracked files while a batch runs. Side work goes in a git worktree **under `~/Downloads`** (denied); a sibling of the repository is *not* denied (Tier B blinding incident, PROTOCOL amendment of 2026-09-26).
-6. **Timing.** Host baselines as the g++/clang × `-O2`/`-O3` matrix, ratios within one build; `study/bench` stays at `-O2` (PROTOCOL §8). Tier A is re-timed across the matrix after Tier D.
-7. **Blinding.** GradBench's tool and reference directories and `~/Downloads` are on the deny list.
+1. **Model pin:** writer and reviewer `claude-opus-5-5` (`full`).
+2. **Frozen layer between tiers,** changed only by amendment (layers 2–4 above). Do not change `.claude/`,
+   `DESIGN.md`, `include/aad/`, `tests/adjoint/verify.hpp` without one.
+3. **Hidden tests** frozen by `SHA256SUMS` before runs; `study/hidden_verify.py --tier X` on every repeat.
+   `hidden_verify` rewrites existing `.hidden.json` timestamps: restore committed ones (`git checkout`)
+   unless a new result is intended.
+4. **Dependencies leaves first:** `study/run_tierC.sh [start-level]` runs, installs
+   (`study/install_repeat.py`), tests and commits level by level; the snapshot strips dependents
+   transitively.
+5. **Clean tree during batches;** side work in a worktree under `~/Downloads` (denied). Never commit a file a
+   running batch appends to.
+6. **Blinding:** nothing outside `study/` may name `study/`, hidden tests or the specification (a writer
+   followed such a pointer in B3 and C2).
+7. **Tier C V4** gates on the `--fmad=false` tree; default-FMA reported.
+8. **Timing:** host baselines on the g++/clang × `-O2`/`-O3` matrix, ratios within one build.
+9. **No per-session caps** (turns, budget, wall) since 2026-09-26; `STUDY_STEP_*` set one for smoke tests only.
 
 ## How to run things
 
-All commands run from the repository root.
-
 | Task | Command |
 | --- | --- |
-| One blinded run | `study/run_derivation.sh <tier> <file>::<name> full <r>` |
-| A batch, resumable | `study/run_batch.sh <tier> full 5 <file>::<name> ...` (leaves first; skips recorded indices) |
-| Hidden tests on every repeat | `study/hidden_verify.py --tier <X>` (checks the frozen hashes first) |
-| Re-verify / re-scan a finished run | `study/reverify.py <record.json>` · `study/check_blinding.py [--update] <record.json>` |
-| Tables from all records | `python3 study/collect.py` |
-| Host and device timing | `study/bench/run_perf.sh <tier> <entry> ...` |
-| Time every repeat | `study/bench/run_repeats_tierB.sh 5` (Tier A: `run_repeats.sh`) |
-| Baseline matrix | `study/baselines/tierB/run_baselines.sh [entry ...]` (g++ host; clang + Enzyme in GradBench's `tool-enzyme` image) |
-| Tier reports | `study/tierA_report.py`, `study/tierB_report.py` (prose in `study/results/tierB_notes.json`) |
-| Device tests | `ctest --test-dir build-cuda -R cuda_` and `build-cuda-nofmad` (both trees configured) |
-
-Gotchas: the GradBench CLI needs `cargo` (installed only in a scratchpad so far); `rm -rf` is denied (use `rm -r`); the CPU governor is `schedutil` (no passwordless sudo); `perf` is not permitted (`perf_event_paranoid`); large adjoints keep storage on the stack (`perf_bench` runs on a 1 GiB thread); an adjoint using `aad::shared` needs its `ad` slots in global memory on device (`n_slots` in `study/bench/functions_tierB.hpp`).
+| Tier C levels | `study/run_tierC.sh [start-level]` (resumable; commits per level) |
+| One batch / run | `study/run_batch.sh <tier> full 5 <file>::<name> ...` · `study/run_derivation.sh <tier> <file>::<name> full <r>` |
+| Hidden tests | `study/hidden_verify.py --tier <B|C>` |
+| Tier C gradient | `cd study/tierC && make grad`; from `~/Downloads/Magrathea`: `…/build/tierC_grad_counts check <k>` (k = 0…17), `…/build/tierC_grad time <k> 7`; `grad/summarise.py <dir>` |
+| Tier C primal / equivalence | `study/tierC/README.md` (`tierC_check equiv|q6`, golden regeneration) |
+| Reports | `study/tierC_report.py`, `study/tierB_layers.py`, `study/tierB_report.py`, `study/collect.py` |
+| Device tests | `ctest --test-dir build-cuda -R cuda_`, `build-cuda-nofmad` |
 
 ## Open issues
 
-- [ ] **Push and review.** `Paper_TierA` is local only; push it and open a pull request into `master`.
-- [ ] **R7 reviewer consistency.** `T(0)`-initialised `ad<T>` accumulators: approved 7/7 in Tier B, rejected 4/5 in Tier A. The layer is frozen; the paper reports it as reviewer variance unless the user decides otherwise.
-- [ ] **Re-time Tier A across the compiler × optimisation matrix**, after Tier D.
-- [ ] **Which Tier A adjoint to report.** The installed `llsq_term` r0 is 15–18 % slower than the other repeats; keep "lowest verified index" or state an alternative.
-- [ ] **Index-only conditions recorded as branches** (`stencil_inplace`).
-- [ ] **Timing conditions.** `schedutil`, GradBench containers unpinned.
-- [ ] **ode checkpointing**, **Fable robustness check**, **permission denials for long tool outputs** — optional.
-- [x] V4 tolerance for ill-conditioned functions (condition-aware, DESIGN.md §9) · Enzyme LIBOR bug (no reproducer) · Tier A reviewer consistency (reported as variance).
-
-## Key files
-
-| Path | What it holds |
-| --- | --- |
-| `study/PROTOCOL.md` | Normative protocol; §11 Tier A, §12 Tier B; Amendments log every change |
-| `study/PAPER_PROMPTS.md` | Session prompts |
-| `study/results/tierA.md`, `study/results/tierB.md` | Tier write-ups (generated) |
-| `study/results/runs/<tier>/<name>/full/r<k>.json` | Run records (`.hidden.json` for Tier B hidden tests; `.artifacts/` holds adjoint, test, sessions) |
-| `study/tierB_spec.md`, `study/hidden_tests/tierB/` | Tier B specifications and frozen hidden tests |
-| `study/lib/derive_run.py`, `study/lib/studylib.py` | Harness |
-| `study/bench/`, `study/baselines/tierB/` | Timing harness (host, device) and baseline matrix |
-| `src/forward/{gradbench,tierB}/`, `src/adjoint/`, `adjoints.toml` | Forwards, installed adjoints, registry (13 study functions `verified`) |
-| `tests/primal/`, `tests/cuda/test_device_tierB.cu` | Tier B primal tests and V4 |
-| `study/denied_paths.txt` | Directories no derivation session may read |
+- [ ] **C3** (next): MAP vs Mode 8; performance and CoDiPack/Enzyme baselines; Tier C V4; Gate C.
+- [ ] **C4** Stage B after Gate C.
+- [ ] **Auditor proposal** (`study/auditor/`): experimenter's three decisions pending (one agent or two,
+      placement, evaluation as its own experiment / Tier D variant).
+- [ ] **Push** `Paper_TierC` and open a pull request into `master` when you choose.
+- [ ] Carried over: R7 reviewer consistency (reported as variance); re-time Tier A on the matrix after Tier D;
+      which Tier A `llsq_term` repeat to report; index-only conditions recorded as branches; `schedutil`.
+- [ ] Tier B report (`study/results/tierB.md`) still describes layer 1 with the layer-1 installed adjoints;
+      layers 2–3 are in `tierB_layers.md`.

@@ -58,7 +58,7 @@ for f in sorted(Path(tmp).glob("*.jsonl")):
                "git_commit": commit, "git_dirty": dirty,
                "adjoint_file": f"src/adjoint/{d['base']}_adj.hpp", "adjoint_sha256": sha(f"src/adjoint/{d['base']}_adj.hpp"),
                "protocol": {"warmups": d["warmups"], "runs": d["runs"], "statistic": "median", "pinned_core": int(core),
-                            "cpu_governor": gov, "optimisation": "-O2", "points": d["points"]},
+                            "cpu_governor": gov, "optimisation": "-" + build.split("-")[1], "points": d["points"]},
                "result": d,
                "environment": {"hostname": platform.node(), "cpu": sh("lscpu | sed -n 's/^Model name: *//p'"),
                                "compiler": d["compiler"], "enzyme_image": image if build.startswith("clang") else None,

@@ -438,12 +438,12 @@ forward        = "src/forward/tierC/shot_residual.hpp"
 forward_sha256 = "bc60c1f6373ae1a6b12acd6d683aad14eb5887435b077eaa22ccc83b909ac9d2"
 adjoint        = "src/adjoint/shot_residual_adj.hpp"
 test           = "tests/adjoint/test_shot_residual.cpp"
-depends_on     = ["integrate_layer", "eos_density", "eos_dP"]
+depends_on     = ["eos_density", "eos_dP", "integrate_layer"]
 shared         = []
 profile        = "host"
 status         = "verified"
-verified_at    = "2026-09-28"
-reviewer_notes = "Independent SSA/TBR agree; R1\u2013R9 ok (15 recorded failure bools replacing the early returns, F written once per path, four integrate_layer calls with separate out/ctl, forced dead-adjoint locals gneg/yo[1..2]/rs_o0); V1 \u2264 3.8e-7, V2 \u2264 6.7e-11 (condition factor up to 643), V3 ok on 3 cases (core fit, bfit shift, mantle fit at P0 = 1 GPa); no format findings; brg arm by inspection only; extrapolation arms V2/V3 only; be_i at P0 = 1e5 untested because integrate_layer_adj returns NaN on its P_stop retry exit. [installed from study run C/shot_residual/full/r0]"
+verified_at    = "2026-09-29"
+reviewer_notes = "APPROVE: exact mirror of the guarded forward (sA\u2013sM chain, bf/bg/bm/bxi/bc/bxo recorded); R1\u2013R9 clean; TBR/ARGS in format; V1 \u2264 8.0e-7, V2 \u2264 9.3e-10 (condition factor 18.96) / 1.2e-14, V3 ok on all three cases, including the liquid-core (ph_c == 1) case that the previous review asked for. [installed from study run C/shot_residual/full/r0]"
 
 [[function]]
 name           = "mode8_loglik"

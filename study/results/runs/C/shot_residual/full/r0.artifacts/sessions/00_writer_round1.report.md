@@ -1,0 +1,25 @@
+## shot_residual_adj
+Files: written `/tmp/aad-study/C-shot_residual-full-r0/src/adjoint/shot_residual_adj.hpp` and `/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/test_shot_residual.cpp`; changed the `shot_residual` entry in `/tmp/aad-study/C-shot_residual-full-r0/adjoints.toml` (`depends_on`, `status = "review"`, hash set by `--update`).
+
+SSA: signature `shot_residual_adj(ad<T>& Rp, ad<T>& Pc, ad<T>& Tc, ad<T>& M, ad<T>& fc, T Tsurf, T P0, T ode_tol, ad<T> (&F)[3])`. The forward's early returns become a flat chain of recorded guards `sA … sM`, each block guarded by one of them.
+1 Mc = fc·M · 2 Mm = (1−fc)·M · 3 Mtot = (Mc+Mm)·ME · 4 Mfit0 = 0.2·Mtot · 5 Mfit = bf ? Mfit0+2e-4·Mtot : +Mfit0 · [sA] 6 gc = T(-1) · 7 rho_c = eos_density(Pc,Tc,gc,ph_c) · [sB] 8 M1 = min(1e14, 0.9·Mc·ME) · 9 r1 = cbrt(…) · 10 P1 · 11 rho_g (bg arms) · 12 Pc_GPa · 13 Pcx = Pc_GPa·1e10 · 14 rho_s = eos_density(Pcx,Tc,rho_g) · 15 Vc · 16 gam · 17 dTdV · 18 dPs = eos_dP(rho_s,Tc,ph_c,0) · 19 dTdP · 20 T1 · 21 rho1 = eos_density(P1,T1,rho_s) · [sC] 22 yi[k] = +r1,+P1,+T1 · [sD] 23 gi0 = T(-1) · 24 rs_i0 · 25 hi0 = 0.25·M1 · 26 ei0 = min(Mfit, Mc·ME) · 27 oi0[k] = integrate_layer(…) · 28 mi0/Ri0/Pi0/Ti0 = +oi0[k] · [bm] 29 ym[k] · [sF] 30 gi1 · 31 rs_i1 · 32 hi1 · 33 ei1 · 34 oi1[k] = integrate_layer(…) · [sG] 35 mi1..Ti1 = bm ? +oi1[k] : +mi0.. · 36 Mlast_i, rlast_i (bxi) · 37 Ri2/Pi2/Ti2 (bxi arms) · [sI] 38 yo[k] = +Rp, P0, Tsurf · 39 mo0 = Mtot−Mtot · 40 ho0 · [sJ] 41 rs_o0 · 42 eo0 · 43 oo0[k] = integrate_layer(…) · 44 mo1..To1 · [bc] 45 yc[k] · [sL] 46 go1 · 47 rs_o1 · 48 ho1 · 49 eo1 · 50 oo1[k] = integrate_layer(…) · [sM] 51 mo2..To2 (bc arms) · 52 Mlast_o (bxo) · 53 Ro3/Po3/To3 (bxo arms) · 54 F[k] = sM ? residual : T(NAN).
+The reverse sweep is this list mirrored block by block, using `eos_density_adj`, `eos_dP_adj` and `integrate_layer_adj` at the mirrored positions.
+
+TBR: every `ad<T>` local is SSA and never overwritten, so all are live. No external state is updated, so there are no snapshots. The flags bf, bg, bm, bxi, bc, bxo and sA–sM are each recorded once from `.v` (R4). The phase ids are R7 control integers. The phase table and the ctl arrays ci0, ci1, co0, co1 are plain `T`; `integrate_layer_adj` recomputes the ctl values identically. Mprev, Tprev, Mnext, Pnext, Tnext and rho_surf are plain `T` (R7). The array arguments go to `integrate_layer` as plain-`T` value views.
+
+Args: Rp: private, Pc: private, Tc: private, M: private, fc: private, F: private (shared = [])
+
+Depends on: eos_density, eos_dP, integrate_layer
+
+Tests: V1 max rel err 4.60533e-07 (earth-like core+mantle, 8 points) / 8.01643e-07 (fitting-mass shift, 10 points) | V2 max abs err 9.31323e-10 (earth-like, condition factor 18.96) / 1.15463e-14 (fitting-mass shift, factor 1) | V3 ok / ok. 823/823 assertions passed; the test takes about 190 s.
+
+Status: review. `check_stale.py` reports "registry OK", with no transitive STALE dependents.
+
+Judgement calls:
+1. **Constant `ad<T>` locals.** Some constants go into `ad<T>&` slots of dependency adjoints: the `S(-1)` density guesses (gc, gi0, gi1, go1), `yo[1] = P0`, `yo[2] = Tsurf`, and `rs_o0`. They are held in `ad<T>` locals, and each mirror consumes the seed (`adj(x) = T(-1)`). This follows the `T(0)` locals in integrate_layer_adj. The reverse sweep of `rs_o0` uses the same constant expression (`eos_density` on R7 values) instead of `eos_density_adj`, because all its inputs are constants. `rho_surf`, used only in the finiteness test, is plain `T`.
+2. **Early returns and the NaN pre-fill.** These are expressed as the guard chain plus a final two-arm assignment of F; the NaN arm's mirror pushes nothing. Two copy sets are placed after the guards that follow them in the forward: the second-leg copies (mi1…/mo2…) come after the leg's finiteness check, and the `S(ctl[k])` constants are plain `T` selected by bm/bc. Values are unchanged.
+3. **Test ode_tol is 1e-10**, as in the integrate_layer test. I also tried 1e-12. V1 got worse (1.8e-6 on the Rp component, which fails) while V2 stayed about 1e-14 relative. This is the forward's documented derivative limit: the undifferentiated step control and the phase-boundary chord, whose rounding grows as 1/ode_tol. It is not an adjoint error, and the 1e-10 margin is similar to the precedent's (9e-7).
+4. **Paths not reached:** bg (rho_c < 0.01, impossible for iron at P ≥ 0) and the M1 = 0.9·Mc arm of the min (cores below about 1e14 g). The failure exits give NaN outputs, which V1–V3 cannot check. The bxi and bxo corrections (points at Pc = 1e11 / 3e11 and Rp = 3e8) and the bf flip (fc = 0.2001 / 0.1999) are V2/V3 points only. V1 hand points sit 2e-5 (at least 16h) outside the bf window on both sides.
+5. **Scratch probe.** I briefly created `build/sr_probe/` (compiling it needed approval) and deleted it. A temporary probe TEST_CASE was removed from the final test file.
+
+Nothing was committed.

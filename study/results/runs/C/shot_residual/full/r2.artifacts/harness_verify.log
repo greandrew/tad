@@ -1,0 +1,353 @@
+$ cmake --build build -j
+[  2%] Built target test_math
+[  4%] Built target test_core
+[  6%] Built target adjoint_ba_reproj
+[  9%] Built target adjoint_burgers_steps
+[  9%] Built target adjoint_attenuate
+[ 12%] Built target adjoint_chain
+[ 12%] Built target adjoint_ba_weight
+[ 14%] Built target adjoint_clamp_pow
+[ 16%] Built target adjoint_eos_dP
+[ 19%] Built target adjoint_eos_dTdm
+[ 19%] Built target adjoint_debye3
+[ 22%] Built target adjoint_f_example
+[ 22%] Built target adjoint_eos_press
+[ 26%] Built target adjoint_gmm_beta
+[ 24%] Built target adjoint_exponential_tail
+[ 28%] Built target adjoint_gmm_loglik
+[ 32%] Built target adjoint_evolve_step
+[ 32%] Built target adjoint_gmm_log_wishart
+[ 37%] Built target adjoint_lambert_w
+[ 37%] Built target adjoint_hydro_rhs
+[ 40%] Built target adjoint_integrate_layer
+[ 40%] Built target adjoint_lambert_w_host
+[ 41%] Built target adjoint_llsq_term
+[ 42%] Built target adjoint_libor_pathwise
+[ 44%] Built target adjoint_lorenz_rk4
+[ 46%] Built target adjoint_mode8_loglik
+[ 48%] Built target adjoint_ode_rk4_step
+[ 50%] Built target adjoint_eos_density
+[ 53%] Built target adjoint_ring_fractions
+[ 54%] Built target adjoint_piecewise_mix
+[ 56%] Built target adjoint_rational
+[ 58%] Built target adjoint_rkf45_hnew
+[ 59%] Built target adjoint_rkf45_step
+[ 65%] Built target adjoint_stencil_inplace
+[ 65%] Built target adjoint_shot_residual
+[ 65%] Built target adjoint_roe_flux
+[ 67%] Built target adjoint_poly
+[ 68%] Built target adjoint_sf_substeps
+[ 69%] Built target primal_burgers_steps
+[ 71%] Built target primal_debye3
+[ 73%] Built target primal_eos_dP
+[ 74%] Built target primal_eos_dTdm
+[ 76%] Built target primal_eos_press
+[ 78%] Built target primal_evolve_step
+[ 80%] Built target primal_hydro_rhs
+[ 81%] Built target primal_eos_density
+[ 83%] Built target primal_libor_pathwise
+[ 85%] Built target primal_integrate_layer
+[ 87%] Built target primal_lorenz_rk4
+[ 89%] Built target primal_mode8_loglik
+[ 92%] Built target primal_rkf45_step
+[ 92%] Built target primal_piecewise_mix
+[ 93%] Built target primal_roe_flux
+[ 95%] Built target primal_rkf45_hnew
+[100%] Built target primal_shot_residual
+[100%] Built target primal_stencil_inplace
+
+$ adjoint_shot_residual -tc='V1 finite difference: *'
+CK( 0 <= 1e-06 )
+  logged: V1 shot_residual moved fitting point point 7 output 5 component 6 x=0.580296 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual moved fitting point point 7 output 5 component 7 x=0.813566 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 9.63894e-08 <= 7.34719e-06 )
+  logged: V1 shot_residual moved fitting point point 7 output 6 component 0 x=1.19617 fd=7.34719 ad=7.34719 tangent rounding r=5.32907e-15
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.14338e-10 <= 1.20596e-06 )
+  logged: V1 shot_residual moved fitting point point 7 output 6 component 1 x=0.73479 fd=1.20596 ad=1.20596 tangent rounding r=2.22045e-15
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 6.60869e-12 <= 1e-06 )
+  logged: V1 shot_residual moved fitting point point 7 output 6 component 2 x=0.969487 fd=0.0214203 ad=0.0214203 tangent rounding r=9.05526e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 9.08219e-07 <= 3.22691e-06 )
+  logged: V1 shot_residual moved fitting point point 7 output 6 component 3 x=1.03577 fd=-3.22691 ad=-3.22691 tangent rounding r=3.55271e-15
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 7.45747e-12 <= 1e-06 )
+  logged: V1 shot_residual moved fitting point point 7 output 6 component 4 x=0.800128 fd=-0.000656932 ad=-0.000656932 tangent rounding r=6.89553e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual moved fitting point point 7 output 6 component 5 x=0.0308338 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual moved fitting point point 7 output 6 component 6 x=0.580296 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual moved fitting point point 7 output 6 component 7 x=0.813566 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 7.14519e-09 <= 1e-06 )
+  logged: V1 shot_residual moved fitting point point 7 output 7 component 0 x=1.19617 fd=0.97559 ad=0.97559 tangent rounding r=6.66134e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 6.74899e-11 <= 1e-06 )
+  logged: V1 shot_residual moved fitting point point 7 output 7 component 1 x=0.73479 fd=0.0849392 ad=0.0849392 tangent rounding r=3.60822e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 4.94366e-12 <= 1e-06 )
+  logged: V1 shot_residual moved fitting point point 7 output 7 component 2 x=0.969487 fd=0.24699 ad=0.24699 tangent rounding r=1.66533e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.25578e-07 <= 1e-06 )
+  logged: V1 shot_residual moved fitting point point 7 output 7 component 3 x=1.03577 fd=-0.435783 ad=-0.435783 tangent rounding r=6.66134e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 9.35571e-13 <= 1e-06 )
+  logged: V1 shot_residual moved fitting point point 7 output 7 component 4 x=0.800128 fd=-0.0147235 ad=-0.0147235 tangent rounding r=1.9082e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual moved fitting point point 7 output 7 component 5 x=0.0308338 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual moved fitting point point 7 output 7 component 6 x=0.580296 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual moved fitting point point 7 output 7 component 7 x=0.813566 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:352: MESSAGE: V1 max rel err 7.37357e-07 (shot_residual moved fitting point, 8 points, 3 outputs)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 576 | 576 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_shot_residual -tc='V2 dot-product: *'
+ err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 shot_residual mantle fitting point point 0 <ybar,ydot>=0.626368 <xbar,xdot>=0.626368 tangent rounding d=3.33067e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1.41555e-12 )
+  logged: V2 shot_residual mantle fitting point point 1 <ybar,ydot>=-1.41555 <xbar,xdot>=-1.41555 tangent rounding d=4.70584e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.33067e-15 <= 1e-12 )
+  logged: V2 shot_residual mantle fitting point point 2 <ybar,ydot>=0.623506 <xbar,xdot>=0.623506 tangent rounding d=3.66374e-15
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.85882e-15 <= 1e-12 )
+  logged: V2 shot_residual mantle fitting point point 3 <ybar,ydot>=-0.150975 <xbar,xdot>=-0.150975 tangent rounding d=9.4369e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.77556e-15 <= 1e-12 )
+  logged: V2 shot_residual mantle fitting point point 4 <ybar,ydot>=0.554588 <xbar,xdot>=0.554588 tangent rounding d=7.77156e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6.43929e-15 <= 1.48516e-12 )
+  logged: V2 shot_residual mantle fitting point point 5 <ybar,ydot>=-1.48516 <xbar,xdot>=-1.48516 tangent rounding d=1.49509e-15
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.498e-16 <= 1e-12 )
+  logged: V2 shot_residual mantle fitting point point 6 <ybar,ydot>=-0.165793 <xbar,xdot>=-0.165793 tangent rounding d=1.38778e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.77316e-15 <= 1.71841e-12 )
+  logged: V2 shot_residual mantle fitting point point 7 <ybar,ydot>=-1.71841 <xbar,xdot>=-1.71841 tangent rounding d=1.29215e-15
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 6.43929e-15 (shot_residual mantle fitting point, condition factor 1)
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.66374e-15 <= 1e-12 )
+  logged: V2 shot_residual moved fitting point point 0 <ybar,ydot>=-0.416299 <xbar,xdot>=-0.416299 tangent rounding d=4.44089e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.53453e-12 )
+  logged: V2 shot_residual moved fitting point point 1 <ybar,ydot>=-1.53453 <xbar,xdot>=-1.53453 tangent rounding d=1.44699e-15
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.30211e-16 <= 1e-12 )
+  logged: V2 shot_residual moved fitting point point 2 <ybar,ydot>=0.0869142 <xbar,xdot>=0.0869142 tangent rounding d=2.22045e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.33067e-15 <= 1.7049e-12 )
+  logged: V2 shot_residual moved fitting point point 3 <ybar,ydot>=1.7049 <xbar,xdot>=1.7049 tangent rounding d=9.11674e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 1e-12 )
+  logged: V2 shot_residual moved fitting point point 4 <ybar,ydot>=-0.323141 <xbar,xdot>=-0.323141 tangent rounding d=1.05471e-15
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 1e-12 )
+  logged: V2 shot_residual moved fitting point point 5 <ybar,ydot>=-0.341815 <xbar,xdot>=-0.341815 tangent rounding d=1.4988e-15
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.89883e-12 )
+  logged: V2 shot_residual moved fitting point point 6 <ybar,ydot>=1.89883 <xbar,xdot>=1.89883 tangent rounding d=2.10487e-15
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-15 <= 6.55139e-12 )
+  logged: V2 shot_residual moved fitting point point 7 <ybar,ydot>=6.55139 <xbar,xdot>=6.55139 tangent rounding d=1.76242e-15
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.44329e-15 <= 1e-12 )
+  logged: V2 shot_residual moved fitting point point 8 <ybar,ydot>=-0.555691 <xbar,xdot>=-0.555691 tangent rounding d=1.44329e-15
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.33067e-15 <= 1.32205e-12 )
+  logged: V2 shot_residual moved fitting point point 9 <ybar,ydot>=1.32205 <xbar,xdot>=1.32205 tangent rounding d=1.00773e-15
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.32907e-15 <= 3.66935e-12 )
+  logged: V2 shot_residual moved fitting point point 10 <ybar,ydot>=-3.66935 <xbar,xdot>=-3.66935 tangent rounding d=7.2616e-16
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 5.32907e-15 (shot_residual moved fitting point, condition factor 1)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 30 | 30 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_shot_residual -tc='V3 contract: *'
+HECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual moved fitting point point 9
+          slot 0 io=false xbar1=-2.31516 xbar2=-4.63032
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual moved fitting point point 9
+          slot 1 io=false xbar1=-1.08342 xbar2=-2.16685
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual moved fitting point point 9
+          slot 2 io=false xbar1=-0.250197 xbar2=-0.500393
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual moved fitting point point 9
+          slot 3 io=false xbar1=1.60355 xbar2=3.20711
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual moved fitting point point 9
+          slot 4 io=false xbar1=0.219172 xbar2=0.438343
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual moved fitting point point 9
+          slot 5 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual moved fitting point point 9
+          slot 6 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual moved fitting point point 9
+          slot 7 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual moved fitting point point 10
+          slot 0 io=false .v=1.20513 expected=1.20513
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual moved fitting point point 10
+          slot 1 io=false .v=0.750333 expected=0.750333
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual moved fitting point point 10
+          slot 2 io=false .v=0.976562 expected=0.976562
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual moved fitting point point 10
+          slot 3 io=false .v=1 expected=1
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual moved fitting point point 10
+          slot 4 io=false .v=0.8004 expected=0.8004
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual moved fitting point point 10
+          slot 5 io=true .v=0.0110283 expected=0.0110283
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual moved fitting point point 10
+          slot 6 io=true .v=-0.0748374 expected=-0.0748374
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual moved fitting point point 10
+          slot 7 io=true .v=0.740968 expected=0.740968
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual moved fitting point point 10
+          slot 0 io=false xbar1=-1.98514 xbar2=-3.97027
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual moved fitting point point 10
+          slot 1 io=false xbar1=-0.945419 xbar2=-1.89084
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual moved fitting point point 10
+          slot 2 io=false xbar1=-0.241229 xbar2=-0.482457
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual moved fitting point point 10
+          slot 3 io=false xbar1=1.39218 xbar2=2.78436
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual moved fitting point point 10
+          slot 4 io=false xbar1=0.1965 xbar2=0.393
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual moved fitting point point 10
+          slot 5 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual moved fitting point point 10
+          slot 6 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual moved fitting point point 10
+          slot 7 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r2/tests/adjoint/verify.hpp:443: MESSAGE: V3 ok (shot_residual moved fitting point)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 480 | 480 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+registry OK

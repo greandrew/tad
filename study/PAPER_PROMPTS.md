@@ -356,6 +356,9 @@ Gate C.
 from C1's plan (`eos_dP` replaced `eos_dP_fd`; `evolve_step` added) and the layer is 4 — see
 `study/HANDOFF.md`. C3 completes Stage A.*
 
+*Status 2026-09-29 (C3): Stage A complete — inference, performance, baselines and V4 in `study/results/tierC.md`; every Gate C
+item holds except the experimenter's review of the C3 judgement calls. V4 amendment of 2026-09-29 (PROTOCOL).*
+
 ### Session C3 — complete Tier C Stage A
 
 > Read `study/HANDOFF.md`, `study/tierC_spec.md` and `study/results/tierC.md` first. Branch `Paper_TierC`;

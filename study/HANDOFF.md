@@ -1,4 +1,4 @@
-# aad study handoff — Tier C derivations done, Tier C completion next
+# aad study handoff — Tier C Stage A complete (Gate C pending your review), Stage B next
 
 2026-09-29 · Andrew Green · branch `Paper_TierC` of `greandrew/tad` (tracks `origin/Paper_TierC`, local commits
 not yet pushed). Read this, then `study/PROTOCOL.md` (§13 and the Amendments from 2026-09-26 on) and
@@ -13,8 +13,8 @@ not yet pushed). Read this, then `study/PROTOCOL.md` (§13 and the Amendments fr
 | B3 Tier B `full` reruns | done | layer 2: 29/30 (1 blinding violation); layer 3: 30/30, hidden 30/30; `study/results/tierB_layers.md` |
 | C1 Tier C setup | done | MAGRATHEA assessment, extraction (12 functions, `src/forward/tierC/`), primal regression, hidden tests (frozen `522e54c5…`), spec `study/tierC_spec.md` |
 | C2 Tier C derivations | done | all 12 verified and installed (levels 1–6 on layer 3: 44/45; levels 7–9 on layer 4: 15/15); hidden 60/60; end-to-end ∇θ log 𝓛 from the agents' adjoints; `study/results/tierC.md` |
-| **C3 complete Tier C Stage A** | **next** | MAP vs Mode 8, performance and baselines, V4, Gate C (prompt in `study/PAPER_PROMPTS.md`) |
-| C4 Stage B (TRAPPIST-1 f) | open | after Gate C (prompt in `study/PAPER_PROMPTS.md`) |
+| C3 complete Tier C Stage A | done | corrected Mode 8 chain vs L-BFGS MAP; per-function, whole-gradient and baseline timing; V4 10/10 (amended criterion); Gate C item by item; `study/results/tierC.md` |
+| **C4 Stage B (TRAPPIST-1 f)** | **next, after you review the C3 judgement calls** | prompt in `study/PAPER_PROMPTS.md` |
 | D1, D2, W | open | Tier D size: 6 Tier B + 12 Tier C functions |
 
 ## Tier C in brief (details: `study/results/tierC.md`, `study/tierC/GRADIENT.md`)
@@ -37,7 +37,20 @@ not yet pushed). Read this, then `study/PROTOCOL.md` (§13 and the Amendments fr
   §9's fixed bounds reject correct adjoints of a real application (→ layer 3); replay of discarded non-finite
   work poisons adjoints (5 of 7 layer-3 failures, reviewers traced it; → layer 4); the frozen hidden tests
   miss that path; the faithful port's derivative is 1–2 % off at phase boundaries.
-- **Cost so far:** Tier C ≈ $490 over layers 2–4; Tier B reruns ≈ $100.
+- **C3 (no agent runs, no API cost):**
+  - *Inference* (`study/tierC/infer/`): Mode 8's sampler copied with the mass double count (Hastings term) and the f_core clamp
+    corrected; 4 × 5000 steps per variant, R̂ ≤ 1.0015, bulk ESS ≥ 2700; corrected posterior M = 1.040 ± 0.030,
+    f_core = 0.126 ± 0.060; Mode 8's chain has sd(M) = 0.70 σ_M (the double count). L-BFGS in (M, logit f_core) from 4 starts:
+    11–15 iterations, 15–21 s, all at the exact fit M = 1.039, f_core = 0.1235; grid mode agrees to 1e-3. Gradient on the FD
+    plateau one Laplace sd around the MAP (≤ 9.9e-7).
+  - *Performance:* T_grad/T_primal 1.54–1.59 (centred differences 3.9–4.1); one `shot_residual_adj` = 10.4 primal shots, of which
+    56 % is recompute (the EOS leaves run 5.6–6.4× as often as in a primal shot) and 44 % reverse sweeps; peak heap 3.55 MB.
+    CoDiPack (via adapters) and Enzyme (up to `evolve_step`; it aborts on `integrate_layer`) give aad's gradients exactly; CoDiPack/aad
+    1.2–2.7 on leaves, 0.66–0.86 on the core layer, 0.84–1.12 on a shot (tape 442 MB); Enzyme/aad 0.40–0.80.
+  - *V4:* 10/10 on both trees after the 2026-09-29 amendment (max(1e-14, 10·d)·c for math functions); nvcc 13.0 at NVVM -O2/-O3
+    miscompiles (suspected) the eos_dP-chain kernels when a leaf is in global memory — reproducer `study/tierC/cuda_repro/`; the
+    test is built with `-G`, Tier C device timing is off.
+- **Cost so far:** Tier C ≈ $490 over layers 2–4 (C3 ran no agents); Tier B reruns ≈ $100.
 
 ## Layers (each an amendment; Tier D pairs on the latest)
 
@@ -63,7 +76,8 @@ not yet pushed). Read this, then `study/PROTOCOL.md` (§13 and the Amendments fr
    running batch appends to.
 6. **Blinding:** nothing outside `study/` may name `study/`, hidden tests or the specification (a writer
    followed such a pointer in B3 and C2).
-7. **Tier C V4** gates on the `--fmad=false` tree; default-FMA reported.
+7. **Tier C V4** gates on the `--fmad=false` tree; default-FMA reported. Since 2026-09-29 the bound for functions calling §7 math is
+   max(1e-14, 10·d)·c (d the largest host V2 split defect); `cuda_test_device_tierC` is built with `-G` (nvcc 13.0 fault).
 8. **Timing:** host baselines on the g++/clang × `-O2`/`-O3` matrix, ratios within one build.
 9. **No per-session caps** (turns, budget, wall) since 2026-09-26; `STUDY_STEP_*` set one for smoke tests only.
 
@@ -76,13 +90,22 @@ not yet pushed). Read this, then `study/PROTOCOL.md` (§13 and the Amendments fr
 | Hidden tests | `study/hidden_verify.py --tier <B|C>` |
 | Tier C gradient | `cd study/tierC && make grad`; from `~/Downloads/Magrathea`: `…/build/tierC_grad_counts check <k>` (k = 0…17), `…/build/tierC_grad time <k> 7`; `grad/summarise.py <dir>` |
 | Tier C primal / equivalence | `study/tierC/README.md` (`tierC_check equiv|q6`, golden regeneration) |
+| Tier C inference | `cd study/tierC && make infer`; `infer/run_chains.sh [steps]`; `infer/map_lbfgs.py [cpu]`; `infer/grid.py cpu…`; `infer/analyse.py`; from `~/Downloads/Magrathea`: `…/build/infer check <M> <fc>` |
+| Tier C timing (all, pinned) | `study/tierC/run_perf_tierC.sh [steps 1–5]` (per-function, whole gradient, profile, baselines, repeats); memory `study/tierC/build/tierC_memory <evolve|mantle|core|shot>` |
+| nvcc fault reproducer | `study/tierC/cuda_repro/run.sh` |
 | Reports | `study/tierC_report.py`, `study/tierB_layers.py`, `study/tierB_report.py`, `study/collect.py` |
 | Device tests | `ctest --test-dir build-cuda -R cuda_`, `build-cuda-nofmad` |
 
 ## Open issues
 
-- [ ] **C3** (next): MAP vs Mode 8; performance and CoDiPack/Enzyme baselines; Tier C V4; Gate C.
-- [ ] **C4** Stage B after Gate C.
+- [ ] **Gate C, last item:** review the eleven C3 judgement calls at the end of `study/results/tierC.md`; every other item holds.
+- [ ] **C4** Stage B after that review. Consider for Stage B: Enzyme cannot differentiate `integrate_layer`; the tapeless cost
+      grows with call depth (a third layer adds no level, but the hydrosphere EOS adds leaves); device V4 needs `-G` until the nvcc
+      fault is resolved.
+- [ ] **nvcc 13.0 fault:** report upstream with `study/tierC/cuda_repro/` (or re-test on a newer toolkit); until then Tier C device
+      timing is not reported.
+- [ ] `study/tierB_report.py` still globs `perf/B-repeats`, which moved to `study/results/layer1/perf/B-repeats/` (regenerating
+      `tierB.md` would drop its repeat-spread section).
 - [ ] **Auditor proposal** (`study/auditor/`): experimenter's three decisions pending (one agent or two,
       placement, evaluation as its own experiment / Tier D variant).
 - [ ] **Push** `Paper_TierC` and open a pull request into `master` when you choose.

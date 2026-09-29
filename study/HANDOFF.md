@@ -1,4 +1,4 @@
-# aad study handoff — Tier C Stage A complete (Gate C pending your review), Stage B next
+# aad study handoff — Tier C Stage A complete (Gate C closed 2026-09-29), Stage B in progress
 
 2026-09-29 · Andrew Green · branch `Paper_TierC` of `greandrew/tad` (tracks `origin/Paper_TierC`, local commits
 not yet pushed). Read this, then `study/PROTOCOL.md` (§13 and the Amendments from 2026-09-26 on) and
@@ -14,7 +14,7 @@ not yet pushed). Read this, then `study/PROTOCOL.md` (§13 and the Amendments fr
 | C1 Tier C setup | done | MAGRATHEA assessment, extraction (12 functions, `src/forward/tierC/`), primal regression, hidden tests (frozen `522e54c5…`), spec `study/tierC_spec.md` |
 | C2 Tier C derivations | done | all 12 verified and installed (levels 1–6 on layer 3: 44/45; levels 7–9 on layer 4: 15/15); hidden 60/60; end-to-end ∇θ log 𝓛 from the agents' adjoints; `study/results/tierC.md` |
 | C3 complete Tier C Stage A | done | corrected Mode 8 chain vs L-BFGS MAP; per-function, whole-gradient and baseline timing; V4 10/10 (amended criterion); Gate C item by item; `study/results/tierC.md` |
-| **C4 Stage B (TRAPPIST-1 f)** | **next, after you review the C3 judgement calls** | prompt: **`study/C4_PROMPT.md`** (paste it as the first message) |
+| **C4 Stage B (TRAPPIST-1 f)** | **in progress** (Gate C closed 2026-09-29) | prompt: **`study/C4_PROMPT.md`** (paste it as the first message) |
 | D1, D2, W | open | Tier D size: 6 Tier B + 12 Tier C functions |
 
 ## Tier C in brief (details: `study/results/tierC.md`, `study/tierC/GRADIENT.md`)
@@ -117,7 +117,7 @@ not yet pushed). Read this, then `study/PROTOCOL.md` (§13 and the Amendments fr
 
 ## Open issues
 
-- [ ] **Gate C, last item:** review the eleven C3 judgement calls at the end of `study/results/tierC.md`; every other item holds.
+- [x] **Gate C, last item:** the eleven C3 judgement calls confirmed by the experimenter on 2026-09-29; Gate C closed.
 - [ ] **C4** Stage B after that review: `study/C4_PROMPT.md`. Its Part 1 stops at a checkpoint (configuration against Rice et al.,
       functions and stale adjoints, massless layers, tolerances and cost, hidden tests, auditor, run cost).
 - [ ] **nvcc 13.0 fault:** report upstream with `study/tierC/cuda_repro/` (or re-test on a newer toolkit); until then Tier C device

@@ -270,11 +270,11 @@ Of the adjoint call's 0.281 s (instrumented; 27.35 ms for the primal shot), 0.15
 | the assembled forward matches MAGRATHEA at the nominal points | **yes** | 18 D6 models: R ≤ 1.1e-13, Pc ≤ 5.0e-13, Tc ≤ 5.7e-12 relative (C1/C2) |
 | the AD gradient sits on the finite-difference plateau for every parameter; every directional check agrees | **yes** | 18 D6 points: plateau 3–7e-7 at h = 1e-4…1e-6, 90 directions ≤ 6.3e-7 (C2); C3, one Laplace sd around the MAP (outside the D6 region): ≤ 9.9e-07, 20 directions ≤ 5.8e-07, every event count 0 |
 | L-BFGS reaches the region Mode 8's chain finds | **yes** | all 4 starts converge to M = 1.0390, f_core = 0.1235; the corrected chain's KDE mode is 1.0421, 0.1325 and the MAP lies inside both chains' 68 % region (figure) |
-| judgement calls reviewed by the experimenter | **open** | listed below, for your review |
+| judgement calls reviewed by the experimenter | **yes** | all eleven confirmed by the experimenter on 2026-09-29, unchanged |
 
 Also C3's own items: V4 10/10 on `--fmad=false` under the amended criterion (built with `-G`, nvcc fault reported); CoDiPack on all 13 entries with gradients equal to aad's; Enzyme on 10 of 13.
 
-## Judgement calls of Session C3 (for review)
+## Judgement calls of Session C3 (confirmed 2026-09-29)
 
 1. **Chain likelihood.** Both chains use the extracted solve at the tightened tolerances (fit 1e-9, ODE 1e-12) instead of `fitting_method` at `run/mode8.cfg`'s (1e-4, 1e-10), so the chain, the grid and the MAP share one objective; observations in double; fixed seeds instead of `random_device`.
 2. **Corrected sampler** (experimenter's decision): Hastings term for the independence mass proposal and rejection instead of the f_core clamp; the uncorrected copy keeps both.

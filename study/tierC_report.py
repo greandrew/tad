@@ -488,11 +488,11 @@ def gate_text():
          (f"| L-BFGS reaches the region Mode 8's chain finds | **yes** | all 4 starts converge to M = {inf['map']['optimum']['M']:.4f}, f_core = "
           f"{inf['map']['optimum']['fc']:.4f}; the corrected chain's KDE mode is {inf['corrected']['mode_kde'][0]:.4f}, "
           f"{inf['corrected']['mode_kde'][1]:.4f} and the MAP lies inside both chains' 68 % region (figure) |") if inf else "| L-BFGS | — | not run |",
-         "| judgement calls reviewed by the experimenter | **open** | listed below, for your review |",
+         "| judgement calls reviewed by the experimenter | **yes** | all eleven confirmed by the experimenter on 2026-09-29, unchanged |",
          "",
          f"Also C3's own items: V4 {sum(1 for r in nf.values() if r['over'] == 0 and r['v3bad'] == 0)}/{len(nf)} on `--fmad=false` under the amended "
          "criterion (built with `-G`, nvcc fault reported); CoDiPack on all 13 entries with gradients equal to aad's; Enzyme on 10 of 13.\n",
-         "## Judgement calls of Session C3 (for review)\n",
+         "## Judgement calls of Session C3 (confirmed 2026-09-29)\n",
          "1. **Chain likelihood.** Both chains use the extracted solve at the tightened tolerances (fit 1e-9, ODE 1e-12) instead of "
          "`fitting_method` at `run/mode8.cfg`'s (1e-4, 1e-10), so the chain, the grid and the MAP share one objective; observations in double; "
          "fixed seeds instead of `random_device`.",

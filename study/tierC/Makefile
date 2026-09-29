@@ -56,6 +56,23 @@ $(BUILD)/tierC_grad_counts: grad/tierC_grad.cpp $(MAG_OBJ) $(BUILD)/orig/globals
 	$(CXX) $(GRADFLAGS) -DTIERC_GRAD_COUNTS -I$(MAG)/src -I$(REPO)/include -I$(BUILD)/instr -I$(REPO) $(filter %.cpp %.o,$^) -o $@ $(LIBS)
 grad: $(BUILD)/tierC_grad $(BUILD)/tierC_grad_counts
 
+# the C3 inference demonstration (study/tierC/infer): includes grad/tierC_grad.cpp for its solve and gradient
+$(BUILD)/infer: infer/infer.cpp grad/tierC_grad.cpp $(MAG_OBJ) $(BUILD)/orig/globals.o $(TIERC_HDR) $(ADJ_HDR)
+	$(CXX) $(GRADFLAGS) -I$(MAG)/src -I$(REPO)/include -I$(REPO) $(filter-out grad/tierC_grad.cpp,$(filter %.cpp %.o,$^)) -o $@ $(LIBS)
+$(BUILD)/infer_counts: infer/infer.cpp grad/tierC_grad.cpp $(MAG_OBJ) $(BUILD)/orig/globals.o $(BUILD)/instr/stamp $(ADJ_HDR)
+	$(CXX) $(GRADFLAGS) -DTIERC_GRAD_COUNTS -I$(MAG)/src -I$(REPO)/include -I$(BUILD)/instr -I$(REPO) $(filter-out grad/tierC_grad.cpp,$(filter %.cpp %.o,$^)) -o $@ $(LIBS)
+infer: $(BUILD)/infer $(BUILD)/infer_counts
+
+# where shot_residual_adj's time goes (prof) and the peak heap of the host-only adjoints (memory): Session C3;
+# prof builds against a profiling copy of the headers (prof/instrument_prof.py), memory against the originals
+$(BUILD)/prof/stamp: prof/instrument_prof.py $(TIERC_HDR) $(ADJ_HDR)
+	python3 prof/instrument_prof.py $(REPO) $(BUILD)/prof && touch $@
+$(BUILD)/tierC_prof: prof/prof.cpp prof/prof.hpp $(BUILD)/prof/stamp
+	$(CXX) $(GRADFLAGS) -include prof/prof.hpp -I$(BUILD)/prof -I$(REPO)/include -I$(REPO) prof/prof.cpp -o $@
+$(BUILD)/tierC_memory: prof/memory.cpp $(TIERC_HDR) $(ADJ_HDR)
+	$(CXX) $(GRADFLAGS) -I$(REPO)/include -I$(REPO) prof/memory.cpp -o $@
+prof: $(BUILD)/tierC_prof $(BUILD)/tierC_memory
+
 clean:
 	rm -rf $(BUILD)
-.PHONY: all clean grad
+.PHONY: all clean grad infer prof

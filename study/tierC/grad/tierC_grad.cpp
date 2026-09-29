@@ -451,6 +451,7 @@ int timing(int k, int n) {
 
 }  // namespace
 
+#ifndef TIERC_GRAD_NO_MAIN   // study/tierC/infer includes this file for its solve and gradient
 int main(int argc, char** argv) {
     const std::string mode = argc > 1 ? argv[1] : "";
     if (mode == "check" && argc > 2) return check(std::atoi(argv[2]));
@@ -458,3 +459,4 @@ int main(int argc, char** argv) {
     std::fprintf(stderr, "usage: %s check <k> | time <k> <n>\n", argv[0]);
     return 1;
 }
+#endif

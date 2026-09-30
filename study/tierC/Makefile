@@ -90,7 +90,13 @@ $(BUILD)/infer_B: infer/infer_B.cpp grad/tierC_grad_B.cpp $(MAG_OBJ) $(BUILD)/or
 	$(CXX) $(GRADFLAGS) $(BFLAGS) -I$(MAG)/src -I$(REPO)/include -I$(REPO) $(filter-out grad/tierC_grad_B.cpp,$(filter %.cpp %.o,$^)) -o $@ $(LIBS)
 $(BUILD)/infer_B_counts: infer/infer_B.cpp grad/tierC_grad_B.cpp $(MAG_OBJ) $(BUILD)/orig/globals.o $(BUILD)/instrB/stamp $(ADJ_HDR)
 	$(CXX) $(GRADFLAGS) $(BFLAGS) -DTIERC_GRAD_COUNTS -I$(MAG)/src -I$(REPO)/include -I$(BUILD)/instrB -I$(REPO) $(filter-out grad/tierC_grad_B.cpp,$(filter %.cpp %.o,$^)) -o $@ $(LIBS)
-stageB: $(BUILD)/tierC_grad_B $(BUILD)/tierC_grad_B_counts $(BUILD)/infer_B $(BUILD)/infer_B_counts
+$(BUILD)/profB/stamp: prof/instrument_prof.py $(TIERC_HDR) $(ADJ_HDR)
+	python3 prof/instrument_prof.py $(REPO) $(BUILD)/profB && touch $@
+$(BUILD)/tierC_prof_B: prof/prof_B.cpp prof/prof.hpp $(BUILD)/profB/stamp
+	$(CXX) $(GRADFLAGS) -include prof/prof.hpp -I$(BUILD)/profB -I$(REPO)/include -I$(REPO) prof/prof_B.cpp -o $@
+$(BUILD)/tierC_memory_B: prof/memory_B.cpp $(TIERC_HDR) $(ADJ_HDR)
+	$(CXX) $(GRADFLAGS) -I$(REPO)/include -I$(REPO) prof/memory_B.cpp -o $@
+stageB: $(BUILD)/tierC_grad_B $(BUILD)/tierC_grad_B_counts $(BUILD)/infer_B $(BUILD)/infer_B_counts $(BUILD)/tierC_prof_B $(BUILD)/tierC_memory_B
 
 clean:
 	rm -rf $(BUILD)

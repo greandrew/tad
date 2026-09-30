@@ -349,26 +349,26 @@ reviewer_notes = "Twelve-phase \u2202P/\u2202\u03c1 and \u2202P/\u2202T adjoint 
 [[function]]
 name           = "eos_density"
 forward        = "src/forward/tierC/eos_density.hpp"
-forward_sha256 = "c5dca84ebe9a33e7a5cb59b06bc6d052bec0cd864f2f1f3fcda33fcb217b5774"
+forward_sha256 = "8106612368544d4b2d6855d3d364b9af4e11a88c94b10fbe6b881a0acddb6b25"
 adjoint        = "src/adjoint/eos_density_adj.hpp"
 test           = "tests/adjoint/test_eos_density.cpp"
 depends_on     = ["eos_press", "eos_dP"]
 shared         = []
 status         = "verified"
-verified_at    = "2026-09-27"
-reviewer_notes = "Bounded Newton adjoint (cap 100, n recorded, per-iteration storage for rho/rn/f/df/fn/dfn/pn/pl and bools bN/bl/bh/cv) mirrors the forward exactly, with eos_press_adj/eos_dP_adj at mirrored positions and the start/below_P0/limiter branches recorded once. V1/V2/V3 pass on all 7 phases plus a below_P0 case, with threshold points in V2/V3. No format findings. [installed from study run C/eos_density/full/r0]"
+verified_at    = "2026-09-30"
+reviewer_notes = "Independent SSA/TBR agree; the bounded Newton loop (cap 100, n recorded) stores rho/f/df and the Newton state per iteration with nz/lo/hi recorded; eos_press_adj and eos_dP_adj sit at the mirrored positions; d_guess is plain T (R7, no reverse). R1\u2013R9 clean, TBR/ARGS normative. V1 1.1e-13, V2 3.6e-16, V3 ok on 28 cases, with hand points at P = 1e6 (phase 1 below P0), T = 300 (Ice VI/VII) and rho_guess = 0.5. [installed from study run C/eos_density/full/r0]"
 
 [[function]]
 name           = "eos_dTdm"
 forward        = "src/forward/tierC/eos_dTdm.hpp"
-forward_sha256 = "06221e914076832595b00a596319d46060eb6f247b9daab7f529643557613876"
+forward_sha256 = "5449f546c09575e5baff01dc5f29b5614d1f3e160e7542edff253a17afa28b91"
 adjoint        = "src/adjoint/eos_dTdm_adj.hpp"
 test           = "tests/adjoint/test_eos_dTdm.cpp"
 depends_on     = ["eos_dP"]
 shared         = []
 status         = "verified"
-verified_at    = "2026-09-27"
-reviewer_notes = "Adjoint of dT/dm along the adiabat is an exact mirror (phase table in R7 SSA form, r<1 branch recorded in b0, dP0/dP1 composite eos_dP calls hoisted and mirrored by eos_dP_adj). V1/V2/V3 pass on all 7 phases \u00d7 2 point sets on both sides of r=1 and debye3's y=4, with the output rescaled exactly by 2^186. No format findings. [installed from study run C/eos_dTdm/full/r0]"
+verified_at    = "2026-09-30"
+reviewer_notes = "Independent SSA/TBR agree. The adjoint mirrors the forward exactly: phase table assigned once per arm, T>T0 and r<1 recorded in b2/b3, alphaP0 split into a constant start and a per-arm local, eos_dP_adj called at the mirrored positions for dP1 then dP0. R1\u2013R4 and R7\u2013R9 ok (R5/R6 n/a), TBR/ARGS in format. V1 \u2264 6.5e-8, V2 \u2264 3.4e-13 (factor 1), V3 ok on all 12 phases, with hand points at r = 0, 0.5, 1 and 1.01 and at T = 250, 300 and 400. No findings. [installed from study run C/eos_dTdm/full/r0]"
 
 [[function]]
 name           = "hydro_rhs"

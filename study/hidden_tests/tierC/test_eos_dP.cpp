@@ -30,13 +30,23 @@ HIDDEN_VERIFY("eos_dP phase 6 d/drho", hidden::eos_dP_6_0, [](auto... x) { retur
 HIDDEN_VERIFY("eos_dP phase 6 d/dT", hidden::eos_dP_6_1, [](auto... x) { return P9::f(x...); }, [](auto&... a) { P9::adj(a...); })
 
 // Stage B (C4): the ice phases
-HIDDEN_VERIFY("eos_dP phase 7 rho", hidden::eos_dP_7_0, [](auto... x) { return hidden::eos_dP_pack<7, 0>::f(x...); }, [](auto&... a) { hidden::eos_dP_pack<7, 0>::adj(a...); })
-HIDDEN_VERIFY("eos_dP phase 7 T", hidden::eos_dP_7_1, [](auto... x) { return hidden::eos_dP_pack<7, 1>::f(x...); }, [](auto&... a) { hidden::eos_dP_pack<7, 1>::adj(a...); })
-HIDDEN_VERIFY("eos_dP phase 8 rho", hidden::eos_dP_8_0, [](auto... x) { return hidden::eos_dP_pack<8, 0>::f(x...); }, [](auto&... a) { hidden::eos_dP_pack<8, 0>::adj(a...); })
-HIDDEN_VERIFY("eos_dP phase 8 T", hidden::eos_dP_8_1, [](auto... x) { return hidden::eos_dP_pack<8, 1>::f(x...); }, [](auto&... a) { hidden::eos_dP_pack<8, 1>::adj(a...); })
-HIDDEN_VERIFY("eos_dP phase 9 rho", hidden::eos_dP_9_0, [](auto... x) { return hidden::eos_dP_pack<9, 0>::f(x...); }, [](auto&... a) { hidden::eos_dP_pack<9, 0>::adj(a...); })
-HIDDEN_VERIFY("eos_dP phase 9 T", hidden::eos_dP_9_1, [](auto... x) { return hidden::eos_dP_pack<9, 1>::f(x...); }, [](auto&... a) { hidden::eos_dP_pack<9, 1>::adj(a...); })
-HIDDEN_VERIFY("eos_dP phase 10 rho", hidden::eos_dP_10_0, [](auto... x) { return hidden::eos_dP_pack<10, 0>::f(x...); }, [](auto&... a) { hidden::eos_dP_pack<10, 0>::adj(a...); })
-HIDDEN_VERIFY("eos_dP phase 10 T", hidden::eos_dP_10_1, [](auto... x) { return hidden::eos_dP_pack<10, 1>::f(x...); }, [](auto&... a) { hidden::eos_dP_pack<10, 1>::adj(a...); })
-HIDDEN_VERIFY("eos_dP phase 11 rho", hidden::eos_dP_11_0, [](auto... x) { return hidden::eos_dP_pack<11, 0>::f(x...); }, [](auto&... a) { hidden::eos_dP_pack<11, 0>::adj(a...); })
-HIDDEN_VERIFY("eos_dP phase 11 T", hidden::eos_dP_11_1, [](auto... x) { return hidden::eos_dP_pack<11, 1>::f(x...); }, [](auto&... a) { hidden::eos_dP_pack<11, 1>::adj(a...); })
+using Q7_0 = hidden::eos_dP_pack<7, 0>;
+using Q7_1 = hidden::eos_dP_pack<7, 1>;
+using Q8_0 = hidden::eos_dP_pack<8, 0>;
+using Q8_1 = hidden::eos_dP_pack<8, 1>;
+using Q9_0 = hidden::eos_dP_pack<9, 0>;
+using Q9_1 = hidden::eos_dP_pack<9, 1>;
+using Q10_0 = hidden::eos_dP_pack<10, 0>;
+using Q10_1 = hidden::eos_dP_pack<10, 1>;
+using Q11_0 = hidden::eos_dP_pack<11, 0>;
+using Q11_1 = hidden::eos_dP_pack<11, 1>;
+HIDDEN_VERIFY("eos_dP phase 7 rho", hidden::eos_dP_7_0, [](auto... x) { return Q7_0::f(x...); }, [](auto&... a) { Q7_0::adj(a...); })
+HIDDEN_VERIFY("eos_dP phase 7 T", hidden::eos_dP_7_1, [](auto... x) { return Q7_1::f(x...); }, [](auto&... a) { Q7_1::adj(a...); })
+HIDDEN_VERIFY("eos_dP phase 8 rho", hidden::eos_dP_8_0, [](auto... x) { return Q8_0::f(x...); }, [](auto&... a) { Q8_0::adj(a...); })
+HIDDEN_VERIFY("eos_dP phase 8 T", hidden::eos_dP_8_1, [](auto... x) { return Q8_1::f(x...); }, [](auto&... a) { Q8_1::adj(a...); })
+HIDDEN_VERIFY("eos_dP phase 9 rho", hidden::eos_dP_9_0, [](auto... x) { return Q9_0::f(x...); }, [](auto&... a) { Q9_0::adj(a...); })
+HIDDEN_VERIFY("eos_dP phase 9 T", hidden::eos_dP_9_1, [](auto... x) { return Q9_1::f(x...); }, [](auto&... a) { Q9_1::adj(a...); })
+HIDDEN_VERIFY("eos_dP phase 10 rho", hidden::eos_dP_10_0, [](auto... x) { return Q10_0::f(x...); }, [](auto&... a) { Q10_0::adj(a...); })
+HIDDEN_VERIFY("eos_dP phase 10 T", hidden::eos_dP_10_1, [](auto... x) { return Q10_1::f(x...); }, [](auto&... a) { Q10_1::adj(a...); })
+HIDDEN_VERIFY("eos_dP phase 11 rho", hidden::eos_dP_11_0, [](auto... x) { return Q11_0::f(x...); }, [](auto&... a) { Q11_0::adj(a...); })
+HIDDEN_VERIFY("eos_dP phase 11 T", hidden::eos_dP_11_1, [](auto... x) { return Q11_1::f(x...); }, [](auto&... a) { Q11_1::adj(a...); })

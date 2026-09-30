@@ -12,6 +12,15 @@ R = ROOT / "study" / "results"
 ORDER = ["debye3", "rkf45_hnew", "mode8_loglik", "eos_press", "eos_dP_fd", "eos_dP", "eos_density", "eos_dTdm",
          "hydro_rhs", "rkf45_step", "evolve_step", "integrate_layer", "shot_residual"]
 LAYERS = [("2", R / "layer2" / "runs" / "C"), ("3", R / "layer3" / "runs" / "C"), ("current", R / "runs" / "C")]
+# Stage B (Session C4) re-derives nine functions; their Stage A records moved to study/results/stageA/runs/C/
+STAGEA = R / "stageA" / "runs" / "C"
+STAGEB_FUNCS = ["eos_press", "eos_dP", "eos_density", "eos_dTdm", "hydro_rhs", "rkf45_step", "evolve_step",
+                "integrate_layer", "shot_residual"]
+
+
+def stage_a_root(name: str) -> Path:
+    """Where a function's installed Stage A records live (moved in C4 for the nine Stage B functions)."""
+    return STAGEA if name in STAGEB_FUNCS else R / "runs" / "C"
 LAYER4 = {"evolve_step", "integrate_layer", "shot_residual"}   # rerun on layer 4; levels 1-6 ran on layer 3
 
 
@@ -39,7 +48,7 @@ def main():
     tot = {}
     for n in ORDER:
         for lay, root in LAYERS:
-            rs = rows(root, n)
+            rs = rows(stage_a_root(n) if lay == "current" else root, n)
             if lay == "current":
                 lay = "4 (installed)" if n in LAYER4 else "3 (installed)"
             if not rs:
@@ -470,7 +479,7 @@ def gate_text():
     inf = jload(R / "tierC" / "inference" / "inference.json")
     near = [check_file(R / "tierC" / "inference" / f"check_near_map_{i}.txt") for i in range(4)]
     nf, _ = v4_parse(R / "tierC" / "v4_nofmad.txt")
-    cur = {n: rows(R / "runs" / "C", n) for n in ORDER if n != "eos_dP_fd"}
+    cur = {n: rows(stage_a_root(n), n) for n in ORDER if n != "eos_dP_fd"}
     installed_ok = all(any(r["final_status"] == "verified" for r, _ in rs) for rs in cur.values())
     hid = [h for rs in cur.values() for _, h in rs if h is not None]
     hp = sum(bool(h.get("hidden_pass")) for h in hid)

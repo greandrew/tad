@@ -511,7 +511,9 @@ study/results/gradbench/                                         GradBench run o
   test compiles against signature-only stubs (not kept); every test also passes against forward-mode
   reference adjoints (experimenter check). `study/hidden_verify.py` finds each tier's hash in its own
   paragraph (Tier B unchanged). **Frozen:** `study/hidden_tests/tierC/SHA256SUMS`
-  lists each file's sha256; the sha256 of `SHA256SUMS` is `522e54c565cbd5482c636c8340681f7a88d7f3b9bd45f54f2459fa4262d289d8`.
+  lists each file's sha256; the sha256 of `SHA256SUMS` is `56cd18c4e9118b67951337ad3e0a895aa4e8aac0f2075de4b69f0ac2d96e4894`
+  (Stage B re-freeze, Session C4, 2026-09-30: the Stage A points unchanged plus the Stage B points of the nine
+  re-derived functions; the C2 freeze was 522e54c5…, used by every Stage A record).
 
 ## Amendments
 
@@ -755,3 +757,35 @@ study/results/gradbench/                                         GradBench run o
   UBSan and valgrind. Classified as a suspected NVVM code-generation bug (not proven; no other installed
   toolkit supports C++20). `cuda_test_device_tierC` is built with `-G` (`tests/CMakeLists.txt`); device timing
   of Tier C (`study/bench`, `perf_bench_cuda`) is off by default for the same reason.
+- 2026-09-30 (Session C4, experimenter's decisions): **Tier C Stage B** (TRAPPIST-1 f after Rice et al. 2025). Gate C
+  closed on 2026-09-29 (the eleven C3 judgement calls confirmed). The checkpoint plan `study/tierC_stageB_plan.md` was
+  approved as proposed (B0–B11): pinned v2 configuration (Brg Oganov; the publication-era Pv Dorogokupets reported as a
+  sensitivity number), `water_legacy` hydrosphere, 218 K, θ = (M, f_core, f_mantle); the ice phases as ids 7–11 of the
+  existing EOS functions; the Dunaeva curve inline in `integrate_layer`; the transitive three re-derived; massless-layer
+  skip for mantle and water, a massless core → NaN, inference on the open simplex; corrected Metropolis–Hastings at the
+  loose tolerance; the Stage A records of the nine re-derived functions moved to `study/results/stageA/runs/C/`; hidden
+  tests re-frozen in place. (1) **Extraction** (`ed7c644`, `635b44a`): `eos_press`, `eos_dP`, `eos_density`, `eos_dTdm`,
+  `integrate_layer`, `shot_residual` changed; `check_stale.py` names exactly the 6 direct and 3 transitive stale
+  adjoints predicted; primal: ice arms of `eos_press`/`eos_dTdm` bitwise, `eos_density` 5e-16; whole model vs MAGRATHEA R
+  9.3e-14 (tight) at 25 points; f_water = 0 reproduces Stage A's `shot_residual` (bitwise before the fix below, within
+  0.2·ode_tol after it). (2) **Forward-code audit** (`study/auditor/`, approved for Stage B with the draft's defaults:
+  one agent, two skills, before `/derive-adjoint`, evaluated outside the Tier A–C layer), run blinded before any
+  derivation: report and scoring in `study/auditor/stageB_audit_report.md` (recall 6/9 of the ground truth fixed
+  beforehand, no false positives, one consequential new finding). Decisions: **D1 applied** — the boundary solve takes at
+  least one Newton step with the analytic slope and keeps the step fraction in [−1, 2] (the chord through a crossing
+  step of at most M⊕·ode_tol made each switch position's derivative a rounded difference quotient, error ∝ eps/ode_tol;
+  it is also present in the Stage A adjoints, whose recorded results at ODE 1e-12 are left as they are: their gradient
+  plateau 3–7e-7 includes it); the 1 g skip kept with its documentation corrected; no optional departure from
+  MAGRATHEA; domain checks at the tight setting (with the fix the implicit gradient agrees with differences of the full
+  solve to 1e-10–1e-7 at fit 1e-12 / ODE 1e-14, where it was 1.7e-5–4.3e-4). (3) **Hidden tests re-frozen** (§13): the
+  Stage B specs cover the ice phases of every re-derived function, the Ice VII 300 K kink (V2/V3 at T₀ exactly), the
+  located water switches (vertical lines and the Dunaeva curve, the 1e-6 boundary-Newton case), Ice X, the inside-out
+  hydrosphere, the two-layer planet through a pack with fm = 1 − fc (Stage A's points), no-mantle and fitting-mass cases
+  of the three-layer `shot_residual`, and **the non-finite retry paths C2 never reached**: `evolve_step` GSL_EBADFUNC
+  (a separate pack whose dydt_out is not a slot, so its seed stays 0; status 2 asserted) and `integrate_layer`'s halving
+  (≈ 20–27 retries, ≈ 100 non-finite stage densities). Every spec passes the real drivers with forward-mode reference
+  adjoints (`study/results/tierC/stageB/hidden_check_points.log`). A zero-width random box (an exact-zero input,
+  dT/dm of the isothermal ice) is widened to ±1e-6 slot units in the spec builders, since V1's step is proportional to
+  it; no Stage A spec has one. (4) **Batch:** `STAGE=B study/run_tierC.sh` runs the nine functions in seven levels,
+  leaves first; its per-level ctest leaves out the tests of later levels' still-stale Stage A adjoints (after the D1
+  fix they differentiate an older forward).

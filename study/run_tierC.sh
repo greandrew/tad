@@ -60,7 +60,7 @@ for i in "${!levels[@]}"; do
   # file would mark every later run's record git_dirty (it did for levels 2-3 before this fix).
   git add adjoints.toml src/adjoint tests/adjoint "study/results/runs/C/${pfx}level$lv.ctest.log"
   git add $(git ls-files --others --exclude-standard study/results/runs/C | grep -v '/batch.log$') 2>/dev/null || true
-  git commit -q -m "study($session): Tier C ${STAGE:-A} level $lv — ${names[*]}: 5 repeats each, lowest verified repeat installed
+  git commit -q -m "study($session): Tier C ${STAGE:-A} level $lv — ${names[*]}: ${REPEATS:-5} repeat(s) each, lowest verified repeat installed
 
 Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>"
   echo "[tierC] level $lv committed: $(git log --oneline -1)"

@@ -1,0 +1,342 @@
+$ cmake --build build -j
+[  2%] Built target test_core
+[  4%] Built target test_math
+[  6%] Built target adjoint_ba_reproj
+[  9%] Built target adjoint_ba_weight
+[ 10%] Built target adjoint_chain
+[ 11%] Built target adjoint_attenuate
+[ 13%] Built target adjoint_debye3
+[ 15%] Built target adjoint_eos_dP
+[ 15%] Built target adjoint_clamp_pow
+[ 17%] Built target adjoint_eos_dTdm
+[ 19%] Built target adjoint_burgers_steps
+[ 20%] Built target adjoint_eos_press
+[ 21%] Built target adjoint_eos_density
+[ 22%] Built target adjoint_exponential_tail
+[ 24%] Built target adjoint_evolve_step
+[ 27%] Built target adjoint_gmm_beta
+[ 28%] Built target adjoint_gmm_log_wishart
+[ 32%] Built target adjoint_hydro_rhs
+[ 33%] Built target adjoint_gmm_loglik
+[ 33%] Built target adjoint_lambert_w
+[ 35%] Built target adjoint_f_example
+[ 36%] Built target adjoint_lambert_w_host
+[ 35%] Building CXX object tests/CMakeFiles/adjoint_integrate_layer.dir/adjoint/test_integrate_layer.cpp.o
+[ 38%] Built target adjoint_libor_pathwise
+[ 42%] Built target adjoint_mode8_loglik
+[ 42%] Built target adjoint_lorenz_rk4
+[ 43%] Built target adjoint_llsq_term
+[ 44%] Built target adjoint_ode_rk4_step
+[ 46%] Built target adjoint_piecewise_mix
+[ 48%] Built target adjoint_rational
+[ 50%] Built target adjoint_ring_fractions
+[ 51%] Built target adjoint_poly
+[ 52%] Built target adjoint_rkf45_hnew
+[ 54%] Built target adjoint_rkf45_step
+[ 58%] Built target adjoint_stencil_inplace
+[ 58%] Built target adjoint_roe_flux
+[ 60%] Built target primal_burgers_steps
+[ 61%] Built target primal_eos_dP
+[ 63%] Built target primal_eos_dTdm
+[ 64%] Built target primal_debye3
+[ 65%] Built target adjoint_sf_substeps
+[ 69%] Built target primal_eos_density_water
+[ 70%] Built target primal_eos_dP_water
+[ 70%] Built target primal_eos_dTdm_water
+[ 72%] Built target primal_eos_density
+[ 74%] Built target primal_eos_press
+[ 76%] Built target primal_evolve_step
+[ 78%] Built target primal_hydro_rhs
+[ 80%] Built target primal_eos_press_water
+[ 81%] Built target primal_hydro_rhs_water
+[ 81%] Built target primal_integrate_layer_water
+[ 83%] Built target primal_integrate_layer
+[ 86%] Built target primal_libor_pathwise
+[ 88%] Built target primal_rkf45_hnew
+[ 88%] Built target primal_mode8_loglik
+[ 91%] Built target primal_piecewise_mix
+[ 91%] Built target primal_lorenz_rk4
+[ 93%] Built target primal_rkf45_step
+[ 95%] Built target primal_stencil_inplace
+[ 96%] Built target primal_roe_flux
+[ 99%] Built target primal_shot_residual_water
+[ 99%] Built target primal_shot_residual
+[100%] Linking CXX executable adjoint_integrate_layer
+[100%] Built target adjoint_integrate_layer
+
+$ adjoint_integrate_layer -tc='V1 finite difference: *'
+ * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8 output 10 component 7 x=5.9722e+27 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.47764e+06 )
+  logged: V1 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8 output 10 component 8 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.47764e+06 )
+  logged: V1 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8 output 10 component 9 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.47764e+06 )
+  logged: V1 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8 output 10 component 10 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.47764e+06 )
+  logged: V1 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8 output 10 component 11 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.43741e-30 <= 1e-06 )
+  logged: V1 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8 output 11 component 0 x=1e+27 fd=1.84514e-25 ad=1.84516e-25 tangent rounding r=1.84516e-25
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 9.11941e-12 <= 1e-06 )
+  logged: V1 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8 output 11 component 1 x=2.67e+08 fd=7.18026e-06 ad=7.18027e-06 tangent rounding r=6.37125e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 6.20683e-19 <= 1e-06 )
+  logged: V1 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8 output 11 component 2 x=2.3e+12 fd=2.72211e-11 ad=2.72211e-11 tangent rounding r=5.51684e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 4.6889e-07 <= 1.07712e-06 )
+  logged: V1 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8 output 11 component 3 x=5200 fd=1.07712 ad=1.07712 tangent rounding r=3.55271e-15
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.58743e-33 <= 1e-06 )
+  logged: V1 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8 output 11 component 4 x=1e+25 fd=1.57341e-33 ad=-1.01402e-33 tangent rounding r=1.01402e-33
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.16911e-28 <= 0.000359851 )
+  logged: V1 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8 output 11 component 5 x=12.5 fd=0 ad=1.16911e-28 tangent rounding r=1.53941e-28
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.10097e-34 <= 1e-06 )
+  logged: V1 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8 output 11 component 6 x=1.9e+27 fd=-6.69334e-25 ad=-6.69334e-25 tangent rounding r=6.69334e-25
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8 output 11 component 7 x=5.9722e+27 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 0.0045701 )
+  logged: V1 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8 output 11 component 8 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 0.0045701 )
+  logged: V1 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8 output 11 component 9 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 0.0045701 )
+  logged: V1 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8 output 11 component 10 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 0.0045701 )
+  logged: V1 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8 output 11 component 11 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:352: MESSAGE: V1 max rel err 4.95392e-07 (integrate_layer 0 Fe hot core inside-out hcp-liquid, 9 points, 4 outputs)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 5 skipped
+[doctest] assertions: 2592 | 2592 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_integrate_layer -tc='V2 dot-product: *'
+yer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.87897e-09 <= 2.09758e-07 )
+  logged: V2 integrate_layer 7 hydrosphere outside-in Ih-Dummy-VI-VII point 1 <ybar,ydot>=209758 <xbar,xdot>=209758 tangent rounding d=1.98412e-14
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.11819e-09 <= 4.98983e-08 )
+  logged: V2 integrate_layer 7 hydrosphere outside-in Ih-Dummy-VI-VII point 2 <ybar,ydot>=49898.3 <xbar,xdot>=49898.3 tangent rounding d=8.66145e-14
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 9.74978e-10 <= 4.97445e-08 )
+  logged: V2 integrate_layer 7 hydrosphere outside-in Ih-Dummy-VI-VII point 3 <ybar,ydot>=-49744.5 <xbar,xdot>=-49744.5 tangent rounding d=2.48653e-15
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 9.16771e-10 <= 5.16997e-08 )
+  logged: V2 integrate_layer 7 hydrosphere outside-in Ih-Dummy-VI-VII point 4 <ybar,ydot>=51699.7 <xbar,xdot>=51699.7 tangent rounding d=2.89914e-14
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.47383e-09 <= 8.42164e-08 )
+  logged: V2 integrate_layer 7 hydrosphere outside-in Ih-Dummy-VI-VII point 5 <ybar,ydot>=84216.4 <xbar,xdot>=84216.4 tangent rounding d=4.38892e-14
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.80621e-09 <= 1.08038e-07 )
+  logged: V2 integrate_layer 7 hydrosphere outside-in Ih-Dummy-VI-VII point 6 <ybar,ydot>=108038 <xbar,xdot>=108038 tangent rounding d=5.34729e-14
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.65617e-10 <= 2.38379e-08 )
+  logged: V2 integrate_layer 7 hydrosphere outside-in Ih-Dummy-VI-VII point 7 <ybar,ydot>=7159.01 <xbar,xdot>=7159.01 tangent rounding d=3.32977e-13
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.86673e-09 <= 6.83824e-08 )
+  logged: V2 integrate_layer 7 hydrosphere outside-in Ih-Dummy-VI-VII point 8 <ybar,ydot>=-68382.4 <xbar,xdot>=-68382.4 tangent rounding d=3.14947e-14
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 5.87897e-09 (integrate_layer 7 hydrosphere outside-in Ih-Dummy-VI-VII, condition factor 3.32977)
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11759e-08 <= 6.90814e-07 )
+  logged: V2 integrate_layer 0 Fe hot core inside-out hcp-liquid point 0 <ybar,ydot>=690814 <xbar,xdot>=690814 tangent rounding d=3.10075e-14
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6.70552e-08 <= 1.20886e-05 )
+  logged: V2 integrate_layer 0 Fe hot core inside-out hcp-liquid point 1 <ybar,ydot>=1.07523e+07 <xbar,xdot>=1.07523e+07 tangent rounding d=1.12428e-13
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.47615e-07 <= 2.40043e-06 )
+  logged: V2 integrate_layer 0 Fe hot core inside-out hcp-liquid point 2 <ybar,ydot>=-2.40043e+06 <xbar,xdot>=-2.40043e+06 tangent rounding d=2.30849e-14
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.64381e-07 <= 1.14168e-05 )
+  logged: V2 integrate_layer 0 Fe hot core inside-out hcp-liquid point 3 <ybar,ydot>=-1.14168e+07 <xbar,xdot>=-1.14168e+07 tangent rounding d=1.22362e-14
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.56348e-08 <= 4.69238e-06 )
+  logged: V2 integrate_layer 0 Fe hot core inside-out hcp-liquid point 4 <ybar,ydot>=-4.69238e+06 <xbar,xdot>=-4.69238e+06 tangent rounding d=4.36646e-14
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.3737e-08 <= 1.03324e-06 )
+  logged: V2 integrate_layer 0 Fe hot core inside-out hcp-liquid point 5 <ybar,ydot>=-1.03324e+06 <xbar,xdot>=-1.03324e+06 tangent rounding d=5.7462e-14
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6.74278e-07 <= 7.90124e-06 )
+  logged: V2 integrate_layer 0 Fe hot core inside-out hcp-liquid point 6 <ybar,ydot>=-7.90124e+06 <xbar,xdot>=-7.90124e+06 tangent rounding d=3.93687e-14
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 9.40636e-08 <= 2.90107e-06 )
+  logged: V2 integrate_layer 0 Fe hot core inside-out hcp-liquid point 7 <ybar,ydot>=2.76275e+06 <xbar,xdot>=2.76275e+06 tangent rounding d=1.05007e-13
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.59839e-07 <= 6.09218e-06 )
+  logged: V2 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8 <ybar,ydot>=6.09218e+06 <xbar,xdot>=6.09218e+06 tangent rounding d=5.04477e-14
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 6.74278e-07 (integrate_layer 0 Fe hot core inside-out hcp-liquid, condition factor 1.12428)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 5 skipped
+[doctest] assertions: 55 | 55 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_integrate_layer -tc='V3 contract: *'
+slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8
+          slot 2 io=false .v=2.3e+12 expected=2.3e+12
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8
+          slot 3 io=false .v=5200 expected=5200
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8
+          slot 4 io=false .v=1e+25 expected=1e+25
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8
+          slot 5 io=false .v=12.5 expected=12.5
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8
+          slot 6 io=false .v=1.9e+27 expected=1.9e+27
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8
+          slot 7 io=false .v=5.9722e+27 expected=5.9722e+27
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8
+          slot 8 io=true .v=1.9e+27 expected=1.9e+27
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8
+          slot 9 io=true .v=3.34719e+08 expected=3.34719e+08
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8
+          slot 10 io=true .v=1.47764e+12 expected=1.47764e+12
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8
+          slot 11 io=true .v=4570.1 expected=4570.1
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8
+          slot 0 io=false xbar1=-1.34899e-16 xbar2=-2.69798e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8
+          slot 1 io=false xbar1=-5246.61 xbar2=-10493.2
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8
+          slot 2 io=false xbar1=-0.5726 xbar2=-1.1452
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8
+          slot 3 io=false xbar1=-1.26023e+07 xbar2=-2.52047e+07
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8
+          slot 4 io=false xbar1=7.14498e-25 xbar2=1.429e-24
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8
+          slot 5 io=false xbar1=1.83068e-20 xbar2=3.66135e-20
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8
+          slot 6 io=false xbar1=-0.750883 xbar2=-1.50177
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8
+          slot 7 io=false xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8
+          slot 8 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8
+          slot 9 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8
+          slot 10 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer 0 Fe hot core inside-out hcp-liquid point 8
+          slot 11 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:443: MESSAGE: V3 ok (integrate_layer 0 Fe hot core inside-out hcp-liquid)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 5 skipped
+[doctest] assertions: 1320 | 1320 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: integrate_layer (adjoint not derived yet)
+PENDING: shot_residual (adjoint not derived yet)
+registry OK

@@ -12,6 +12,12 @@ Exit codes: 0 verified · 1 failed · 2 error · 3 blinding violation · 4 harne
 5 model pin violated (the record is written; the run must be repeated under the same index) ·
 6 account usage limit reached (no record: the run is aborted, its artefacts are kept as
 r<k>.aborted-<n>.artifacts, and the same index is run again once the limit has reset).
+
+--resume-writer <r<k>.aborted-<n>.artifacts> (Session C4, experimenter's decision "minimise the cost"): a run
+whose writer finished its adjoint and test but was cut off by the usage limit before its registry step and
+report is resumed at the reviewer. The writer's files are copied into a fresh snapshot, the harness does
+the writer's mechanical step 7 (status = "review", depends_on from the installed entry, check_stale
+--update), and the aborted writer session counts as round 1 (its cost, tokens and transcripts are kept).
 """
 from __future__ import annotations
 
@@ -80,6 +86,8 @@ def main() -> int:
     ap.add_argument("--selftest-blinding", action="store_true",
                     help="instead of a derivation, run one session that deliberately reads a denied path and "
                          "check that the harness flags it (Gate E0); writes no run record")
+    ap.add_argument("--resume-writer", type=Path, default=None,
+                    help="an r<k>.aborted-<n>.artifacts directory whose writer was cut off by the usage limit")
     a = ap.parse_args()
 
     if "::" not in a.target:
@@ -242,6 +250,31 @@ def main() -> int:
         sys.exit(f"study: snapshot does not build (see {artifacts / 'prebuild.log'})")
     notes.append(f"snapshot prebuilt in {secs:.0f}s before the first session")
 
+    # ---- resume after a writer cut off by the usage limit (see the module docstring) -----------
+    resumed_writer = None
+    if a.resume_writer:
+        src = a.resume_writer.resolve()
+        old_rec = json.loads((src / "record.json").read_text())
+        for f, dst in ((f"{name}_adj.hpp", run_dir / "src" / "adjoint"), (f"test_{name}.cpp", run_dir / "tests" / "adjoint")):
+            shutil.copy2(src / f, dst / f)
+        installed = S.registry_entry(S.REPO / "adjoints.toml", name) or {}
+        S.registry_set(run_dir / "adjoints.toml", name, status="review", depends_on=installed.get("depends_on", []))
+        r = S.run([sys.executable, "tools/check_stale.py", "--update", name], cwd=run_dir, timeout=300)
+        (artifacts / "resume.log").write_text(f"resumed from {src}\n$ check_stale.py --update {name}\n{r.stdout}{r.stderr}")
+        for sub in ("sessions", "transcripts"):
+            (artifacts / sub).mkdir(parents=True, exist_ok=True)
+            for f in (src / sub).iterdir():
+                if f.name.startswith("00_writer") or sub == "transcripts":
+                    shutil.copy2(f, artifacts / sub / f.name)
+        resumed_writer = dict(old_rec["steps"][0])
+        resumed_writer["_report"] = (src / "sessions" / "00_writer_round1.report.md").read_text()
+        resumed_writer["writer_claimed"] = S.parse_writer("")
+        models_seen.update(resumed_writer.get("models_observed", []))
+        notes.append(f"resumed at the reviewer: writer round 1 (session {resumed_writer['session_id']}, commit "
+                     f"{old_rec['git_commit'][:12]}) was cut off by the usage limit after writing its adjoint and test "
+                     f"and before its registry step and report; the harness set status = review, depends_on from the "
+                     f"installed entry and ran check_stale --update (experimenter's decision: minimise the cost)")
+
     # ---- writer -> reviewer loop ---------------------------------------------------------------
     target = f"{forward_file}::{name}"
     max_rounds = int(variant.get("max_rounds", 3))
@@ -253,8 +286,12 @@ def main() -> int:
     for rnd in range(1, max_rounds + 1):
         tmpl = variant["writer_prompt"] if rnd == 1 else variant.get("writer_rederive_prompt", variant["writer_prompt"])
         prompt = tmpl.format(target=target, name=name, findings=findings_text)
-        w = session("writer", rnd, prompt, variant.get("writer_agent"))
-        w["writer_claimed"] = S.parse_writer(w["_report"])
+        if rnd == 1 and resumed_writer is not None:
+            w = resumed_writer
+            steps.append(w)
+        else:
+            w = session("writer", rnd, prompt, variant.get("writer_agent"))
+            w["writer_claimed"] = S.parse_writer(w["_report"])
         jc = [l for l in w["_report"].splitlines() if l.lower().startswith("judgement calls:")]
         if jc and not jc[0].lower().rstrip().endswith("none"):
             notes.append(f"writer round {rnd} {jc[0].strip()}")

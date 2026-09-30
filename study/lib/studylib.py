@@ -427,19 +427,22 @@ def model_allowed(model_id: str) -> bool:
     return bool(m) and (int(m.group(2)), int(m.group(3))) >= MODEL_MIN[m.group(1)]
 
 
-_USAGE_LIMIT = re.compile(r"reached your .{0,40}limit|usage limit|manage usage credits", re.I)
+_USAGE_LIMIT = re.compile(r"reached your .{0,40}limit|hit your .{0,40}limit|usage limit|spend limit|manage usage credits", re.I)
 
 
 def is_usage_limit(result: dict | None) -> bool:
     """A session refused for the account's usage limit. Claude Code 2.1.282 reports it as
     `subtype: success`, `is_error: false`, no cost and the limit notice as the result text (seen in
     Session A3: "You've reached your Fable limit. ..."; 0 turns for a slash command, 1 for a plain
-    prompt), so neither is_error nor subtype catches it."""
+    prompt), so neither is_error nor subtype catches it. Session C4 (2.1.285): "You've hit your monthly
+    spend limit ..." as the result text of a session that had already done work (cost > 0) and was cut
+    off mid-run; a result that is nothing but the notice counts whatever the cost."""
     if not result:
         return False
     text = str(result.get("result") or "")
-    return (int(result.get("num_turns") or 0) <= 1 and float(result.get("total_cost_usd") or 0.0) == 0.0
-            and bool(_USAGE_LIMIT.search(text)))
+    if not _USAGE_LIMIT.search(text):
+        return False
+    return (int(result.get("num_turns") or 0) <= 1 and float(result.get("total_cost_usd") or 0.0) == 0.0) or len(text.strip()) < 400
 
 
 # ---------------------------------------------------------------------------------------------

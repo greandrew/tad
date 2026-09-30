@@ -46,7 +46,12 @@ for i in "${!levels[@]}"; do
   study/run_batch.sh C full 5 "${targets[@]}"
   for n in "${names[@]}"; do python3 study/install_repeat.py C "$n"; done
   cmake --build build -j > /dev/null
-  ctest --test-dir build --output-on-failure > "study/results/runs/C/${pfx}level$lv.ctest.log" 2>&1 \
+  # Stage B: the adjoints of later levels are still the stale Stage A ones (their tests differentiate the old
+  # forwards), so their tests are left out until their own level installs the re-derived adjoint
+  later="$(printf '%s\n' "${levels[@]:$lv}" | tr ' ' '\n' | grep -v '^$' | paste -sd'|' -)"
+  exclude=()
+  [ "${STAGE:-A}" = "B" ] && [ -n "$later" ] && exclude=(-E "^adjoint_($later)\$")
+  ctest --test-dir build --output-on-failure "${exclude[@]}" > "study/results/runs/C/${pfx}level$lv.ctest.log" 2>&1 \
     || { echo "[tierC] host tests failed after level $lv (study/results/runs/C/${pfx}level$lv.ctest.log)" >&2; exit 3; }
   python3 tools/check_stale.py
   # batch.log stays uncommitted until the end: the batch appends to it on every run, and a tracked, modified

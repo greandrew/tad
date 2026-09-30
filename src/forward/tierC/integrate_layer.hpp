@@ -45,9 +45,14 @@
 /// Ice VII @f$g = T - T_{t2}(P)@f$ with MAGRATHEA's Dunaeva curve
 /// @f$T_{t2} = a + bP' + c\ln P' + d/P' + e\sqrt{P'}@f$, P′ in bar), the fraction @f$s@f$ of the step with
 /// @f$g(y(s\,h_c)) = 0@f$ is found by a chord through the ends of the step followed by Newton iterations
-/// @f$s \leftarrow s - g/(h_c\,\nabla g\cdot y')@f$ (@f$y'@f$ the derivative at the trial point) while
-/// @f$|g| > 10^{-13}@f$ of its terms' size, at most 8 (bounded loop, DESIGN.md R5), each trial point one
-/// `rkf45_step` of length @f$s\,h_c@f$ with the old phase. The integration continues from the boundary
+/// @f$s \leftarrow s - g/(h_c\,\nabla g\cdot y')@f$ (@f$y'@f$ the derivative at the trial point, @f$s@f$ kept in
+/// @f$[-1, 2]@f$): at least one, then while @f$|g| > 10^{-13}@f$ of its terms' size, at most 8 in all (bounded
+/// loop, DESIGN.md R5; if the last one still misses the test, its trial point is used), each trial point one
+/// `rkf45_step` of length @f$s\,h_c@f$ with the old phase. The crossing step is at most @f$M_\oplus\cdot@f$
+/// @p ode_tol long, so its end values of @f$g@f$ differ by little more than their rounding; the Newton step makes
+/// the switch position depend on the state through the analytic slope instead of through the chord's
+/// difference quotient (a documented change of this boundary solve, not of MAGRATHEA's numbers: it moves
+/// the end state at the rounding level). The integration continues from the boundary
 /// point with the new phase, reusing the old phase's derivative there as MAGRATHEA reuses it at the end
 /// of the crossing step. So the switch position follows the boundary, and its motion is part of the
 /// derivative. If the ends of the step do not bracket the boundary, the switch stays at the end of the
@@ -56,9 +61,9 @@
 /// carried as MAGRATHEA carries them (the right-hand side's and the grid point's); both are
 /// differentiated. The mass coordinate is the enclosed mass inside-out and M_tot minus it outside-in;
 /// grid masses are kept in MAGRATHEA's stored form (enclosed mass in both directions), so restores
-/// reproduce its rounding. Failures (no phase, a step that cannot meet the tolerance, a failed
-/// phase-boundary refinement, a right-hand side still not finite at the smallest step) set every output
-/// to NaN.
+/// reproduce its rounding. Failures (no phase, a step that cannot meet the tolerance, a phase-boundary
+/// refinement that cannot halve further, a right-hand side still not finite at the smallest step) set
+/// every output to NaN.
 /// **The step-size control is not differentiated** (as in `evolve_step`): the suggested steps, the
 /// halving of a step that is not finite or crosses a phase boundary, and the control's test of a fixed
 /// step run on values, so the step lengths after the first carry no derivative. The first step @p h0, the
@@ -68,7 +73,9 @@
 /// non-differentiated outputs (@p ctl, DESIGN.md §4, R7). The derivative is therefore taken at the
 /// executed step sequence: it omits the steps' response to the state, which is of the order of the
 /// tolerance, and agrees with finite differences of the whole integration to about 300·@p ode_tol
-/// relative (observed 3·10⁻⁶ at 10⁻⁸, 4·10⁻⁸ at 10⁻¹⁰).
+/// relative (observed 3·10⁻⁶ at 10⁻⁸, 4·10⁻⁸ at 10⁻¹⁰; at 10⁻¹² and below the agreement is limited by
+/// rounding in the finite differences, about 10⁻⁸). Ice VII's density has a slope kink at 300 K
+/// (`eos_density`) that is not located: a step across it adds noise at the tolerance level.
 /// Host-only (`AAD_HOST`, registry `profile = "host"`): it never runs on device. The adjoint is
 /// `integrate_layer_adj` (DESIGN.md §4: @p out is an array of output slots; @p ctl is an array of
 /// non-differentiated outputs, `T (&ctl)[4]` in the adjoint).
@@ -302,8 +309,10 @@ AAD_HOST void integrate_layer(S m0, const S (&y0)[3], S h0, S rho0, S m_end, S M
                             const S dTt = S(tb) + S(tc) / pb - S(td) / (pb * pb) + S(te) / (S(2) * aad::sqrt(pb));
                             slope = hc * (-dTt * S(1E-6) * db[1] + db[2]);
                         }
-                        if (!(aad::abs(gs) > S(g_rel) * size)) break;
-                        s = aad::min(aad::max(s - gs / slope, S(0)), S(1));   // Newton on the step fraction
+                        // at least one Newton step: the switch position then follows the analytic slope rather than
+                        // the chord's difference of two nearly equal end values
+                        if (nb > 0 && !(aad::abs(gs) > S(g_rel) * size)) break;
+                        s = aad::min(aad::max(s - gs / slope, S(-1)), S(2));   // Newton on the step fraction
                         gb = rkf45_step(mb0, s * hc, gy, kb, Mtot, gb, dir, phase, yb, eb, db);
                         gs = S(cP) * (yb[1] / S(1E10)) + S(cT) * yb[2] + S(cTT) * yb[2] * yb[2] + S(c0);
                         if (dunaeva) {

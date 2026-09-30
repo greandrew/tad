@@ -24,8 +24,9 @@
 /// - Ice VI and VII (ids 9, 10; thermal expansion, type 9) follow `EOS::dTdm`'s thermal-expansion branch,
 ///   @f$dT/dm = -10^{-7}\,\alpha T G m / (4\pi r^4 \rho c_p)@f$ with @f$\alpha = 10^{-6}(\alpha_0 + \alpha_1 \max(T, T_0))
 ///   (1 + K_0'P/K_0)^{-\xi}@f$ and @f$c_p = c_a + c_b T - c_c/T^2@f$ (10⁷ erg/g/K), evaluated before the centre
-///   test as MAGRATHEA does. Both phases have @f$\xi = \alpha_1 = c_b = c_c = 0@f$, so the pressure factor is
-///   exactly 1.
+///   test as MAGRATHEA does (so it has no centre branch: @p r must be at least 1 cm for these phases, where
+///   the planet model never puts them). Both phases have @f$\xi = \alpha_1 = c_b = c_c = 0@f$, so the
+///   pressure factor is exactly 1.
 /// MAGRATHEA also passes the pressure, which neither the Debye phases nor (at @f$\xi = 0@f$) the
 /// thermal-expansion phases use; it is not an argument here (MAGRATHEA's `alpha` would also return NaN
 /// for a negative pressure, where the density is already NaN). The phase parameters are constants of the

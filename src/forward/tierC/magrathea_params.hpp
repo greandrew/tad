@@ -73,7 +73,7 @@ AAD_HD S magrathea_dunaeva(S Pg, double a, double b, double c, double d, double 
 /// @param layer 0 core, 1 mantle, 2 hydrosphere
 /// @param P pressure in microbar (cgs)
 /// @param T temperature in K
-/// @return phase id 0–6, or -1
+/// @return phase id 0–11, or -1
 template <class S>
 AAD_HD int magrathea_find_phase(int layer, S P, S T) {
     if (P <= S(0) || T <= S(0)) return -1;

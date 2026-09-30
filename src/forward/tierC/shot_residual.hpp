@@ -22,9 +22,13 @@
 ///
 /// Layer masses @f$M_c = f_c M@f$, @f$M_m = f_m M@f$ and @f$M_w = (1 - f_c - f_m)M@f$ Earth masses,
 /// @f$M_{\rm tot} = (M_c + M_m + M_w)M_\oplus@f$. A layer lighter than 1 g is skipped, as MAGRATHEA skips
-/// it: with @f$f_m = 1 - f_c@f$ the water layer is exactly massless and the planet is the two-layer
-/// core–mantle planet; a massless mantle puts the water directly on the core. A core lighter than 1 g
-/// (MAGRATHEA would start the central ball in the mantle) is not supported and gives NaN.
+/// it (an absolute threshold, as in MAGRATHEA): with @p fm computed as `1 - fc` in floating point the water
+/// fraction @f$(1 - f_c) - f_m@f$ is exactly 0 and the planet is the two-layer core–mantle planet, whereas
+/// decimal inputs meant as @f$f_m = 1 - f_c@f$ can leave a water layer of order @f$10^{-16}M@f$ (kept) or a
+/// negative one (skipped), which changes the derivatives, not the values. A massless mantle puts the water
+/// directly on the core. At a face of the simplex the derivative is that of the skip branch, not the
+/// one-sided derivative into the simplex. A core lighter than 1 g (MAGRATHEA would start the central ball in
+/// the mantle) is not supported and gives NaN.
 /// The fitting mass is @f$0.2\,M_{\rm tot}@f$, moved up by @f$2\cdot10^{-4}M_{\rm tot}@f$ when a layer boundary
 /// lies within @f$10^{-4}M_{\rm tot}@f$ of it and the next layer outward is heavier than
 /// @f$5\cdot10^{-4}M_{\rm tot}@f$ (MAGRATHEA's `fitting_method`; when it has to pass a thin mantle,

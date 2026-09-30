@@ -1,0 +1,1583 @@
+$ g++ -std=c++20 -O2 -Wall -Wextra -I/tmp/aad-study/hidden-C-eos_density-full-r0/include -I/tmp/aad-study/hidden-C-eos_density-full-r0 -I/tmp/aad-study/hidden-C-eos_density-full-r0/tests -I/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint -I/home/andrew/GitHub/tad/study/hidden_tests/tierC /home/andrew/GitHub/tad/study/hidden_tests/tierC/test_eos_density.cpp -o /tmp/aad-study/hidden-C-eos_density-full-r0/hidden_eos_density
+
+
+$ hidden_eos_density -tc='hidden V1: *' -r=xml
+nded>
+        <Info>
+          V1 hidden:eos_density/10 point 8 component 0 x=5 fd=0.0444681 ad=0.0444681 tangent rounding r=2.77556e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          0 &lt;= 3.43584e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/10 point 8 component 1 x=0.25 fd=0 ad=0 tangent rounding r=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          3.89229e-15 &lt;= 1e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/10 point 8 component 2 x=1.7 fd=-3.89229e-15 ad=-1.36845e-27 tangent rounding r=1.38778e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          3.98851e-13 &lt;= 1e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/10 point 9 component 0 x=15 fd=0.0286317 ad=0.0286317 tangent rounding r=6.93889e-18
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          4.32987e-15 &lt;= 4.10969e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/10 point 9 component 1 x=0.36 fd=-0.237951 ad=-0.237951 tangent rounding r=2.77556e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          7.78459e-15 &lt;= 1e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/10 point 9 component 2 x=2.05 fd=-7.78459e-15 ad=2.0988e-29 tangent rounding r=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          1.3203e-13 &lt;= 1e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/10 point 10 component 0 x=25 fd=0.022181 ad=0.022181 tangent rounding r=1.38778e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          9.60343e-15 &lt;= 4.56542e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/10 point 10 component 1 x=0.45 fd=-0.264338 ad=-0.264338 tangent rounding r=1.11022e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          6.90032e-31 &lt;= 1e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/10 point 10 component 2 x=2.2 fd=0 ad=6.90032e-31 tangent rounding r=9.69096e-31
+        </Info>
+      </Expression>
+      <Message type="WARNING" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="170">
+        <Text>
+          V1 max rel err 4.39471e-12 (hidden:eos_density/10, 11 points)
+        </Text>
+      </Message>
+      <OverallResultsAsserts successes="33" failures="0" test_case_success="true"/>
+    </TestCase>
+    <TestCase name="hidden V2: eos_density phase 10" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierC/test_eos_density.cpp" line="20" skipped="true"/>
+    <TestCase name="hidden V3: eos_density phase 10" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierC/test_eos_density.cpp" line="20" skipped="true"/>
+    <TestCase name="hidden V1: eos_density phase 11" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierC/test_eos_density.cpp" line="21">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          7.48221e-14 &lt;= 1e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 0 component 0 x=60.4352 fd=0.0109704 ad=0.0109704 tangent rounding r=3.46945e-18
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          0 &lt;= 5.57782e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 0 component 1 x=0.225891 fd=0 ad=0 tangent rounding r=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          5.96821e-15 &lt;= 1e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 0 component 2 x=2.55062 fd=5.96818e-15 ad=-2.00381e-20 tangent rounding r=1.71469e-18
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          7.02199e-14 &lt;= 1e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 1 component 0 x=62.1575 fd=0.010829 ad=0.010829 tangent rounding r=3.46945e-18
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          0 &lt;= 5.61537e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 1 component 1 x=0.172328 fd=0 ad=0 tangent rounding r=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          2.47972e-19 &lt;= 1e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 1 component 2 x=2.66949 fd=0 ad=-2.47972e-19 tangent rounding r=1.9827e-18
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          6.44779e-14 &lt;= 1e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 2 component 0 x=64.7362 fd=0.0106271 ad=0.0106271 tangent rounding r=3.46945e-18
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          0 &lt;= 5.67069e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 2 component 1 x=0.37882 fd=0 ad=0 tangent rounding r=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          1.19628e-25 &lt;= 1e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 2 component 2 x=2.65028 fd=0 ad=-1.19628e-25 tangent rounding r=8.67362e-19
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          2.01571e-13 &lt;= 1e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 3 component 0 x=38.6276 fd=0.0134275 ad=0.0134275 tangent rounding r=8.67362e-18
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          0 &lt;= 5.05112e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 3 component 1 x=0.447589 fd=0 ad=0 tangent rounding r=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          5.96818e-15 &lt;= 1e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 3 component 2 x=2.51003 fd=-5.96818e-15 ad=-2.01347e-30 tangent rounding r=3.46945e-18
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          1.13472e-13 &lt;= 1e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 4 component 0 x=50.1758 fd=0.0119455 ad=0.0119455 tangent rounding r=1.73472e-18
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          0 &lt;= 5.34314e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 4 component 1 x=0.323032 fd=0 ad=0 tangent rounding r=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          5.96818e-15 &lt;= 1e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 4 component 2 x=2.41351 fd=-5.96818e-15 ad=1.79387e-32 tangent rounding r=1.73472e-18
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          1.06916e-13 &lt;= 1e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 5 component 0 x=51.5661 fd=0.0117981 ad=0.0117981 tangent rounding r=1.73472e-18
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          0 &lt;= 5.37615e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 5 component 1 x=0.275714 fd=0 ad=0 tangent rounding r=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          5.89e-23 &lt;= 1e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 5 component 2 x=2.90941 fd=0 ad=5.89e-23 tangent rounding r=1.73478e-18
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          1.06762e-13 &lt;= 1e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 6 component 0 x=51.5927 fd=0.0117953 ad=0.0117953 tangent rounding r=1.73472e-18
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          0 &lt;= 5.37678e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 6 component 1 x=0.186667 fd=0 ad=0 tangent rounding r=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          5.96818e-15 &lt;= 1e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 6 component 2 x=2.50434 fd=-5.96818e-15 ad=-3.32286e-24 tangent rounding r=1.73473e-18
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          1.71363e-13 &lt;= 1e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 7 component 0 x=41.6041 fd=0.0129941 ad=0.0129941 tangent rounding r=1.73472e-18
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          0 &lt;= 5.12974e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 7 component 1 x=0.211577 fd=0 ad=0 tangent rounding r=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          3.09129e-34 &lt;= 1e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 7 component 2 x=2.99692 fd=0 ad=3.09129e-34 tangent rounding r=4.33681e-19
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          1.86641e-13 &lt;= 1e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 8 component 0 x=40 fd=0.0132225 ad=0.0132225 tangent rounding r=6.93889e-18
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          0 &lt;= 5.08769e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 8 component 1 x=0.471 fd=0 ad=0 tangent rounding r=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          5.96818e-15 &lt;= 1e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 8 component 2 x=2.55 fd=5.96818e-15 ad=6.44617e-34 tangent rounding r=8.67362e-19
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          5.31727e-14 &lt;= 1e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 9 component 0 x=70 fd=0.0102479 ad=0.0102479 tangent rounding r=1.73472e-18
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          0 &lt;= 5.78053e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 9 component 1 x=0.471 fd=0 ad=0 tangent rounding r=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          2.7012e-22 &lt;= 1e-06
+        </Expanded>
+        <Info>
+          V1 hidden:eos_density/11 point 9 component 2 x=2.8 fd=0 ad=-2.7012e-22 tangent rounding r=2.60182e-18
+        </Info>
+      </Expression>
+      <Message type="WARNING" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="170">
+        <Text>
+          V1 max rel err 2.01571e-13 (hidden:eos_density/11, 10 points)
+        </Text>
+      </Message>
+      <OverallResultsAsserts successes="30" failures="0" test_case_success="true"/>
+    </TestCase>
+    <TestCase name="hidden V2: eos_density phase 11" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierC/test_eos_density.cpp" line="21" skipped="true"/>
+    <TestCase name="hidden V3: eos_density phase 11" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierC/test_eos_density.cpp" line="21" skipped="true"/>
+  </TestSuite>
+  <OverallResultsAsserts successes="318" failures="0"/>
+  <OverallResultsTestCases successes="10" failures="0" skipped="20"/>
+</doctest>
+
+$ hidden_eos_density -tc='hidden V2: *' -r=xml
+se name="hidden V1: eos_density phase 9" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierC/test_eos_density.cpp" line="19" skipped="true"/>
+    <TestCase name="hidden V2: eos_density phase 9" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierC/test_eos_density.cpp" line="19">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          6.93889e-18 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/9 point 0 &lt;ybar,ydot>=0.0273638 &lt;xbar,xdot>=0.0273638 tangent rounding d=3.1225e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          2.77556e-17 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/9 point 1 &lt;ybar,ydot>=-0.0765422 &lt;xbar,xdot>=-0.0765422 tangent rounding d=2.77556e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          2.77556e-17 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/9 point 2 &lt;ybar,ydot>=-0.0710771 &lt;xbar,xdot>=-0.0710771 tangent rounding d=1.38778e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          0 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/9 point 3 &lt;ybar,ydot>=0.156839 &lt;xbar,xdot>=0.156839 tangent rounding d=8.32667e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          0 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/9 point 4 &lt;ybar,ydot>=-0.0373534 &lt;xbar,xdot>=-0.0373534 tangent rounding d=2.77556e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          1.38778e-17 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/9 point 5 &lt;ybar,ydot>=-0.119935 &lt;xbar,xdot>=-0.119935 tangent rounding d=5.55112e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          2.42861e-17 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/9 point 6 &lt;ybar,ydot>=0.0303204 &lt;xbar,xdot>=0.0303204 tangent rounding d=2.42861e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          6.93889e-18 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/9 point 7 &lt;ybar,ydot>=-0.046497 &lt;xbar,xdot>=-0.046497 tangent rounding d=1.38778e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          6.93889e-18 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/9 point 8 &lt;ybar,ydot>=-0.0350168 &lt;xbar,xdot>=-0.0350168 tangent rounding d=4.16334e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          0 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/9 point 9 &lt;ybar,ydot>=-0.0670393 &lt;xbar,xdot>=-0.0670393 tangent rounding d=2.77556e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          8.67362e-19 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/9 point 10 &lt;ybar,ydot>=0.00751921 &lt;xbar,xdot>=0.00751921 tangent rounding d=1.73472e-18
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          2.77556e-17 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/9 point 11 &lt;ybar,ydot>=0.062454 &lt;xbar,xdot>=0.062454 tangent rounding d=2.08167e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          3.46945e-18 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/9 point 12 &lt;ybar,ydot>=-0.0150132 &lt;xbar,xdot>=-0.0150132 tangent rounding d=2.60209e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          6.93889e-18 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/9 point 13 &lt;ybar,ydot>=0.0332104 &lt;xbar,xdot>=0.0332104 tangent rounding d=1.38778e-17
+        </Info>
+      </Expression>
+      <Message type="WARNING" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="211">
+        <Text>
+          V2 max abs err 2.77556e-17 (hidden:eos_density/9, condition factor 1)
+        </Text>
+      </Message>
+      <OverallResultsAsserts successes="14" failures="0" test_case_success="true"/>
+    </TestCase>
+    <TestCase name="hidden V3: eos_density phase 9" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierC/test_eos_density.cpp" line="19" skipped="true"/>
+    <TestCase name="hidden V1: eos_density phase 10" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierC/test_eos_density.cpp" line="20" skipped="true"/>
+    <TestCase name="hidden V2: eos_density phase 10" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierC/test_eos_density.cpp" line="20">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          2.1684e-19 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/10 point 0 &lt;ybar,ydot>=-0.00157218 &lt;xbar,xdot>=-0.00157218 tangent rounding d=2.05998e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          2.77556e-17 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/10 point 1 &lt;ybar,ydot>=-0.133845 &lt;xbar,xdot>=-0.133845 tangent rounding d=2.77556e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          8.67362e-19 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/10 point 2 &lt;ybar,ydot>=-0.00477617 &lt;xbar,xdot>=-0.00477617 tangent rounding d=8.67362e-19
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          2.77556e-17 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/10 point 3 &lt;ybar,ydot>=-0.15895 &lt;xbar,xdot>=-0.15895 tangent rounding d=1.11022e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          3.46945e-18 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/10 point 4 &lt;ybar,ydot>=0.025674 &lt;xbar,xdot>=0.025674 tangent rounding d=1.38778e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          6.93889e-18 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/10 point 5 &lt;ybar,ydot>=-0.0381307 &lt;xbar,xdot>=-0.0381307 tangent rounding d=4.16334e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          1.73472e-18 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/10 point 6 &lt;ybar,ydot>=-0.00579922 &lt;xbar,xdot>=-0.00579922 tangent rounding d=2.60209e-18
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          6.93889e-18 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/10 point 7 &lt;ybar,ydot>=-0.0191808 &lt;xbar,xdot>=-0.0191808 tangent rounding d=6.93889e-18
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          1.21431e-17 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/10 point 8 &lt;ybar,ydot>=-0.00304833 &lt;xbar,xdot>=-0.00304833 tangent rounding d=1.32706e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          6.93889e-18 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/10 point 9 &lt;ybar,ydot>=0.0425571 &lt;xbar,xdot>=0.0425571 tangent rounding d=1.38778e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          2.60209e-18 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/10 point 10 &lt;ybar,ydot>=0.00438353 &lt;xbar,xdot>=0.00438353 tangent rounding d=2.60209e-18
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          5.20417e-18 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/10 point 11 &lt;ybar,ydot>=-0.00702883 &lt;xbar,xdot>=-0.00702883 tangent rounding d=1.47451e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          3.46945e-18 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/10 point 12 &lt;ybar,ydot>=0.00993956 &lt;xbar,xdot>=0.00993956 tangent rounding d=5.20417e-18
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          0 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/10 point 13 &lt;ybar,ydot>=-0.216623 &lt;xbar,xdot>=-0.216623 tangent rounding d=8.32667e-17
+        </Info>
+      </Expression>
+      <Message type="WARNING" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="211">
+        <Text>
+          V2 max abs err 2.77556e-17 (hidden:eos_density/10, condition factor 1)
+        </Text>
+      </Message>
+      <OverallResultsAsserts successes="14" failures="0" test_case_success="true"/>
+    </TestCase>
+    <TestCase name="hidden V3: eos_density phase 10" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierC/test_eos_density.cpp" line="20" skipped="true"/>
+    <TestCase name="hidden V1: eos_density phase 11" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierC/test_eos_density.cpp" line="21" skipped="true"/>
+    <TestCase name="hidden V2: eos_density phase 11" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierC/test_eos_density.cpp" line="21">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          4.33681e-19 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/11 point 0 &lt;ybar,ydot>=-0.00298652 &lt;xbar,xdot>=-0.00298652 tangent rounding d=1.30104e-18
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          0 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/11 point 1 &lt;ybar,ydot>=-0.0104454 &lt;xbar,xdot>=-0.0104454 tangent rounding d=3.46945e-18
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          0 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/11 point 2 &lt;ybar,ydot>=-0.00058832 &lt;xbar,xdot>=-0.00058832 tangent rounding d=4.33681e-19
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          1.73472e-18 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/11 point 3 &lt;ybar,ydot>=0.00764821 &lt;xbar,xdot>=0.00764821 tangent rounding d=4.33681e-18
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          0 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/11 point 4 &lt;ybar,ydot>=0.00074464 &lt;xbar,xdot>=0.00074464 tangent rounding d=1.0842e-18
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          1.73472e-18 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/11 point 5 &lt;ybar,ydot>=-0.00887682 &lt;xbar,xdot>=-0.00887682 tangent rounding d=1.73472e-18
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          1.73472e-18 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/11 point 6 &lt;ybar,ydot>=-0.00314237 &lt;xbar,xdot>=-0.00314237 tangent rounding d=8.67362e-19
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          3.38813e-21 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/11 point 7 &lt;ybar,ydot>=2.40897e-05 &lt;xbar,xdot>=2.40897e-05 tangent rounding d=1.28749e-19
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          5.42101e-20 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/11 point 8 &lt;ybar,ydot>=0.000379937 &lt;xbar,xdot>=0.000379937 tangent rounding d=1.55583e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          0 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:eos_density/11 point 9 &lt;ybar,ydot>=0.00830964 &lt;xbar,xdot>=0.00830964 tangent rounding d=0
+        </Info>
+      </Expression>
+      <Message type="WARNING" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="211">
+        <Text>
+          V2 max abs err 1.73472e-18 (hidden:eos_density/11, condition factor 1)
+        </Text>
+      </Message>
+      <OverallResultsAsserts successes="10" failures="0" test_case_success="true"/>
+    </TestCase>
+    <TestCase name="hidden V3: eos_density phase 11" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierC/test_eos_density.cpp" line="21" skipped="true"/>
+  </TestSuite>
+  <OverallResultsAsserts successes="117" failures="0"/>
+  <OverallResultsTestCases successes="10" failures="0" skipped="20"/>
+</doctest>
+
+$ hidden_eos_density -tc='hidden V3: *' -r=xml
+   input 0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 5 ybar=-0.738239
+        </Info>
+        <Info>
+          y.v=2.68808 f(x)=2.68808
+        </Info>
+        <Info>
+          input 1
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 5 ybar=-0.738239
+        </Info>
+        <Info>
+          y.v=2.68808 f(x)=2.68808
+        </Info>
+        <Info>
+          input 2
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="252">
+        <Original>
+          consumed2
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 5 ybar=-0.738239
+        </Info>
+        <Info>
+          y.v=2.68808 f(x)=2.68808
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 5 ybar=-0.738239
+        </Info>
+        <Info>
+          y.v=2.68808 f(x)=2.68808
+        </Info>
+        <Info>
+          input 0 xbar1=-0.00870979 xbar2=-0.0174196
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 5 ybar=-0.738239
+        </Info>
+        <Info>
+          y.v=2.68808 f(x)=2.68808
+        </Info>
+        <Info>
+          input 1 xbar1=0 xbar2=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 5 ybar=-0.738239
+        </Info>
+        <Info>
+          y.v=2.68808 f(x)=2.68808
+        </Info>
+        <Info>
+          input 2 xbar1=-4.34701e-23 xbar2=-8.69401e-23
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="234">
+        <Original>
+          consumed
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 6 ybar=-0.791054
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="238">
+        <Original>
+          value_ok
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 6 ybar=-0.791054
+        </Info>
+        <Info>
+          y.v=2.68839 f(x)=2.68839
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 6 ybar=-0.791054
+        </Info>
+        <Info>
+          y.v=2.68839 f(x)=2.68839
+        </Info>
+        <Info>
+          input 0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 6 ybar=-0.791054
+        </Info>
+        <Info>
+          y.v=2.68839 f(x)=2.68839
+        </Info>
+        <Info>
+          input 1
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 6 ybar=-0.791054
+        </Info>
+        <Info>
+          y.v=2.68839 f(x)=2.68839
+        </Info>
+        <Info>
+          input 2
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="252">
+        <Original>
+          consumed2
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 6 ybar=-0.791054
+        </Info>
+        <Info>
+          y.v=2.68839 f(x)=2.68839
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 6 ybar=-0.791054
+        </Info>
+        <Info>
+          y.v=2.68839 f(x)=2.68839
+        </Info>
+        <Info>
+          input 0 xbar1=-0.00933072 xbar2=-0.0186614
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 6 ybar=-0.791054
+        </Info>
+        <Info>
+          y.v=2.68839 f(x)=2.68839
+        </Info>
+        <Info>
+          input 1 xbar1=0 xbar2=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 6 ybar=-0.791054
+        </Info>
+        <Info>
+          y.v=2.68839 f(x)=2.68839
+        </Info>
+        <Info>
+          input 2 xbar1=2.62942e-24 xbar2=5.25884e-24
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="234">
+        <Original>
+          consumed
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 7 ybar=-0.614557
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="238">
+        <Original>
+          value_ok
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 7 ybar=-0.614557
+        </Info>
+        <Info>
+          y.v=2.56487 f(x)=2.56487
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 7 ybar=-0.614557
+        </Info>
+        <Info>
+          y.v=2.56487 f(x)=2.56487
+        </Info>
+        <Info>
+          input 0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 7 ybar=-0.614557
+        </Info>
+        <Info>
+          y.v=2.56487 f(x)=2.56487
+        </Info>
+        <Info>
+          input 1
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 7 ybar=-0.614557
+        </Info>
+        <Info>
+          y.v=2.56487 f(x)=2.56487
+        </Info>
+        <Info>
+          input 2
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="252">
+        <Original>
+          consumed2
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 7 ybar=-0.614557
+        </Info>
+        <Info>
+          y.v=2.56487 f(x)=2.56487
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 7 ybar=-0.614557
+        </Info>
+        <Info>
+          y.v=2.56487 f(x)=2.56487
+        </Info>
+        <Info>
+          input 0 xbar1=-0.00798565 xbar2=-0.0159713
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 7 ybar=-0.614557
+        </Info>
+        <Info>
+          y.v=2.56487 f(x)=2.56487
+        </Info>
+        <Info>
+          input 1 xbar1=0 xbar2=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 7 ybar=-0.614557
+        </Info>
+        <Info>
+          y.v=2.56487 f(x)=2.56487
+        </Info>
+        <Info>
+          input 2 xbar1=-1.54564e-34 xbar2=-3.09129e-34
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="234">
+        <Original>
+          consumed
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 8 ybar=0.808133
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="238">
+        <Original>
+          value_ok
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 8 ybar=0.808133
+        </Info>
+        <Info>
+          y.v=2.54385 f(x)=2.54385
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 8 ybar=0.808133
+        </Info>
+        <Info>
+          y.v=2.54385 f(x)=2.54385
+        </Info>
+        <Info>
+          input 0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 8 ybar=0.808133
+        </Info>
+        <Info>
+          y.v=2.54385 f(x)=2.54385
+        </Info>
+        <Info>
+          input 1
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 8 ybar=0.808133
+        </Info>
+        <Info>
+          y.v=2.54385 f(x)=2.54385
+        </Info>
+        <Info>
+          input 2
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="252">
+        <Original>
+          consumed2
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 8 ybar=0.808133
+        </Info>
+        <Info>
+          y.v=2.54385 f(x)=2.54385
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 8 ybar=0.808133
+        </Info>
+        <Info>
+          y.v=2.54385 f(x)=2.54385
+        </Info>
+        <Info>
+          input 0 xbar1=0.0106855 xbar2=0.0213711
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 8 ybar=0.808133
+        </Info>
+        <Info>
+          y.v=2.54385 f(x)=2.54385
+        </Info>
+        <Info>
+          input 1 xbar1=0 xbar2=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 8 ybar=0.808133
+        </Info>
+        <Info>
+          y.v=2.54385 f(x)=2.54385
+        </Info>
+        <Info>
+          input 2 xbar1=2.22045e-16 xbar2=4.44089e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="234">
+        <Original>
+          consumed
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 9 ybar=0.803692
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="238">
+        <Original>
+          value_ok
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 9 ybar=0.803692
+        </Info>
+        <Info>
+          y.v=2.54385 f(x)=2.54385
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 9 ybar=0.803692
+        </Info>
+        <Info>
+          y.v=2.54385 f(x)=2.54385
+        </Info>
+        <Info>
+          input 0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 9 ybar=0.803692
+        </Info>
+        <Info>
+          y.v=2.54385 f(x)=2.54385
+        </Info>
+        <Info>
+          input 1
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 9 ybar=0.803692
+        </Info>
+        <Info>
+          y.v=2.54385 f(x)=2.54385
+        </Info>
+        <Info>
+          input 2
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="252">
+        <Original>
+          consumed2
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 9 ybar=0.803692
+        </Info>
+        <Info>
+          y.v=2.54385 f(x)=2.54385
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 9 ybar=0.803692
+        </Info>
+        <Info>
+          y.v=2.54385 f(x)=2.54385
+        </Info>
+        <Info>
+          input 0 xbar1=0.0106268 xbar2=0.0212536
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 9 ybar=0.803692
+        </Info>
+        <Info>
+          y.v=2.54385 f(x)=2.54385
+        </Info>
+        <Info>
+          input 1 xbar1=0 xbar2=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:eos_density/11 point 9 ybar=0.803692
+        </Info>
+        <Info>
+          y.v=2.54385 f(x)=2.54385
+        </Info>
+        <Info>
+          input 2 xbar1=0 xbar2=0
+        </Info>
+      </Expression>
+      <Message type="WARNING" filename="/tmp/aad-study/hidden-C-eos_density-full-r0/tests/adjoint/verify.hpp" line="261">
+        <Text>
+          V3 ok (hidden:eos_density/11)
+        </Text>
+      </Message>
+      <OverallResultsAsserts successes="90" failures="0" test_case_success="true"/>
+    </TestCase>
+  </TestSuite>
+  <OverallResultsAsserts successes="1053" failures="0"/>
+  <OverallResultsTestCases successes="10" failures="0" skipped="20"/>
+</doctest>

@@ -422,15 +422,15 @@ reviewer_notes = "Independent SSA/TBR agree. Host-only deque loop mirrored exact
 [[function]]
 name           = "integrate_layer"
 forward        = "src/forward/tierC/integrate_layer.hpp"
-forward_sha256 = "cae57ebc2c4a833563a486d0833f2568ea321869398b806bd4048de8a90971f8"
+forward_sha256 = "bd85426af1041cc32a430188776f733bbe5ab811bbf06259988dfc0089f0440f"
 adjoint        = "src/adjoint/integrate_layer_adj.hpp"
 test           = "tests/adjoint/test_integrate_layer.cpp"
 depends_on     = ["evolve_step", "hydro_rhs", "rkf45_step", "rkf45_hnew", "eos_density"]
 shared         = []
 profile        = "host"
 status         = "verified"
-verified_at    = "2026-09-28"
-reviewer_notes = "Matches my independent SSA/TBR/ARGS; R1\u2013R9 clean, TBR/ARGS in format; host-only deque loops (layer, halving) and bounded Newton loop (nb_max) mirrored exactly; V1 \u2264 9.0e-7, V2 \u2264 1.1e-14 (factor 1), V3 ok on all 7 cases; halving-loop reject/non-finite arms checked by inspection only (not reachable by the tests). [installed from study run C/integrate_layer/full/r0]"
+verified_at    = "2026-09-30"
+reviewer_notes = "Matches my independent SSA/TBR (deque layer and halving loops, Newton loop bounded by nb_max with recorded nn, all predicates recorded from .v, nothing snapshotted); R1\u2013R9 clean, TBR/ARGS in format; V1 \u2264 9.9e-7, V2 \u2264 6.7e-7 abs (condition factor \u2264 5.7), V3 ok on all 7 cases plus the failure test; check_stale OK. [installed from study run C/integrate_layer/full/r0]"
 
 [[function]]
 name           = "shot_residual"

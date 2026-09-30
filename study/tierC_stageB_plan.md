@@ -519,3 +519,39 @@ C2's installed-layer costs for 5 repeats per function, with Stage B scaling:
 4. **Scan points.** The "wet" noise point (0.20, 0.638) is off the ridge (R = 1.108); it was chosen to cross T₀,
    not to fit.
 5. **"Reached" thresholds in 2a and 1e** are interpolated (water-base pressure ≈ linear in f_w: 1.25 GPa at f_w = 0.01, 8.3 GPa at 0.069) from the 44-model probe at M = 1.039, not from a dense scan.
+
+---
+
+## 12. Part 2 record (Session C4, 2026-09-30; updated as the steps complete)
+
+**Checkpoint decisions (experimenter, 2026-09-30):** B0–B11 approved as proposed. Auditor approved for Stage B
+with the draft's defaults (one agent, two skills; before `/derive-adjoint`; evaluated outside the Tier A–C layer).
+Audit decisions: D1 applied with the clamp widened to [−1, 2]; the 1 g skip kept, documentation corrected; no
+optional departure from MAGRATHEA (N8, N11a, N11b, D6 kept); domain checks at the tight setting.
+
+**Extraction** (`ed7c644`, `635b44a`), spec D3 items added for Stage B:
+- **17 · Water boundaries located exactly** (as item 12): vertical lines P = 0.208566, 0.6324, 2.216, 30.9 GPa and
+  the Dunaeva Ice VI|VII curve T = T_t2(P) below 2.216 GPa, chosen at the grid point.
+- **18 · Massless core not ported** (NaN); the mantle and water skips (< 1 g) are MAGRATHEA's.
+- **19 · The Bezacier 300 K kink is not located** (measured: layers crossing it differ from MAGRATHEA by up to
+  144·ode_tol at ODE 1e-12; the domain gradient is not biased, only noisier at h ≤ 1e-6).
+- **20 · The boundary solve takes at least one Newton step, s kept in [−1, 2]** (audit D1): the chord through a
+  crossing step of at most M⊕·ode_tol made each switch's derivative a rounded difference quotient (error
+  ∝ eps/ode_tol, present in Stage A too). Values move at rounding level.
+
+**Primal regression:** `tests/primal/test_<name>_water.cpp` (7 files, golden rows of unmodified MAGRATHEA from
+`study/tierC/stageB/golden_b.cpp`): ice arms of `eos_press`, `eos_dTdm`, `magrathea_find_phase` bitwise;
+`eos_dP` 1.2e-10 vs MAGRATHEA's central differences, 1.2e-15 vs the dual tangent; `eos_density` 5e-16;
+`hydro_rhs` 6e-16; layers 2·ode_tol below 300 K, up to 144·ode_tol across it; shots 210·ode_tol·max(1, |F|).
+Whole model (`check_b equiv`, 25 points): R 9.3e-14 (tight), 6.2e-11 (loose). f_water = 0 reproduces Stage A's
+`shot_residual` (bitwise before D1; within 0.2·ode_tol after it). `check_stale.py` after extraction: exactly the
+6 direct + 3 transitive stale adjoints of §2d.
+
+**Tolerances (finding, revises §4a).** Before D1 the implicit gradient drifted from the truth as the ODE tolerance
+tightened (B1: 1e-7 at 1e-12, 5e-6–1.3e-4 at 1e-14; Stage A's two-layer program the same). With D1 it agrees with
+central differences of the full solve to 1e-10–1e-8 at tight and 1e-8–2e-6 at loose (the 300 K kink's noise
+limits B2/B3 at h ≤ 1e-6). fit 1e-12 with ODE 1e-12 is not usable (some solves fail to reach the fit).
+
+**Hidden tests** re-frozen (sha256 of `SHA256SUMS` 56cd18c4…, PROTOCOL §13 and the amendment of 2026-09-30).
+
+**Derivation batch:** `STAGE=B study/run_tierC.sh`, started 2026-09-30 06:52 UTC (7 levels, 45 runs).

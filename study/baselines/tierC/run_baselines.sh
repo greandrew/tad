@@ -15,7 +15,8 @@
 # which calls it: Enzyme 0.0.172 (this image) on an internal assertion (GradientUtils::eraseFictiousPHIs,
 # `pp->getNumUses() == 0`) at -O2 and -O3; the host clang-20 plugin (Enzyme ef0adc1, 2026-08-19) with "Enzyme:
 # Illegal replace ficticious phi" on the phi of evolve_step's return value in integrate_layer's adaptive loop
-# (Session C3). The clang builds therefore pass STUDY_ENZYME_MASK=0x3ff; those entries report enzyme = null.
+# (Session C3). The clang builds therefore pass STUDY_ENZYME_MASK=0x7e3ff (entries 0-9 and the Stage B ice-phase leaves
+# 13-18; C4); the layers and shots report enzyme = null.
 # Ratios are formed only within one build. Pinned to STUDY_PERF_CORE (default 2) with taskset / docker
 # --cpuset-cpus; the governor is recorded as found. Writes study/results/perf/C-baselines/<entry>.<build>.json
 # with the environment and the sha256 of every adjoint and of the patched header. Environment:
@@ -28,7 +29,7 @@ core="${STUDY_PERF_CORE:-2}"
 points="${STUDY_PERF_POINTS:-65536}"; runs="${STUDY_PERF_RUNS:-20}"; warm="${STUDY_PERF_WARMUPS:-3}"
 codi="${CODIPACK_DIR:-$HOME/GitHub/L-Galaxies-AD/build/_deps/codipack-src/include}"
 image="${ENZYME_IMAGE:-ghcr.io/gradbench/tool-enzyme:latest}"
-out="$repo/study/results/perf/C-baselines"; mkdir -p "$out"
+out="$repo/study/results/perf/${STUDY_PERF_OUT:-C-baselines}"; mkdir -p "$out"   # Stage B (C4): STUDY_PERF_OUT=C-B-baselines
 tmp="$(mktemp -d)"
 cd "$repo"
 
@@ -50,7 +51,7 @@ for b in ${BUILDS:-gcc-O2 gcc-O3 clang-O2 clang-O3}; do
     taskset -c "$core" "$tmp/bb-$b" --points "$points" --runs "$runs" --warmups "$warm" "$@" > "$tmp/$b.jsonl"
   else
     docker run --rm --cpuset-cpus "$core" -v "$repo":/src:ro -v "$codi":/codi:ro -v "$tmp":/out --entrypoint sh "$image" -c \
-      "cd /src && clang++ -std=c++20 $opt -DSTUDY_HAVE_CODIPACK -DSTUDY_HAVE_ENZYME -DSTUDY_ENZYME_MASK=0x3ff -isystem /codi \
+      "cd /src && clang++ -std=c++20 $opt -DSTUDY_HAVE_CODIPACK -DSTUDY_HAVE_ENZYME -DSTUDY_ENZYME_MASK=0x7e3ff -isystem /codi \
          -fplugin=/gradbench/enzyme-build/Enzyme/ClangEnzyme-19.so -I/out/patched -Iinclude -I. study/baselines/tierC/baseline_bench.cpp \
          -o /out/bb-$b -pthread && /out/bb-$b --points $points --runs $runs --warmups $warm $* > /out/$b.jsonl"
   fi

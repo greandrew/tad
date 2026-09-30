@@ -66,27 +66,32 @@ struct loglik_eval : C::mode8_loglik_fn {
     static constexpr int n_act = 2;
     template <class S, class K> static void f(const S* x, const K*, S* y) { y[0] = mode8_loglik(x[0], x[1], S(1.039), S(0.031), S(1.045), S(0.013)); }
 };
-struct press_eval : C::eos_press_fn {
+template <bool ICE = false>
+struct press_eval : C::eos_press_fn_t<ICE> {
     static constexpr const char* base = "eos_press";
     static constexpr int n_act = 2;
     template <class S, class K> static void f(const S* x, const K* k, S* y) { y[0] = eos_press(x[0], x[1], int(k[0])); }
 };
-struct dP_eval : C::eos_dP_fn {
+template <bool ICE = false>
+struct dP_eval : C::eos_dP_fn_t<ICE> {
     static constexpr const char* base = "eos_dP";
     static constexpr int n_act = 2;
     template <class S, class K> static void f(const S* x, const K* k, S* y) { y[0] = eos_dP(x[0], x[1], int(k[0]), int(k[1])); }
 };
-struct density_eval : C::eos_density_fn {
+template <bool ICE = false>
+struct density_eval : C::eos_density_fn_t<ICE> {
     static constexpr const char* base = "eos_density";
     static constexpr int n_act = 3;
     template <class S, class K> static void f(const S* x, const K* k, S* y) { y[0] = eos_density(x[0], x[1], x[2], int(k[0])); }
 };
-struct dTdm_eval : C::eos_dTdm_fn {
+template <bool ICE = false>
+struct dTdm_eval : C::eos_dTdm_fn_t<ICE> {
     static constexpr const char* base = "eos_dTdm";
     static constexpr int n_act = 4;
     template <class S, class K> static void f(const S* x, const K* k, S* y) { y[0] = eos_dTdm(x[0], x[1], x[2], x[3], int(k[0])); }
 };
-struct rhs_eval : C::hydro_rhs_fn {
+template <bool ICE = false>
+struct rhs_eval : C::hydro_rhs_fn_t<ICE> {
     static constexpr const char* base = "hydro_rhs";
     static constexpr int n_act = 6;
     template <class S, class K> static void f(const S* x, const K* k, S* y) {
@@ -96,7 +101,8 @@ struct rhs_eval : C::hydro_rhs_fn {
         y[0] = d[0]; y[1] = d[1]; y[2] = d[2];
     }
 };
-struct step_eval : C::rkf45_step_fn {
+template <bool ICE = false>
+struct step_eval : C::rkf45_step_fn_t<ICE> {
     static constexpr const char* base = "rkf45_step";
     static constexpr int n_act = 10;
     template <class S, class K> static void f(const S* x, const K* k, S* y) {
@@ -137,7 +143,17 @@ struct shot_eval : C::shot_residual_fn {
     static constexpr int n_act = 5;
     template <class S, class K> static void f(const S* x, const K*, S* y) {
         S F[3];
-        shot_residual(x[0], x[1], x[2], x[3], x[4], S(300.0), S(1e5), S(1e-12), F);
+        shot_residual(x[0], x[1], x[2], x[3], x[4], S(1.0) - x[4], S(300.0), S(1e5), S(1e-12), F);   // two layers: fm = 1 - fc
+        y[0] = F[0]; y[1] = F[1]; y[2] = F[2];
+    }
+};
+// Stage B (C4): the three-layer shot at 218 K
+struct shot_B_eval : C::shot_residual_B_fn {
+    static constexpr const char* base = "shot_residual";
+    static constexpr int n_act = 6;
+    template <class S, class K> static void f(const S* x, const K*, S* y) {
+        S F[3];
+        shot_residual(x[0], x[1], x[2], x[3], x[4], x[5], S(218.0), S(1e5), S(1e-12), F);
         y[0] = F[0]; y[1] = F[1]; y[2] = F[2];
     }
 };
@@ -305,16 +321,25 @@ int main(int argc, char** argv) {
         v.template run<debye3_eval, 0>();
         v.template run<hnew_eval, 1>();
         v.template run<loglik_eval, 2>();
-        v.template run<press_eval, 3>();
-        v.template run<dP_eval, 4>();
-        v.template run<density_eval, 5>();
-        v.template run<dTdm_eval, 6>();
-        v.template run<rhs_eval, 7>();
-        v.template run<step_eval, 8>();
+        v.template run<press_eval<>, 3>();
+        v.template run<dP_eval<>, 4>();
+        v.template run<density_eval<>, 5>();
+        v.template run<dTdm_eval<>, 6>();
+        v.template run<rhs_eval<>, 7>();
+        v.template run<step_eval<>, 8>();
         v.template run<evolve_eval, 9>();
         v.template run<layer_eval<0>, 10>();
         v.template run<layer_eval<1>, 11>();
         v.template run<shot_eval, 12>();
+        // Stage B (C4): the ice phases (13-18), the hydrosphere layer (19), the three-layer shot (20)
+        v.template run<press_eval<true>, 13>();
+        v.template run<dP_eval<true>, 14>();
+        v.template run<density_eval<true>, 15>();
+        v.template run<dTdm_eval<true>, 16>();
+        v.template run<rhs_eval<true>, 17>();
+        v.template run<step_eval<true>, 18>();
+        v.template run<layer_eval<2>, 19>();
+        v.template run<shot_B_eval, 20>();
     });
     return 0;
 }

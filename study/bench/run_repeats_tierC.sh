@@ -15,14 +15,23 @@ set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo="$(cd "$here/../.." && pwd)"
 repeats="${1:-5}"
-runs="$repo/study/results/runs/C"
-out="$repo/study/results/perf/C-repeats"
-declare -A entries=([evolve_step]="evolve_step" [integrate_layer]="integrate_layer_mantle integrate_layer_core" [shot_residual]="shot_residual")
+# STAGE=B (Session C4): the Stage B repeats (records in study/results/runs/C/ since the Stage A ones moved to
+# study/results/stageA/runs/C/), their Stage B entries too, records in perf/C-B-repeats/
+if [ "${STAGE:-A}" = "B" ]; then
+  runs="$repo/study/results/runs/C"
+  out="$repo/study/results/perf/C-B-repeats"
+  declare -A entries=([evolve_step]="evolve_step" [integrate_layer]="integrate_layer_mantle integrate_layer_core integrate_layer_water"
+                      [shot_residual]="shot_residual shot_residual_B")
+else
+  runs="$repo/study/results/stageA/runs/C"
+  out="$repo/study/results/perf/C-repeats"
+  declare -A entries=([evolve_step]="evolve_step" [integrate_layer]="integrate_layer_mantle integrate_layer_core" [shot_residual]="shot_residual")
+fi
 for n in evolve_step integrate_layer shot_residual; do
   for ((k = 0; k < repeats; k++)); do
     src="$runs/$n/full/r$k.artifacts/${n}_adj.hpp"
     if [ ! -f "$src" ]; then echo "[repeats] $n r$k: no adjoint artefact, skipped" >&2; continue; fi
-    wt="/tmp/aad-study/perf-C-$n-r$k"
+    wt="/tmp/aad-study/perf-C${STAGE:+-$STAGE}-$n-r$k"
     git -C "$repo" worktree remove --force "$wt" 2>/dev/null || true
     git -C "$repo" worktree add --detach -q "$wt" HEAD
     cp "$src" "$wt/src/adjoint/"

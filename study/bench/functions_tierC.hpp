@@ -52,6 +52,25 @@ inline void state(std::mt19937_64& g, int p, double& rho, double& T, double& P) 
     T = uni(g, 300, 3000);
     P = eos_press(rho, T, p) * 1e10;
 }
+// Stage B (C4): the ice phases 7-11 (Ih, Dummy, VI, VII, X) of the legacy hydrosphere, each in its own pressure
+// range and at hydrosphere temperatures (VI and VII on both sides of their 300 K reference); rho = eos_density
+inline void state_ice(std::mt19937_64& g, int p, double& rho, double& T, double& P) {
+    const double Plo[5] = {1e5, 2.1e9, 6.4e9, 2.1e10, 3.1e11}, Phi[5] = {2e9, 6.3e9, 2.2e10, 3e11, 8e11};
+    const double Tlo[5] = {150, 150, 220, 230, 300}, Thi[5] = {270, 270, 350, 450, 500};
+    P = uni(g, Plo[p - 7], Phi[p - 7]);
+    T = uni(g, Tlo[p - 7], Thi[p - 7]);
+    rho = eos_density(P, T, -1.0, p);
+}
+// the phase of point p and its state: the seven core and mantle phases (C3), or the five ice phases (C4)
+template <bool ICE>
+inline int phase_of(std::size_t p) { return ICE ? 7 + int(p % 5) : int(p % 7); }
+template <bool ICE>
+inline std::size_t cycle_of(std::size_t p) { return ICE ? p / 5 : p / 7; }
+template <bool ICE>
+inline void state_t(std::mt19937_64& g, int p, double& rho, double& T, double& P) {
+    if (ICE) state_ice(g, p, rho, T, P);
+    else state(g, p, rho, T, P);
+}
 
 // ---- leaves and EOS ---------------------------------------------------------------------------
 struct debye3_fn {
@@ -106,10 +125,12 @@ struct mode8_loglik_fn {
         y[0] = out.v;
     }
 };
-struct eos_press_fn {
-    static constexpr const char* name = "eos_press";
+template <bool ICE = false>
+struct eos_press_fn_t {
+    static constexpr const char* name = ICE ? "eos_press_ice" : "eos_press";
+    static constexpr const char* base = "eos_press";
     static constexpr int n_in = 3, n_out = 1;   // rho, T, phase
-    static void sample(std::mt19937_64& g, std::size_t p, double* x) { double P; x[2] = double(p % 7); state(g, int(x[2]), x[0], x[1], P); }
+    static void sample(std::mt19937_64& g, std::size_t p, double* x) { double P; x[2] = double(phase_of<ICE>(p)); state_t<ICE>(g, int(x[2]), x[0], x[1], P); }
     AAD_HD static void primal(const double* x, double* y) { y[0] = eos_press(x[0], x[1], int(x[2])); }
     AAD_HD static void adjoint(const double* x, double* g, double* y) {
         ad<double> r(x[0]), T(x[1]), out;
@@ -119,14 +140,17 @@ struct eos_press_fn {
         y[0] = out.v;
     }
 };
-struct eos_dP_fn {
-    static constexpr const char* name = "eos_dP";
+using eos_press_fn = eos_press_fn_t<false>;
+template <bool ICE = false>
+struct eos_dP_fn_t {
+    static constexpr const char* name = ICE ? "eos_dP_ice" : "eos_dP";
+    static constexpr const char* base = "eos_dP";
     static constexpr int n_in = 4, n_out = 1;   // rho, T, phase, wrt (alternating 0, 1)
     static void sample(std::mt19937_64& g, std::size_t p, double* x) {
         double P;
-        x[2] = double(p % 7);
-        x[3] = double((p / 7) % 2);
-        state(g, int(x[2]), x[0], x[1], P);
+        x[2] = double(phase_of<ICE>(p));
+        x[3] = double(cycle_of<ICE>(p) % 2);
+        state_t<ICE>(g, int(x[2]), x[0], x[1], P);
     }
     AAD_HD static void primal(const double* x, double* y) { y[0] = eos_dP(x[0], x[1], int(x[2]), int(x[3])); }
     AAD_HD static void adjoint(const double* x, double* g, double* y) {
@@ -137,14 +161,17 @@ struct eos_dP_fn {
         y[0] = out.v;
     }
 };
-struct eos_density_fn {
-    static constexpr const char* name = "eos_density";
+using eos_dP_fn = eos_dP_fn_t<false>;
+template <bool ICE = false>
+struct eos_density_fn_t {
+    static constexpr const char* name = ICE ? "eos_density_ice" : "eos_density";
+    static constexpr const char* base = "eos_density";
     static constexpr int n_in = 4, n_out = 1;   // P, T, rho_guess, phase
     static void sample(std::mt19937_64& g, std::size_t p, double* x) {
         double rho;
-        x[3] = double(p % 7);
-        state(g, int(x[3]), rho, x[1], x[0]);
-        x[2] = (p / 7) % 2 ? 0.97 * rho : -1.0;   // a guess (as in the ODE, one step's change), or none
+        x[3] = double(phase_of<ICE>(p));
+        state_t<ICE>(g, int(x[3]), rho, x[1], x[0]);
+        x[2] = cycle_of<ICE>(p) % 2 ? 0.97 * rho : -1.0;   // a guess (as in the ODE, one step's change), or none
     }
     AAD_HD static void primal(const double* x, double* y) { y[0] = eos_density(x[0], x[1], x[2], int(x[3])); }
     AAD_HD static void adjoint(const double* x, double* g, double* y) {
@@ -155,15 +182,18 @@ struct eos_density_fn {
         y[0] = out.v;
     }
 };
-struct eos_dTdm_fn {
-    static constexpr const char* name = "eos_dTdm";
+using eos_density_fn = eos_density_fn_t<false>;
+template <bool ICE = false>
+struct eos_dTdm_fn_t {
+    static constexpr const char* name = ICE ? "eos_dTdm_ice" : "eos_dTdm";
+    static constexpr const char* base = "eos_dTdm";
     static constexpr int n_in = 5, n_out = 1;   // m, r, rho, T, phase
     static void sample(std::mt19937_64& g, std::size_t p, double* x) {
         double P;
-        x[4] = double(p % 7);
-        state(g, int(x[4]), x[2], x[3], P);
-        x[0] = uni(g, 1e26, 5e27);
-        x[1] = uni(g, 1e8, 6e8);
+        x[4] = double(phase_of<ICE>(p));
+        state_t<ICE>(g, int(x[4]), x[2], x[3], P);
+        x[0] = ICE ? uni(g, 3e27, 6.2e27) : uni(g, 1e26, 5e27);
+        x[1] = ICE ? uni(g, 5e8, 6.7e8) : uni(g, 1e8, 6e8);
     }
     AAD_HD static void primal(const double* x, double* y) { y[0] = eos_dTdm(x[0], x[1], x[2], x[3], int(x[4])); }
     AAD_HD static void adjoint(const double* x, double* g, double* y) {
@@ -174,17 +204,20 @@ struct eos_dTdm_fn {
         y[0] = out.v;
     }
 };
-struct hydro_rhs_fn {
-    static constexpr const char* name = "hydro_rhs";
+using eos_dTdm_fn = eos_dTdm_fn_t<false>;
+template <bool ICE = false>
+struct hydro_rhs_fn_t {
+    static constexpr const char* name = ICE ? "hydro_rhs_ice" : "hydro_rhs";
+    static constexpr const char* base = "hydro_rhs";
     static constexpr int n_in = 8, n_out = 4;   // x, y[3], Mtot, rho_guess, phase, dir | dydx[3], rho
     static void sample(std::mt19937_64& g, std::size_t p, double* x) {
         double rho;
-        x[6] = double(p % 7);
-        x[7] = (p / 7) % 2 ? 1.0 : -1.0;
-        state(g, int(x[6]), rho, x[3], x[2]);
-        x[0] = uni(g, 1e26, 5e27);
-        x[1] = uni(g, 1e8, 6e8);
-        x[4] = 6e27;
+        x[6] = double(phase_of<ICE>(p));
+        x[7] = cycle_of<ICE>(p) % 2 ? 1.0 : -1.0;
+        state_t<ICE>(g, int(x[6]), rho, x[3], x[2]);
+        x[0] = ICE ? uni(g, 1e24, 3e27) : uni(g, 1e26, 5e27);
+        x[1] = ICE ? uni(g, 5e8, 6.7e8) : uni(g, 1e8, 6e8);
+        x[4] = ICE ? 6.2051158e27 : 6e27;
         x[5] = 0.98 * rho;
     }
     AAD_HD static void primal(const double* x, double* y) {
@@ -202,17 +235,20 @@ struct hydro_rhs_fn {
         y[0] = d[0].v; y[1] = d[1].v; y[2] = d[2].v; y[3] = out.v;
     }
 };
-struct rkf45_step_fn {
-    static constexpr const char* name = "rkf45_step";
+using hydro_rhs_fn = hydro_rhs_fn_t<false>;
+template <bool ICE = false>
+struct rkf45_step_fn_t {
+    static constexpr const char* name = ICE ? "rkf45_step_ice" : "rkf45_step";
+    static constexpr const char* base = "rkf45_step";
     // t, h, y[3], k1[3], Mtot, rho_guess, phase, dir | y1[3], dydt_out[3], rho (err: not differentiated)
     static constexpr int n_in = 12, n_out = 7;
     static void sample(std::mt19937_64& g, std::size_t p, double* x) {
         double q[8];
-        hydro_rhs_fn::sample(g, p, q);
+        hydro_rhs_fn_t<ICE>::sample(g, p, q);
         x[10] = q[6];
         x[11] = q[7];
-        x[0] = uni(g, 1e26, 3e27);   // keep the pressure change of one step well below P
-        x[2] = uni(g, 3e8, 6e8);
+        x[0] = ICE ? uni(g, 1e24, 3e27) : uni(g, 1e26, 3e27);   // keep the pressure change of one step well below P
+        x[2] = ICE ? uni(g, 5e8, 6.7e8) : uni(g, 3e8, 6e8);
         x[3] = q[2];
         x[4] = q[3];
         x[8] = q[4];
@@ -220,7 +256,7 @@ struct rkf45_step_fn {
         double d[3];
         x[9] = hydro_rhs(x[0], y, x[8], q[5], int(x[11]), int(x[10]), d);
         x[5] = d[0]; x[6] = d[1]; x[7] = d[2];
-        x[1] = uni(g, 1e20, 1e22);
+        x[1] = ICE ? uni(g, 1e19, 1e21) : uni(g, 1e20, 1e22);
     }
     AAD_HD static void primal(const double* x, double* y) {
         const double s[3] = {x[2], x[3], x[4]}, k1[3] = {x[5], x[6], x[7]};
@@ -241,6 +277,7 @@ struct rkf45_step_fn {
         y[6] = out.v;
     }
 };
+using rkf45_step_fn = rkf45_step_fn_t<false>;
 
 #ifndef __CUDACC__
 // ---- host-only composites ----------------------------------------------------------------------
@@ -300,19 +337,23 @@ struct evolve_step_fn {
 // integrate_layer: the two layers of a Stage A shot at the Earth-like root — the whole mantle outside-in from
 // the surface (190 steps, four phase switches located on the boundaries, the final-step clip at the
 // core-mantle boundary) and the core inside-out from the centre to the fitting point; ODE tolerance 1e-12.
+// Stage B (C4), WHICH == 2: the hydrosphere of Rice's median planet (1.039 M_earth, 0.307/0.624/0.069, 218 K)
+// outside-in from the surface — Ice Ih, Dummy, VI, VII, three located switches.
 template <int WHICH>
 struct integrate_layer_fn {
-    static constexpr const char* name = WHICH == 0 ? "integrate_layer_mantle" : "integrate_layer_core";
+    static constexpr const char* name = WHICH == 0 ? "integrate_layer_mantle" : WHICH == 1 ? "integrate_layer_core" : "integrate_layer_water";
     static constexpr const char* base = "integrate_layer";
     static constexpr std::size_t points = 8;
     static constexpr int n_in = 8, n_out = 4;   // m0, y0[3], h0, rho0, m_end, Mtot | m, r, P, T
-    static constexpr int dir = WHICH == 0 ? -1 : 1, layer = WHICH == 0 ? 1 : 0, phase0 = WHICH == 0 ? 2 : 0;
-    static constexpr double P_stop = WHICH == 0 ? 1e15 : 1e5, tol = 1e-12;
+    static constexpr int dir = WHICH == 1 ? 1 : -1, layer = WHICH == 0 ? 1 : WHICH == 1 ? 0 : 2, phase0 = WHICH == 0 ? 2 : WHICH == 1 ? 0 : 7;
+    static constexpr double P_stop = WHICH == 1 ? 1e5 : 1e15, tol = 1e-12;
     static void sample(std::mt19937_64& g, std::size_t, double* x) {
         const std::array<double, 8> mantle = {0, 627777825.43872023, 1e5, 300, 38968505624521000, 3.2216970699172753, 4.0312350000000001e+27, 5.9722e27};
         const std::array<double, 8> core = {1e14, 11705.053506211831, 4494394793979.0498, 616.74608539221947, 2.5e13, 14.886451291215568,
                                             1.1944400000000001e+27, 5.9722e27};
-        const auto& q = WHICH == 0 ? mantle : core;
+        const std::array<double, 8> water = {0, 664919796.34522021, 1e5, 218, 47201018668277272, 0.92102755436654993, 4.2815299020000038e+26,
+                                             6.2051158e27};
+        const auto& q = WHICH == 0 ? mantle : WHICH == 1 ? core : water;
         for (int i = 0; i < 8; i++) x[i] = q[i];
         x[1] *= 1 + 1e-6 * uni(g, -1, 1);   // r at the start: a different, equally valid trial point
     }
@@ -345,12 +386,41 @@ struct shot_residual_fn {
         const double* q = p % 2 ? t : e;
         for (int i = 0; i < 5; i++) x[i] = q[i] * (i < 3 ? 1 + 1e-6 * uni(g, -1, 1) : 1.0);
     }
-    static void primal(const double* x, double* y) { shot_residual(x[0], x[1], x[2], x[3], x[4], 300.0, 1e5, 1e-12, *reinterpret_cast<double(*)[3]>(y)); }
+    // Stage B's signature: the two-layer planet is fm = 1 - fc (the water layer massless, skipped)
+    static void primal(const double* x, double* y) {
+        shot_residual(x[0], x[1], x[2], x[3], x[4], 1.0 - x[4], 300.0, 1e5, 1e-12, *reinterpret_cast<double(*)[3]>(y));
+    }
     static void adjoint(const double* x, double* g, double* y) {
-        ad<double> a[5] = {ad<double>(x[0]), ad<double>(x[1]), ad<double>(x[2]), ad<double>(x[3]), ad<double>(x[4])}, F[3];
+        ad<double> a[5] = {ad<double>(x[0]), ad<double>(x[1]), ad<double>(x[2]), ad<double>(x[3]), ad<double>(x[4])}, fm(1.0 - x[4]), F[3];
         for (int j = 0; j < 3; j++) F[j].a = 1.0;
-        shot_residual_adj(a[0], a[1], a[2], a[3], a[4], 300.0, 1e5, 1e-12, F);
+        shot_residual_adj(a[0], a[1], a[2], a[3], a[4], fm, 300.0, 1e5, 1e-12, F);
         for (int i = 0; i < 5; i++) g[i] = a[i].a;
+        g[4] -= fm.a;
+        for (int j = 0; j < 3; j++) y[j] = F[j].v;
+    }
+};
+
+// Stage B (C4): one three-layer shot F(Rp, Pc, Tc; M, fc, fm) near the roots of B1 (Rice's median, 0.307/0.624) and
+// B2 (0.47/0.368, Ice VII above 300 K), 218 K, legacy hydrosphere, P0 1e5 microbar, ODE tolerance 1e-12.
+struct shot_residual_B_fn {
+    static constexpr const char* name = "shot_residual_B";
+    static constexpr const char* base = "shot_residual";
+    static constexpr std::size_t points = 4;
+    static constexpr int n_in = 6, n_out = 3;
+    static void sample(std::mt19937_64& g, std::size_t p, double* x) {
+        const double b1[6] = {664919796.34522021, 4393545561936.3188, 533.05205975497233, 1.039, 0.307, 0.624};
+        const double b2[6] = {666399002.53287649, 5113784017205.1895, 755.62920996122784, 1.039, 0.47, 0.368};
+        const double* q = p % 2 ? b2 : b1;
+        for (int i = 0; i < 6; i++) x[i] = q[i] * (i < 3 ? 1 + 1e-6 * uni(g, -1, 1) : 1.0);
+    }
+    static void primal(const double* x, double* y) {
+        shot_residual(x[0], x[1], x[2], x[3], x[4], x[5], 218.0, 1e5, 1e-12, *reinterpret_cast<double(*)[3]>(y));
+    }
+    static void adjoint(const double* x, double* g, double* y) {
+        ad<double> a[6] = {ad<double>(x[0]), ad<double>(x[1]), ad<double>(x[2]), ad<double>(x[3]), ad<double>(x[4]), ad<double>(x[5])}, F[3];
+        for (int j = 0; j < 3; j++) F[j].a = 1.0;
+        shot_residual_adj(a[0], a[1], a[2], a[3], a[4], a[5], 218.0, 1e5, 1e-12, F);
+        for (int i = 0; i < 6; i++) g[i] = a[i].a;
         for (int j = 0; j < 3; j++) y[j] = F[j].v;
     }
 };
@@ -368,6 +438,13 @@ void study_functions_tierC(Visitor& v) {
     v.template run<eos_dTdm_fn>();
     v.template run<hydro_rhs_fn>();
     v.template run<rkf45_step_fn>();
+    // Stage B (C4): the ice phases
+    v.template run<eos_press_fn_t<true>>();
+    v.template run<eos_dP_fn_t<true>>();
+    v.template run<eos_density_fn_t<true>>();
+    v.template run<eos_dTdm_fn_t<true>>();
+    v.template run<hydro_rhs_fn_t<true>>();
+    v.template run<rkf45_step_fn_t<true>>();
 }
 #ifndef __CUDACC__
 // Host only.
@@ -377,6 +454,9 @@ void study_functions_tierC_host(Visitor& v) {
     v.template run<integrate_layer_fn<0>>();
     v.template run<integrate_layer_fn<1>>();
     v.template run<shot_residual_fn>();
+    // Stage B (C4)
+    v.template run<integrate_layer_fn<2>>();
+    v.template run<shot_residual_B_fn>();
 }
 #endif
 

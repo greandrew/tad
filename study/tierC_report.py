@@ -106,6 +106,8 @@ def main():
           "relative.\n",
           ]
     L += c3_sections()
+    import tierC_report_B   # Stage B (Session C4); imports this module for its helpers
+    L += tierC_report_B.sections()
     (R / "tierC.md").write_text("\n".join(L) + "\n")
     print((R / "tierC.md").read_text())
 

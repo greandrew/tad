@@ -325,26 +325,26 @@ reviewer_notes = "Six-branch GSL D\u2083 adjoint mirrors exactly (recorded b0\u2
 [[function]]
 name           = "eos_press"
 forward        = "src/forward/tierC/eos_press.hpp"
-forward_sha256 = "d5da0bd344e0aa32ffb8f6385a44fbfaf3e27809bdad88b56ae686e161299678"
+forward_sha256 = "92c7a1e76a0e7a56300e9a3556f51929aea3583caf8a496375a887ba1b22a7dc"
 adjoint        = "src/adjoint/eos_press_adj.hpp"
 test           = "tests/adjoint/test_eos_press.cpp"
 depends_on     = ["debye3"]
 shared         = []
 status         = "verified"
-verified_at    = "2026-09-27"
-reviewer_notes = "Seven-phase MAGRATHEA P(\u03c1,T) adjoint is an exact mirror (phase-table constants in single-assignment form, branches recorded in b0\u2013b2, two debye3_adj calls at mirrored positions). V1/V2/V3 pass on all 7 phases, with V1 points at least 0.14 g/cm\u00b3 from debye3's \u0398/T=4 region boundary. One TBR format finding: a prose item and lumped constants on the TBR line. [installed from study run C/eos_press/full/r0]"
+verified_at    = "2026-09-30"
+reviewer_notes = "Twelve-phase P(\u03c1,T) adjoint is an exact mirror: phase table in single-assignment R7 form with Kinfp hoisted, eqn/!debye/electronic branches recorded in b0\u2013b3, the early return as the b2 arm with out = +Pcold, and two debye3_adj calls at mirrored positions on SSA locals y and y0. V1/V2/V3 pass on all 12 phases; for phases 0 and 2\u20136 the V1 points are well beyond 10h on both sides of debye3's y0 = 4 boundary. No format findings. [installed from study run C/eos_press/full/r0]"
 
 [[function]]
 name           = "eos_dP"
 forward        = "src/forward/tierC/eos_dP.hpp"
-forward_sha256 = "97422eab3be536847bca6dca613f51a37bdbdbc4ea0860c3a98abfd87fee03de"
+forward_sha256 = "783578c4d9d4afc9c9cb58c027f0c6eb9e1c75aaab10b5f02bb848b8d166a9fd"
 adjoint        = "src/adjoint/eos_dP_adj.hpp"
 test           = "tests/adjoint/test_eos_dP.cpp"
 depends_on     = ["debye3"]
 shared         = []
 status         = "verified"
-verified_at    = "2026-09-27"
-reviewer_notes = "Seven-phase analytic \u2202P/\u2202\u03c1|_T and \u2202P/\u2202T|_\u03c1 adjoint is an exact mirror (phase table in single-assignment R7 form, wrt/eqn/electronic branches recorded in bw, b0\u2013b2, electronic updates renamed to dPth_dx0\u2192dPth_dx1 and result0\u2192out, two debye3_adj calls at mirrored positions). V1/V2/V3 pass on all 14 cases (7 phases \u00d7 wrt 0/1), with V1 points on both sides of debye3's y=4 and y0=4 boundary well beyond 10h. No format findings. [installed from study run C/eos_dP/full/r0]"
+verified_at    = "2026-09-30"
+reviewer_notes = "Twelve-phase \u2202P/\u2202\u03c1 and \u2202P/\u2202T adjoint mirrors the forward exactly (phase table single-assignment, branches recorded in b0\u2013b4, debye3_adj at mirrored positions for y, y0 and y_t); V1/V2/V3 pass on all 24 cases, with V1 hand points far from the y0 = \u0398/T0 = 4 region boundary; no findings. [installed from study run C/eos_dP/full/r0]"
 
 [[function]]
 name           = "eos_density"

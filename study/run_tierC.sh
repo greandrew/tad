@@ -53,7 +53,9 @@ for i in "${!levels[@]}"; do
   [ "${STAGE:-A}" = "B" ] && [ -n "$later" ] && exclude=(-E "^adjoint_($later)\$")
   ctest --test-dir build --output-on-failure "${exclude[@]}" > "study/results/runs/C/${pfx}level$lv.ctest.log" 2>&1 \
     || { echo "[tierC] host tests failed after level $lv (study/results/runs/C/${pfx}level$lv.ctest.log)" >&2; exit 3; }
-  python3 tools/check_stale.py
+  # Stage B: later levels are stale until their turn (the report is kept in the level's log), so it is not fatal there
+  if [ "${STAGE:-A}" = "B" ]; then python3 tools/check_stale.py >> "study/results/runs/C/${pfx}level$lv.ctest.log" 2>&1 || true
+  else python3 tools/check_stale.py; fi
   # batch.log stays uncommitted until the end: the batch appends to it on every run, and a tracked, modified
   # file would mark every later run's record git_dirty (it did for levels 2-3 before this fix).
   git add adjoints.toml src/adjoint tests/adjoint "study/results/runs/C/${pfx}level$lv.ctest.log"

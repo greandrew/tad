@@ -1,0 +1,398 @@
+$ cmake --build build -j
+[  4%] Built target test_core
+[  4%] Built target adjoint_ba_weight
+[  6%] Built target test_math
+[  7%] Built target adjoint_attenuate
+[  9%] Built target adjoint_chain
+[ 11%] Built target adjoint_ba_reproj
+[ 13%] Built target adjoint_clamp_pow
+[ 14%] Built target adjoint_burgers_steps
+[ 15%] Built target adjoint_eos_dP
+[ 19%] Built target adjoint_debye3
+[ 19%] Built target adjoint_eos_dTdm
+[ 21%] Built target adjoint_eos_press
+[ 23%] Built target adjoint_exponential_tail
+[ 24%] Built target adjoint_f_example
+[ 30%] Built target adjoint_gmm_beta
+[ 30%] Built target adjoint_lambert_w_host
+[ 31%] Built target adjoint_lambert_w
+[ 32%] Built target adjoint_lorenz_rk4
+[ 32%] Built target adjoint_gmm_log_wishart
+[ 34%] Built target adjoint_libor_pathwise
+[ 37%] Built target adjoint_gmm_loglik
+[ 38%] Built target adjoint_ode_rk4_step
+[ 40%] Built target adjoint_mode8_loglik
+[ 44%] Built target adjoint_rational
+[ 44%] Built target adjoint_llsq_term
+[ 47%] Built target adjoint_piecewise_mix
+[ 49%] Built target adjoint_ring_fractions
+[ 49%] Built target adjoint_poly
+[ 53%] Built target adjoint_sf_substeps
+[ 53%] Built target adjoint_roe_flux
+[ 54%] Built target adjoint_rkf45_hnew
+[ 55%] Built target primal_burgers_steps
+[ 57%] Built target primal_debye3
+[ 59%] Built target primal_eos_dP_water
+[ 61%] Built target primal_eos_dP
+[ 63%] Built target primal_eos_dTdm
+[ 64%] Built target primal_eos_density
+[ 67%] Built target adjoint_stencil_inplace
+[ 67%] Built target primal_eos_density_water
+[ 69%] Built target primal_eos_press
+[ 80%] Built target primal_eos_dTdm_water
+[ 80%] Built target primal_hydro_rhs_water
+[ 80%] Built target primal_integrate_layer
+[ 80%] Built target primal_hydro_rhs
+[ 80%] Built target primal_eos_press_water
+[ 80%] Built target primal_evolve_step
+[ 82%] Built target primal_mode8_loglik
+[ 85%] Built target primal_integrate_layer_water
+[ 85%] Built target primal_libor_pathwise
+[ 87%] Built target primal_lorenz_rk4
+[ 89%] Built target primal_piecewise_mix
+[ 90%] Built target primal_rkf45_hnew
+[ 94%] Built target primal_shot_residual
+[ 96%] Built target primal_roe_flux
+[ 96%] Built target primal_rkf45_step
+[ 97%] Built target primal_shot_residual_water
+[100%] Built target primal_stencil_inplace
+
+$ adjoint_eos_press -tc='V1 finite difference: *'
+ CHECK( 3.99851e-10 <= 7.79634e-05 )
+  logged: V1 eos_press 11 Ice X point 0 component 0 x=2.58077 fd=77.9634 ad=77.9634 tangent rounding r=1.42109e-14
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 eos_press 11 Ice X point 0 component 1 x=2506.87 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.16569e-09 <= 0.000229472 )
+  logged: V1 eos_press 11 Ice X point 1 component 0 x=5.11378 fd=229.472 ad=229.472 tangent rounding r=1.13687e-13
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 eos_press 11 Ice X point 1 component 1 x=2919.25 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.31797e-09 <= 4.41345e-05 )
+  logged: V1 eos_press 11 Ice X point 2 component 0 x=2.03617 fd=44.1345 ad=44.1345 tangent rounding r=1.42109e-14
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 eos_press 11 Ice X point 2 component 1 x=1832.78 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 4.8567e-10 <= 7.57243e-05 )
+  logged: V1 eos_press 11 Ice X point 3 component 0 x=2.54536 fd=75.7243 ad=75.7243 tangent rounding r=1.42109e-14
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 eos_press 11 Ice X point 3 component 1 x=2878.88 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.16597e-09 <= 0.000226954 )
+  logged: V1 eos_press 11 Ice X point 4 component 0 x=5.06713 fd=226.954 ad=226.954 tangent rounding r=5.68434e-14
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 eos_press 11 Ice X point 4 component 1 x=718.485 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.09965e-09 <= 4.68517e-05 )
+  logged: V1 eos_press 11 Ice X point 5 component 0 x=2.08114 fd=46.8517 ad=46.8517 tangent rounding r=1.42109e-14
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 eos_press 11 Ice X point 5 component 1 x=2772.45 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 4.78622e-11 <= 8.85015e-05 )
+  logged: V1 eos_press 11 Ice X point 6 component 0 x=2.74708 fd=88.5015 ad=88.5015 tangent rounding r=1.42109e-14
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 eos_press 11 Ice X point 6 component 1 x=2092.39 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 8.48814e-10 <= 0.000137424 )
+  logged: V1 eos_press 11 Ice X point 7 component 0 x=3.52571 fd=137.424 ad=137.424 tangent rounding r=2.84217e-14
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 eos_press 11 Ice X point 7 component 1 x=1160.26 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.94158e-09 <= 2.85476e-05 )
+  logged: V1 eos_press 11 Ice X point 8 component 0 x=1.76967 fd=28.5476 ad=28.5476 tangent rounding r=3.55271e-15
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 eos_press 11 Ice X point 8 component 1 x=300 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.16626e-09 <= 0.00022331 )
+  logged: V1 eos_press 11 Ice X point 9 component 0 x=5 fd=223.31 ad=223.31 tangent rounding r=1.13687e-13
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 eos_press 11 Ice X point 9 component 1 x=2000 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:170: MESSAGE: V1 max rel err 1.3807e-10 (eos_press 11 Ice X, 10 points)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 266 | 266 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_eos_press -tc='V2 dot-product: *'
+GE: V2 max abs err 3.55271e-15 (eos_press 9 Ice VI, condition factor 1)
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1.70662e-11 )
+  logged: V2 eos_press 10 Ice VII point 0 <ybar,ydot>=17.0662 <xbar,xdot>=17.0662 tangent rounding d=2.08173e-16
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1.88858e-11 )
+  logged: V2 eos_press 10 Ice VII point 1 <ybar,ydot>=18.8858 <xbar,xdot>=18.8858 tangent rounding d=1.88116e-16
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 7.10543e-15 <= 2.58405e-11 )
+  logged: V2 eos_press 10 Ice VII point 2 <ybar,ydot>=-25.8405 <xbar,xdot>=-25.8405 tangent rounding d=4.12459e-16
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.55271e-15 <= 2.01855e-11 )
+  logged: V2 eos_press 10 Ice VII point 3 <ybar,ydot>=-20.1855 <xbar,xdot>=-20.1855 tangent rounding d=3.52007e-16
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 7.10543e-15 <= 2.1229e-11 )
+  logged: V2 eos_press 10 Ice VII point 4 <ybar,ydot>=21.229 <xbar,xdot>=21.229 tangent rounding d=1.67352e-16
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1.77655e-11 )
+  logged: V2 eos_press 10 Ice VII point 5 <ybar,ydot>=17.7655 <xbar,xdot>=17.7655 tangent rounding d=3.99955e-16
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1.1849e-11 )
+  logged: V2 eos_press 10 Ice VII point 6 <ybar,ydot>=11.849 <xbar,xdot>=11.849 tangent rounding d=1.04942e-15
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 7.10543e-15 <= 3.22262e-11 )
+  logged: V2 eos_press 10 Ice VII point 7 <ybar,ydot>=32.2262 <xbar,xdot>=32.2262 tangent rounding d=4.40973e-16
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 eos_press 10 Ice VII point 8 <ybar,ydot>=-0.734464 <xbar,xdot>=-0.734464 tangent rounding d=2.10942e-15
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 7.6882e-12 )
+  logged: V2 eos_press 10 Ice VII point 9 <ybar,ydot>=7.6882 <xbar,xdot>=7.6882 tangent rounding d=2.3105e-16
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 7.10543e-15 (eos_press 10 Ice VII, condition factor 1)
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 2.88671e-12 )
+  logged: V2 eos_press 11 Ice X point 0 <ybar,ydot>=-2.88671 <xbar,xdot>=-2.88671 tangent rounding d=1.69223e-15
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.42109e-14 <= 1.06778e-10 )
+  logged: V2 eos_press 11 Ice X point 1 <ybar,ydot>=-106.778 <xbar,xdot>=-106.778 tangent rounding d=2.66176e-16
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.28215e-12 )
+  logged: V2 eos_press 11 Ice X point 2 <ybar,ydot>=1.28215 <xbar,xdot>=1.28215 tangent rounding d=5.36864e-15
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 7.10543e-15 <= 4.5863e-11 )
+  logged: V2 eos_press 11 Ice X point 3 <ybar,ydot>=-45.863 <xbar,xdot>=-45.863 tangent rounding d=0
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 8.0195e-11 )
+  logged: V2 eos_press 11 Ice X point 4 <ybar,ydot>=-80.195 <xbar,xdot>=-80.195 tangent rounding d=1.77204e-16
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 7.10543e-15 <= 3.55696e-11 )
+  logged: V2 eos_press 11 Ice X point 5 <ybar,ydot>=35.5696 <xbar,xdot>=35.5696 tangent rounding d=1.99761e-16
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.77636e-15 <= 1.00524e-11 )
+  logged: V2 eos_press 11 Ice X point 6 <ybar,ydot>=-10.0524 <xbar,xdot>=-10.0524 tangent rounding d=7.06838e-16
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 7.10543e-15 <= 2.74966e-11 )
+  logged: V2 eos_press 11 Ice X point 7 <ybar,ydot>=-27.4966 <xbar,xdot>=-27.4966 tangent rounding d=2.58411e-16
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.77636e-15 <= 1.23522e-11 )
+  logged: V2 eos_press 11 Ice X point 8 <ybar,ydot>=12.3522 <xbar,xdot>=12.3522 tangent rounding d=1.43809e-16
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 4.44472e-12 )
+  logged: V2 eos_press 11 Ice X point 9 <ybar,ydot>=4.44472 <xbar,xdot>=4.44472 tangent rounding d=3.99655e-16
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 1.42109e-14 (eos_press 11 Ice X, condition factor 1)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 129 | 129 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_eos_press -tc='V3 contract: *'
+CESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press 11 Ice X point 6 ybar=-0.652159
+          y.v=56.678 f(x)=56.678
+          input 1
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press 11 Ice X point 6 ybar=-0.652159
+          y.v=56.678 f(x)=56.678
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press 11 Ice X point 6 ybar=-0.652159
+          y.v=56.678 f(x)=56.678
+          input 0 xbar1=-57.7171 xbar2=-115.434
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press 11 Ice X point 6 ybar=-0.652159
+          y.v=56.678 f(x)=56.678
+          input 1 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:234: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press 11 Ice X point 7 ybar=0.8827
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:238: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press 11 Ice X point 7 ybar=0.8827
+          y.v=144.722 f(x)=144.722
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press 11 Ice X point 7 ybar=0.8827
+          y.v=144.722 f(x)=144.722
+          input 0
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press 11 Ice X point 7 ybar=0.8827
+          y.v=144.722 f(x)=144.722
+          input 1
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press 11 Ice X point 7 ybar=0.8827
+          y.v=144.722 f(x)=144.722
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press 11 Ice X point 7 ybar=0.8827
+          y.v=144.722 f(x)=144.722
+          input 0 xbar1=121.305 xbar2=242.609
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press 11 Ice X point 7 ybar=0.8827
+          y.v=144.722 f(x)=144.722
+          input 1 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:234: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press 11 Ice X point 8 ybar=-0.838524
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:238: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press 11 Ice X point 8 ybar=-0.838524
+          y.v=0 f(x)=0
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press 11 Ice X point 8 ybar=-0.838524
+          y.v=0 f(x)=0
+          input 0
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press 11 Ice X point 8 ybar=-0.838524
+          y.v=0 f(x)=0
+          input 1
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press 11 Ice X point 8 ybar=-0.838524
+          y.v=0 f(x)=0
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press 11 Ice X point 8 ybar=-0.838524
+          y.v=0 f(x)=0
+          input 0 xbar1=-23.9379 xbar2=-47.8758
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press 11 Ice X point 8 ybar=-0.838524
+          y.v=0 f(x)=0
+          input 1 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:234: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press 11 Ice X point 9 ybar=0.758851
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:238: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press 11 Ice X point 9 ybar=0.758851
+          y.v=411.97 f(x)=411.97
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press 11 Ice X point 9 ybar=0.758851
+          y.v=411.97 f(x)=411.97
+          input 0
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press 11 Ice X point 9 ybar=0.758851
+          y.v=411.97 f(x)=411.97
+          input 1
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press 11 Ice X point 9 ybar=0.758851
+          y.v=411.97 f(x)=411.97
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press 11 Ice X point 9 ybar=0.758851
+          y.v=411.97 f(x)=411.97
+          input 0 xbar1=169.459 xbar2=338.918
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press 11 Ice X point 9 ybar=0.758851
+          y.v=411.97 f(x)=411.97
+          input 1 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:261: MESSAGE: V3 ok (eos_press 11 Ice X)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 903 | 903 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: eos_density (adjoint not derived yet)
+PENDING: hydro_rhs (adjoint not derived yet)
+PENDING: rkf45_step (adjoint not derived yet)
+PENDING: evolve_step (adjoint not derived yet)
+PENDING: integrate_layer (adjoint not derived yet)
+PENDING: shot_residual (adjoint not derived yet)
+STALE: eos_dP (forward changed since derivation)
+STALE: eos_dTdm (forward changed since derivation)
+STALE (transitive): eos_density
+STALE (transitive): hydro_rhs
+STALE (transitive): rkf45_step
+STALE (transitive): evolve_step
+STALE (transitive): integrate_layer
+STALE (transitive): shot_residual

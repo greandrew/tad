@@ -77,6 +77,21 @@ $(BUILD)/tierC_memory: prof/memory.cpp $(STAGEA_HDR)
 	$(CXX) $(GRADFLAGS) -I$(REPO)/include -I$(STAGEA) -I$(REPO) prof/memory.cpp -o $@
 prof: $(BUILD)/tierC_prof $(BUILD)/tierC_memory
 
+# Stage B (Session C4): the three-layer gradient driver, its event-counting build, the inference driver; built
+# against the repository's Stage B headers and installed adjoints (-DTIERC_B_DUAL_ONLY: the dual/implicit route only)
+BFLAGS ?=
+$(BUILD)/tierC_grad_B: grad/tierC_grad_B.cpp $(MAG_OBJ) $(BUILD)/orig/globals.o $(TIERC_HDR) $(ADJ_HDR)
+	$(CXX) $(GRADFLAGS) $(BFLAGS) -I$(MAG)/src -I$(REPO)/include -I$(REPO) $(filter %.cpp %.o,$^) -o $@ $(LIBS)
+$(BUILD)/instrB/stamp: grad/instrument_counts.py $(TIERC_HDR)
+	python3 grad/instrument_counts.py $(REPO) $(BUILD)/instrB && touch $@
+$(BUILD)/tierC_grad_B_counts: grad/tierC_grad_B.cpp $(MAG_OBJ) $(BUILD)/orig/globals.o $(BUILD)/instrB/stamp $(ADJ_HDR)
+	$(CXX) $(GRADFLAGS) $(BFLAGS) -DTIERC_GRAD_COUNTS -I$(MAG)/src -I$(REPO)/include -I$(BUILD)/instrB -I$(REPO) $(filter %.cpp %.o,$^) -o $@ $(LIBS)
+$(BUILD)/infer_B: infer/infer_B.cpp grad/tierC_grad_B.cpp $(MAG_OBJ) $(BUILD)/orig/globals.o $(TIERC_HDR) $(ADJ_HDR)
+	$(CXX) $(GRADFLAGS) $(BFLAGS) -I$(MAG)/src -I$(REPO)/include -I$(REPO) $(filter-out grad/tierC_grad_B.cpp,$(filter %.cpp %.o,$^)) -o $@ $(LIBS)
+$(BUILD)/infer_B_counts: infer/infer_B.cpp grad/tierC_grad_B.cpp $(MAG_OBJ) $(BUILD)/orig/globals.o $(BUILD)/instrB/stamp $(ADJ_HDR)
+	$(CXX) $(GRADFLAGS) $(BFLAGS) -DTIERC_GRAD_COUNTS -I$(MAG)/src -I$(REPO)/include -I$(BUILD)/instrB -I$(REPO) $(filter-out grad/tierC_grad_B.cpp,$(filter %.cpp %.o,$^)) -o $@ $(LIBS)
+stageB: $(BUILD)/tierC_grad_B $(BUILD)/tierC_grad_B_counts $(BUILD)/infer_B $(BUILD)/infer_B_counts
+
 clean:
 	rm -rf $(BUILD)
-.PHONY: all clean grad infer prof
+.PHONY: all clean grad infer prof stageB

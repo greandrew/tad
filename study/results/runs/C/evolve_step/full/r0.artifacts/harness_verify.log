@@ -1,0 +1,351 @@
+$ cmake --build build -j
+[  2%] Built target test_core
+[  3%] Built target adjoint_attenuate
+[  7%] Built target test_math
+[  7%] Built target adjoint_burgers_steps
+[ 10%] Built target adjoint_ba_weight
+[ 10%] Built target adjoint_ba_reproj
+[ 11%] Built target adjoint_clamp_pow
+[ 13%] Built target adjoint_debye3
+[ 17%] Built target adjoint_chain
+[ 18%] Built target adjoint_eos_dP
+[ 20%] Built target adjoint_exponential_tail
+[ 23%] Built target adjoint_gmm_log_wishart
+[ 24%] Built target adjoint_eos_density
+[ 26%] Built target adjoint_eos_dTdm
+[ 26%] Built target adjoint_gmm_beta
+[ 28%] Built target adjoint_f_example
+[ 30%] Built target adjoint_evolve_step
+[ 31%] Built target adjoint_gmm_loglik
+[ 31%] Built target adjoint_eos_press
+[ 32%] Built target adjoint_lambert_w
+[ 34%] Built target adjoint_hydro_rhs
+[ 36%] Built target adjoint_lambert_w_host
+[ 38%] Built target adjoint_libor_pathwise
+[ 39%] Built target adjoint_llsq_term
+[ 41%] Built target adjoint_mode8_loglik
+[ 44%] Built target adjoint_lorenz_rk4
+[ 46%] Built target adjoint_poly
+[ 47%] Built target adjoint_piecewise_mix
+[ 47%] Built target adjoint_ode_rk4_step
+[ 49%] Built target adjoint_rkf45_step
+[ 55%] Built target adjoint_ring_fractions
+[ 53%] Built target adjoint_rkf45_hnew
+[ 56%] Built target adjoint_rational
+[ 56%] Built target adjoint_stencil_inplace
+[ 58%] Built target adjoint_roe_flux
+[ 59%] Built target adjoint_sf_substeps
+[ 60%] Built target primal_eos_dP
+[ 61%] Built target primal_burgers_steps
+[ 66%] Built target primal_eos_dTdm
+[ 66%] Built target primal_eos_dP_water
+[ 68%] Built target primal_eos_dTdm_water
+[ 69%] Built target primal_eos_density
+[ 70%] Built target primal_debye3
+[ 73%] Built target primal_eos_density_water
+[ 73%] Built target primal_eos_press
+[ 74%] Built target primal_evolve_step
+[ 77%] Built target primal_hydro_rhs
+[ 79%] Built target primal_integrate_layer
+[ 82%] Built target primal_libor_pathwise
+[ 84%] Built target primal_eos_press_water
+[ 85%] Built target primal_integrate_layer_water
+[ 85%] Built target primal_hydro_rhs_water
+[ 89%] Built target primal_piecewise_mix
+[ 89%] Built target primal_rkf45_step
+[ 91%] Built target primal_mode8_loglik
+[ 92%] Built target primal_lorenz_rk4
+[ 93%] Built target primal_shot_residual
+[ 98%] Built target primal_shot_residual_water
+[ 98%] Built target primal_rkf45_hnew
+[ 98%] Built target primal_roe_flux
+[100%] Built target primal_stencil_inplace
+
+$ adjoint_evolve_step -tc='V1 finite difference: *'
+0 <= 1e-06 )
+  logged: V1 evolve_step 0 Fe hcp inside-out attempt non-finite rho point 7 component 5 x=3.10339e+27 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 216724 <= 9.84528e+13 )
+  logged: V1 evolve_step 0 Fe hcp inside-out attempt non-finite rho point 7 component 6 x=7.8314e-20 fd=3.51646e+15 ad=3.51646e+15 tangent rounding r=1.22331e+06
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 75.5938 <= 3.02651e+10 )
+  logged: V1 evolve_step 0 Fe hcp inside-out attempt non-finite rho point 7 component 7 x=-2.6855e-16 fd=-3.93748e+13 ad=-3.93748e+13 tangent rounding r=33967
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.01303e+11 <= 1.16737e+19 )
+  logged: V1 evolve_step 0 Fe hcp inside-out attempt non-finite rho point 7 component 8 x=-6.60809e-25 fd=3.11486e+21 ad=3.11486e+21 tangent rounding r=1.04858e+06
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 4.08579e-06 )
+  logged: V1 evolve_step 0 Fe hcp inside-out attempt non-finite rho point 7 component 9 x=-1.26108 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 evolve_step 0 Fe hcp inside-out attempt non-finite rho point 7 component 10 x=4.90609e+27 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.91747e-41 <= 1e-06 )
+  logged: V1 evolve_step 0 Fe hcp inside-out attempt non-finite rho point 8 component 0 x=1.5e+27 fd=-3.30148e-29 ad=-3.30148e-29 tangent rounding r=3.30148e-29
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.12619e-19 <= 1e-06 )
+  logged: V1 evolve_step 0 Fe hcp inside-out attempt non-finite rho point 8 component 1 x=3.5e+08 fd=5.6752e-10 ad=5.6752e-10 tangent rounding r=5.6752e-10
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 7.50763e-24 <= 1e-06 )
+  logged: V1 evolve_step 0 Fe hcp inside-out attempt non-finite rho point 8 component 2 x=1e+10 fd=5.51784e-12 ad=5.51784e-12 tangent rounding r=5.51784e-12
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.66406e-16 <= 0.00427088 )
+  logged: V1 evolve_step 0 Fe hcp inside-out attempt non-finite rho point 8 component 3 x=1000 fd=-0.000427088 ad=-0.000427088 tangent rounding r=0.000427088
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.21574e-39 <= 1e-06 )
+  logged: V1 evolve_step 0 Fe hcp inside-out attempt non-finite rho point 8 component 4 x=2.35464e+25 fd=-1.75703e-27 ad=-1.75703e-27 tangent rounding r=1.75703e-27
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 evolve_step 0 Fe hcp inside-out attempt non-finite rho point 8 component 5 x=3.2e+27 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.30777e+06 <= 9.83822e+13 )
+  logged: V1 evolve_step 0 Fe hcp inside-out attempt non-finite rho point 8 component 6 x=7.91571e-20 fd=3.49917e+15 ad=3.49917e+15 tangent rounding r=481114
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 328.672 <= 3.02434e+10 )
+  logged: V1 evolve_step 0 Fe hcp inside-out attempt non-finite rho point 8 component 7 x=-2.65433e-16 fd=-3.8813e+13 ad=-3.8813e+13 tangent rounding r=534673
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.90823e+10 <= 1.16653e+19 )
+  logged: V1 evolve_step 0 Fe hcp inside-out attempt non-finite rho point 8 component 8 x=-6.75516e-25 fd=3.07112e+21 ad=3.07112e+21 tangent rounding r=4.1943e+06
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 4.08286e-06 )
+  logged: V1 evolve_step 0 Fe hcp inside-out attempt non-finite rho point 8 component 9 x=-1 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 evolve_step 0 Fe hcp inside-out attempt non-finite rho point 8 component 10 x=5e+27 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:170: MESSAGE: V1 max rel err 2.88358e-14 (evolve_step 0 Fe hcp inside-out attempt non-finite rho, 9 points)
+
+===============================================================================
+[doctest] test cases:     1 |     1 passed | 0 failed | 3 skipped
+[doctest] assertions: 16858 | 16858 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_evolve_step -tc='V2 dot-product: *'
+orrect!
+  values: CHECK( 4.23516e-22 <= 1e-12 )
+  logged: V2 evolve_step 5 Brg inside-out planet retry mixed dydt_T point 6 <ybar,ydot>=3.00372e-06 <xbar,xdot>=3.00372e-06 tangent rounding d=4.23516e-22
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step 5 Brg inside-out planet retry mixed dydt_T point 7 <ybar,ydot>=-2.60357e-06 <xbar,xdot>=-2.60357e-06 tangent rounding d=4.23516e-21
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 3.38813e-21 (evolve_step 5 Brg inside-out planet retry mixed dydt_T, condition factor 1)
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step 5 Brg inside-out planet retry mixed t point 0 <ybar,ydot>=0.187886 <xbar,xdot>=0.187886 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step 5 Brg inside-out planet retry mixed t point 1 <ybar,ydot>=-0.170906 <xbar,xdot>=-0.170906 tangent rounding d=5.55112e-17
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step 5 Brg inside-out planet retry mixed t point 2 <ybar,ydot>=0.0318872 <xbar,xdot>=0.0318872 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step 5 Brg inside-out planet retry mixed t point 3 <ybar,ydot>=-0.0230323 <xbar,xdot>=-0.0230323 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step 5 Brg inside-out planet retry mixed t point 4 <ybar,ydot>=-0.0230326 <xbar,xdot>=-0.0230326 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step 5 Brg inside-out planet retry mixed t point 5 <ybar,ydot>=0.254329 <xbar,xdot>=0.254329 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step 5 Brg inside-out planet retry mixed t point 6 <ybar,ydot>=-0.496228 <xbar,xdot>=-0.496228 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step 5 Brg inside-out planet retry mixed t point 7 <ybar,ydot>=-0.17498 <xbar,xdot>=-0.17498 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 0 (evolve_step 5 Brg inside-out planet retry mixed t, condition factor 1)
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8192 <= 3.16009e+07 )
+  logged: V2 evolve_step 5 Brg inside-out planet retry mixed rho point 0 <ybar,ydot>=-3.16009e+19 <xbar,xdot>=-3.16009e+19 tangent rounding d=3.8885e-16
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6144 <= 1.17398e+07 )
+  logged: V2 evolve_step 5 Brg inside-out planet retry mixed rho point 1 <ybar,ydot>=-1.17398e+19 <xbar,xdot>=-1.17398e+19 tangent rounding d=6.97797e-16
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 3.13127e+06 )
+  logged: V2 evolve_step 5 Brg inside-out planet retry mixed rho point 2 <ybar,ydot>=-3.13127e+18 <xbar,xdot>=-3.13127e+18 tangent rounding d=1.30809e-15
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 512 <= 2.30649e+06 )
+  logged: V2 evolve_step 5 Brg inside-out planet retry mixed rho point 3 <ybar,ydot>=-2.30649e+18 <xbar,xdot>=-2.30649e+18 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8192 <= 3.4826e+07 )
+  logged: V2 evolve_step 5 Brg inside-out planet retry mixed rho point 4 <ybar,ydot>=-3.4826e+19 <xbar,xdot>=-3.4826e+19 tangent rounding d=9.40907e-16
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 32 <= 233321 )
+  logged: V2 evolve_step 5 Brg inside-out planet retry mixed rho point 5 <ybar,ydot>=-2.33321e+17 <xbar,xdot>=-2.33321e+17 tangent rounding d=4.1145e-16
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 4.6157e+06 )
+  logged: V2 evolve_step 5 Brg inside-out planet retry mixed rho point 6 <ybar,ydot>=-4.6157e+18 <xbar,xdot>=-4.6157e+18 tangent rounding d=1.99666e-15
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 2.29539e+06 )
+  logged: V2 evolve_step 5 Brg inside-out planet retry mixed rho point 7 <ybar,ydot>=2.29539e+18 <xbar,xdot>=2.29539e+18 tangent rounding d=6.69166e-16
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 8192 (evolve_step 5 Brg inside-out planet retry mixed rho, condition factor 1)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 3 skipped
+[doctest] assertions: 1269 | 1269 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_evolve_step -tc='V3 contract: *'
+p 5 Brg inside-out planet retry mixed rho point 7 ybar=0.558736
+          y.v=4.87056 f(x)=4.87056
+          input 3
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 5 Brg inside-out planet retry mixed rho point 7 ybar=0.558736
+          y.v=4.87056 f(x)=4.87056
+          input 4
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 5 Brg inside-out planet retry mixed rho point 7 ybar=0.558736
+          y.v=4.87056 f(x)=4.87056
+          input 5
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 5 Brg inside-out planet retry mixed rho point 7 ybar=0.558736
+          y.v=4.87056 f(x)=4.87056
+          input 6
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 5 Brg inside-out planet retry mixed rho point 7 ybar=0.558736
+          y.v=4.87056 f(x)=4.87056
+          input 7
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 5 Brg inside-out planet retry mixed rho point 7 ybar=0.558736
+          y.v=4.87056 f(x)=4.87056
+          input 8
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 5 Brg inside-out planet retry mixed rho point 7 ybar=0.558736
+          y.v=4.87056 f(x)=4.87056
+          input 9
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 5 Brg inside-out planet retry mixed rho point 7 ybar=0.558736
+          y.v=4.87056 f(x)=4.87056
+          input 10
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 5 Brg inside-out planet retry mixed rho point 7 ybar=0.558736
+          y.v=4.87056 f(x)=4.87056
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 5 Brg inside-out planet retry mixed rho point 7 ybar=0.558736
+          y.v=4.87056 f(x)=4.87056
+          input 0 xbar1=-7.77357e-32 xbar2=-1.55471e-31
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 5 Brg inside-out planet retry mixed rho point 7 ybar=0.558736
+          y.v=4.87056 f(x)=4.87056
+          input 1 xbar1=2.53553e-12 xbar2=5.07106e-12
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 5 Brg inside-out planet retry mixed rho point 7 ybar=0.558736
+          y.v=4.87056 f(x)=4.87056
+          input 2 xbar1=5.56667e-13 xbar2=1.11333e-12
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 5 Brg inside-out planet retry mixed rho point 7 ybar=0.558736
+          y.v=4.87056 f(x)=4.87056
+          input 3 xbar1=-4.12181e-05 xbar2=-8.24363e-05
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 5 Brg inside-out planet retry mixed rho point 7 ybar=0.558736
+          y.v=4.87056 f(x)=4.87056
+          input 4 xbar1=-5.0542e-258 xbar2=-1.01084e-257
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 5 Brg inside-out planet retry mixed rho point 7 ybar=0.558736
+          y.v=4.87056 f(x)=4.87056
+          input 5 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 5 Brg inside-out planet retry mixed rho point 7 ybar=0.558736
+          y.v=4.87056 f(x)=4.87056
+          input 6 xbar1=5.5234e+11 xbar2=1.10468e+12
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 5 Brg inside-out planet retry mixed rho point 7 ybar=0.558736
+          y.v=4.87056 f(x)=4.87056
+          input 7 xbar1=1.08263e+11 xbar2=2.16526e+11
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 5 Brg inside-out planet retry mixed rho point 7 ybar=0.558736
+          y.v=4.87056 f(x)=4.87056
+          input 8 xbar1=-8.01616e+18 xbar2=-1.60323e+19
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 5 Brg inside-out planet retry mixed rho point 7 ybar=0.558736
+          y.v=4.87056 f(x)=4.87056
+          input 9 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 5 Brg inside-out planet retry mixed rho point 7 ybar=0.558736
+          y.v=4.87056 f(x)=4.87056
+          input 10 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r0/tests/adjoint/verify.hpp:261: MESSAGE: V3 ok (evolve_step 5 Brg inside-out planet retry mixed rho)
+
+===============================================================================
+[doctest] test cases:     1 |     1 passed | 0 failed | 3 skipped
+[doctest] assertions: 33480 | 33480 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: integrate_layer (adjoint not derived yet)
+PENDING: shot_residual (adjoint not derived yet)
+registry OK

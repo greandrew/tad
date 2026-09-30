@@ -416,8 +416,8 @@ depends_on     = ["hydro_rhs", "rkf45_step", "rkf45_hnew"]
 shared         = []
 profile        = "host"
 status         = "verified"
-verified_at    = "2026-09-28"
-reviewer_notes = "Independent SSA/TBR agree; R1\u2013R5, R7\u2013R9 ok (R6 n/a); the host-only attempt loop (deque storage, recorded n, fs/good/rej/retry) mirrors the forward's reject/retry/failure/badfunc exits, and retried steps are T(hn) constants. V1/V2/V3 pass across 14 cases (reuse 0/1, clipped and unclipped, retry, failure, badfunc start, dir \u00b11). Format finding: the TBR line carries prose beyond its items. [installed from study run C/evolve_step/full/r0]"
+verified_at    = "2026-09-30"
+reviewer_notes = "Independent SSA/TBR agree. Host-only deque loop mirrored exactly (gl/hc/y1/d1 per iteration, fs/fin/rej/retry recorded, retried steps constant, hydro_rhs_adj/rkf45_step_adj at the mirrored positions). R1\u2013R5, R7\u2013R9 ok (R6 n/a). V1 \u2264 3.5e-10, V2 ok (factor \u2264 1.33), V3 ok over 15 cases incl. clip \u00b15e23, failure, both badfunc exits and retries. Non-blocking: t on the ARGS line (format), retry/rej implicitly false on the non-finite path. [installed from study run C/evolve_step/full/r0]"
 
 [[function]]
 name           = "integrate_layer"

@@ -391,8 +391,8 @@ test           = "tests/adjoint/test_rkf45_step.cpp"
 depends_on     = ["hydro_rhs"]
 shared         = []
 status         = "verified"
-verified_at    = "2026-09-27"
-reviewer_notes = "Exact mirror of rkf45_step (6 finiteness guards recorded in b2..b7, hydro_rhs_adj at mirrored positions, plain-T value views for array args, err from .v with no reverse); V1/V2/V3 pass on phases 0,1,2,5,6 \u00d7 both dir arms; one format finding: TBR line lists output slots and a closing item that names nothing. [installed from study run C/rkf45_step/full/r0]"
+verified_at    = "2026-09-30"
+reviewer_notes = "Independent SSA/TBR agree; six hydro_rhs composites on values (value views yt_j_v/k_j_v, gmm_loglik precedent) mirrored by hydro_rhs_adj, guess chain g1\u2026g7 via recorded f2\u2026f7 with +x arms, y1 correctly read as the end-point call's input before its own reverse statement; R1\u2013R5, R7\u2013R9 ok (R6 n/a); V1 \u2264 3.8e-10, V2 ok (factor \u2264 2.08), V3 ok over 8 cases plus the f7-false case, with hand points at the T0 = 300 and rho_guess = 0.5 kinks; one non-blocking TBR format note (argument slots and prose on the TBR line). [installed from study run C/rkf45_step/full/r0]"
 
 [[function]]
 name           = "rkf45_hnew"

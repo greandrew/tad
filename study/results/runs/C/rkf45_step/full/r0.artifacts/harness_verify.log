@@ -1,0 +1,346 @@
+$ cmake --build build -j
+[  3%] Built target test_core
+[  4%] Built target test_math
+[  5%] Built target adjoint_ba_weight
+[  6%] Built target adjoint_attenuate
+[  8%] Built target adjoint_burgers_steps
+[ 10%] Built target adjoint_debye3
+[ 12%] Built target adjoint_eos_density
+[ 14%] Built target adjoint_eos_dP
+[ 17%] Built target adjoint_ba_reproj
+[ 15%] Built target adjoint_eos_dTdm
+[ 18%] Built target adjoint_clamp_pow
+[ 20%] Built target adjoint_eos_press
+[ 22%] Built target adjoint_chain
+[ 23%] Built target adjoint_exponential_tail
+[ 27%] Built target adjoint_gmm_beta
+[ 27%] Built target adjoint_f_example
+[ 28%] Built target adjoint_gmm_log_wishart
+[ 31%] Built target adjoint_gmm_loglik
+[ 32%] Built target adjoint_hydro_rhs
+[ 34%] Built target adjoint_lambert_w_host
+[ 37%] Built target adjoint_llsq_term
+[ 37%] Built target adjoint_lorenz_rk4
+[ 39%] Built target adjoint_libor_pathwise
+[ 41%] Built target adjoint_mode8_loglik
+[ 42%] Built target adjoint_lambert_w
+[ 43%] Built target adjoint_poly
+[ 45%] Built target adjoint_piecewise_mix
+[ 47%] Built target adjoint_rational
+[ 52%] Built target adjoint_rkf45_hnew
+[ 53%] Built target adjoint_rkf45_step
+[ 53%] Built target adjoint_ring_fractions
+[ 52%] Built target adjoint_ode_rk4_step
+[ 55%] Built target adjoint_sf_substeps
+[ 56%] Built target adjoint_roe_flux
+[ 58%] Built target adjoint_stencil_inplace
+[ 60%] Built target primal_burgers_steps
+[ 66%] Built target primal_eos_dTdm
+[ 66%] Built target primal_eos_dP_water
+[ 66%] Built target primal_eos_dP
+[ 66%] Built target primal_debye3
+[ 72%] Built target primal_eos_density_water
+[ 72%] Built target primal_eos_press
+[ 72%] Built target primal_eos_dTdm_water
+[ 74%] Built target primal_hydro_rhs
+[ 76%] Built target primal_evolve_step
+[ 78%] Built target primal_integrate_layer
+[ 80%] Built target primal_integrate_layer_water
+[ 81%] Built target primal_hydro_rhs_water
+[ 82%] Built target primal_eos_press_water
+[ 86%] Built target primal_libor_pathwise
+[ 86%] Built target primal_eos_density
+[ 86%] Built target primal_lorenz_rk4
+[ 88%] Built target primal_mode8_loglik
+[ 90%] Built target primal_piecewise_mix
+[ 91%] Built target primal_rkf45_step
+[ 93%] Built target primal_rkf45_hnew
+[ 94%] Built target primal_roe_flux
+[ 95%] Built target primal_stencil_inplace
+[ 97%] Built target primal_shot_residual
+[100%] Built target primal_shot_residual_water
+
+$ adjoint_rkf45_step -tc='V1 finite difference: *'
+d: V1 rkf45_step 0 Fe hcp inside-out end-point failure rho point 7 component 3 x=9.97794e+09 fd=5.53051e-12 ad=5.53051e-12 tangent rounding r=5.53051e-12
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 4.40078e-16 <= 0.00428021 )
+  logged: V1 rkf45_step 0 Fe hcp inside-out end-point failure rho point 7 component 4 x=1007.55 fd=-0.000428021 ad=-0.000428021 tangent rounding r=0.000428021
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 312431 <= 9.83351e+13 )
+  logged: V1 rkf45_step 0 Fe hcp inside-out end-point failure rho point 7 component 5 x=7.75098e-20 fd=3.60348e+15 ad=3.60348e+15 tangent rounding r=942235
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 569.719 <= 3.02289e+10 )
+  logged: V1 rkf45_step 0 Fe hcp inside-out end-point failure rho point 7 component 6 x=-2.655e-16 fd=-3.95985e+13 ad=-3.95985e+13 tangent rounding r=1.17782e+06
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.89892e+10 <= 1.16597e+19 )
+  logged: V1 rkf45_step 0 Fe hcp inside-out end-point failure rho point 7 component 7 x=-6.71296e-25 fd=3.13397e+21 ad=3.13397e+21 tangent rounding r=1.04858e+06
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 rkf45_step 0 Fe hcp inside-out end-point failure rho point 7 component 8 x=5.09975e+27 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 4.08091e-06 )
+  logged: V1 rkf45_step 0 Fe hcp inside-out end-point failure rho point 7 component 9 x=-1.27814 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.91747e-41 <= 1e-06 )
+  logged: V1 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 component 0 x=1.5e+27 fd=-3.30148e-29 ad=-3.30148e-29 tangent rounding r=3.30148e-29
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.21574e-39 <= 1e-06 )
+  logged: V1 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 component 1 x=2.35464e+25 fd=-1.75703e-27 ad=-1.75703e-27 tangent rounding r=1.75703e-27
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.12619e-19 <= 1e-06 )
+  logged: V1 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 component 2 x=3.5e+08 fd=5.6752e-10 ad=5.6752e-10 tangent rounding r=5.6752e-10
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 7.50763e-24 <= 1e-06 )
+  logged: V1 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 component 3 x=1e+10 fd=5.51784e-12 ad=5.51784e-12 tangent rounding r=5.51784e-12
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.66406e-16 <= 0.00427088 )
+  logged: V1 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 component 4 x=1000 fd=-0.000427088 ad=-0.000427088 tangent rounding r=0.000427088
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.30777e+06 <= 9.83822e+13 )
+  logged: V1 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 component 5 x=7.91571e-20 fd=3.49917e+15 ad=3.49917e+15 tangent rounding r=567462
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 328.672 <= 3.02434e+10 )
+  logged: V1 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 component 6 x=-2.65433e-16 fd=-3.8813e+13 ad=-3.8813e+13 tangent rounding r=644975
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.90823e+10 <= 1.16653e+19 )
+  logged: V1 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 component 7 x=-6.75516e-25 fd=3.07112e+21 ad=3.07112e+21 tangent rounding r=1.57286e+06
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 component 8 x=5e+27 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 4.08286e-06 )
+  logged: V1 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 component 9 x=-1 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:170: MESSAGE: V1 max rel err 2.54563e-14 (rkf45_step 0 Fe hcp inside-out end-point failure rho, 9 points)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 8928 | 8928 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_rkf45_step -tc='V2 dot-product: *'
+1_T point 0 <ybar,ydot>=-1.75351e+23 <xbar,xdot>=-1.75351e+23 tangent rounding d=3.82713e-16
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.07374e+09 <= 2.44629e+12 )
+  logged: V2 rkf45_step 0 Fe hcp inside-out end-point failure y1_T point 1 <ybar,ydot>=-2.44629e+24 <xbar,xdot>=-2.44629e+24 tangent rounding d=2.19464e-16
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 9.03745e+10 )
+  logged: V2 rkf45_step 0 Fe hcp inside-out end-point failure y1_T point 2 <ybar,ydot>=9.03745e+22 <xbar,xdot>=9.03745e+22 tangent rounding d=1.85641e-16
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.34218e+08 <= 6.94433e+11 )
+  logged: V2 rkf45_step 0 Fe hcp inside-out end-point failure y1_T point 3 <ybar,ydot>=6.94433e+23 <xbar,xdot>=6.94433e+23 tangent rounding d=1.93277e-16
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.68435e+08 <= 2.13667e+12 )
+  logged: V2 rkf45_step 0 Fe hcp inside-out end-point failure y1_T point 4 <ybar,ydot>=2.13667e+24 <xbar,xdot>=2.13667e+24 tangent rounding d=1.25633e-16
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1.03402e+12 )
+  logged: V2 rkf45_step 0 Fe hcp inside-out end-point failure y1_T point 5 <ybar,ydot>=1.03402e+24 <xbar,xdot>=1.03402e+24 tangent rounding d=1.29802e-16
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.38861e+06 <= 7.21305e+10 )
+  logged: V2 rkf45_step 0 Fe hcp inside-out end-point failure y1_T point 6 <ybar,ydot>=7.21305e+22 <xbar,xdot>=7.21305e+22 tangent rounding d=3.72152e-15
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.67772e+07 <= 1.37845e+11 )
+  logged: V2 rkf45_step 0 Fe hcp inside-out end-point failure y1_T point 7 <ybar,ydot>=1.37845e+23 <xbar,xdot>=1.37845e+23 tangent rounding d=2.43422e-16
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.09715e+06 <= 1.26519e+10 )
+  logged: V2 rkf45_step 0 Fe hcp inside-out end-point failure y1_T point 8 <ybar,ydot>=-1.26519e+22 <xbar,xdot>=-1.26519e+22 tangent rounding d=3.31515e-16
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 1.07374e+09 (rkf45_step 0 Fe hcp inside-out end-point failure y1_T, condition factor 1)
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 32768 <= 1.13719e+08 )
+  logged: V2 rkf45_step 0 Fe hcp inside-out end-point failure rho point 0 <ybar,ydot>=1.13719e+20 <xbar,xdot>=1.13719e+20 tangent rounding d=7.20372e-16
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 131072 <= 6.194e+08 )
+  logged: V2 rkf45_step 0 Fe hcp inside-out end-point failure rho point 1 <ybar,ydot>=-6.194e+20 <xbar,xdot>=-6.194e+20 tangent rounding d=1.05806e-15
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 16384 <= 7.26435e+07 )
+  logged: V2 rkf45_step 0 Fe hcp inside-out end-point failure rho point 2 <ybar,ydot>=-7.26435e+19 <xbar,xdot>=-7.26435e+19 tangent rounding d=6.76619e-16
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 65536 <= 1.73936e+08 )
+  logged: V2 rkf45_step 0 Fe hcp inside-out end-point failure rho point 3 <ybar,ydot>=1.73936e+20 <xbar,xdot>=1.73936e+20 tangent rounding d=1.88391e-15
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 196608 <= 5.02374e+08 )
+  logged: V2 rkf45_step 0 Fe hcp inside-out end-point failure rho point 4 <ybar,ydot>=-5.02374e+20 <xbar,xdot>=-5.02374e+20 tangent rounding d=6.52263e-16
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 262144 <= 9.56776e+08 )
+  logged: V2 rkf45_step 0 Fe hcp inside-out end-point failure rho point 5 <ybar,ydot>=-9.56776e+20 <xbar,xdot>=-9.56776e+20 tangent rounding d=6.84967e-16
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 65536 <= 1.58201e+08 )
+  logged: V2 rkf45_step 0 Fe hcp inside-out end-point failure rho point 6 <ybar,ydot>=1.58201e+20 <xbar,xdot>=1.58201e+20 tangent rounding d=1.65704e-15
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 524288 <= 1.17369e+09 )
+  logged: V2 rkf45_step 0 Fe hcp inside-out end-point failure rho point 7 <ybar,ydot>=-1.17369e+21 <xbar,xdot>=-1.17369e+21 tangent rounding d=5.58374e-16
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 4.81993e+08 )
+  logged: V2 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 <ybar,ydot>=-4.81993e+20 <xbar,xdot>=-4.81993e+20 tangent rounding d=4.07906e-16
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 524288 (rkf45_step 0 Fe hcp inside-out end-point failure rho, condition factor 1)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 628 | 628 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_rkf45_step -tc='V3 contract: *'
+: V3 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 ybar=-0.61336
+          y.v=8.16572 f(x)=8.16572
+          input 1
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 ybar=-0.61336
+          y.v=8.16572 f(x)=8.16572
+          input 2
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 ybar=-0.61336
+          y.v=8.16572 f(x)=8.16572
+          input 3
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 ybar=-0.61336
+          y.v=8.16572 f(x)=8.16572
+          input 4
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 ybar=-0.61336
+          y.v=8.16572 f(x)=8.16572
+          input 5
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 ybar=-0.61336
+          y.v=8.16572 f(x)=8.16572
+          input 6
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 ybar=-0.61336
+          y.v=8.16572 f(x)=8.16572
+          input 7
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 ybar=-0.61336
+          y.v=8.16572 f(x)=8.16572
+          input 8
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 ybar=-0.61336
+          y.v=8.16572 f(x)=8.16572
+          input 9
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 ybar=-0.61336
+          y.v=8.16572 f(x)=8.16572
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 ybar=-0.61336
+          y.v=8.16572 f(x)=8.16572
+          input 0 xbar1=2.025e-29 xbar2=4.05e-29
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 ybar=-0.61336
+          y.v=8.16572 f(x)=8.16572
+          input 1 xbar1=1.07769e-27 xbar2=2.15538e-27
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 ybar=-0.61336
+          y.v=8.16572 f(x)=8.16572
+          input 2 xbar1=-3.48094e-10 xbar2=-6.96188e-10
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 ybar=-0.61336
+          y.v=8.16572 f(x)=8.16572
+          input 3 xbar1=-3.38442e-12 xbar2=-6.76884e-12
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 ybar=-0.61336
+          y.v=8.16572 f(x)=8.16572
+          input 4 xbar1=0.000261959 xbar2=0.000523917
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 ybar=-0.61336
+          y.v=8.16572 f(x)=8.16572
+          input 5 xbar1=-2.14625e+15 xbar2=-4.2925e+15
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 ybar=-0.61336
+          y.v=8.16572 f(x)=8.16572
+          input 6 xbar1=2.38063e+13 xbar2=4.76127e+13
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 ybar=-0.61336
+          y.v=8.16572 f(x)=8.16572
+          input 7 xbar1=-1.88371e+21 xbar2=-3.76741e+21
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 ybar=-0.61336
+          y.v=8.16572 f(x)=8.16572
+          input 8 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_step 0 Fe hcp inside-out end-point failure rho point 8 ybar=-0.61336
+          y.v=8.16572 f(x)=8.16572
+          input 9 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_step-full-r0/tests/adjoint/verify.hpp:261: MESSAGE: V3 ok (rkf45_step 0 Fe hcp inside-out end-point failure rho)
+
+===============================================================================
+[doctest] test cases:     1 |     1 passed | 0 failed | 2 skipped
+[doctest] assertions: 15258 | 15258 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: evolve_step (adjoint not derived yet)
+PENDING: integrate_layer (adjoint not derived yet)
+PENDING: shot_residual (adjoint not derived yet)
+registry OK

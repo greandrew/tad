@@ -280,7 +280,7 @@ TEST_CASE("eos_dP: equal to the dual<double> tangent of eos_press") {
         const D p = eos_press(D(g[1], w == 0 ? 1.0 : 0.0), D(g[2], w == 1 ? 1.0 : 0.0), ph);
         CHECK(std::fabs(eos_dP(g[1], g[2], ph, w) - p.d) <= 1e-12 * std::fabs(p.d));
     }
-    CHECK(std::isnan(eos_dP(5.0, 300.0, 7, 0)));   // unknown phase id
+    CHECK(std::isnan(eos_dP(5.0, 300.0, 12, 0)));   // unknown phase id
 }
 
 TEST_CASE("eos_dP: dual<double> value equal to double, tangents match central differences") {

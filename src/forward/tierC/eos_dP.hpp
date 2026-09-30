@@ -28,13 +28,15 @@
 ///   @f$\partial E_{\rm th}/\partial\Theta = 3nR\,D_3'(\Theta/T)@f$, @f$\partial E_{\rm th}/\partial T = 3nR\,(D_3(y) - y D_3'(y))@f$,
 ///   @f$y = \Theta/T@f$, and @f$D_3'(y) = 3/(e^y - 1) - 3D_3(y)/y@f$ (`debye3`); for Fe liquid also the
 ///   electronic term @f$1.5\cdot10^{-16}nRe_0g\,x^g(T^2 - T_0^2)/V@f$.
-/// The phase parameters are the rows of `eos_press` (R7 constants); an id outside 0–6 gives NaN.
+/// The ice phases (ids 7–11) have no thermal pressure (see `eos_press`): ∂P/∂ρ is the cold curve's
+/// alone and ∂P/∂T is exactly 0.
+/// The phase parameters are the rows of `eos_press` (R7 constants); an id outside 0–11 gives NaN.
 /// Device use: one thread per point, all arguments private, the phase tables uniform. The adjoint is
 /// `eos_dP_adj` (DESIGN.md §4).
 /// @tparam S scalar type (`double`, `float`, `dual<T>`)
 /// @param rho density in g/cm³, ρ > 0 (differentiated)
 /// @param T temperature in K, T > 0 (differentiated)
-/// @param phase phase id 0–6 (not differentiated)
+/// @param phase phase id 0–11 (not differentiated)
 /// @param wrt 0: ∂P/∂ρ at constant T; 1: ∂P/∂T at constant ρ (not differentiated)
 /// @return ∂P/∂ρ in GPa·cm³/g (@p wrt = 0) or ∂P/∂T in GPa/K (@p wrt = 1)
 // AAD-FORWARD-BEGIN eos_dP
@@ -48,6 +50,7 @@ AAD_HD S eos_dP(S rho, S T, int phase, int wrt) {
     // EOSlist.cpp parameters, as in eos_press: eqn 0 BM3, 2 Vinet, 4 Keane; V0 in cm^3/mol, K0 in GPa
     int eqn = 0;
     int n = 1;
+    bool debye = true;         // thermal types 6 and 7 (Debye thermal pressure); false for types 0 and 9
     bool electronic = false;   // thermal type 7 (e0, g given)
     double V0 = NAN, K0 = NAN, K0p = NAN, mmol = NAN, Theta0 = NAN, gamma0 = NAN;
     double beta = NAN, gammainf = NAN, e0 = NAN, g = NAN, T0 = 300.0;
@@ -80,18 +83,26 @@ AAD_HD S eos_dP(S rho, S T, int phase, int wrt) {
         eqn = 4; V0 = 24.73; K0 = 203; K0p = 5.35; mmol = mMg + mSi + 3 * mO; Theta0 = 848; gamma0 = 1.47;
         beta = 2.7; gammainf = 0.93; n = 5;
         break;
+    case 7:   // Ice Ih (Feistel & Wagner), isothermal (type 0)
+        eqn = 0; V0 = 19.56; K0 = 9.5; K0p = 5.3; mmol = 18.01528; debye = false;
+        break;
+    case 8:   // Ice Dummy (Ice VI ExoPlex parameters), isothermal (type 0)
+        eqn = 0; V0 = 14.17; K0 = 14.01; K0p = 4; mmol = 18.01528; debye = false;
+        break;
+    case 9:   // Ice VI (Bezacier), thermal expansion (type 9)
+        eqn = 0; V0 = 14.17; K0 = 14.05; K0p = 4; mmol = 18.01528; debye = false;
+        break;
+    case 10:   // Ice VII (Bezacier), thermal expansion (type 9)
+        eqn = 0; V0 = 12.49; K0 = 20.15; K0p = 4; mmol = 18.01528; debye = false;
+        break;
+    case 11:   // Ice X (Grande), isothermal (type 0)
+        eqn = 2; V0 = 10.18; K0 = 50.52; K0p = 4.5; mmol = 18.01528; debye = false;
+        break;
     default:
         break;
     }
     const S V = S(mmol) / rho;
     const S x = V / S(V0);
-    const S xb = aad::pow(x, S(beta));
-    const S gamma = S(gammainf) + S(gamma0 - gammainf) * xb;
-    const S Theta = S(Theta0) * aad::pow(x, S(-gammainf)) * aad::exp(S((gamma0 - gammainf) / beta) * (S(1) - xb));
-    const S y = Theta / T;
-    const S Dy = debye3(y);
-    const S Dpy = S(3) / aad::expm1(y) - S(3) * Dy / y;   // D3'(y)
-    S result;
     if (wrt == 0) {
         // cold curve: dP/deta, then deta/drho = eta/rho
         const S eta = S(V0) / V;
@@ -111,6 +122,15 @@ AAD_HD S eos_dP(S rho, S T, int phase, int wrt) {
             const double Kinfp = 2 * (gammainf + 1. / 6.);
             dPc_deta = S(K0p * K0 / (Kinfp * Kinfp) * Kinfp) * aad::pow(eta, S(Kinfp - 1)) - S((K0p - Kinfp) * K0 / Kinfp) / eta;
         }
+        if (!debye) {
+            return dPc_deta * eta / rho;   // no thermal pressure
+        }
+        const S xb = aad::pow(x, S(beta));
+        const S gamma = S(gammainf) + S(gamma0 - gammainf) * xb;
+        const S Theta = S(Theta0) * aad::pow(x, S(-gammainf)) * aad::exp(S((gamma0 - gammainf) / beta) * (S(1) - xb));
+        const S y = Theta / T;
+        const S Dy = debye3(y);
+        const S Dpy = S(3) / aad::expm1(y) - S(3) * Dy / y;   // D3'(y)
         // thermal pressure as a function of x = V/V0 at constant T: Pth = 1e-10 gamma dE / (x V0)
         const S Eth = S(3 * n * R) * T * Dy;
         const S y0 = Theta / S(T0);
@@ -127,13 +147,21 @@ AAD_HD S eos_dP(S rho, S T, int phase, int wrt) {
             const S C = S(1.5E-16 * n * R * e0 * g) * (T * T - S(T0 * T0)) / S(V0);
             dPth_dx = dPth_dx + C * S(g - 1) * aad::pow(x, S(g - 2));
         }
-        result = dPc_deta * eta / rho - dPth_dx * x / rho;
-    } else {
-        // thermal pressure at constant density
-        result = S(1E-10) * gamma * S(3 * n * R) * (Dy - y * Dpy) / V;
-        if (electronic) {
-            result = result + S(1.5E-16 * n * R * e0) * aad::pow(x, S(g)) * S(g) / V * (S(2) * T);
-        }
+        return dPc_deta * eta / rho - dPth_dx * x / rho;
+    }
+    if (!debye) {
+        return S(0);   // the ice phases' pressure does not depend on T
+    }
+    // thermal pressure at constant density
+    const S xb = aad::pow(x, S(beta));
+    const S gamma = S(gammainf) + S(gamma0 - gammainf) * xb;
+    const S Theta = S(Theta0) * aad::pow(x, S(-gammainf)) * aad::exp(S((gamma0 - gammainf) / beta) * (S(1) - xb));
+    const S y = Theta / T;
+    const S Dy = debye3(y);
+    const S Dpy = S(3) / aad::expm1(y) - S(3) * Dy / y;   // D3'(y)
+    S result = S(1E-10) * gamma * S(3 * n * R) * (Dy - y * Dpy) / V;
+    if (electronic) {
+        result = result + S(1.5E-16 * n * R * e0) * aad::pow(x, S(g)) * S(g) / V * (S(2) * T);
     }
     return result;
 }

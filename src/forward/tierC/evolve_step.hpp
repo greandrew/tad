@@ -52,7 +52,7 @@
 /// @param Mtot total planet mass, g (differentiated)
 /// @param eps_rel relative tolerance of the control, not differentiated (R7)
 /// @param dir +1 inside-out, −1 outside-in (not differentiated)
-/// @param phase phase id 0–6 (not differentiated)
+/// @param phase phase id 0–11 (not differentiated)
 /// @param[out] y state after the step
 /// @param[out] dydt_out derivative at the end of the last attempt
 /// @param[out] t mass coordinate after the step, g

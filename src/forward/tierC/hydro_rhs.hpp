@@ -23,8 +23,10 @@
 /// MAGRATHEA's right-hand side keeps the density it found as the Newton start of its next call; here
 /// the caller passes it back in as @p rho_guess and receives the new density as the return value.
 /// A failed density (NaN) propagates into @p dydx; MAGRATHEA reports it as a failed step, and the
-/// callers test the outputs for finiteness. The adiabatic branch is the only one: every ported phase
-/// has a Debye thermal model and the planet model is not isothermal. G = 6.67384·10⁻⁸ and
+/// callers test the outputs for finiteness. The planet model is not isothermal: dT/dx is
+/// `eos_dTdm`'s, which is 0 for the ice phases without a thermal model (MAGRATHEA's right-hand sides
+/// set dT/dx = 0 for them; here the outside-in value is −0) and the thermal-expansion gradient for Ice VI
+/// and VII. G = 6.67384·10⁻⁸ and
 /// π = 3.14159265359 are MAGRATHEA's constants.
 /// Device use: one thread per point, all arguments private, constants uniform. The adjoint is
 /// `hydro_rhs_adj` (DESIGN.md §4: @p dydx is an array of output slots, the density the trailing output).
@@ -34,7 +36,7 @@
 /// @param Mtot total planet mass in g, used by @p dir = −1 (differentiated)
 /// @param rho_guess Newton start for the density, g/cm³ (differentiated; see `eos_density`)
 /// @param dir +1 inside-out, −1 outside-in (not differentiated)
-/// @param phase phase id 0–6 (not differentiated)
+/// @param phase phase id 0–11 (not differentiated)
 /// @param[out] dydx dr/dx, dP/dx, dT/dx
 /// @return the density in g/cm³ (NaN if the inversion failed)
 // AAD-FORWARD-BEGIN hydro_rhs

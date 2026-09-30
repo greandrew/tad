@@ -1,0 +1,183 @@
+#pragma once
+/// @file
+/// @brief Tier C: MAGRATHEA's two-sided shooting residual for a core–mantle planet (port of
+/// `fitting_error` with the two-sided `hydro` constructor and the fitting-mass choice of
+/// `fitting_method`). Host only. Registry hashes the marked region only.
+
+// Derived from MAGRATHEA (https://github.com/Huang-CL/Magrathea), src/hydro.cpp and src/EOS.cpp.
+// Copyright (c) 2022 Huang-CL. MIT License: see LICENSE-MAGRATHEA in this directory.
+
+#include <aad/aad.hpp>
+#include "src/forward/tierC/eos_dP.hpp"
+#include "src/forward/tierC/eos_density.hpp"
+#include "src/forward/tierC/integrate_layer.hpp"
+#include "src/forward/tierC/magrathea_params.hpp"
+
+#include <cmath>   // NAN
+
+/// @brief Mismatch at the fitting mass between an inside-out and an outside-in integration of a
+/// two-layer (iron core, silicate mantle) planet with trial surface radius @p Rp, central pressure @p Pc
+/// and central temperature @p Tc: @f$F = \big(\frac{R_i - R_o}{R_i + R_o}, \frac{P_i - P_o}{P_i + P_o},
+/// \frac{T_i - T_o}{T_i + T_o}\big)@f$ (host only).
+///
+/// Layer masses @f$M_c = f_c M@f$ and @f$M_m = (1 - f_c)M@f$ Earth masses, @f$M_{\rm tot} = (M_c + M_m)M_\oplus@f$.
+/// The fitting mass is @f$0.2\,M_{\rm tot}@f$, moved up by @f$2\cdot10^{-4}M_{\rm tot}@f$ when the core–mantle
+/// boundary lies within @f$10^{-4}M_{\rm tot}@f$ of it (MAGRATHEA's `fitting_method`).
+/// Inside-out: a central ball of mass @f$\min(10^{14}\,{\rm g},\ 0.9M_c)@f$ at the central density, its
+/// pressure from the Taylor term @f$P_c - 2\pi G(\rho_c r_1)^2/3@f$ and its temperature and density
+/// from one adiabatic step (`eos_density`, `eos_dP`: MAGRATHEA's `EOS::density(P1, T1, ρ, P2, T2)`
+/// and `dTdP_S`), then `integrate_layer` through the core and, if the fitting mass lies in the mantle,
+/// the mantle, until the fitting mass (or the surface pressure @p P0) is reached. Outside-in: from
+/// (@p Rp, @p P0, @p Tsurf) through the mantle and, if needed, the core, to the fitting mass. Each layer
+/// starts at the phase and density (Newton start −1) of its first point and with MAGRATHEA's first step
+/// @f$r^4P/(1000\,G\,m)@f$. MAGRATHEA's corrections for a branch that stops short of the fitting mass
+/// (pressure below @p P0 inside-out, P ≥ 10¹⁵ µbar outside-in) are kept; the grid point before the last
+/// one, which they interpolate with, is a non-differentiated output of `integrate_layer` (it depends on
+/// where the step control put the grid), so its contribution to those corrections is not differentiated.
+/// Converged shots reach the fitting mass on both branches and do not take them. Configuration: adiabatic, no
+/// temperature jumps at the layer boundaries, no hydrosphere or atmosphere. Any failure (no phase, a
+/// density or integration failure) gives NaN in @p F.
+/// Host-only (`AAD_HOST`, registry `profile = "host"`): it never runs on device. The adjoint is
+/// `shot_residual_adj` (DESIGN.md §4: @p F is an array of output slots).
+/// @tparam S scalar type (`double`, `dual<T>`)
+/// @param Rp trial planet radius in cm (differentiated)
+/// @param Pc trial central pressure in microbar (differentiated)
+/// @param Tc trial central temperature in K (differentiated)
+/// @param M planet mass in Earth masses (differentiated)
+/// @param fc core mass fraction, 0 < fc < 1 (differentiated)
+/// @param Tsurf surface temperature in K, not differentiated (R7)
+/// @param P0 surface pressure in microbar (MAGRATHEA's `P_surface`), not differentiated (R7)
+/// @param ode_tol relative tolerance of the integrations (`ode_eps_rel1`), not differentiated (R7)
+/// @param[out] F normalised mismatch of radius, pressure and temperature at the fitting mass
+// AAD-FORWARD-BEGIN shot_residual
+template <class S>
+AAD_HOST void shot_residual(S Rp, S Pc, S Tc, S M, S fc, S Tsurf, S P0, S ode_tol, S (&F)[3]) {
+    constexpr double pi = 3.14159265359;   // MAGRATHEA define.h
+    constexpr double G = 6.67384E-8;       // cgs
+    constexpr double ME = 5.9722E27;       // Earth mass, g
+    constexpr double P_max = 1E15;         // outside-in stop pressure, microbar
+    constexpr double mFe = 55.845;         // molar mass, g/mol
+    for (int i = 0; i < 3; i++) F[i] = S(NAN);
+    // layer masses and fitting mass (fitting_method)
+    const S Mc = fc * M;
+    const S Mm = (S(1) - fc) * M;
+    const S Mtot = (Mc + Mm) * S(ME);
+    S Mfit = S(0.2) * Mtot;
+    if (aad::abs(Mc * S(ME) - Mfit) / Mtot < S(1E-4) && Mm * S(ME) > S(5E-4) * Mtot) {
+        Mfit = Mfit + S(2E-4) * Mtot;
+    }
+    // ---- inside-out: centre and central ball ----
+    const int ph_c = magrathea_find_phase(0, Pc, Tc);
+    if (ph_c < 0) return;
+    double mmol = NAN, V0 = NAN, gamma0 = NAN, beta = NAN, gammainf = NAN;   // core phases (EOSlist.cpp)
+    switch (ph_c) {
+    case 0: mmol = mFe; V0 = mFe / 8.43; gamma0 = 2.09; beta = 1.01; gammainf = 0.0500; break;   // Fe hcp (Smith)
+    case 1: mmol = mFe; V0 = 7.957; gamma0 = 2.033; beta = 1.168; gammainf = 0; break;          // Fe liquid (Dorogokupets)
+    default: break;
+    }
+    const S rho_c = eos_density(Pc, Tc, S(-1), ph_c);
+    if (!magrathea_finite(rho_c)) return;
+    const S M1 = aad::min(S(1E14), S(0.9) * Mc * S(ME));
+    const S r1 = aad::cbrt(S(3) * M1 / (S(4 * pi) * rho_c));
+    const S P1 = Pc - S(2 * pi * G) * ((rho_c * r1) * (rho_c * r1)) / S(3.);
+    // EOS::density(Pc, Tc, rho_c, P1, T1): one adiabatic step with dT/dP from dTdP_S
+    S rho_g = rho_c;
+    if (rho_g < S(0.01) || !magrathea_finite(rho_g)) {
+        rho_g = S(mmol / V0) + P1 / S(1E13);
+    }
+    const S Pc_GPa = Pc / S(1E10);
+    const S rho_s = eos_density(Pc_GPa * S(1E10), Tc, rho_g, ph_c);
+    const S Vc = S(mmol) / rho_s;
+    const S gam = S(gammainf) + S(gamma0 - gammainf) * aad::pow(Vc / S(V0), S(beta));
+    const S dTdV = -gam * Tc / Vc;
+    const S dTdP = -Vc * dTdV / (rho_s * eos_dP(rho_s, Tc, ph_c, 0));
+    const S T1 = Tc + dTdP * (P1 / S(1E10) - Pc / S(1E10));
+    const S rho1 = eos_density(P1, T1, rho_s, ph_c);
+    if (!magrathea_finite(rho1) || !magrathea_finite(T1)) return;
+    // ---- inside-out: core, then the mantle if the fitting mass lies there ----
+    S out[4];
+    aad::scalar_t<S> ctl[4];   // integrate_layer's non-differentiated outputs: last step, previous grid point
+    const S yi[3] = {r1, P1, T1};
+    const int ph_i0 = magrathea_find_phase(0, P1, T1);
+    if (ph_i0 < 0) return;
+    const S rs_i0 = eos_density(P1, T1, S(-1), ph_i0);
+    integrate_layer(M1, yi, S(0.25) * M1, rs_i0, aad::min(Mfit, Mc * S(ME)), Mtot, P0, ode_tol, 1, 0, ph_i0, out, ctl);
+    S mi = out[0];
+    S Ri = out[1];
+    S Pi = out[2];
+    S Ti = out[3];
+    S Mprev = S(ctl[1]);
+    S Tprev = S(ctl[3]);
+    if (!magrathea_finite(mi)) return;
+    if (!(mi > S(1 - 1E-15) * Mfit || Pi <= P0)) {
+        const S ym[3] = {Ri, Pi, Ti};
+        const int ph_i1 = magrathea_find_phase(1, Pi, Ti);
+        if (ph_i1 < 0) return;
+        // MAGRATHEA starts this density at the temperature of the central ball, not at Ti
+        const S rs_i1 = eos_density(Pi, T1, S(-1), ph_i1);
+        const S h_i1 = aad::pow(Ri, S(4)) * Pi / (S(1000 * G) * mi);
+        integrate_layer(mi, ym, h_i1, rs_i1, aad::min(Mfit, (Mc + Mm) * S(ME)), Mtot, P0, ode_tol, 1, 1, ph_i1, out, ctl);
+        mi = out[0];
+        Ri = out[1];
+        Pi = out[2];
+        Ti = out[3];
+        Mprev = S(ctl[1]);
+        Tprev = S(ctl[3]);
+        if (!magrathea_finite(mi)) return;
+    }
+    if (mi < S(0.999) * Mfit && Pi <= P0) {
+        // pressure reached P0 before the fitting mass: extrapolate to it
+        const S Mlast = mi;
+        const S rlast = Ri;
+        Ri = Ri * aad::cbrt(Mfit / Mlast);
+        Pi = Pi - (Mfit - Mlast) * S(G) * Mlast / (S(4 * pi) * aad::pow(rlast, S(4)));
+        Ti = (Tprev * (Mlast - Mfit) + Ti * (Mfit - Mprev)) / (Mlast - Mprev);
+    }
+    // ---- outside-in: surface, mantle, then the core if the fitting mass lies there ----
+    const int ph_s = magrathea_find_phase(1, P0, Tsurf);
+    if (ph_s < 0) return;
+    const S rho_surf = eos_density(P0, Tsurf, S(-1), ph_s);
+    if (!magrathea_finite(rho_surf)) return;
+    const S yo[3] = {Rp, P0, Tsurf};
+    const S mo0 = Mtot - Mtot;
+    const S h_o0 = P0 * aad::pow(Rp, S(4)) / (S(1000 * G) * Mtot);
+    const int ph_o0 = magrathea_find_phase(1, P0, Tsurf);
+    if (ph_o0 < 0) return;
+    const S rs_o0 = eos_density(P0, Tsurf, S(-1), ph_o0);
+    integrate_layer(mo0, yo, h_o0, rs_o0, aad::min(Mtot - Mfit, Mm * S(ME)), Mtot, S(P_max), ode_tol, -1, 1, ph_o0, out, ctl);
+    S mo = out[0];
+    S Ro = out[1];
+    S Po = out[2];
+    S To = out[3];
+    S Mnext = S(ctl[1]);
+    S Pnext = S(ctl[2]);
+    S Tnext = S(ctl[3]);
+    if (!magrathea_finite(mo)) return;
+    if (!(mo > S(1 - 1E-15) * (Mtot - Mfit) || Po >= S(P_max))) {
+        const S yc[3] = {Ro, Po, To};
+        const int ph_o1 = magrathea_find_phase(0, Po, To);
+        if (ph_o1 < 0) return;
+        const S rs_o1 = eos_density(Po, To, S(-1), ph_o1);
+        const S h_o1 = aad::pow(Ro, S(4)) * Po / (S(1000 * G) * (Mtot - mo));
+        integrate_layer(mo, yc, h_o1, rs_o1, aad::min(Mtot - Mfit, Mtot), Mtot, S(P_max), ode_tol, -1, 0, ph_o1, out, ctl);
+        mo = out[0];
+        Ro = out[1];
+        Po = out[2];
+        To = out[3];
+        Mnext = S(ctl[1]);
+        Pnext = S(ctl[2]);
+        Tnext = S(ctl[3]);
+        if (!magrathea_finite(mo)) return;
+    }
+    if (mo < S(0.999) * (Mtot - Mfit) && Po > S(9E14)) {
+        // radius reached 0 before the fitting mass: extrapolate to it
+        const S Mlast = Mtot - mo;   // enclosed mass of the last grid point, as MAGRATHEA stores it
+        Ro = aad::cbrt(aad::pow(Ro, S(3)) - S(3) * (Mtot - mo - Mfit) / S(4 * pi));
+        Po = (Pnext * (Mlast - Mfit) + Po * (Mfit - Mnext)) / (Mlast - Mnext);
+        To = (Tnext * (Mlast - Mfit) + To * (Mfit - Mnext)) / (Mlast - Mnext);
+    }
+    F[0] = (Ri - Ro) / (Ri + Ro);
+    F[1] = (Pi - Po) / (Pi + Po);
+    F[2] = (Ti - To) / (Ti + To);
+}
+// AAD-FORWARD-END shot_residual

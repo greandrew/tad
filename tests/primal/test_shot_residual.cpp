@@ -89,7 +89,7 @@ constexpr double kGolden[][12] = {
 TEST_CASE("shot_residual: equal to fitting_error within the ODE tolerance") {
     for (const auto& g : kGolden) {
         double F[3];
-        shot_residual(g[0], g[1], g[2], g[3], g[4], g[5], g[6], g[7], F);
+        shot_residual(g[0], g[1], g[2], g[3], g[4], 1.0 - g[4], g[5], g[6], g[7], F);   // f_m = 1 - f_c: no water
         // the outside-in branch stopped at P >= 1e15 microbar (radius collapse): F0 < -1, F1 = -1 + O(1e-6);
         // far trial points (some |F_i| > 1) whose branch stops short of the fitting mass
         const bool far = g[9] < -1.0 || std::fabs(g[10]) > 1.0 || std::fabs(g[11]) > 1.0;
@@ -105,9 +105,9 @@ TEST_CASE("shot_residual: dual<double> values bitwise equal to double") {
     for (int k : {0, 35}) {
         const auto& g = kGolden[k];
         double F[3];
-        shot_residual(g[0], g[1], g[2], g[3], g[4], g[5], g[6], g[7], F);
+        shot_residual(g[0], g[1], g[2], g[3], g[4], 1.0 - g[4], g[5], g[6], g[7], F);   // f_m = 1 - f_c: no water
         D Fd[3];
-        shot_residual(D(g[0]), D(g[1]), D(g[2]), D(g[3], 1.0), D(g[4]), D(g[5]), D(g[6]), D(g[7]), Fd);
+        shot_residual(D(g[0]), D(g[1]), D(g[2]), D(g[3], 1.0), D(g[4]), D(1.0) - D(g[4]), D(g[5]), D(g[6]), D(g[7]), Fd);
         for (int i = 0; i < 3; i++) {
             CHECK(primal::same(Fd[i].v, F[i]));
             CHECK(std::isfinite(Fd[i].d));

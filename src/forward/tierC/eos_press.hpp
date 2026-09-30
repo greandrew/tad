@@ -1,7 +1,8 @@
 #pragma once
 /// @file
-/// @brief Tier C: MAGRATHEA's equation of state P(ρ, T) for the seven default core and mantle phases (port of
-/// `EOS::Press` with `BM3`, `Vinet`, `Keane`, `DebyeT` and `Pth`). Registry hashes the marked region only.
+/// @brief Tier C: MAGRATHEA's equation of state P(ρ, T) for the seven default core and mantle phases and the
+/// five ice phases of the legacy hydrosphere (port of `EOS::Press` with `BM3`, `Vinet`, `Keane`, `DebyeT` and
+/// `Pth`). Registry hashes the marked region only.
 
 // Derived from MAGRATHEA (https://github.com/Huang-CL/Magrathea), src/EOS.cpp and src/EOSlist.cpp.
 // Copyright (c) 2022 Huang-CL. MIT License: see LICENSE-MAGRATHEA in this directory.
@@ -15,8 +16,8 @@
 /// MAGRATHEA's `EOS::Press` computes it.
 ///
 /// With @f$V = m_{\rm mol}/\rho@f$ and @f$\eta = V_0/V@f$ the cold curve is, by phase,
-/// - BM3 (Fo, Wds, Rwd): @f$P_0 + \tfrac32 K_0(\eta^{7/3} - \eta^{5/3})(1 + \tfrac34(K_0' - 4)(\eta^{2/3} - 1))@f$;
-/// - Vinet (Fe hcp, Fe liquid, Brg): @f$P_0 + 3K_0\eta^{2/3}(1 - \eta^{-1/3})\exp(\tfrac32(K_0' - 1)(1 - \eta^{-1/3}))@f$;
+/// - BM3 (Fo, Wds, Rwd, Ice Ih, Ice Dummy, Ice VI, Ice VII): @f$P_0 + \tfrac32 K_0(\eta^{7/3} - \eta^{5/3})(1 + \tfrac34(K_0' - 4)(\eta^{2/3} - 1))@f$;
+/// - Vinet (Fe hcp, Fe liquid, Brg, Ice X): @f$P_0 + 3K_0\eta^{2/3}(1 - \eta^{-1/3})\exp(\tfrac32(K_0' - 1)(1 - \eta^{-1/3}))@f$;
 /// - Keane (PPv): @f$\frac{K_0'K_0}{K_\infty'^2}(\eta^{K_\infty'} - 1) - \frac{(K_0' - K_\infty')K_0}{K_\infty'}\ln\eta@f$,
 ///   @f$K_\infty' = 2(\gamma_\infty + 1/6)@f$.
 ///
@@ -25,14 +26,17 @@
 /// @f$\Theta = \Theta_0 x^{-\gamma_\infty}\exp((\gamma_0 - \gamma_\infty)(1 - x^\beta)/\beta)@f$ and
 /// @f$E_{\rm th}(T) = 3nRT\,D_3(\Theta/T)@f$ (`debye3`): @f$P_{\rm th} = 10^{-10}\gamma(E_{\rm th}(T) - E_{\rm th}(T_0))/V@f$,
 /// plus, for Fe liquid, the electronic term @f$1.5\cdot10^{-16} n R e_0 x^g g (T^2 - T_0^2)/V@f$.
+/// The ice phases (ids 7–11) have no thermal pressure: Ice Ih, the Ice Dummy and Ice X have no thermal
+/// model, and for Ice VI and VII (thermal expansion representation) `EOS::Press` returns the pressure at
+/// the reference temperature; their pressure is the cold curve alone and does not depend on @p T.
 /// The parameters of each phase (MAGRATHEA's `EOSlist.cpp` rows) are constants of the function (R7);
-/// the phase ids are listed at `magrathea_find_phase`. An id outside 0–6 gives NaN.
+/// the phase ids are listed at `magrathea_find_phase`. An id outside 0–11 gives NaN.
 /// Device use: one thread per point, all arguments private, the phase tables uniform. The adjoint is
 /// `eos_press_adj` (DESIGN.md §4).
 /// @tparam S scalar type (`double`, `float`, `dual<T>`)
 /// @param rho density in g/cm³, ρ > 0 (differentiated)
 /// @param T temperature in K, T > 0 (differentiated)
-/// @param phase phase id 0–6 (not differentiated)
+/// @param phase phase id 0–11 (not differentiated)
 /// @return pressure in GPa
 // AAD-FORWARD-BEGIN eos_press
 template <class S>
@@ -45,6 +49,7 @@ AAD_HD S eos_press(S rho, S T, int phase) {
     // EOSlist.cpp parameters: eqn 0 BM3, 2 Vinet, 4 Keane; P0 in GPa, V0 in cm^3/mol, K0 in GPa
     int eqn = 0;
     int n = 1;
+    bool debye = true;         // thermal types 6 and 7 (Debye thermal pressure); false for types 0 and 9
     bool electronic = false;   // thermal type 7 (e0, g given)
     double V0 = NAN, K0 = NAN, K0p = NAN, mmol = NAN, P0 = 0.0, Theta0 = NAN, gamma0 = NAN;
     double beta = NAN, gammainf = NAN, e0 = NAN, g = NAN, T0 = 300.0;
@@ -77,6 +82,21 @@ AAD_HD S eos_press(S rho, S T, int phase) {
         eqn = 4; V0 = 24.73; K0 = 203; K0p = 5.35; mmol = mMg + mSi + 3 * mO; Theta0 = 848; gamma0 = 1.47;
         beta = 2.7; gammainf = 0.93; n = 5;
         break;
+    case 7:   // Ice Ih (Feistel & Wagner), isothermal (type 0)
+        eqn = 0; V0 = 19.56; K0 = 9.5; K0p = 5.3; mmol = 18.01528; debye = false;
+        break;
+    case 8:   // Ice Dummy (Ice VI ExoPlex parameters), isothermal (type 0)
+        eqn = 0; V0 = 14.17; K0 = 14.01; K0p = 4; mmol = 18.01528; debye = false;
+        break;
+    case 9:   // Ice VI (Bezacier), thermal expansion (type 9): pressure at T0
+        eqn = 0; V0 = 14.17; K0 = 14.05; K0p = 4; mmol = 18.01528; debye = false;
+        break;
+    case 10:   // Ice VII (Bezacier), thermal expansion (type 9): pressure at T0
+        eqn = 0; V0 = 12.49; K0 = 20.15; K0p = 4; mmol = 18.01528; debye = false;
+        break;
+    case 11:   // Ice X (Grande), isothermal (type 0)
+        eqn = 2; V0 = 10.18; K0 = 50.52; K0p = 4.5; mmol = 18.01528; debye = false;
+        break;
     default:
         break;
     }
@@ -94,6 +114,9 @@ AAD_HD S eos_press(S rho, S T, int phase) {
         const double Kinfp = 2 * (gammainf + 1. / 6.);
         Pcold = S(K0p * K0 / (Kinfp * Kinfp)) * (aad::pow(eta, S(Kinfp)) - S(1))
               - S((K0p - Kinfp) * K0 / Kinfp) * aad::log(eta);
+    }
+    if (!debye) {
+        return Pcold;   // EOS::Press adds no thermal pressure for types 0 and 9
     }
     // thermal pressure (EOS::DebyeT, EOS::Pth), thermal types 6 and 7
     const S x = V / S(V0);

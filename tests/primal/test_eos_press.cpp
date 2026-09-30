@@ -225,7 +225,7 @@ TEST_CASE("eos_press: bitwise equal to EOS::Press on double, every phase") {
         seen[int(g[0])]++;
     }
     for (int p = 0; p < 7; p++) CHECK(seen[p] > 0);
-    CHECK(std::isnan(eos_press(5.0, 300.0, 7)));   // unknown phase id
+    CHECK(std::isnan(eos_press(5.0, 300.0, 12)));   // unknown phase id
 }
 
 TEST_CASE("eos_press: dual<double> value bitwise, tangents match central differences") {

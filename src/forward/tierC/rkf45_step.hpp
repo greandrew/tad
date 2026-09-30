@@ -38,7 +38,7 @@
 /// @param Mtot total planet mass in g (differentiated)
 /// @param rho_guess density guess of the first stage call, g/cm³ (differentiated)
 /// @param dir +1 inside-out, −1 outside-in (not differentiated)
-/// @param phase phase id 0–6 (not differentiated)
+/// @param phase phase id 0–11 (not differentiated)
 /// @param[out] y1 state at @p t + @p h
 /// @param[out] err local error estimate (not differentiated)
 /// @param[out] dydt_out derivative at @p t + @p h

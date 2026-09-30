@@ -40,7 +40,10 @@
 /// that stays in the old phase as a new grid point; below @f$h_{\max}/10@f$ it fails. The step that
 /// finally crosses (from the last grid point, of length @f$h_c \le h_{\max}@f$) is then cut at the phase
 /// boundary instead of switching at its end: with @f$g(P, T) = c_P P + c_T T + c_{TT} T^2 + c_0@f$ (P in GPa)
-/// the boundary curve of the phase diagram between the two phases, the fraction @f$s@f$ of the step with
+/// the boundary curve of the phase diagram between the two phases (for the hydrosphere: vertical lines
+/// @f$P = 0.208566@f$, @f$0.6324@f$, @f$2.216@f$ and @f$30.9@f$ GPa, and below 2.216 GPa between Ice VI and
+/// Ice VII @f$g = T - T_{t2}(P)@f$ with MAGRATHEA's Dunaeva curve
+/// @f$T_{t2} = a + bP' + c\ln P' + d/P' + e\sqrt{P'}@f$, P′ in bar), the fraction @f$s@f$ of the step with
 /// @f$g(y(s\,h_c)) = 0@f$ is found by a chord through the ends of the step followed by Newton iterations
 /// @f$s \leftarrow s - g/(h_c\,\nabla g\cdot y')@f$ (@f$y'@f$ the derivative at the trial point) while
 /// @f$|g| > 10^{-13}@f$ of its terms' size, at most 8 (bounded loop, DESIGN.md R5), each trial point one
@@ -80,7 +83,7 @@
 ///        P ≥ P_stop (MAGRATHEA uses 10¹⁵ µbar); not differentiated (R7)
 /// @param ode_tol relative tolerance of the step control, not differentiated (R7)
 /// @param dir +1 inside-out, −1 outside-in (not differentiated)
-/// @param layer 0 core, 1 mantle: the phase diagram (not differentiated)
+/// @param layer 0 core, 1 mantle, 2 hydrosphere: the phase diagram (not differentiated)
 /// @param phase0 phase id at the start (not differentiated)
 /// @param[out] out (m, r, P, T) at the end
 /// @param[out] ctl the suggested next step h at the end, then the grid point before the last one: its
@@ -215,10 +218,28 @@ AAD_HOST void integrate_layer(S m0, const S (&y0)[3], S h0, S rho0, S m_end, S M
             if (status == ok && new_phase != phase) {
                 // ---- the crossing step from the last grid point: cut it at the phase boundary ----
                 // boundary curve g = cP·P[GPa] + cT·T + cTT·T² + c0 = 0 of the higher-priority phase
-                // (MAGRATHEA's find_phase_Si_default / find_phase_Fe_default)
+                // (MAGRATHEA's find_phase_Si_default / find_phase_Fe_default / find_phase_water_legacy), or,
+                // for Ice VI | Ice VII below 2.216 GPa, g = T - Tt2(P) with the Dunaeva curve
+                // Tt2 = ta + tb·P' + tc·ln P' + td/P' + te·sqrt(P'), P' in bar
                 double cP = 1, cT = 0, cTT = 0, c0 = 0;
+                bool dunaeva = false;
+                constexpr double ta = -47.8507, tb = 0, tc = -389.006, td = 0.9932, te = 28.8539;
                 const int q = (phase > new_phase) ? phase : new_phase;
-                if (layer == 0) {
+                if (layer == 2) {
+                    if (q == 8) {          // Ice Ih | Ice Dummy: P = 0.208566 GPa
+                        c0 = -0.208566;
+                    } else if (q == 9) {   // Ice Dummy | Ice VI: P = 0.6324 GPa
+                        c0 = -0.6324;
+                    } else if (q == 10) {  // Ice VI | Ice VII: the Dunaeva curve below 2.216 GPa, else P = 2.216 GPa
+                        if (gy[1] / S(1E10) < S(2.216)) {
+                            dunaeva = true;
+                        } else {
+                            c0 = -2.216;
+                        }
+                    } else {               // Ice VII | Ice X: P = 30.9 GPa
+                        c0 = -30.9;
+                    }
+                } else if (layer == 0) {
                     // Fe liquid if T > 12.8 P + 2424 and T > 13.7 P + 2328: the binding line at the grid point
                     const bool line1 = S(12.8) * (gy[1] / S(1E10)) + S(2424) >= S(13.7) * (gy[1] / S(1E10)) + S(2328);
                     cP = line1 ? -12.8 : -13.7;
@@ -240,7 +261,11 @@ AAD_HOST void integrate_layer(S m0, const S (&y0)[3], S h0, S rho0, S m_end, S M
                 }
                 const S mb0 = (dir > 0) ? gM : Mtot - gM;   // start of the crossing step (restore point)
                 const S hc = m - mb0;
-                const S g0 = S(cP) * (gy[1] / S(1E10)) + S(cT) * gy[2] + S(cTT) * gy[2] * gy[2] + S(c0);
+                S g0 = S(cP) * (gy[1] / S(1E10)) + S(cT) * gy[2] + S(cTT) * gy[2] * gy[2] + S(c0);
+                if (dunaeva) {
+                    const S pb = gy[1] / S(1E10) * S(1E4);
+                    g0 = gy[2] - (S(ta) + S(tb) * pb + S(tc) * aad::log(pb) + S(td) / pb + S(te) * aad::sqrt(pb));
+                }
                 S kb[3];
                 S gb = grho;
                 const S rb = hydro_rhs(mb0, gy, Mtot, gb, dir, phase, kb);
@@ -249,7 +274,11 @@ AAD_HOST void integrate_layer(S m0, const S (&y0)[3], S h0, S rho0, S m_end, S M
                 aad::scalar_t<S> ee[3];
                 S de[3];
                 gb = rkf45_step(mb0, hc, gy, kb, Mtot, gb, dir, phase, ye, ee, de);
-                const S g1 = S(cP) * (ye[1] / S(1E10)) + S(cT) * ye[2] + S(cTT) * ye[2] * ye[2] + S(c0);
+                S g1 = S(cP) * (ye[1] / S(1E10)) + S(cT) * ye[2] + S(cTT) * ye[2] * ye[2] + S(c0);
+                if (dunaeva) {
+                    const S pb = ye[1] / S(1E10) * S(1E4);
+                    g1 = ye[2] - (S(ta) + S(tb) * pb + S(tc) * aad::log(pb) + S(td) / pb + S(te) * aad::sqrt(pb));
+                }
                 if (magrathea_finite(g1) && ((g0 < S(0) && g1 > S(0)) || (g0 > S(0) && g1 < S(0)))) {
                     S s = g0 / (g0 - g1);   // chord through the ends of the step
                     S yb[3];
@@ -257,14 +286,30 @@ AAD_HOST void integrate_layer(S m0, const S (&y0)[3], S h0, S rho0, S m_end, S M
                     S db[3];
                     gb = rkf45_step(mb0, s * hc, gy, kb, Mtot, gb, dir, phase, yb, eb, db);
                     S gs = S(cP) * (yb[1] / S(1E10)) + S(cT) * yb[2] + S(cTT) * yb[2] * yb[2] + S(c0);
+                    if (dunaeva) {
+                        const S pb = yb[1] / S(1E10) * S(1E4);
+                        gs = yb[2] - (S(ta) + S(tb) * pb + S(tc) * aad::log(pb) + S(td) / pb + S(te) * aad::sqrt(pb));
+                    }
                     for (int nb = 0; nb < nb_max; nb++) {
-                        const S size = aad::abs(S(cP) * (yb[1] / S(1E10))) + aad::abs(S(cT) * yb[2])
-                                     + aad::abs(S(cTT) * yb[2] * yb[2]) + aad::abs(S(c0));
+                        S size = aad::abs(S(cP) * (yb[1] / S(1E10))) + aad::abs(S(cT) * yb[2])
+                               + aad::abs(S(cTT) * yb[2] * yb[2]) + aad::abs(S(c0));
+                        S slope = hc * (S(cP) * (db[1] / S(1E10)) + (S(cT) + S(2 * cTT) * yb[2]) * db[2]);
+                        if (dunaeva) {
+                            const S pb = yb[1] / S(1E10) * S(1E4);
+                            size = aad::abs(yb[2]) + aad::abs(S(ta)) + aad::abs(S(tb) * pb) + aad::abs(S(tc) * aad::log(pb))
+                                 + aad::abs(S(td) / pb) + aad::abs(S(te) * aad::sqrt(pb));
+                            // dg/dP [per microbar] = -Tt2'(P') dP'/dP, dP'/dP = 1e-6; dg/dT = 1
+                            const S dTt = S(tb) + S(tc) / pb - S(td) / (pb * pb) + S(te) / (S(2) * aad::sqrt(pb));
+                            slope = hc * (-dTt * S(1E-6) * db[1] + db[2]);
+                        }
                         if (!(aad::abs(gs) > S(g_rel) * size)) break;
-                        const S slope = hc * (S(cP) * (db[1] / S(1E10)) + (S(cT) + S(2 * cTT) * yb[2]) * db[2]);
                         s = aad::min(aad::max(s - gs / slope, S(0)), S(1));   // Newton on the step fraction
                         gb = rkf45_step(mb0, s * hc, gy, kb, Mtot, gb, dir, phase, yb, eb, db);
                         gs = S(cP) * (yb[1] / S(1E10)) + S(cT) * yb[2] + S(cTT) * yb[2] * yb[2] + S(c0);
+                        if (dunaeva) {
+                            const S pb = yb[1] / S(1E10) * S(1E4);
+                            gs = yb[2] - (S(ta) + S(tb) * pb + S(tc) * aad::log(pb) + S(td) / pb + S(te) * aad::sqrt(pb));
+                        }
                     }
                     // continue from the boundary point with the new phase; the old phase's derivative
                     // there is the next start derivative, as MAGRATHEA reuses it at the end of the step

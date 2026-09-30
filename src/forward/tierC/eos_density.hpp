@@ -34,7 +34,12 @@
 /// `rho_eps_rel`) or ρ is not finite, after at most 100 iterations (bounded loop, DESIGN.md R5: the count
 /// is decided at run time); no convergence within 100 iterations gives NaN. The converged ρ depends
 /// on @p rho_guess only at the level of the stopping tolerance; the guess is an ordinary argument, so
-/// that dependence is differentiated too.
+/// that dependence is differentiated too. For Ice VI and VII (ids 9, 10; MAGRATHEA's thermal-expansion
+/// representation, thermal type 9) `eos_press` is the pressure at the reference temperature
+/// @f$T_0 = 300@f$ K, so the root is the density at @f$T_0@f$; above @f$T_0@f$ it is then multiplied by
+/// @f$\exp(-10^{-6}(1 + K_0'P/K_0)^{-\xi}(\alpha_0(T - T_0) + \tfrac12\alpha_1(T^2 - T_0^2)))@f$ (P in GPa;
+/// @f$\xi = \alpha_1 = 0@f$ for both phases), as `EOS::density` does. The density is therefore
+/// continuous in @p T at @f$T_0@f$ with a kink in its slope.
 /// Device use: one thread per point, all arguments private, constants uniform. The adjoint is
 /// `eos_density_adj` (DESIGN.md §4).
 /// @tparam S scalar type (`double`, `float`, `dual<T>`)
@@ -42,7 +47,7 @@
 /// @param T temperature in K, T > 0 (differentiated)
 /// @param rho_guess starting density in g/cm³; any value below 0.5 (MAGRATHEA passes −1) requests the
 ///        default start (differentiated)
-/// @param phase phase id 0–6 (not differentiated)
+/// @param phase phase id 0–11 (not differentiated)
 /// @return density in g/cm³, or NaN
 // AAD-FORWARD-BEGIN eos_density
 template <class S>
@@ -55,6 +60,8 @@ AAD_HD S eos_density(S P, S T, S rho_guess, int phase) {
     constexpr double mMg = 24.305;
     constexpr double mO = 15.999;
     double mmol = NAN, V0 = NAN, P0 = 0.0;  // EOSlist.cpp: g/mol, cm^3/mol, GPa
+    bool expansion = false;                 // thermal type 9 (thermal expansion representation)
+    double K0 = NAN, K0p = NAN, T0 = 300.0, alpha0 = NAN, alpha1 = 0.0, xi = 0.0;   // type 9: GPa, K, 1e-6/K, 1e-6/K^2
     switch (phase) {
     case 0: mmol = mFe; V0 = mFe / 8.43; break;                           // Fe hcp (Smith)
     case 1: mmol = mFe; V0 = 7.957; P0 = 1E-4; break;                     // Fe liquid (Dorogokupets)
@@ -63,6 +70,15 @@ AAD_HD S eos_density(S P, S T, S rho_guess, int phase) {
     case 4: mmol = 2 * mMg + mSi + 4 * mO; V0 = 39.5; break;              // Rwd
     case 5: mmol = mMg + mSi + 3 * mO; V0 = 25.206; P0 = -11.2; break;    // Brg (Oganov)
     case 6: mmol = mMg + mSi + 3 * mO; V0 = 24.73; break;                 // Si PPv (Sakai)
+    case 7: mmol = 18.01528; V0 = 19.56; break;                           // Ice Ih
+    case 8: mmol = 18.01528; V0 = 14.17; break;                           // Ice Dummy
+    case 9:                                                               // Ice VI (Bezacier)
+        mmol = 18.01528; V0 = 14.17; K0 = 14.05; K0p = 4; alpha0 = 146.; expansion = true;
+        break;
+    case 10:                                                              // Ice VII (Bezacier)
+        mmol = 18.01528; V0 = 12.49; K0 = 20.15; K0p = 4; alpha0 = 115.8; expansion = true;
+        break;
+    case 11: mmol = 18.01528; V0 = 10.18; break;                          // Ice X (Grande)
     default: break;
     }
     if (!magrathea_finite(P) || !magrathea_finite(T)) {
@@ -139,6 +155,11 @@ AAD_HD S eos_density(S P, S T, S rho_guess, int phase) {
     } while (!converged && magrathea_finite(rho) && iter < max_iter);
     if (!magrathea_finite(rho) || !converged) {
         return S(NAN);
+    }
+    if (expansion && T > S(T0)) {
+        // thermal expansion from the density at T0 (EOS::density, thermal type 9)
+        return rho * aad::exp(S(-1E-6) * aad::pow(S(1) + S(K0p) * Pg / S(K0), S(-xi))
+                              * (S(alpha0) * (T - S(T0)) + S(0.5 * alpha1) * (T * T - S(T0 * T0))));
     }
     return rho;
 }

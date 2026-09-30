@@ -110,8 +110,9 @@ auto forward_at(const scase& c) {
     return [c, U = units(c)](auto& Rp, auto& Pc, auto& Tc, auto& M, auto& fc, auto& F0, auto& F1, auto& F2) {
         using S = std::remove_reference_t<decltype(Rp)>;
         S F[3];
-        shot_residual(S(U[0]) * Rp, S(U[1]) * Pc, S(U[2]) * Tc, S(U[3]) * M, S(U[4]) * fc, S(c.Tsurf), S(c.P0),
-                      S(c.ode_tol), F);
+        const S fcs = S(U[4]) * fc;
+        shot_residual(S(U[0]) * Rp, S(U[1]) * Pc, S(U[2]) * Tc, S(U[3]) * M, fcs, S(1) - fcs, S(c.Tsurf), S(c.P0),
+                      S(c.ode_tol), F);   // f_m = 1 - f_c: the core-mantle planet (no water layer)
         F0 = F[0];
         F1 = F[1];
         F2 = F[2];

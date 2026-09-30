@@ -1,0 +1,374 @@
+$ cmake --build build -j
+[  3%] Built target adjoint_attenuate
+[  5%] Built target test_math
+[  5%] Built target test_core
+[  7%] Built target adjoint_ba_weight
+[  9%] Built target adjoint_clamp_pow
+[ 12%] Built target adjoint_eos_dP
+[ 13%] Built target adjoint_burgers_steps
+[ 14%] Built target adjoint_eos_dTdm
+[ 17%] Built target adjoint_debye3
+[ 17%] Built target adjoint_chain
+[ 18%] Built target adjoint_eos_density
+[ 20%] Built target adjoint_ba_reproj
+[ 22%] Built target adjoint_eos_press
+[ 24%] Built target adjoint_exponential_tail
+[ 26%] Built target adjoint_hydro_rhs
+[ 29%] Built target adjoint_f_example
+[ 32%] Built target adjoint_gmm_loglik
+[ 32%] Built target adjoint_gmm_log_wishart
+[ 34%] Built target adjoint_llsq_term
+[ 34%] Built target adjoint_gmm_beta
+[ 36%] Built target adjoint_lambert_w
+[ 38%] Built target adjoint_libor_pathwise
+[ 40%] Built target adjoint_mode8_loglik
+[ 41%] Built target adjoint_lorenz_rk4
+[ 44%] Built target adjoint_poly
+[ 44%] Built target adjoint_ode_rk4_step
+[ 47%] Built target adjoint_lambert_w_host
+[ 47%] Built target adjoint_piecewise_mix
+[ 49%] Built target adjoint_ring_fractions
+[ 52%] Built target adjoint_rational
+[ 53%] Built target adjoint_roe_flux
+[ 54%] Built target adjoint_stencil_inplace
+[ 56%] Built target primal_burgers_steps
+[ 58%] Built target adjoint_rkf45_hnew
+[ 59%] Built target adjoint_sf_substeps
+[ 61%] Built target primal_eos_dP
+[ 63%] Built target primal_eos_dP_water
+[ 64%] Built target primal_debye3
+[ 66%] Built target primal_eos_dTdm_water
+[ 68%] Built target primal_eos_dTdm
+[ 69%] Built target primal_eos_density
+[ 71%] Built target primal_evolve_step
+[ 72%] Built target primal_hydro_rhs
+[ 76%] Built target primal_eos_density_water
+[ 76%] Built target primal_eos_press_water
+[ 77%] Built target primal_eos_press
+[ 79%] Built target primal_hydro_rhs_water
+[ 81%] Built target primal_integrate_layer
+[ 82%] Built target primal_integrate_layer_water
+[ 84%] Built target primal_libor_pathwise
+[ 86%] Built target primal_mode8_loglik
+[ 87%] Built target primal_rkf45_step
+[ 88%] Built target primal_lorenz_rk4
+[ 90%] Built target primal_roe_flux
+[ 94%] Built target primal_rkf45_hnew
+[ 94%] Built target primal_piecewise_mix
+[ 96%] Built target primal_stencil_inplace
+[ 97%] Built target primal_shot_residual_water
+[100%] Built target primal_shot_residual
+
+$ adjoint_hydro_rhs -tc='V1 finite difference: *'
+K( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 hydro_rhs 11 Ice X default dir-1 all point 11 output 8 component 1 x=4e+08 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 hydro_rhs 11 Ice X default dir-1 all point 11 output 8 component 2 x=6e+11 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 hydro_rhs 11 Ice X default dir-1 all point 11 output 8 component 3 x=218 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 hydro_rhs 11 Ice X default dir-1 all point 11 output 8 component 4 x=6e+27 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 hydro_rhs 11 Ice X default dir-1 all point 11 output 8 component 5 x=-1 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 hydro_rhs 11 Ice X default dir-1 all point 11 output 8 component 6 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 hydro_rhs 11 Ice X default dir-1 all point 11 output 8 component 7 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 hydro_rhs 11 Ice X default dir-1 all point 11 output 8 component 8 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 hydro_rhs 11 Ice X default dir-1 all point 11 output 8 component 9 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 hydro_rhs 11 Ice X default dir-1 all point 11 output 9 component 0 x=2e+27 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 hydro_rhs 11 Ice X default dir-1 all point 11 output 9 component 1 x=4e+08 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.843e-22 <= 1e-06 )
+  logged: V1 hydro_rhs 11 Ice X default dir-1 all point 11 output 9 component 2 x=6e+11 fd=1.1007e-12 ad=1.1007e-12 tangent rounding r=2.01948e-28
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 hydro_rhs 11 Ice X default dir-1 all point 11 output 9 component 3 x=218 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 hydro_rhs 11 Ice X default dir-1 all point 11 output 9 component 4 x=6e+27 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.39206e-06 )
+  logged: V1 hydro_rhs 11 Ice X default dir-1 all point 11 output 9 component 5 x=-1 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 2.78413e-06 )
+  logged: V1 hydro_rhs 11 Ice X default dir-1 all point 11 output 9 component 6 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 2.78413e-06 )
+  logged: V1 hydro_rhs 11 Ice X default dir-1 all point 11 output 9 component 7 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 2.78413e-06 )
+  logged: V1 hydro_rhs 11 Ice X default dir-1 all point 11 output 9 component 8 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 2.78413e-06 )
+  logged: V1 hydro_rhs 11 Ice X default dir-1 all point 11 output 9 component 9 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:352: MESSAGE: V1 max rel err 6.60033e-09 (hydro_rhs 11 Ice X default dir-1 all, 12 points, 4 outputs)
+
+===============================================================================
+[doctest] test cases:     1 |     1 passed | 0 failed | 2 skipped
+[doctest] assertions: 15200 | 15200 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_hydro_rhs -tc='V2 dot-product: *'
+CHECK( 0 <= 1e-12 )
+  logged: V2 hydro_rhs 11 Ice X default dir-1 dydx2 point 4 <ybar,ydot>=-0 <xbar,xdot>=0 tangent rounding d=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 hydro_rhs 11 Ice X default dir-1 dydx2 point 5 <ybar,ydot>=-0 <xbar,xdot>=0 tangent rounding d=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 hydro_rhs 11 Ice X default dir-1 dydx2 point 6 <ybar,ydot>=-0 <xbar,xdot>=0 tangent rounding d=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 hydro_rhs 11 Ice X default dir-1 dydx2 point 7 <ybar,ydot>=-0 <xbar,xdot>=0 tangent rounding d=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 hydro_rhs 11 Ice X default dir-1 dydx2 point 8 <ybar,ydot>=-0 <xbar,xdot>=0 tangent rounding d=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 hydro_rhs 11 Ice X default dir-1 dydx2 point 9 <ybar,ydot>=0 <xbar,xdot>=0 tangent rounding d=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 hydro_rhs 11 Ice X default dir-1 dydx2 point 10 <ybar,ydot>=-0 <xbar,xdot>=0 tangent rounding d=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 hydro_rhs 11 Ice X default dir-1 dydx2 point 11 <ybar,ydot>=-0 <xbar,xdot>=0 tangent rounding d=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 0 (hydro_rhs 11 Ice X default dir-1 dydx2, condition factor 1)
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.52435e-29 <= 1e-12 )
+  logged: V2 hydro_rhs 11 Ice X default dir-1 rho point 0 <ybar,ydot>=1.63263e-13 <xbar,xdot>=1.63263e-13 tangent rounding d=5.04871e-29
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.04871e-29 <= 1e-12 )
+  logged: V2 hydro_rhs 11 Ice X default dir-1 rho point 1 <ybar,ydot>=2.46524e-13 <xbar,xdot>=2.46524e-13 tangent rounding d=1.00974e-28
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.00974e-28 <= 1e-12 )
+  logged: V2 hydro_rhs 11 Ice X default dir-1 rho point 2 <ybar,ydot>=2.75741e-13 <xbar,xdot>=2.75741e-13 tangent rounding d=5.04871e-29
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.04871e-29 <= 1e-12 )
+  logged: V2 hydro_rhs 11 Ice X default dir-1 rho point 3 <ybar,ydot>=2.93862e-13 <xbar,xdot>=2.93862e-13 tangent rounding d=1.00974e-28
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 7.88861e-31 <= 1e-12 )
+  logged: V2 hydro_rhs 11 Ice X default dir-1 rho point 4 <ybar,ydot>=2.33993e-15 <xbar,xdot>=2.33993e-15 tangent rounding d=4.37818e-29
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6.31089e-30 <= 1e-12 )
+  logged: V2 hydro_rhs 11 Ice X default dir-1 rho point 5 <ybar,ydot>=5.49246e-14 <xbar,xdot>=5.49246e-14 tangent rounding d=8.83524e-29
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.04871e-29 <= 1e-12 )
+  logged: V2 hydro_rhs 11 Ice X default dir-1 rho point 6 <ybar,ydot>=1.41925e-13 <xbar,xdot>=1.41925e-13 tangent rounding d=5.04871e-29
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 9.46633e-30 <= 1e-12 )
+  logged: V2 hydro_rhs 11 Ice X default dir-1 rho point 7 <ybar,ydot>=-2.25937e-14 <xbar,xdot>=-2.25937e-14 tangent rounding d=9.46633e-30
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.04871e-29 <= 1e-12 )
+  logged: V2 hydro_rhs 11 Ice X default dir-1 rho point 8 <ybar,ydot>=1.79352e-13 <xbar,xdot>=1.79352e-13 tangent rounding d=5.04871e-29
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.51461e-28 <= 1e-12 )
+  logged: V2 hydro_rhs 11 Ice X default dir-1 rho point 9 <ybar,ydot>=3.1647e-13 <xbar,xdot>=3.1647e-13 tangent rounding d=2.52435e-28
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6.31089e-30 <= 1e-12 )
+  logged: V2 hydro_rhs 11 Ice X default dir-1 rho point 10 <ybar,ydot>=4.78841e-14 <xbar,xdot>=4.78841e-14 tangent rounding d=6.31089e-30
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.04871e-29 <= 1e-12 )
+  logged: V2 hydro_rhs 11 Ice X default dir-1 rho point 11 <ybar,ydot>=2.37265e-13 <xbar,xdot>=2.37265e-13 tangent rounding d=5.04871e-29
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 1.51461e-28 (hydro_rhs 11 Ice X default dir-1 rho, condition factor 1)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 2080 | 2080 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_hydro_rhs -tc='V3 contract: *'
+HECK( true )
+  logged: V3 hydro_rhs 11 Ice X default dir-1 rho point 10 ybar=0.946933
+          y.v=2.41679 f(x)=2.41679
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 11 Ice X default dir-1 rho point 10 ybar=0.946933
+          y.v=2.41679 f(x)=2.41679
+          input 0 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 11 Ice X default dir-1 rho point 10 ybar=0.946933
+          y.v=2.41679 f(x)=2.41679
+          input 1 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 11 Ice X default dir-1 rho point 10 ybar=0.946933
+          y.v=2.41679 f(x)=2.41679
+          input 2 xbar1=1.40032e-12 xbar2=2.80063e-12
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 11 Ice X default dir-1 rho point 10 ybar=0.946933
+          y.v=2.41679 f(x)=2.41679
+          input 3 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 11 Ice X default dir-1 rho point 10 ybar=0.946933
+          y.v=2.41679 f(x)=2.41679
+          input 4 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 11 Ice X default dir-1 rho point 10 ybar=0.946933
+          y.v=2.41679 f(x)=2.41679
+          input 5 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:234: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 11 Ice X default dir-1 rho point 11 ybar=0.613167
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:238: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 11 Ice X default dir-1 rho point 11 ybar=0.613167
+          y.v=2.41679 f(x)=2.41679
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 11 Ice X default dir-1 rho point 11 ybar=0.613167
+          y.v=2.41679 f(x)=2.41679
+          input 0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 11 Ice X default dir-1 rho point 11 ybar=0.613167
+          y.v=2.41679 f(x)=2.41679
+          input 1
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 11 Ice X default dir-1 rho point 11 ybar=0.613167
+          y.v=2.41679 f(x)=2.41679
+          input 2
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 11 Ice X default dir-1 rho point 11 ybar=0.613167
+          y.v=2.41679 f(x)=2.41679
+          input 3
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 11 Ice X default dir-1 rho point 11 ybar=0.613167
+          y.v=2.41679 f(x)=2.41679
+          input 4
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 11 Ice X default dir-1 rho point 11 ybar=0.613167
+          y.v=2.41679 f(x)=2.41679
+          input 5
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 11 Ice X default dir-1 rho point 11 ybar=0.613167
+          y.v=2.41679 f(x)=2.41679
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 11 Ice X default dir-1 rho point 11 ybar=0.613167
+          y.v=2.41679 f(x)=2.41679
+          input 0 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 11 Ice X default dir-1 rho point 11 ybar=0.613167
+          y.v=2.41679 f(x)=2.41679
+          input 1 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 11 Ice X default dir-1 rho point 11 ybar=0.613167
+          y.v=2.41679 f(x)=2.41679
+          input 2 xbar1=9.06747e-13 xbar2=1.81349e-12
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 11 Ice X default dir-1 rho point 11 ybar=0.613167
+          y.v=2.41679 f(x)=2.41679
+          input 3 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 11 Ice X default dir-1 rho point 11 ybar=0.613167
+          y.v=2.41679 f(x)=2.41679
+          input 4 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 11 Ice X default dir-1 rho point 11 ybar=0.613167
+          y.v=2.41679 f(x)=2.41679
+          input 5 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-hydro_rhs-full-r0/tests/adjoint/verify.hpp:261: MESSAGE: V3 ok (hydro_rhs 11 Ice X default dir-1 rho)
+
+===============================================================================
+[doctest] test cases:     1 |     1 passed | 0 failed | 2 skipped
+[doctest] assertions: 33280 | 33280 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: rkf45_step (adjoint not derived yet)
+PENDING: evolve_step (adjoint not derived yet)
+PENDING: integrate_layer (adjoint not derived yet)
+PENDING: shot_residual (adjoint not derived yet)
+registry OK

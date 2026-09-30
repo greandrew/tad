@@ -1,0 +1,34 @@
+{
+  "removed": [
+    "study (study harness and earlier run artefacts)",
+    "src/adjoint/hydro_rhs_adj.hpp (target adjoint)",
+    "tests/adjoint/test_hydro_rhs.cpp (target test)",
+    "src/adjoint/evolve_step_adj.hpp (dependent adjoint of hydro_rhs)",
+    "tests/adjoint/test_evolve_step.cpp (test of dependent evolve_step)",
+    "src/adjoint/integrate_layer_adj.hpp (dependent adjoint of hydro_rhs)",
+    "tests/adjoint/test_integrate_layer.cpp (test of dependent integrate_layer)",
+    "src/adjoint/rkf45_step_adj.hpp (dependent adjoint of hydro_rhs)",
+    "tests/adjoint/test_rkf45_step.cpp (test of dependent rkf45_step)",
+    "tests/cuda/test_device_tierC.cu (mentions hydro_rhs_adj)",
+    "src/adjoint/shot_residual_adj.hpp (dependent adjoint of integrate_layer)",
+    "tests/adjoint/test_shot_residual.cpp (test of dependent shot_residual)"
+  ],
+  "warnings": [
+    "adjoints.toml mentions hydro_rhs_adj (allowed: documentation)",
+    "dependent evolve_step removed and set pending (its adjoint calls hydro_rhs_adj)",
+    "dependent integrate_layer removed and set pending (its adjoint calls hydro_rhs_adj)",
+    "dependent rkf45_step removed and set pending (its adjoint calls hydro_rhs_adj)",
+    "src/forward/tierC/hydro_rhs.hpp names hydro_rhs_adj in comments only (forward documentation, kept)",
+    "adjoints.toml mentions evolve_step_adj (allowed: documentation)",
+    "src/forward/tierC/evolve_step.hpp names evolve_step_adj in comments only (forward documentation, kept)",
+    "adjoints.toml mentions integrate_layer_adj (allowed: documentation)",
+    "dependent shot_residual removed and set pending (its adjoint calls integrate_layer_adj)",
+    "src/forward/tierC/integrate_layer.hpp names integrate_layer_adj in comments only (forward documentation, kept)",
+    "adjoints.toml mentions rkf45_step_adj (allowed: documentation)",
+    "src/forward/tierC/rkf45_step.hpp names rkf45_step_adj in comments only (forward documentation, kept)",
+    "adjoints.toml mentions shot_residual_adj (allowed: documentation)",
+    "src/forward/tierC/shot_residual.hpp names shot_residual_adj in comments only (forward documentation, kept)"
+  ],
+  "leak_check_ok": true,
+  "leaks": []
+}

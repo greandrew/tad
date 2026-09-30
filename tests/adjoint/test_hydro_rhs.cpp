@@ -6,172 +6,218 @@
 #include "src/forward/tierC/hydro_rhs.hpp"
 #include "src/adjoint/hydro_rhs_adj.hpp"
 
-#include <array>
+#include <string>
 #include <type_traits>
 #include <vector>
 
-// hydro_rhs(x, y[3], Mtot, rho_guess, dir, phase, dydx[3]) -> rho: x (g), y = (r cm, P microbar, T K), Mtot (g) and
-// rho_guess (g/cm^3) differentiated; dir and phase are R7 control integers, fixed per case in the wrapper lambdas.
-// Four outputs (dydx[0..2] and the returned density), so the `_io` drivers are used with a flat argument list:
-// 0 x, 1 r, 2 P, 3 T, 4 Mtot, 5 rho_guess (pure inputs), 6-8 dydx[0..2], 9 the density (output slots, io mask
-// true). The output slots are written once and never read: their pre-state is ignored (domain [0, 1] arbitrary) and
-// their adjoint on exit is 0. y and dydx are packed into C arrays for the call and unpacked afterwards.
-// Output units: in cgs dr/dm ~ 1e-19, dP/dm ~ 1e-15, dT/dm ~ 1e-25 and rho ~ 10, far below (or near) the harness's
-// floor of 1 in every scale, which would make most checks vacuous. The wrappers therefore report each output in a
-// power-of-two unit (exact rescaling): dydx[0] * 2^160, dydx[1] * 2^150, dydx[2] * 2^186 (eos_dTdm's test unit),
-// rho * 2^96; the adjoint wrapper multiplies each seed by the same factor and reports the rescaled value. With the
-// domains below |K f| / D_i >= 1 for every output and argument, so V1 is the relative, unit-invariant check.
-// The inputs are not rescaled.
-// Branches: dir is an R7 integer (both arms are separate cases, no kink). The value-dependent switches are those of
-// the callees: eos_density's start / limiter / recorded count (below V1 resolution, see test_eos_density.cpp) and its
-// below_P0 jump (phase 1, P < 1e6 microbar: own case), eos_dTdm's r < 1 (own "centre" case, dir = +1 only: for
-// dir = -1 the centre is Mtot - x ~ 0, a cancellation no difference quotient on x resolves) and debye3's switches
-// (continuous to rounding). P, T and rho_guess domains and hand points are eos_density's per phase
-// (test_eos_density.cpp), so every point is on the converging path (no NaN); geometry: x in [1e27, 3e27] g, r in
-// [2e8, 4e8] cm, Mtot in [4e27, 6e27] g (Mtot - x >= 1e27 > 0). Centre case: x in [0, 100] g, r in [0.1, 0.9] cm
-// (h_r = eps^(1/3) * 0.9 = 5.5e-6, random points and V1 point r = 0.5 >= 10h from r = 1); V2/V3 add r = 1 - 1e-7
-// and r = 1 exactly (on the kink, the r >= 1 arm).
+// hydro_rhs(x, y[3], Mtot, rho_guess, dir, phase, dydx[3]) -> rho: x, y = (r, P, T), Mtot and rho_guess differentiated;
+// dir and phase are R7 control integers, fixed per case in the wrapper lambdas (dir = +1 and -1 for every case). The
+// dir test is decided by the case, so it is not a kink.
+// Flattening (ring_fractions precedent): driver arguments 0-5 are x, r, P, T, Mtot, rho_guess (pure inputs); for the
+// io driver 6-8 are the output slots dydx[0..2] and 9 the returned density (in-out mask true, pre-state ignored by the
+// function, domain [0, 1] arbitrary). The wrappers pack them into the array parameters and unpack afterwards.
+// Scale: dydx[1] = G x / (4 pi r^4) exceeds dydx[2] (eos_dTdm, the same x / r^4 times dT/dP) by ~1e9 at any (x, r), and
+// dydx[0] = 1 / (4 pi r^2 rho) is ~1e-3. So V2 and V3 also run once per output alone ("projection": the scalar driver
+// on dydx[k] or on the density, the other output seeds 0), so each output is compared at its own scale. V1 on the io
+// driver is already per output (seed e_m, reference |f_m|).
+// Domains: x in [1e20, 1e21] g and r in [1.5, 3] cm (eos_dTdm test's scale: |dT/dm| 1-1e3, r >= 1 off its centre arm),
+// Mtot in [2e21, 3e21] (so Mtot - x in [1e21, 2.9e21] > 0 for dir = -1; unused for dir = +1). (P, T, rho_guess) domains
+// and hand rows are test_eos_density.cpp's default-start cases for every phase, plus its Fe hcp supplied-guess case and
+// its Fe liquid below-P0 case (density = rho_guess, so d rho / d rho_guess = 1 reaches the outputs). Ice VI / VII have
+// cold (T <= 299) and hot (T >= 301) cases, >> 10h from eos_density's T0 = 300 K kink; V2/V3 rows sit at T = 300.
+// Hand points per (P, T, g) row at (x, r, Mtot) = (5e20, 2, 2.5e21); with the first row also eos_dTdm's r < 1 centre
+// switch at r = 0.5 (V1, h_r = 1.8e-5 so >> 10h below 1) and r = 1 exactly (V2/V3 only), and a realistic
+// planet-interior point (x = 2e27, r = 4e8, Mtot = 6e27) in both lists.
 namespace {
 
-constexpr double K0 = 0x1p160;   // dydx[0] unit
-constexpr double K1 = 0x1p150;   // dydx[1] unit
-constexpr double K2 = 0x1p186;   // dydx[2] unit
-constexpr double K3 = 0x1p96;    // density unit
+using ad = aad::ad<double>;
+using row = std::array<double, 3>;   // (P, T, rho_guess)
+using aad::verify::range;
 
-using pt = std::array<double, 10>;
-using ptg = std::array<double, 3>;   // (P, T, rho_guess)
-
-struct hcase {
+struct rhs_case {
     const char* name;
-    int dir;
     int phase;
-    double x_lo, x_hi, r_lo, r_hi, M_lo, M_hi, P_lo, P_hi, T_lo, T_hi, g_lo, g_hi;
-    std::vector<ptg> v1;
-    std::vector<ptg> v23;
-    bool centre = false;
+    range P, T, g;
+    std::vector<row> v1;
+    std::vector<row> v23;
 };
 
-// Geometry of the hand points: planetary interior (x, r, Mtot), alternated over the (P, T, rho_guess) points.
-pt at(const hcase& c, const ptg& q, std::size_t k) {
-    if (c.centre) return {10.0 + 20.0 * double(k), 0.5, q[0], q[1], 150.0, q[2], 0, 0, 0, 0};
-    return (k % 2 == 0) ? pt{2e27, 3e8, q[0], q[1], 5e27, q[2], 0, 0, 0, 0}
-                        : pt{1.5e27, 2.5e8, q[0], q[1], 4.5e27, q[2], 0, 0, 0, 0};
-}
-
-#define HYDRO_RHS_CASES(PH, TAG, PLO, PHI, TLO, THI, GLO, GHI, V1, V23)                                              \
-    {"hydro_rhs " #PH " " TAG " in", +1, PH, 1e27, 3e27, 2e8, 4e8, 4e27, 6e27, PLO, PHI, TLO, THI, GLO, GHI, V1, V23}, \
-    {"hydro_rhs " #PH " " TAG " out", -1, PH, 1e27, 3e27, 2e8, 4e8, 4e27, 6e27, PLO, PHI, TLO, THI, GLO, GHI, V1, V23}
-
-#define PTS(...) std::vector<ptg>{__VA_ARGS__}
-
-const hcase cases[] = {
-    HYDRO_RHS_CASES(0, "Fe hcp", 1e11, 9e12, 300.0, 4000.0, -1.0, 20.0,
-        PTS({7432689596213.7568, 707.08043067030599, 16.882851357230034}, {1202403744690.0334, 300.0, -1.0},
-            {8888890225481.623, 1500.0, -1.0}, {4376356676588.9673, 608.93177680783731, 14.792279053146308}),
-        PTS({0.0, 300.0, -1.0}, {227000148305.46033, 3200.0, -1.0}, {4376356676588.9673, 608.93177680783731, 0.5})),
-    HYDRO_RHS_CASES(1, "Fe liquid", 1e10, 4.5e12, 300.0, 5000.0, -1.0, 20.0,
-        PTS({107564063589.86874, 3200.0, 6.8077981651376147}, {494643004531.47052, 300.0, 9.1905275229357812},
-            {4600121714044.5332, 1500.0, 14.296376146788992}, {1866675887671.7527, 650.0, -1.0}),
-        PTS({1e6, 1811.0, 7.0}, {2882520324.8545427, 300.0, 7.4885779816513773})),
-    HYDRO_RHS_CASES(1, "Fe liquid below P0", 1e3, 9e5, 300.0, 5000.0, -1.0, 12.0,
-        PTS({5e5, 1000.0, 7.0}, {5e5, 1000.0, -1.0}, {1e4, 3000.0, 0.6}),
-        PTS({0.0, 300.0, 7.0}, {0.0, 300.0, -1.0}, {5e5, 1000.0, 0.5}, {999999.0, 2000.0, 9.0})),
-    HYDRO_RHS_CASES(2, "Fo", 1e9, 4.8e12, 300.0, 4000.0, -1.0, 7.0,
-        PTS({75296439497.357101, 316.27243989751901, 3.3872655294623448}, {732748017033.57544, 300.0, -1.0},
-            {2174046930197.0796, 1500.0, 5.0}, {4834530176803.9727, 1500.0, -1.0}),
-        PTS({100000.0, 300.0, 3.2216970699172753}, {0.0, 300.0, 3.2216968170368672},
-            {812966017463.974, 3200.0, 4.3492907029997712})),
-    HYDRO_RHS_CASES(3, "Wds", 1e9, 6e12, 300.0, 4000.0, -1.0, 7.5,
-        PTS({106368811961.00735, 321.79854924588625, 3.6693152826497997}, {947404338076.4043, 300.0, -1.0},
-            {2750055766019.686, 1500.0, -1.0}, {6021344033864.9492, 3200.0, 7.0}),
-        PTS({0.0, 300.0, -1.0}, {106368811961.00735, 321.79854924588625, 3.6693152826497997})),
-    HYDRO_RHS_CASES(4, "Rwd", 1e9, 6.1e12, 300.0, 4000.0, -1.0, 7.5,
-        PTS({241870691848.06982, 341.06582832660587, 4.4899401167002768},
-            {1023266097591.4507, 300.0, 4.6641903607594939}, {6173845252588.4648, 1500.0, -1.0}),
-        PTS({0.0, 300.0, 3.4549558227848101}, {358667314408.66736, 3200.0, 3.8004514050632912})),
-    HYDRO_RHS_CASES(5, "Brg", 1e10, 6.8e12, 300.0, 4000.0, 3.5, 8.5,
-        PTS({1154753559009.6982, 426.51807825993586, 5.3806449113188624},
-            {878554263146.92529, 404.35721938675277, -1.0}, {6943239108896.835, 1500.0, 8.0}),
-        PTS({94205412375.224503, 3200.0, 3.9826826945965248}, {3309588087488.4385, 300.0, 6.7705605808140916})),
-    HYDRO_RHS_CASES(6, "PPv", 1e9, 7e12, 300.0, 4000.0, -1.0, 9.0,
-        PTS({1291253582136.9932, 436.92105277494039, 5.516559584626723},
-            {7772054185876.1172, 714.82090872150081, -1.0}, {3507582529161.1299, 1500.0, -1.0}),
-        PTS({0.0, 300.0, -1.0}, {7066243360208.3936, 300.0, 0.5})),
-    {"hydro_rhs 0 Fe hcp centre in", +1, 0, 0.0, 100.0, 0.1, 0.9, 100.0, 200.0, 1e11, 9e12, 300.0, 4000.0, -1.0, 20.0,
-     PTS({7432689596213.7568, 707.08043067030599, 16.882851357230034}, {1202403744690.0334, 300.0, -1.0}),
-     PTS({1202403744690.0334, 300.0, -1.0}), true},
+const rhs_case cases[] = {
+    {"0 Fe hcp default", 0, {1e11, 9e12}, {300.0, 4000.0}, {-2.0, 0.0},
+     {{220832467200.09, 300, -1}, {1428344431400.1858, 3200, -1}, {8801402886124.5508, 300, -1}},
+     {{220832467200.09, 300, -1}, {9023902672132.1074, 3200, -1}}},
+    {"0 Fe hcp guess", 0, {1e12, 4e12}, {300.0, 3000.0}, {10.0, 16.0},
+     {{4376356676588.9673, 608.93177680783731, 14.792279053146308}},
+     {{7432689596213.7568, 707.08043067030599, 16.882851357230034}, {3674195093966.0728, 578.36429024947427, 14.222123689493703}}},
+    {"1 Fe liquid default", 1, {1.5e11, 4.5e12}, {1000.0, 4000.0}, {-2.0, 0.0},
+     {{494643004531.47052, 1500, -1}, {2042751083326.1245, 3200, -1}},
+     {{107564063589.86874, 3200, -1}, {4529751353201.0645, 1500, -1}}},
+    {"1 Fe liquid below P0", 1, {1e3, 9e5}, {1000.0, 4000.0}, {0.6, 20.0},
+     {{5e5, 1811, 7.0}, {5e5, 2000, -1}},
+     {{0, 1811, 0.5}, {9.99e5, 1811, 0.4999}, {1e6, 1811, -1}}},
+    {"2 Fo default", 2, {1e9, 1.3e11}, {300.0, 2000.0}, {-2.0, 0.0},
+     {{1.2e10, 650, -1}, {1.18e11, 3200, -1}},
+     {{0, 300, -1}, {100000, 300, -1}, {118448342648.99564, 3200, -1}}},
+    {"3 Wds default", 3, {1e10, 2.3e11}, {300.0, 2000.0}, {-2.0, 0.0},
+     {{196275316279.41364, 300, -1}, {56157065220.064125, 1500, -1}},
+     {{0, 300, -1}, {323232705579.64783, 3200, -1}}},
+    {"4 Rwd default", 4, {1e10, 2.4e11}, {300.0, 2000.0}, {-2.0, 0.0},
+     {{215943298437.35593, 300, -1}, {58769397262.330963, 1500, -1}},
+     {{0, 300, -1}, {6134864508117.6172, 300, -1}}},
+    {"5 Brg default", 5, {2.3e11, 1.2e12}, {300.0, 4000.0}, {-2.0, 0.0},
+     {{664113817880.64502, 385.41565806149021, -1}, {1162233006737.7473, 650, -1}},
+     {{94205412375.224503, 3200, -1}, {6852221840618.9941, 300, -1}}},
+    {"6 PPv default", 6, {1.2e12, 1e13}, {300.0, 4000.0}, {-2.0, 0.0},
+     {{1225844536822.585, 300, -1}, {7330850112842.9922, 3200, -1}},
+     {{0, 300, -1}, {82583834441.640945, 1500, -1}}},
+    {"7 Ice Ih default", 7, {1e7, 2e9}, {100.0, 270.0}, {-2.0, 0.0},
+     {{1e9, 218, -1}},
+     {{100000, 218, -1}, {2085656269.3157907, 218, -1}}},
+    {"8 Ice Dummy default", 8, {2e9, 6.3e9}, {150.0, 350.0}, {-2.0, 0.0},
+     {{4e9, 218, -1}},
+     {{2085660000.2861674, 218, -1}}},
+    {"9 Ice VI cold default", 9, {6.3e9, 2.2e10}, {150.0, 299.0}, {-2.0, 0.0},
+     {{1.2e10, 218, -1}, {1.2e10, 299, -1}},
+     {{1.2e10, 300, -1}, {6324001487.7953959, 218.00000137378885, -1}}},
+    {"9 Ice VI hot default", 9, {6.3e9, 2.2e10}, {301.0, 500.0}, {-2.0, 0.0},
+     {{1.2e10, 301, -1}, {2.2e10, 450, -1}},
+     {{1.2e10, 300, -1}, {6.4e9, 450, -1}}},
+    {"10 Ice VII cold default", 10, {2.2e10, 3e11}, {150.0, 299.0}, {-2.0, 0.0},
+     {{1e11, 218, -1}, {1e11, 299, -1}},
+     {{1e11, 300, -1}, {20619990717.905113, 231.07950964514367, -1}}},
+    {"10 Ice VII hot default", 10, {2.2e10, 3e11}, {301.0, 800.0}, {-2.0, 0.0},
+     {{1e11, 301, -1}, {211225245944.98074, 380.62526069062284, -1}},
+     {{1e11, 300, -1}, {3e11, 300.00009999999997, -1}}},
+    {"11 Ice X default", 11, {3e11, 7e12}, {150.0, 2000.0}, {-2.0, 0.0},
+     {{6e11, 218, -1}, {3e12, 300, -1}},
+     {{309000000055.08331, 471.09620295257292, -1}}},
 };
 
-#undef PTS
-#undef HYDRO_RHS_CASES
+constexpr double xh = 5e20, rh = 2.0, Mh = 2.5e21;   // hand-point scale
+constexpr double xR = 2e27, rR = 4e8, MR = 6e27;     // realistic planet interior
 
-aad::verify::io_spec<10> make_spec(const hcase& c) {
-    aad::verify::io_spec<10> s{c.name,
-                               {false, false, false, false, false, false, true, true, true, true},
-                               {{c.x_lo, c.x_hi}, {c.r_lo, c.r_hi}, {c.P_lo, c.P_hi}, {c.T_lo, c.T_hi},
-                                {c.M_lo, c.M_hi}, {c.g_lo, c.g_hi}, {0.0, 1.0}, {0.0, 1.0}, {0.0, 1.0}, {0.0, 1.0}},
-                               {},
-                               {}};
-    for (std::size_t k = 0; k < c.v1.size(); ++k) s.v1_points.push_back(at(c, c.v1[k], k));
-    for (std::size_t k = 0; k < c.v23.size(); ++k) s.v23_points.push_back(at(c, c.v23[k], k));
-    if (c.centre) {   // on and next to eos_dTdm's r = 1 switch
-        pt q = at(c, c.v23[0], 0);
-        q[1] = 1.0 - 1e-7;
-        s.v23_points.push_back(q);
-        q[1] = 1.0;
-        s.v23_points.push_back(q);
-    }
-    return s;
+using pt6 = std::array<double, 6>;   // x, r, P, T, Mtot, rho_guess
+pt6 at(double x, double r, const row& w, double M) { return {x, r, w[0], w[1], M, w[2]}; }
+
+std::vector<pt6> v1_points(const rhs_case& c) {
+    std::vector<pt6> p;
+    for (const auto& w : c.v1) p.push_back(at(xh, rh, w, Mh));
+    p.push_back(at(xh, 0.5, c.v1[0], Mh));
+    p.push_back(at(xR, rR, c.v1[0], MR));
+    return p;
+}
+std::vector<pt6> v23_points(const rhs_case& c) {
+    std::vector<pt6> p;
+    for (const auto& w : c.v23) p.push_back(at(xh, rh, w, Mh));
+    p.push_back(at(xh, 0.5, c.v23[0], Mh));
+    p.push_back(at(xh, 1.0, c.v23[0], Mh));
+    p.push_back(at(xR, rR, c.v23[0], MR));
+    return p;
 }
 
-// Forward on double / long double / dual: pack y and dydx, call, unpack the rescaled outputs.
-auto forward_at(const hcase& c) {
-    return [dir = c.dir, ph = c.phase](auto& x, auto& r, auto& P, auto& T, auto& Mtot, auto& g, auto& d0, auto& d1,
-                                       auto& d2, auto& rho) {
+// ---- all four outputs: io driver, 10 flat arguments ----
+std::vector<std::array<double, 10>> widen_io(const std::vector<pt6>& p) {
+    std::vector<std::array<double, 10>> q;
+    for (const auto& a : p) q.push_back({a[0], a[1], a[2], a[3], a[4], a[5], 0, 0, 0, 0});
+    return q;
+}
+aad::verify::io_spec<10> io_spec(const rhs_case& c, const std::string& name) {
+    return aad::verify::io_spec<10>{
+        name.c_str(),
+        {false, false, false, false, false, false, true, true, true, true},
+        {{1e20, 1e21}, {1.5, 3.0}, c.P, c.T, {2e21, 3e21}, c.g, {0, 1}, {0, 1}, {0, 1}, {0, 1}},
+        widen_io(v1_points(c)),
+        widen_io(v23_points(c))};
+}
+auto forward_io(int ph, int dir) {
+    return [ph, dir](auto& x, auto& r, auto& P, auto& T, auto& M, auto& g, auto& d0, auto& d1, auto& d2, auto& rho) {
         using S = std::remove_reference_t<decltype(x)>;
         const S y[3] = {r, P, T};
-        S d[3];
-        const S rh = hydro_rhs(x, y, Mtot, g, dir, ph, d);
-        d0 = S(K0) * d[0];
-        d1 = S(K1) * d[1];
-        d2 = S(K2) * d[2];
-        rho = S(K3) * rh;
+        S d[3]{};
+        rho = hydro_rhs(x, y, M, g, dir, ph, d);
+        d0 = d[0];
+        d1 = d[1];
+        d2 = d[2];
     };
 }
-
-// Adjoint: the same packing on ad<double> (struct copies carry .v and .a both ways; test code only); each seed is
-// multiplied by its unit factor on entry, each output value by it on exit.
-auto adjoint_at(const hcase& c) {
-    return [dir = c.dir, ph = c.phase](aad::ad<double>& x, aad::ad<double>& r, aad::ad<double>& P,
-                                       aad::ad<double>& T, aad::ad<double>& Mtot, aad::ad<double>& g,
-                                       aad::ad<double>& d0, aad::ad<double>& d1, aad::ad<double>& d2,
-                                       aad::ad<double>& rho) {
-        aad::ad<double> y[3] = {r, P, T};
-        aad::ad<double> d[3];
-        d[0].a = K0 * d0.a;
-        d[1].a = K1 * d1.a;
-        d[2].a = K2 * d2.a;
-        aad::ad<double> out;
-        out.a = K3 * rho.a;
-        hydro_rhs_adj(x, y, Mtot, g, dir, ph, d, out);
+// Struct copies carry .v and .a both ways (test code only).
+auto adjoint_io(int ph, int dir) {
+    return [ph, dir](ad& x, ad& r, ad& P, ad& T, ad& M, ad& g, ad& d0, ad& d1, ad& d2, ad& rho) {
+        ad y[3] = {r, P, T};
+        ad d[3] = {d0, d1, d2};
+        hydro_rhs_adj(x, y, M, g, dir, ph, d, rho);
         r = y[0];
         P = y[1];
         T = y[2];
-        d0.v = K0 * d[0].v;  d0.a = d[0].a;
-        d1.v = K1 * d[1].v;  d1.a = d[1].a;
-        d2.v = K2 * d[2].v;  d2.a = d[2].a;
-        rho.v = K3 * out.v;  rho.a = out.a;
+        d0 = d[0];
+        d1 = d[1];
+        d2 = d[2];
     };
+}
+
+// ---- one output alone (k = 0, 1, 2: dydx[k]; k = 3: the density): scalar driver, other seeds 0 ----
+aad::verify::spec<6> proj_spec(const rhs_case& c, const std::string& name) {
+    return aad::verify::spec<6>{name.c_str(), {{1e20, 1e21}, {1.5, 3.0}, c.P, c.T, {2e21, 3e21}, c.g}, v1_points(c),
+                                v23_points(c)};
+}
+auto forward_proj(int ph, int dir, int k) {
+    return [ph, dir, k](auto x, auto r, auto P, auto T, auto M, auto g) {
+        using S = decltype(x);
+        const S y[3] = {r, P, T};
+        S d[3]{};
+        const S rho = hydro_rhs(x, y, M, g, dir, ph, d);
+        return k < 3 ? d[k] : rho;
+    };
+}
+auto adjoint_proj(int ph, int dir, int k) {
+    return [ph, dir, k](ad& x, ad& r, ad& P, ad& T, ad& M, ad& g, ad& o) {
+        ad y[3] = {r, P, T};
+        ad d[3]{};
+        ad rho;
+        if (k < 3) d[k].a = o.a; else rho.a = o.a;
+        hydro_rhs_adj(x, y, M, g, dir, ph, d, rho);
+        r = y[0];
+        P = y[1];
+        T = y[2];
+        const ad& res = (k < 3) ? d[k] : rho;
+        o.v = res.v;
+        o.a = res.a;
+    };
+}
+
+const char* const out_name[4] = {"dydx0", "dydx1", "dydx2", "rho"};
+std::string case_name(const rhs_case& c, int dir, const char* what) {
+    return std::string("hydro_rhs ") + c.name + (dir > 0 ? " dir+1 " : " dir-1 ") + what;
 }
 
 }  // namespace
 
 TEST_CASE("V1 finite difference: hydro_rhs") {
-    for (const auto& c : cases) ::aad::verify::v1_io(make_spec(c), forward_at(c), adjoint_at(c));
+    for (const auto& c : cases)
+        for (int dir : {1, -1}) {
+            const std::string n = case_name(c, dir, "all");
+            ::aad::verify::v1_io(io_spec(c, n), forward_io(c.phase, dir), adjoint_io(c.phase, dir));
+        }
 }
 TEST_CASE("V2 dot-product: hydro_rhs") {
-    for (const auto& c : cases) ::aad::verify::v2_io(make_spec(c), forward_at(c), adjoint_at(c));
+    for (const auto& c : cases)
+        for (int dir : {1, -1}) {
+            const std::string n = case_name(c, dir, "all");
+            ::aad::verify::v2_io(io_spec(c, n), forward_io(c.phase, dir), adjoint_io(c.phase, dir));
+            for (int k = 0; k < 4; ++k) {
+                const std::string nk = case_name(c, dir, out_name[k]);
+                ::aad::verify::v2(proj_spec(c, nk), forward_proj(c.phase, dir, k), adjoint_proj(c.phase, dir, k));
+            }
+        }
 }
 TEST_CASE("V3 contract: hydro_rhs") {
-    for (const auto& c : cases) ::aad::verify::v3_io(make_spec(c), forward_at(c), adjoint_at(c));
+    for (const auto& c : cases)
+        for (int dir : {1, -1}) {
+            const std::string n = case_name(c, dir, "all");
+            ::aad::verify::v3_io(io_spec(c, n), forward_io(c.phase, dir), adjoint_io(c.phase, dir));
+            for (int k = 0; k < 4; ++k) {
+                const std::string nk = case_name(c, dir, out_name[k]);
+                ::aad::verify::v3(proj_spec(c, nk), forward_proj(c.phase, dir, k), adjoint_proj(c.phase, dir, k));
+            }
+        }
 }

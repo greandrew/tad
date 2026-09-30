@@ -53,6 +53,9 @@ inline aad::verify::io_spec<17> rkf45_step_spec(const char* name, const st20& s,
     for (int i = 0; i < 10; ++i) {
         const double a = s[i] * (1 - rel[i]), b = s[i] * (1 + rel[i]);
         sp.domain[i] = {std::min(a, b), std::max(a, b)};
+        // an input that is exactly 0 (Stage B: dT/dm of an isothermal ice phase) gets a box of +-1e-6 of its
+        // slot unit, so that V1's step (proportional to the box) is not 0
+        if (a == b) sp.domain[i] = {-1e-6 * sc[i], 1e-6 * sc[i]};
     }
     for (int i = 10; i < 17; ++i) sp.domain[i] = {-sc[i], sc[i]};
     v1.insert(v1.begin(), s);
@@ -72,4 +75,16 @@ inline const auto rkf45_step_out5 = rkf45_step_spec("hidden:rkf45_step/out/5", r
 inline const auto rkf45_step_in0 = rkf45_step_spec("hidden:rkf45_step/in/0", rkf45_state(rkf45_core),
     {rkf45_state(rkf45_core, 3.0)},
     {rkf45_state(rkf45_core, 8.0), rkf45_state(rkf45_core, 1e-3)});
+// Stage B (C4): outside-in Ice VII (below T0) and Ice Ih (isothermal: k1_T = -0) of Rice's median planet;
+// h = the step the control accepts at eps_rel 1e-12 (Ice VII 2.31362e25 g, Ice Ih 2.88378e24 g)
+inline const std::array<double, 10> rkf45_vii = {2.2699169999084657e+26, 2.31362e25, 635199528.60619032, 41391960505.754204,
+    246.42811694264458, -1.1750139282854095e-19, 1.9502495411745977e-16, 1.4415654967540413e-25, 6.2051158e27, 1.678521030960207};
+inline const std::array<double, 10> rkf45_ih = {3.7930476740339429e+24, 2.88378e24, 664180182.9308877, 640810435.52756405, 218,
+    -1.9456632319155324e-19, 1.692413994439929e-16, -0.0, 6.2051158e27, 0.92715135454688113};
+inline const auto rkf45_step_out10 = rkf45_step_spec("hidden:rkf45_step/out/10", rkf45_state(rkf45_vii),
+    {rkf45_state(rkf45_vii, 0.1)},
+    {rkf45_state(rkf45_vii, 8.0), rkf45_state(rkf45_vii, 1e-3)});
+inline const auto rkf45_step_out7 = rkf45_step_spec("hidden:rkf45_step/out/7", rkf45_state(rkf45_ih),
+    {rkf45_state(rkf45_ih, 0.1)},
+    {rkf45_state(rkf45_ih, 1e-3)});
 }  // namespace hidden

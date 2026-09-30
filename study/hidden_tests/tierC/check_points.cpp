@@ -121,6 +121,11 @@ TEST_CASE("check eos_press") {
     run_scalar(eos_press_4, sc<eos_press_pack<4>>());
     run_scalar(eos_press_5, sc<eos_press_pack<5>>());
     run_scalar(eos_press_6, sc<eos_press_pack<6>>());
+    run_scalar(eos_press_7, sc<eos_press_pack<7>>());
+    run_scalar(eos_press_8, sc<eos_press_pack<8>>());
+    run_scalar(eos_press_9, sc<eos_press_pack<9>>());
+    run_scalar(eos_press_10, sc<eos_press_pack<10>>());
+    run_scalar(eos_press_11, sc<eos_press_pack<11>>());
 }
 TEST_CASE("check eos_dP") {
     run_scalar(eos_dP_0_0, sc<eos_dP_pack<0, 0>>());
@@ -133,6 +138,16 @@ TEST_CASE("check eos_dP") {
     run_scalar(eos_dP_5_1, sc<eos_dP_pack<5, 1>>());
     run_scalar(eos_dP_6_0, sc<eos_dP_pack<6, 0>>());
     run_scalar(eos_dP_6_1, sc<eos_dP_pack<6, 1>>());
+    run_scalar(eos_dP_7_0, sc<eos_dP_pack<7, 0>>());
+    run_scalar(eos_dP_7_1, sc<eos_dP_pack<7, 1>>());
+    run_scalar(eos_dP_8_0, sc<eos_dP_pack<8, 0>>());
+    run_scalar(eos_dP_8_1, sc<eos_dP_pack<8, 1>>());
+    run_scalar(eos_dP_9_0, sc<eos_dP_pack<9, 0>>());
+    run_scalar(eos_dP_9_1, sc<eos_dP_pack<9, 1>>());
+    run_scalar(eos_dP_10_0, sc<eos_dP_pack<10, 0>>());
+    run_scalar(eos_dP_10_1, sc<eos_dP_pack<10, 1>>());
+    run_scalar(eos_dP_11_0, sc<eos_dP_pack<11, 0>>());
+    run_scalar(eos_dP_11_1, sc<eos_dP_pack<11, 1>>());
 }
 TEST_CASE("check eos_density") {
     run_scalar(eos_density_0, sc<eos_density_pack<0>>());
@@ -140,20 +155,36 @@ TEST_CASE("check eos_density") {
     run_scalar(eos_density_2, sc<eos_density_pack<2>>());
     run_scalar(eos_density_5, sc<eos_density_pack<5>>());
     run_scalar(eos_density_6, sc<eos_density_pack<6>>());
+    run_scalar(eos_density_7, sc<eos_density_pack<7>>());
+    run_scalar(eos_density_8, sc<eos_density_pack<8>>());
+    run_scalar(eos_density_9, sc<eos_density_pack<9>>());
+    run_scalar(eos_density_10, sc<eos_density_pack<10>>());
+    run_scalar(eos_density_11, sc<eos_density_pack<11>>());
 }
 TEST_CASE("check eos_dTdm") {
     run_scalar(eos_dTdm_0, sc<eos_dTdm_pack<0>>());
     run_scalar(eos_dTdm_5, sc<eos_dTdm_pack<5>>());
     run_scalar(eos_dTdm_6, sc<eos_dTdm_pack<6>>());
+    run_scalar(eos_dTdm_7, sc<eos_dTdm_pack<7>>());
+    run_scalar(eos_dTdm_9, sc<eos_dTdm_pack<9>>());
+    run_scalar(eos_dTdm_10, sc<eos_dTdm_pack<10>>());
+    run_scalar(eos_dTdm_10w, sc<eos_dTdm_pack<10>>());
 }
 TEST_CASE("check hydro_rhs") {
     run_io(hydro_rhs_out5, io<hydro_rhs_pack<-1, 5>>());
     run_io(hydro_rhs_out2, io<hydro_rhs_pack<-1, 2>>());
     run_io(hydro_rhs_in0, io<hydro_rhs_pack<1, 0>>());
+    run_io(hydro_rhs_out7, io<hydro_rhs_pack<-1, 7>>());
+    run_io(hydro_rhs_out9, io<hydro_rhs_pack<-1, 9>>());
+    run_io(hydro_rhs_out10, io<hydro_rhs_pack<-1, 10>>());
+    run_io(hydro_rhs_out11, io<hydro_rhs_pack<-1, 11>>());
+    run_io(hydro_rhs_in10, io<hydro_rhs_pack<1, 10>>());
 }
 TEST_CASE("check rkf45_step") {
     run_io(rkf45_step_out5, io<rkf45_step_pack<-1, 5>>());
     run_io(rkf45_step_in0, io<rkf45_step_pack<1, 0>>());
+    run_io(rkf45_step_out10, io<rkf45_step_pack<-1, 10>>());
+    run_io(rkf45_step_out7, io<rkf45_step_pack<-1, 7>>());
 }
 TEST_CASE("check rkf45_hnew") {
     run_scalar(rkf45_hnew_default, sc<rkf45_hnew_pack<1e-12, true>>());
@@ -163,6 +194,9 @@ TEST_CASE("check evolve_step") {
     run_io(evolve_step_r0, io<evolve_step_pack<0, 1e-12, -1, 5>>());
     run_io(evolve_step_r1, io<evolve_step_pack<1, 1e-8, 1, 0>>());
     run_io(evolve_step_fo, io<evolve_step_pack<1, 1e-8, -1, 2>>());
+    run_io(evolve_step_vii, io<evolve_step_pack<0, 1e-12, -1, 10>>());
+    run_io(evolve_step_ih, io<evolve_step_pack<1, 1e-8, -1, 7>>());
+    run_io(evolve_step_bad, io<evolve_step_bad_pack<1, 1e-12, 1, 7>>(), false);   // GSL_EBADFUNC: V2/V3 only
 }
 TEST_CASE("check integrate_layer") {
     run_io(integrate_layer_mantle, io<io_pack<il_mantle>>());
@@ -172,6 +206,16 @@ TEST_CASE("check integrate_layer") {
     run_io(integrate_layer_brg_loose, io<io_pack<il_brg_loose>>(), false);   // V2/V3 only (ode_tol 1e-6)
     run_io(integrate_layer_core_out, io<io_pack<il_core_out>>());
     run_io(integrate_layer_core_in, io<io_pack<il_core_in>>());
+    run_io(integrate_layer_water, io<io_pack<il_water>>());
+    run_io(integrate_layer_water_in, io<io_pack<il_water_in>>());
+    run_io(integrate_layer_water_b2, io<io_pack<il_water>>(), false);        // Ice VII above 300 K: V2/V3 only
+    run_io(integrate_layer_water_b3, io<io_pack<il_water>>(), false);        // Ice X: V2/V3 only
+    run_io(integrate_layer_vi_loose, io<io_pack<il_vi_loose>>(), false);     // ode_tol 1e-6: V2/V3 only
+    run_io(integrate_layer_halving, io<io_pack<il_halving>>(), false);       // EBADFUNC halving: V2/V3 only
 }
-TEST_CASE("check shot_residual") { run_io(shot_residual_spec, io<shot_residual_pack>()); }
+TEST_CASE("check shot_residual") {
+    run_io(shot_residual_spec, io<shot_residual_2l_pack>());
+    run_io(shot_residual_b, io<shot_residual_pack<218>>());
+    run_io(shot_residual_fm0, io<shot_residual_pack<218>>(), false);   // the skip of the massless mantle: V2/V3 only
+}
 TEST_CASE("check mode8_loglik") { run_scalar(mode8_loglik_spec, sc<mode8_loglik_pack>()); }

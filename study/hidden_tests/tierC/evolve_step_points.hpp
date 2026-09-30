@@ -14,7 +14,11 @@
 // stays far below the tolerance and rounding stays far below the differences. reuse, eps_rel, dir, phase are R7 and fixed per
 // instantiation; status is an int output kept in place (DESIGN §4), 0 (accepted) at every point here.
 // States (dydt_in = f(t0, y0)) from a MAGRATHEA Earth-like model. GSL_FAILURE and GSL_EBADFUNC are not
-// V2/V3 points: the latter's outputs are not finite, the former is not reached at physical states.
+// V2/V3 points of this pack: the latter's dydt_out is not finite, the former is not reached at physical states.
+// Stage B (C4): Ice VII and Ice Ih of Rice's median planet, and GSL_EBADFUNC through a separate pack
+// (evolve_step_bad_call) whose output slots leave out dydt_out, so its seed stays 0 while the discarded
+// attempt carries NaN (a stage past the surface, P < 0, density NaN): the non-finite path C2's hidden tests
+// never reached.
 #pragma once
 #include "hidden_common.hpp"
 #include "src/forward/tierC/evolve_step.hpp"
@@ -67,6 +71,8 @@ inline aad::verify::io_spec<19> evolve_step_spec(const char* name, const st20e& 
     for (int i = 0; i < 11; ++i) {
         const double a = s[i] * (1 - rel[i]), b = s[i] * (1 + rel[i]);
         sp.domain[i] = {std::min(a, b), std::max(a, b)};
+        // an input that is exactly 0 (Stage B: dT/dm of an isothermal ice phase): a box of +-1e-6 slot units
+        if (a == b && i != 4) sp.domain[i] = {-1e-6 * sc[i], 1e-6 * sc[i]};
     }
     sp.domain[4] = {0.85 * s[4], s[4]};
     for (int i = 11; i < 19; ++i) sp.domain[i] = {-sc[i], sc[i]};
@@ -101,4 +107,66 @@ inline const auto evolve_step_fo = evolve_step_spec("hidden:evolve_step/fo", evo
     {evolve_state(evolve_fo, 0.013, 0.008)},
     {evolve_state(evolve_fo, 1, 20), evolve_state(evolve_fo, 0.013, 0.013), evolve_state(evolve_fo, 0.2, 20),
      evolve_state(evolve_fo, 8, 20)});       // retry: 8x the suggested step (for 1e-12)
+// Stage B (C4): outside-in Ice VII (below T0) and Ice Ih of Rice's median planet (M_tot 6.2051158e27 g);
+// h = the step the control accepts at eps_rel 1e-12 (Ice VII 2.31362e25 g, Ice Ih 2.88378e24 g)
+inline const std::array<double, 10> evolve_vii = {2.2699169999084657e+26, 635199528.60619032, 41391960505.754204, 246.42811694264458,
+    2.31362e25, -1.1750139282854095e-19, 1.9502495411745977e-16, 1.4415654967540413e-25, 1.678521030960207, 6.2051158e27};
+inline const std::array<double, 10> evolve_ih = {3.7930476740339429e+24, 664180182.9308877, 640810435.52756405, 218,
+    2.88378e24, -1.9456632319155324e-19, 1.692413994439929e-16, -0.0, 0.92715135454688113, 6.2051158e27};
+// computed start derivative, eps_rel 1e-12, outside-in, Ice VII
+inline const auto evolve_step_vii = evolve_step_spec("hidden:evolve_step/vii", evolve_state(evolve_vii, 0.5, 20),
+    {evolve_state(evolve_vii, 0.5, 0.3)},     // final step clipped, 40 % clear of the clip
+    {evolve_state(evolve_vii, 1, 20),         // the suggested step
+     evolve_state(evolve_vii, 1, 1.0),        // on the clip test
+     evolve_state(evolve_vii, 8, 20)});       // retry: 8x the accepted step
+// reused start derivative, eps_rel 1e-8, outside-in, Ice Ih (Delta y / y ~ 1e-3)
+inline const auto evolve_step_ih = evolve_step_spec("hidden:evolve_step/ih", evolve_state(evolve_ih, 0.0013, 20),
+    {evolve_state(evolve_ih, 0.0013, 0.6)},
+    {evolve_state(evolve_ih, 0.0013, 0.0013), evolve_state(evolve_ih, 0.01, 20)});
+
+// GSL_EBADFUNC: flat slots 0-10 as above | 11-13 y (= y0), 14 t (= t0), 15 density (the last finite guess).
+template <int REUSE, double EPS, int DIR, int PH>
+struct evolve_step_bad_call {
+    static constexpr std::size_t NI = 11, NO = 5;
+    static constexpr std::array<double, 16> sc = {1e27, 1e8, 1e10, 1e3, 1e24, 1e27, 1e-19, 1e-17, 1e-24, 1, 1e27,
+                                                  1e8, 1e10, 1e3, 1e27, 1};
+    template <class A>
+    static void call(std::array<A, 11>& in, std::array<A, 5>& out) {
+        A y0[3], din[3], y[3], dout[3] = {};   // dout: not a slot (NaN on this path), seed 0
+        for (int i = 0; i < 3; ++i) { y0[i] = in[1 + i]; din[i] = in[6 + i]; y[i] = out[i]; }
+        ctl_t<A> hn{};
+        int status = -1;
+        if constexpr (is_ad<A>) evolve_step_adj(in[0], y0, in[4], in[5], din, REUSE, in[9], in[10], EPS, DIR, PH, y, dout, out[3], hn, status, out[4]);
+        else out[4] = evolve_step(in[0], y0, in[4], in[5], din, REUSE, in[9], in[10], A(EPS), DIR, PH, y, dout, out[3], hn, status);
+        CHECK(status == 2);   // the path under test was taken
+        for (int i = 0; i < 3; ++i) { in[1 + i] = y0[i]; in[6 + i] = din[i]; out[i] = y[i]; }
+    }
+};
+template <int REUSE, double EPS, int DIR, int PH>
+using evolve_step_bad_pack = io_pack<evolve_step_bad_call<REUSE, EPS, DIR, PH>>;
+// inside-out Ice Ih at 0.064 GPa, reused start derivative, a step of 6.8e24-8e24 g toward an interval end 6.4e25 g
+// past the step start (beyond the surface at 3.79e24 g): a stage reaches P < 0
+inline const auto evolve_step_bad = [] {
+    const std::array<double, 10> s = {6.201322752325966e+27, 664180182.9308877, 640810435.52756405, 218, 8e24,
+                                      1.9456632319155324e-19, -1.692413994439929e-16, 0.0, 0.92715135454688113, 6.2051158e27};
+    const st20e x = evolve_state(s, 1, 8);
+    aad::verify::io_spec<16> sp{"hidden:evolve_step/ebadfunc", {}, {}, {}, {}};
+    const double rel[11] = {1e-3, 1e-4, 1e-3, 1e-3, 0, 1e-3, 1e-6, 1e-6, 1e-6, 2e-2, 1e-4};
+    const auto& sc = evolve_step_bad_call<1, 1e-12, 1, 7>::sc;
+    std::array<double, 16> b{};
+    for (int i = 0; i < 11; ++i) b[i] = x[i];
+    for (int i = 0; i < 16; ++i) sp.io[i] = i >= 11;
+    for (int i = 0; i < 11; ++i) {
+        const double lo = b[i] * (1 - rel[i]), hi = b[i] * (1 + rel[i]);
+        sp.domain[i] = {std::min(lo, hi), std::max(lo, hi)};
+        if (lo == hi && i != 4) sp.domain[i] = {-1e-6 * sc[i], 1e-6 * sc[i]};
+    }
+    sp.domain[4] = {0.85 * b[4], b[4]};
+    for (int i = 11; i < 16; ++i) sp.domain[i] = {-sc[i], sc[i]};
+    sp.v1_points = {b};
+    auto b2 = b;
+    b2[4] = 4e24;   // the shortest step on this path (two stages NaN)
+    sp.v23_points = {b, b2};
+    return in_slots(sp, sc);
+}();
 }  // namespace hidden

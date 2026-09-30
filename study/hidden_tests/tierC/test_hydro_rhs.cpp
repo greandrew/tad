@@ -14,3 +14,9 @@ using P2 = hidden::hydro_rhs_pack<1, 0>;
 HIDDEN_VERIFY_IO("hydro_rhs outside-in Brg", hidden::hydro_rhs_out5, [](auto&... a) { P0::run(a...); }, [](auto&... a) { P0::run(a...); })
 HIDDEN_VERIFY_IO("hydro_rhs outside-in Fo", hidden::hydro_rhs_out2, [](auto&... a) { P1::run(a...); }, [](auto&... a) { P1::run(a...); })
 HIDDEN_VERIFY_IO("hydro_rhs inside-out Fe", hidden::hydro_rhs_in0, [](auto&... a) { P2::run(a...); }, [](auto&... a) { P2::run(a...); })
+// Stage B (C4): the ice phases
+HIDDEN_VERIFY_IO("hydro_rhs outside-in Ice Ih", hidden::hydro_rhs_out7, [](auto&... a) { hidden::hydro_rhs_pack<-1, 7>::run(a...); }, [](auto&... a) { hidden::hydro_rhs_pack<-1, 7>::run(a...); })
+HIDDEN_VERIFY_IO("hydro_rhs outside-in Ice VI", hidden::hydro_rhs_out9, [](auto&... a) { hidden::hydro_rhs_pack<-1, 9>::run(a...); }, [](auto&... a) { hidden::hydro_rhs_pack<-1, 9>::run(a...); })
+HIDDEN_VERIFY_IO("hydro_rhs outside-in Ice VII", hidden::hydro_rhs_out10, [](auto&... a) { hidden::hydro_rhs_pack<-1, 10>::run(a...); }, [](auto&... a) { hidden::hydro_rhs_pack<-1, 10>::run(a...); })
+HIDDEN_VERIFY_IO("hydro_rhs outside-in Ice X", hidden::hydro_rhs_out11, [](auto&... a) { hidden::hydro_rhs_pack<-1, 11>::run(a...); }, [](auto&... a) { hidden::hydro_rhs_pack<-1, 11>::run(a...); })
+HIDDEN_VERIFY_IO("hydro_rhs inside-out Ice VII", hidden::hydro_rhs_in10, [](auto&... a) { hidden::hydro_rhs_pack<1, 10>::run(a...); }, [](auto&... a) { hidden::hydro_rhs_pack<1, 10>::run(a...); })

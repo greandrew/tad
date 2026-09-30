@@ -116,4 +116,39 @@ inline const auto integrate_layer_core_in = integrate_layer_spec<il_core_in>("hi
     layer_state({3e+26, 170489731.48810592, 3628549463375.0361, 579.94060053255907, 7.2531501695573342e+24, 14.159045384584212, 4.0e+26, layer_Mtot}),
     {},
     {layer_state({1e14, 11705.053506211831, 4494394793979.0498, 616.74608539221947, 2.5e13, 14.886451291215568, 1.1944400000000001e+27, layer_Mtot})});
+// ---- Stage B (C4): the hydrosphere (layer 2) of three-layer planets, 218 K surface ----
+// Outside-in from the surface of Rice's median planet (B1: 1.039 M_earth, 0.307/0.624/0.069; M_tot 6.2051158e27 g):
+// Ice Ih -> Dummy (P = 0.208566 GPa) -> VI (0.6324 GPa) -> VII (the Dunaeva curve, 2.062 GPa / 231 K), three
+// located switches, the base at 8.3 GPa / 277 K below Ice VII's 300 K reference (V1 valid). B2 (0.47/0.368/0.162)
+// passes 300 K in Ice VII (base 23 GPa / 398 K), where the density has a slope kink that the step control does
+// not locate: V2/V3 only. B3 (0.10/0.45/0.45) reaches Ice X (P = 30.9 GPa, isothermal): V2/V3 only.
+inline constexpr double layer_Mtot_B = 6.2051158e27;
+using il_water = integrate_layer_call<-1, 2, 7, 1e15, 1e-12, true>;
+inline const auto integrate_layer_water = integrate_layer_spec<il_water>("hidden:integrate_layer/water",
+    layer_state({0, 664919796.34522021, 1e5, 218, 47201018668277272, 0.92102755436654993, 4.2815299020000038e+26, layer_Mtot_B}),
+    {layer_state({0, 664919796.34522021, 1e5, 218, 47201018668277272, 0.92102755436654993, 1e25, layer_Mtot_B})},   // Ice Ih only
+    {});
+inline const auto integrate_layer_water_b2 = integrate_layer_spec<il_water>("hidden:integrate_layer/water/b2",
+    layer_state({0, 666399002.53287649, 1e5, 218, 47622443155963472, 0.92102755436654993, 1.0052287596000002e+27, layer_Mtot_B}), {}, {});
+inline const auto integrate_layer_water_b3 = integrate_layer_spec<il_water>("hidden:integrate_layer/water/b3",
+    layer_state({0, 784158612.84736609, 1e5, 218, 91304038284271376, 0.92102755436654993, 2.7923021099999997e+27, layer_Mtot_B}), {}, {});
+// Ice VI -> VII at ode_tol 1e-6: the crossing step is long, the curve (not a line) is located (V2/V3)
+using il_vi_loose = integrate_layer_call<-1, 2, 9, 1e15, 1e-6, false, 1e12>;
+inline const auto integrate_layer_vi_loose = integrate_layer_spec<il_vi_loose>("hidden:integrate_layer/vi/1e-6",
+    layer_state({3.6915e25, 659102822.75361466, 6324001487.7953959, 218.00000137378885, 1e24, 1.3251469302414867, 1.5e26, layer_Mtot_B}), {}, {});
+// inside-out through the hydrosphere of B1 from Ice VII (4.1 GPa) to 1e25 g below the surface (Ice Ih, ~0.17 GPa,
+// far from the P_stop test, which a closer end would let a V1 perturbation trip): VII -> VI (curve), VI -> Dummy,
+// Dummy -> Ih in reverse
+using il_water_in = integrate_layer_call<1, 2, 10, 1e5, 1e-12>;
+inline const auto integrate_layer_water_in = integrate_layer_spec<il_water_in>("hidden:integrate_layer/water/in",
+    layer_state({5.9781241000091534e+27, 635199528.60619032, 41391960505.754204, 246.42811694264458, 1e23, 1.678521030960207, 6.1951158e+27, layer_Mtot_B}),
+    {}, {});
+// inside-out Ice Ih from 0.064 GPa toward an end 1 % past the surface, stopping at P <= 1e5 microbar: steps that
+// pass the surface give P < 0 (density NaN), GSL_EBADFUNC, and the step is halved and retried (about 20-27 retries,
+// ~100 non-finite stage densities, counted in an instrumented copy): the non-finite retry path C2's hidden tests
+// never reached. The end state stops where P first drops below P_stop (V2/V3 only).
+using il_halving = integrate_layer_call<1, 2, 7, 1e5, 1e-12>;
+inline const auto integrate_layer_halving = integrate_layer_spec<il_halving>("hidden:integrate_layer/ebadfunc-halving",
+    layer_state({6.201322752325966e+27, 664180182.9308877, 640810435.52756405, 218, 4e24, 0.92715135454688136, 6.267166958e+27, layer_Mtot_B}),
+    {}, {});
 }  // namespace hidden

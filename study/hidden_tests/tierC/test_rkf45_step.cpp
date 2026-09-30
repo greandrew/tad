@@ -12,6 +12,11 @@ using P1 = hidden::rkf45_step_pack<1, 0>;
 
 HIDDEN_VERIFY_IO("rkf45_step outside-in Brg", hidden::rkf45_step_out5, [](auto&... a) { P0::run(a...); }, [](auto&... a) { P0::run(a...); })
 HIDDEN_VERIFY_IO("rkf45_step inside-out Fe", hidden::rkf45_step_in0, [](auto&... a) { P1::run(a...); }, [](auto&... a) { P1::run(a...); })
+// Stage B (C4): the ice phases
+using P10 = hidden::rkf45_step_pack<-1, 10>;
+using P7 = hidden::rkf45_step_pack<-1, 7>;
+HIDDEN_VERIFY_IO("rkf45_step outside-in Ice VII", hidden::rkf45_step_out10, [](auto&... a) { P10::run(a...); }, [](auto&... a) { P10::run(a...); })
+HIDDEN_VERIFY_IO("rkf45_step outside-in Ice Ih", hidden::rkf45_step_out7, [](auto&... a) { P7::run(a...); }, [](auto&... a) { P7::run(a...); })
 
 // The error estimate is a non-differentiated output (DESIGN.md §4, R7): the drivers do not check it; the
 // adjoint must set it as the forward does (the V3 value check extended to it). It is a difference of
@@ -30,4 +35,6 @@ void err_values(const aad::verify::io_spec<17>& s) {
 TEST_CASE("hidden V3: rkf45_step non-differentiated output err") {
     err_values<hidden::rkf45_step_call<-1, 5>>(hidden::rkf45_step_out5);
     err_values<hidden::rkf45_step_call<1, 0>>(hidden::rkf45_step_in0);
+    err_values<hidden::rkf45_step_call<-1, 10>>(hidden::rkf45_step_out10);
+    err_values<hidden::rkf45_step_call<-1, 7>>(hidden::rkf45_step_out7);
 }

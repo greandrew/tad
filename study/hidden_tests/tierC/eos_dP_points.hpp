@@ -48,4 +48,15 @@ inline const auto eos_dP_5_0 = eos_dP_spec("hidden:eos_dP/5/rho", 5, 0, {{4.2, 3
 inline const auto eos_dP_5_1 = eos_dP_spec("hidden:eos_dP/5/T", 5, 1, {{4.2, 300}, {5.5, 300}, {5.5, 1000}});
 inline const auto eos_dP_6_0 = eos_dP_spec("hidden:eos_dP/6/rho", 6, 0, {{5.0, 300}, {6.0, 300}, {6.0, 2000}});
 inline const auto eos_dP_6_1 = eos_dP_spec("hidden:eos_dP/6/T", 6, 1, {{5.0, 300}, {6.0, 300}, {6.0, 2000}});
+// Stage B (C4): the ice phases, cold curve only; dP/dT is an exact 0 (V1's absolute branch, V2 exact)
+inline const auto eos_dP_7_0 = eos_dP_spec("hidden:eos_dP/7/rho", 7, 0, {});
+inline const auto eos_dP_7_1 = eos_dP_spec("hidden:eos_dP/7/T", 7, 1, {});
+inline const auto eos_dP_8_0 = eos_dP_spec("hidden:eos_dP/8/rho", 8, 0, {});
+inline const auto eos_dP_8_1 = eos_dP_spec("hidden:eos_dP/8/T", 8, 1, {});
+inline const auto eos_dP_9_0 = eos_dP_spec("hidden:eos_dP/9/rho", 9, 0, {});
+inline const auto eos_dP_9_1 = eos_dP_spec("hidden:eos_dP/9/T", 9, 1, {});
+inline const auto eos_dP_10_0 = eos_dP_spec("hidden:eos_dP/10/rho", 10, 0, {});
+inline const auto eos_dP_10_1 = eos_dP_spec("hidden:eos_dP/10/T", 10, 1, {});
+inline const auto eos_dP_11_0 = eos_dP_spec("hidden:eos_dP/11/rho", 11, 0, {});
+inline const auto eos_dP_11_1 = eos_dP_spec("hidden:eos_dP/11/T", 11, 1, {});
 }  // namespace hidden

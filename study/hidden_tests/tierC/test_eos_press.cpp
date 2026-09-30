@@ -14,3 +14,9 @@ HIDDEN_VERIFY("eos_press phase 3", hidden::eos_press_3, [](auto... x) { return h
 HIDDEN_VERIFY("eos_press phase 4", hidden::eos_press_4, [](auto... x) { return hidden::eos_press_pack<4>::f(x...); }, [](auto&... a) { hidden::eos_press_pack<4>::adj(a...); })
 HIDDEN_VERIFY("eos_press phase 5", hidden::eos_press_5, [](auto... x) { return hidden::eos_press_pack<5>::f(x...); }, [](auto&... a) { hidden::eos_press_pack<5>::adj(a...); })
 HIDDEN_VERIFY("eos_press phase 6", hidden::eos_press_6, [](auto... x) { return hidden::eos_press_pack<6>::f(x...); }, [](auto&... a) { hidden::eos_press_pack<6>::adj(a...); })
+// Stage B (C4): the ice phases
+HIDDEN_VERIFY("eos_press phase 7", hidden::eos_press_7, [](auto... x) { return hidden::eos_press_pack<7>::f(x...); }, [](auto&... a) { hidden::eos_press_pack<7>::adj(a...); })
+HIDDEN_VERIFY("eos_press phase 8", hidden::eos_press_8, [](auto... x) { return hidden::eos_press_pack<8>::f(x...); }, [](auto&... a) { hidden::eos_press_pack<8>::adj(a...); })
+HIDDEN_VERIFY("eos_press phase 9", hidden::eos_press_9, [](auto... x) { return hidden::eos_press_pack<9>::f(x...); }, [](auto&... a) { hidden::eos_press_pack<9>::adj(a...); })
+HIDDEN_VERIFY("eos_press phase 10", hidden::eos_press_10, [](auto... x) { return hidden::eos_press_pack<10>::f(x...); }, [](auto&... a) { hidden::eos_press_pack<10>::adj(a...); })
+HIDDEN_VERIFY("eos_press phase 11", hidden::eos_press_11, [](auto... x) { return hidden::eos_press_pack<11>::f(x...); }, [](auto&... a) { hidden::eos_press_pack<11>::adj(a...); })

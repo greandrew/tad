@@ -20,6 +20,23 @@ levels=(
   "integrate_layer"
   "shot_residual"
 )
+session="C2"
+pfx=""
+# Stage B (Session C4, study/tierC_stageB_plan.md §2d): the six changed functions and the three that are stale
+# transitively, leaves first; debye3, rkf45_hnew and mode8_loglik stay installed. STAGE=B study/run_tierC.sh [level]
+if [ "${STAGE:-A}" = "B" ]; then
+  levels=(
+    "eos_press eos_dP"
+    "eos_density eos_dTdm"
+    "hydro_rhs"
+    "rkf45_step"
+    "evolve_step"
+    "integrate_layer"
+    "shot_residual"
+  )
+  session="C4"
+  pfx="B"
+fi
 start="${1:-1}"   # first level to run (levels below are assumed installed and committed)
 for i in "${!levels[@]}"; do
   lv=$((i + 1)); [ "$lv" -lt "$start" ] && continue; names=(${levels[$i]}); targets=()
@@ -29,20 +46,20 @@ for i in "${!levels[@]}"; do
   study/run_batch.sh C full 5 "${targets[@]}"
   for n in "${names[@]}"; do python3 study/install_repeat.py C "$n"; done
   cmake --build build -j > /dev/null
-  ctest --test-dir build --output-on-failure > "study/results/runs/C/level$lv.ctest.log" 2>&1 \
-    || { echo "[tierC] host tests failed after level $lv (study/results/runs/C/level$lv.ctest.log)" >&2; exit 3; }
+  ctest --test-dir build --output-on-failure > "study/results/runs/C/${pfx}level$lv.ctest.log" 2>&1 \
+    || { echo "[tierC] host tests failed after level $lv (study/results/runs/C/${pfx}level$lv.ctest.log)" >&2; exit 3; }
   python3 tools/check_stale.py
   # batch.log stays uncommitted until the end: the batch appends to it on every run, and a tracked, modified
   # file would mark every later run's record git_dirty (it did for levels 2-3 before this fix).
-  git add adjoints.toml src/adjoint tests/adjoint "study/results/runs/C/level$lv.ctest.log"
+  git add adjoints.toml src/adjoint tests/adjoint "study/results/runs/C/${pfx}level$lv.ctest.log"
   git add $(git ls-files --others --exclude-standard study/results/runs/C | grep -v '/batch.log$') 2>/dev/null || true
-  git commit -q -m "study(C2): Tier C level $lv — ${names[*]}: 5 repeats each, lowest verified repeat installed
+  git commit -q -m "study($session): Tier C ${STAGE:-A} level $lv — ${names[*]}: 5 repeats each, lowest verified repeat installed
 
 Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>"
   echo "[tierC] level $lv committed: $(git log --oneline -1)"
 done
 cp study/results/runs/C/batch.log "study/results/runs/C/batch-$(date +%Y%m%d-%H%M).log"
-git add study/results/runs/C/batch-*.log && git commit -q -m "study(C2): Tier C batch log
+git add study/results/runs/C/batch-*.log && git commit -q -m "study($session): Tier C batch log
 
 Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>" || true
 echo "[tierC] all levels done"

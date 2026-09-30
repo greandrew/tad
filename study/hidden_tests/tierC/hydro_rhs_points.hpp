@@ -52,4 +52,31 @@ inline const auto hydro_rhs_in0 = hydro_rhs_spec("hidden:hydro_rhs/in/0",
     {3e26, 170489731.48810592, 3628549463375.0361, 579.94060053255907, 5.9722e27, 14.159045384584212, 0, 0, 0, 0},
     {{8e26, 240000000, 2.9e12, 560, 5.9722e27, 13.3, 0, 0, 0, 0}},
     {{1e14, 11736.844847359436, 4.3437e12, 610, 5.9722e27, 14.765810823007181, 0, 0, 0, 0}});   // the central ball
+// Stage B (C4): the ice phases, states from Rice's median planet (1.039 M_earth, M_tot 6.2051158e27 g, 218 K
+// surface; x = M_tot - m outside-in) and from its wetter neighbour (Ice VII above 300 K).
+inline constexpr double rhs_Mtot_B = 6.2051158e27;
+// outside-in Ice Ih; V2/V3 also 2e-3 GPa below the Ih/Dummy line (P = 0.208566 GPa)
+inline const auto hydro_rhs_out7 = hydro_rhs_spec("hidden:hydro_rhs/out/7",
+    {3.7930476740339429e+24, 664180182.9308877, 640810435.52756405, 218, rhs_Mtot_B, 0.92715135454688136, 0, 0, 0, 0},
+    {{1e24, 664700000, 2e8, 218, rhs_Mtot_B, 0.923, 0, 0, 0, 0}},
+    {{1.2e25, 663000000, 2.06566e9, 218, rhs_Mtot_B, 0.95, 0, 0, 0, 0},
+     {0, 664919796.34522021, 1e5, 218, rhs_Mtot_B, 0.92102755436654993, 0, 0, 0, 0}});   // the surface
+// outside-in Ice VI (thermal expansion below T0) and Ice VII below and above T0 = 300 K
+inline const auto hydro_rhs_out9 = hydro_rhs_spec("hidden:hydro_rhs/out/9",
+    {3.6915e25, 659102822.75361466, 6324001487.7953959, 218.00000137378885, rhs_Mtot_B, 1.3251469302414867, 0, 0, 0, 0},
+    {{5e25, 657000000, 9e9, 221, rhs_Mtot_B, 1.35, 0, 0, 0, 0}},
+    {{8.4625e25, 652598457.51496613, 14739620023.201445, 225.72464160473245, rhs_Mtot_B, -1.0, 0, 0, 0, 0}});   // guess reset
+inline const auto hydro_rhs_out10 = hydro_rhs_spec("hidden:hydro_rhs/out/10",
+    {2.2699169999084657e+26, 635199528.60619032, 41391960505.754204, 246.42811694264458, rhs_Mtot_B, 1.678521030960207, 0, 0, 0, 0},
+    {{8.2012300290500403e+26, 568765710.83709204, 177545542034.1474, 352.04151508176079, rhs_Mtot_B, 2.1304644488814173, 0, 0, 0, 0}},
+    {{8.2012300290500403e+26, 568765710.83709204, 177545542034.1474, 300, rhs_Mtot_B, 2.13, 0, 0, 0, 0},   // T = T0
+     {9.8716237976731249e+26, 549322063.85438824, 225715775161.99948, 393.30367928979871, rhs_Mtot_B, 2.2399080522169426, 0, 0, 0, 0}});
+// outside-in Ice X (isothermal)
+inline const auto hydro_rhs_out11 = hydro_rhs_spec("hidden:hydro_rhs/out/11",
+    {2.3647749818036852e+27, 568783997.26800537, 309000000055.08331, 471.09620295257292, rhs_Mtot_B, 2.4143724816752967, 0, 0, 0, 0},
+    {}, {});
+// inside-out Ice VII
+inline const auto hydro_rhs_in10 = hydro_rhs_spec("hidden:hydro_rhs/in/10",
+    {5.9781241000091534e+27, 635199528.60619032, 41391960505.754204, 246.42811694264458, rhs_Mtot_B, 1.678521030960207, 0, 0, 0, 0},
+    {}, {});
 }  // namespace hidden

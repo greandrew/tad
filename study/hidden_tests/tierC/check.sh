@@ -29,7 +29,7 @@ stub rkf45_step "$A, $A, $V3, $V3, $A, $A, int, int, $V3, T (&)[3], $V3, $A"
 stub rkf45_hnew "$A, $V3, $V3, T, $A"
 stub evolve_step "$A, $V3, $A, $A, $V3, int, $A, $A, T, int, int, $V3, $V3, $A, T&, int&, $A"
 stub integrate_layer "$A, $V3, $A, $A, $A, $A, T, T, int, int, int, aad::ad<T> (&)[4], T (&)[4]"
-stub shot_residual "$A, $A, $A, $A, $A, T, T, T, $V3"
+stub shot_residual "$A, $A, $A, $A, $A, $A, T, T, T, $V3"   # Stage B: fm added (C4)
 stub mode8_loglik "$A, $A, T, T, T, T, $A"
 for t in "$here"/test_*.cpp; do
     n="$(basename "$t" .cpp)"

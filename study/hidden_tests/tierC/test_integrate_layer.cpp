@@ -19,6 +19,15 @@ HIDDEN_VERIFY_IO_23("integrate_layer Brg-PPv 1e-6", hidden::integrate_layer_brg_
                     [](auto&... a) { hidden::io_pack<hidden::il_brg_loose>::run(a...); })
 LAYER_CASE("integrate_layer core outside-in", integrate_layer_core_out, il_core_out)
 LAYER_CASE("integrate_layer core inside-out", integrate_layer_core_in, il_core_in)
+// Stage B (C4): the hydrosphere
+LAYER_CASE("integrate_layer hydrosphere B1", integrate_layer_water, il_water)
+LAYER_CASE("integrate_layer hydrosphere inside-out", integrate_layer_water_in, il_water_in)
+#define LAYER_CASE_23(LABEL, SPEC, CALL) \
+    HIDDEN_VERIFY_IO_23(LABEL, hidden::SPEC, [](auto&... a) { hidden::io_pack<hidden::CALL>::run(a...); }, [](auto&... a) { hidden::io_pack<hidden::CALL>::run(a...); })
+LAYER_CASE_23("integrate_layer hydrosphere B2 (Ice VII above 300 K)", integrate_layer_water_b2, il_water)
+LAYER_CASE_23("integrate_layer hydrosphere B3 (Ice X)", integrate_layer_water_b3, il_water)
+LAYER_CASE_23("integrate_layer Ice VI-VII 1e-6", integrate_layer_vi_loose, il_vi_loose)
+LAYER_CASE_23("integrate_layer EBADFUNC halving", integrate_layer_halving, il_halving)
 
 // ctl (last suggested step, the grid point before the last: mass, P, T) is a non-differentiated output
 // (DESIGN.md §4, R7): the drivers do not check it; the adjoint must set it as the forward does (the V3
@@ -45,4 +54,10 @@ TEST_CASE("hidden V3: integrate_layer non-differentiated outputs ctl") {
     ctl_values<hidden::il_brg_loose>(hidden::integrate_layer_brg_loose);
     ctl_values<hidden::il_core_out>(hidden::integrate_layer_core_out);
     ctl_values<hidden::il_core_in>(hidden::integrate_layer_core_in);
+    ctl_values<hidden::il_water>(hidden::integrate_layer_water);
+    ctl_values<hidden::il_water>(hidden::integrate_layer_water_b2);
+    ctl_values<hidden::il_water>(hidden::integrate_layer_water_b3);
+    ctl_values<hidden::il_vi_loose>(hidden::integrate_layer_vi_loose);
+    ctl_values<hidden::il_water_in>(hidden::integrate_layer_water_in);
+    ctl_values<hidden::il_halving>(hidden::integrate_layer_halving);
 }

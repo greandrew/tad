@@ -6,6 +6,7 @@
 //                                 three-layer shot_residual<double>, at the Stage B points (B1-B3, their 7-point
 //                                 stars, near-face points, f_water = 0); compares R, Pc, Tc and F at MAGRATHEA's
 //                                 last trial point.
+//   check_b solve <set> M fc fm  the extracted solve at theta, prints x*
 //   check_b q6 [loose|tight] [B1|B2|B3|all]
 //                                 dual<double> through shot_residual at x*: J = dF/dx and dF/dtheta from 6 tangents,
 //                                 dR/dtheta by the implicit-function rule, against central differences of the full
@@ -23,6 +24,7 @@
 #include "src/forward/tierC/shot_residual.hpp"
 
 #include <chrono>
+#include <cstdlib>
 #include <cstdio>
 #include <cstring>
 #include <numeric>
@@ -342,5 +344,10 @@ int main(int argc, char** argv) {
     }
     if (std::strcmp(argv[1], "equiv") == 0) stageb::equiv();
     if (std::strcmp(argv[1], "q6") == 0) stageb::q6(argc > 3 ? argv[3] : "all");
+    if (std::strcmp(argv[1], "solve") == 0 && argc > 5) {   // check_b solve <set> M fc fm: the extracted solve's x*
+        const stageb::Theta t{std::atof(argv[3]), std::atof(argv[4]), std::atof(argv[5]), "solve"};
+        const stageb::Solve s = stageb::solve_extracted(t);
+        std::printf("ok %d R %.17g x* %.17g %.17g %.17g rounds %d hybrids %d\n", s.ok, s.R, s.x[0], s.x[1], s.x[2], s.rounds, s.hybrid_iter);
+    }
     return 0;
 }

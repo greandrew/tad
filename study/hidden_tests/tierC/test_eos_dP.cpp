@@ -28,3 +28,15 @@ HIDDEN_VERIFY("eos_dP phase 5 d/drho", hidden::eos_dP_5_0, [](auto... x) { retur
 HIDDEN_VERIFY("eos_dP phase 5 d/dT", hidden::eos_dP_5_1, [](auto... x) { return P7::f(x...); }, [](auto&... a) { P7::adj(a...); })
 HIDDEN_VERIFY("eos_dP phase 6 d/drho", hidden::eos_dP_6_0, [](auto... x) { return P8::f(x...); }, [](auto&... a) { P8::adj(a...); })
 HIDDEN_VERIFY("eos_dP phase 6 d/dT", hidden::eos_dP_6_1, [](auto... x) { return P9::f(x...); }, [](auto&... a) { P9::adj(a...); })
+
+// Stage B (C4): the ice phases
+HIDDEN_VERIFY("eos_dP phase 7 rho", hidden::eos_dP_7_0, [](auto... x) { return hidden::eos_dP_pack<7, 0>::f(x...); }, [](auto&... a) { hidden::eos_dP_pack<7, 0>::adj(a...); })
+HIDDEN_VERIFY("eos_dP phase 7 T", hidden::eos_dP_7_1, [](auto... x) { return hidden::eos_dP_pack<7, 1>::f(x...); }, [](auto&... a) { hidden::eos_dP_pack<7, 1>::adj(a...); })
+HIDDEN_VERIFY("eos_dP phase 8 rho", hidden::eos_dP_8_0, [](auto... x) { return hidden::eos_dP_pack<8, 0>::f(x...); }, [](auto&... a) { hidden::eos_dP_pack<8, 0>::adj(a...); })
+HIDDEN_VERIFY("eos_dP phase 8 T", hidden::eos_dP_8_1, [](auto... x) { return hidden::eos_dP_pack<8, 1>::f(x...); }, [](auto&... a) { hidden::eos_dP_pack<8, 1>::adj(a...); })
+HIDDEN_VERIFY("eos_dP phase 9 rho", hidden::eos_dP_9_0, [](auto... x) { return hidden::eos_dP_pack<9, 0>::f(x...); }, [](auto&... a) { hidden::eos_dP_pack<9, 0>::adj(a...); })
+HIDDEN_VERIFY("eos_dP phase 9 T", hidden::eos_dP_9_1, [](auto... x) { return hidden::eos_dP_pack<9, 1>::f(x...); }, [](auto&... a) { hidden::eos_dP_pack<9, 1>::adj(a...); })
+HIDDEN_VERIFY("eos_dP phase 10 rho", hidden::eos_dP_10_0, [](auto... x) { return hidden::eos_dP_pack<10, 0>::f(x...); }, [](auto&... a) { hidden::eos_dP_pack<10, 0>::adj(a...); })
+HIDDEN_VERIFY("eos_dP phase 10 T", hidden::eos_dP_10_1, [](auto... x) { return hidden::eos_dP_pack<10, 1>::f(x...); }, [](auto&... a) { hidden::eos_dP_pack<10, 1>::adj(a...); })
+HIDDEN_VERIFY("eos_dP phase 11 rho", hidden::eos_dP_11_0, [](auto... x) { return hidden::eos_dP_pack<11, 0>::f(x...); }, [](auto&... a) { hidden::eos_dP_pack<11, 0>::adj(a...); })
+HIDDEN_VERIFY("eos_dP phase 11 T", hidden::eos_dP_11_1, [](auto... x) { return hidden::eos_dP_pack<11, 1>::f(x...); }, [](auto&... a) { hidden::eos_dP_pack<11, 1>::adj(a...); })

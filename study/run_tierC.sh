@@ -43,7 +43,7 @@ for i in "${!levels[@]}"; do
   for n in "${names[@]}"; do targets+=("$F/$n.hpp::$n"); done
   echo "[tierC] level $lv: ${names[*]}"
   [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "[tierC] tree not clean before level $lv" >&2; exit 2; }
-  study/run_batch.sh C full 5 "${targets[@]}"
+  study/run_batch.sh C full "${REPEATS:-5}" "${targets[@]}"   # REPEATS=1 (C4): one derivation per function
   for n in "${names[@]}"; do python3 study/install_repeat.py C "$n"; done
   cmake --build build -j > /dev/null
   # Stage B: the adjoints of later levels are still the stale Stage A ones (their tests differentiate the old

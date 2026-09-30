@@ -94,6 +94,25 @@ void state(std::mt19937_64& g, int p, double& rho, double& T, double& P) {
     T = uni(g, 300, 3000);
     P = eos_press(rho, T, p) * 1e10;
 }
+// the ice phases 7-11 (Ih, Dummy, VI, VII, X): a pressure in the phase's range, a hydrosphere temperature (VI and
+// VII on both sides of their 300 K reference), the density from eos_density
+void state_ice(std::mt19937_64& g, int p, double& rho, double& T, double& P) {
+    const double Plo[5] = {1e5, 2.1e9, 6.4e9, 2.1e10, 3.1e11}, Phi[5] = {2e9, 6.3e9, 2.2e10, 3e11, 8e11};
+    const double Tlo[5] = {150, 150, 220, 230, 300}, Thi[5] = {270, 270, 350, 450, 500};
+    P = uni(g, Plo[p - 7], Phi[p - 7]);
+    T = uni(g, Tlo[p - 7], Thi[p - 7]);
+    rho = eos_density(P, T, -1.0, p);
+}
+// point i's phase and state: the seven core and mantle phases, or (ICE) the five ice phases
+template <bool ICE>
+int phase_of(int i) { return ICE ? 7 + i % 5 : i % 7; }
+template <bool ICE>
+int cycle_of(int i) { return ICE ? i / 5 : i / 7; }
+template <bool ICE>
+void state_t(std::mt19937_64& g, int p, double& rho, double& T, double& P) {
+    if (ICE) state_ice(g, p, rho, T, P);
+    else state(g, p, rho, T, P);
+}
 
 template <int N>
 AAD_HD ad<double> (&arr(ad<double>* s))[N] { return *reinterpret_cast<ad<double>(*)[N]>(s); }
@@ -143,65 +162,69 @@ struct f_loglik {
     template <class S> AAD_HD static void fwd(const S* x, const int*, S* y) { y[0] = mode8_loglik(x[0], x[1], S(1.039), S(0.031), S(1.045), S(0.013)); }
     AAD_HD static void adj(ad<double>* s, const int*) { mode8_loglik_adj(s[0], s[1], 1.039, 0.031, 1.045, 0.013, s[2]); }
 };
+template <bool ICE = false>
 struct f_press {
-    static constexpr const char* name = "eos_press";
+    static constexpr const char* name = ICE ? "eos_press (ice)" : "eos_press";
     static constexpr int NI = 2, NO = 1, NK = 1;   // rho, T | P (GPa); k: phase
-    static void input(std::mt19937_64& g, int i, double* x, int* k) { double P; k[0] = i % 7; state(g, k[0], x[0], x[1], P); }
+    static void input(std::mt19937_64& g, int i, double* x, int* k) { double P; k[0] = phase_of<ICE>(i); state_t<ICE>(g, k[0], x[0], x[1], P); }
     AAD_HD static double sc(int j) { const double u[3] = {1, 1e3, 1}; return u[j]; }
     AAD_HD static bool is_const(int) { return false; }
     template <class S> AAD_HD static void fwd(const S* x, const int* k, S* y) { y[0] = eos_press(x[0], x[1], k[0]); }
     AAD_HD static void adj(ad<double>* s, const int* k) { eos_press_adj(s[0], s[1], k[0], s[2]); }
 };
-template <int WRT>
+template <int WRT, bool ICE = false>
 struct f_dP {
-    static constexpr const char* name = WRT == 0 ? "eos_dP (wrt rho)" : "eos_dP (wrt T)";
+    static constexpr const char* name = WRT == 0 ? (ICE ? "eos_dP (wrt rho, ice)" : "eos_dP (wrt rho)") : (ICE ? "eos_dP (wrt T, ice)" : "eos_dP (wrt T)");
     static constexpr int NI = 2, NO = 1, NK = 1;   // rho, T | dP/drho or dP/dT; k: phase
-    static void input(std::mt19937_64& g, int i, double* x, int* k) { double P; k[0] = i % 7; state(g, k[0], x[0], x[1], P); }
+    static void input(std::mt19937_64& g, int i, double* x, int* k) { double P; k[0] = phase_of<ICE>(i); state_t<ICE>(g, k[0], x[0], x[1], P); }
     AAD_HD static double sc(int j) { const double u[3] = {1, 1e3, WRT == 0 ? 1.0 : 1e-3}; return u[j]; }
     AAD_HD static bool is_const(int) { return false; }
     template <class S> AAD_HD static void fwd(const S* x, const int* k, S* y) { y[0] = eos_dP(x[0], x[1], k[0], WRT); }
     AAD_HD static void adj(ad<double>* s, const int* k) { eos_dP_adj(s[0], s[1], k[0], WRT, s[2]); }
 };
+template <bool ICE = false>
 struct f_density {
-    static constexpr const char* name = "eos_density";
+    static constexpr const char* name = ICE ? "eos_density (ice)" : "eos_density";
     static constexpr int NI = 3, NO = 1, NK = 1;   // P, T, rho_guess | rho; k: phase
     static void input(std::mt19937_64& g, int i, double* x, int* k) {
         double rho;
-        k[0] = i % 7;
-        state(g, k[0], rho, x[1], x[0]);
-        x[2] = (i / 7) % 2 ? 0.97 * rho : -1.0;   // a guess, or none (-1)
+        k[0] = phase_of<ICE>(i);
+        state_t<ICE>(g, k[0], rho, x[1], x[0]);
+        x[2] = cycle_of<ICE>(i) % 2 ? 0.97 * rho : -1.0;   // a guess, or none (-1)
     }
     AAD_HD static double sc(int j) { const double u[4] = {1e10, 1e3, 1, 1}; return u[j]; }
     AAD_HD static bool is_const(int) { return false; }
     template <class S> AAD_HD static void fwd(const S* x, const int* k, S* y) { y[0] = eos_density(x[0], x[1], x[2], k[0]); }
     AAD_HD static void adj(ad<double>* s, const int* k) { eos_density_adj(s[0], s[1], s[2], k[0], s[3]); }
 };
+template <bool ICE = false>
 struct f_dTdm {
-    static constexpr const char* name = "eos_dTdm";
+    static constexpr const char* name = ICE ? "eos_dTdm (ice)" : "eos_dTdm";
     static constexpr int NI = 4, NO = 1, NK = 1;   // m, r, rho, T | dT/dm; k: phase
     static void input(std::mt19937_64& g, int i, double* x, int* k) {
         double P;
-        k[0] = i % 7;
-        state(g, k[0], x[2], x[3], P);
-        x[0] = uni(g, 1e26, 5e27);
-        x[1] = uni(g, 1e8, 6e8);
+        k[0] = phase_of<ICE>(i);
+        state_t<ICE>(g, k[0], x[2], x[3], P);
+        x[0] = ICE ? uni(g, 3e27, 6.2e27) : uni(g, 1e26, 5e27);
+        x[1] = ICE ? uni(g, 5e8, 6.7e8) : uni(g, 1e8, 6e8);
     }
     AAD_HD static double sc(int j) { const double u[5] = {1e27, 1e8, 1, 1e3, 1e-20}; return u[j]; }
     AAD_HD static bool is_const(int) { return false; }
     template <class S> AAD_HD static void fwd(const S* x, const int* k, S* y) { y[0] = eos_dTdm(x[0], x[1], x[2], x[3], k[0]); }
     AAD_HD static void adj(ad<double>* s, const int* k) { eos_dTdm_adj(s[0], s[1], s[2], s[3], k[0], s[4]); }
 };
+template <bool ICE = false>
 struct f_rhs {
-    static constexpr const char* name = "hydro_rhs";
+    static constexpr const char* name = ICE ? "hydro_rhs (ice)" : "hydro_rhs";
     static constexpr int NI = 6, NO = 4, NK = 2;   // x, y[3] (r, P, T), Mtot, rho_guess | dydx[3], rho; k: phase, dir
     static void input(std::mt19937_64& g, int i, double* x, int* k) {
         double rho;
-        k[0] = i % 7;
-        k[1] = (i / 7) % 2 ? 1 : -1;
-        state(g, k[0], rho, x[3], x[2]);
-        x[0] = uni(g, 1e26, 5e27);    // mass coordinate
-        x[1] = uni(g, 1e8, 6e8);      // r
-        x[4] = 6e27;                  // Mtot
+        k[0] = phase_of<ICE>(i);
+        k[1] = cycle_of<ICE>(i) % 2 ? 1 : -1;
+        state_t<ICE>(g, k[0], rho, x[3], x[2]);
+        x[0] = ICE ? uni(g, 1e24, 3e27) : uni(g, 1e26, 5e27);    // mass coordinate
+        x[1] = ICE ? uni(g, 5e8, 6.7e8) : uni(g, 1e8, 6e8);      // r
+        x[4] = ICE ? 6.2051158e27 : 6e27;                        // Mtot
         x[5] = 0.98 * rho;            // density guess
     }
     AAD_HD static double sc(int j) { const double u[10] = {1e27, 1e8, 1e10, 1e3, 1e27, 1, 1e-19, 1e-17, 1e-20, 1}; return u[j]; }
@@ -221,17 +244,18 @@ struct f_rhs {
         for (int j = 0; j < 3; j++) { s[6 + j].v = d[j].v; s[6 + j].a = d[j].a; }
     }
 };
+template <bool ICE = false>
 struct f_step {
-    static constexpr const char* name = "rkf45_step";
+    static constexpr const char* name = ICE ? "rkf45_step (ice)" : "rkf45_step";
     // t, h, y[3], k1[3], Mtot, rho_guess | y1[3], dydt_out[3], rho; k: phase, dir. The error estimate is a
     // non-differentiated output (DESIGN §4, R7): not a slot; its device values are reported, not gated.
     static constexpr int NI = 10, NO = 7, NK = 2;
     static void input(std::mt19937_64& g, int i, double* x, int* k) {
       for (int attempt = 0; attempt < 100; ++attempt) {   // a start state whose derivative is finite
         double p[6];
-        f_rhs::input(g, i, p, k);     // t, r, P, T, Mtot, guess
-        x[0] = uni(g, 1e26, 3e27);    // keep the pressure change of one step well below P
-        x[2] = uni(g, 3e8, 6e8);
+        f_rhs<ICE>::input(g, i, p, k);     // t, r, P, T, Mtot, guess
+        x[0] = ICE ? uni(g, 1e24, 3e27) : uni(g, 1e26, 3e27);    // keep the pressure change of one step well below P
+        x[2] = ICE ? uni(g, 5e8, 6.7e8) : uni(g, 3e8, 6e8);
         x[3] = p[2];
         x[4] = p[3];
         x[8] = p[4];
@@ -240,7 +264,7 @@ struct f_step {
         x[5] = d[0];
         x[6] = d[1];
         x[7] = d[2];
-        x[1] = uni(g, 1e20, 1e22);    // step
+        x[1] = ICE ? uni(g, 1e19, 1e21) : uni(g, 1e20, 1e22);    // step
         if (std::isfinite(x[9]) && std::isfinite(x[5]) && std::isfinite(x[6]) && std::isfinite(x[7])) return;
       }
     }
@@ -449,10 +473,18 @@ void check_v4(std::uint64_t seed) {
 TEST_CASE("device V4: debye3") { check_v4<f_debye3>(0x7c001); }
 TEST_CASE("device V4: rkf45_hnew") { check_v4<f_hnew>(0x7c002); }
 TEST_CASE("device V4: mode8_loglik") { check_v4<f_loglik>(0x7c003); }
-TEST_CASE("device V4: eos_press") { check_v4<f_press>(0x7c004); }
+TEST_CASE("device V4: eos_press") { check_v4<f_press<>>(0x7c004); }
 TEST_CASE("device V4: eos_dP wrt rho") { check_v4<f_dP<0>>(0x7c005); }
 TEST_CASE("device V4: eos_dP wrt T") { check_v4<f_dP<1>>(0x7c006); }
-TEST_CASE("device V4: eos_density") { check_v4<f_density>(0x7c007); }
-TEST_CASE("device V4: eos_dTdm") { check_v4<f_dTdm>(0x7c008); }
-TEST_CASE("device V4: hydro_rhs") { check_v4<f_rhs>(0x7c009); }
-TEST_CASE("device V4: rkf45_step") { check_v4<f_step>(0x7c00a); }
+TEST_CASE("device V4: eos_density") { check_v4<f_density<>>(0x7c007); }
+TEST_CASE("device V4: eos_dTdm") { check_v4<f_dTdm<>>(0x7c008); }
+TEST_CASE("device V4: hydro_rhs") { check_v4<f_rhs<>>(0x7c009); }
+TEST_CASE("device V4: rkf45_step") { check_v4<f_step<>>(0x7c00a); }
+// the ice phases of the legacy hydrosphere (7-11)
+TEST_CASE("device V4: eos_press (ice)") { check_v4<f_press<true>>(0x7c104); }
+TEST_CASE("device V4: eos_dP wrt rho (ice)") { check_v4<f_dP<0, true>>(0x7c105); }
+TEST_CASE("device V4: eos_dP wrt T (ice)") { check_v4<f_dP<1, true>>(0x7c106); }
+TEST_CASE("device V4: eos_density (ice)") { check_v4<f_density<true>>(0x7c107); }
+TEST_CASE("device V4: eos_dTdm (ice)") { check_v4<f_dTdm<true>>(0x7c108); }
+TEST_CASE("device V4: hydro_rhs (ice)") { check_v4<f_rhs<true>>(0x7c109); }
+TEST_CASE("device V4: rkf45_step (ice)") { check_v4<f_step<true>>(0x7c10a); }

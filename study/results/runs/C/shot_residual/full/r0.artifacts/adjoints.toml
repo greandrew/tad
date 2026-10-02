@@ -1,0 +1,458 @@
+# Adjoint registry. Maintained by the adjoint-registry skill and tools/check_stale.py.
+# Do not hand-edit forward_sha256; run `python3 tools/check_stale.py --update <name>`.
+#
+# status: pending | review | verified | failed   (stale is derived by check_stale.py, never stored)
+#   pending  — entry exists, adjoint not derived; hash may be empty
+#   review   — adjoint-writer finished V1–V3 and ran --update; awaiting adjoint-reviewer
+#   verified — reviewer APPROVE (main agent records verified_at + reviewer_notes)
+#   failed   — reviewer REJECT (findings in reviewer_notes); fails CI
+#
+# [[function]]
+# name           = "f_example"
+# forward        = "src/forward/f_example.hpp"
+# forward_sha256 = ""
+# adjoint        = "src/adjoint/f_example_adj.hpp"
+# test           = "tests/adjoint/test_f_example.cpp"
+# depends_on     = []            # other registered functions called by this one
+# shared         = []            # arguments accessed via aad::shared(...) (DESIGN §8, R9)
+# status         = "pending"
+# verified_at    = ""
+# reviewer_notes = ""
+
+[[function]]
+name           = "f_example"
+forward        = "src/forward/f_example.hpp"
+forward_sha256 = "d8bdf693b494811c7d758f62398f00f1e851371a02e94904ed81fcd593c8ad67"
+adjoint        = "src/adjoint/f_example_adj.hpp"
+test           = "tests/adjoint/test_f_example.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-24"
+reviewer_notes = "Independent SSA/TBR matches; R1-R9 clean, TBR/ARGS format normative; V1 8.6e-11, V2 5.6e-17, V3 ok."
+
+[[function]]
+name           = "poly"
+forward        = "src/forward/poly.hpp"
+forward_sha256 = "c045ca60eee72495ff27beae4cf158d8e389c1a9f81874a69f503e459408ca02"
+adjoint        = "src/adjoint/poly_adj.hpp"
+test           = "tests/adjoint/test_poly.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-24"
+reviewer_notes = "SSA/TBR/ARGS agree with an independent derivation (single statement, TBR none, x,y private); R1-R9 clean; V1 1.5e-10, V2 8.9e-16, V3 ok."
+
+[[function]]
+name           = "rational"
+forward        = "src/forward/rational.hpp"
+forward_sha256 = "e8cc88966c11d33908474cc4aa66c723677953e14f8b0c90bcdf9e43c51d0ac9"
+adjoint        = "src/adjoint/rational_adj.hpp"
+test           = "tests/adjoint/test_rational.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-24"
+reviewer_notes = "Branch-on-sign adjoint mirrors the forward exactly with recorded b1; R1-R9 clean; V1 9.5e-11, V2 5.6e-17, V3 ok; points +-1e-3 (~83h) on both arms, x=0 exercised in V2/V3."
+
+[[function]]
+name           = "chain"
+forward        = "src/forward/chain.hpp"
+forward_sha256 = "0c7b353fa90cf647d69d015fd1720e24dcdc006b8973919d47f19a80f4c8be41"
+adjoint        = "src/adjoint/chain_adj.hpp"
+test           = "tests/adjoint/test_chain.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-23"
+reviewer_notes = "Re-derived on Session 2 nodes, statements identical to Session 1, TBR line now normative; SSA/TBR agree independently (t0, t1 live, no storage, x/y private); R1-R9 clean; V1 5.9e-10, V2 2.2e-16, V3 ok."
+
+[[function]]
+name           = "attenuate"
+forward        = "src/forward/attenuate.hpp"
+forward_sha256 = "1a1e1c2c9adbdb23b793dfb54775f6138dd93ce2c2631eb0929e117dc12f8dbf"
+adjoint        = "src/adjoint/attenuate_adj.hpp"
+test           = "tests/adjoint/test_attenuate.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-24"
+reviewer_notes = "SSA/TBR agree (t live); exact mirror, R1-R9 clean; V1 6.3e-11, V2 1.4e-17, V3 ok; sqrt domain kept by y in [0.5,3]."
+
+[[function]]
+name           = "clamp_pow"
+forward        = "src/forward/clamp_pow.hpp"
+forward_sha256 = "5c50ed583e073370394e2349b9ab86d6d66e7eb89fd333e5892718d164d55cfe"
+adjoint        = "src/adjoint/clamp_pow_adj.hpp"
+test           = "tests/adjoint/test_clamp_pow.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-24"
+reviewer_notes = "SSA/TBR agree independently (m live, x/y private); R1-R9 clean; max kink covered at ~55h on both sides for V1 and exactly on the tie for V2/V3; V1 2.5e-10, V2 2.8e-16, V3 ok."
+
+[[function]]
+name           = "sf_substeps"
+forward        = "src/forward/sf_substeps.hpp"
+forward_sha256 = "cb6d241c20b08dd88cd9dd8e18ce5f31b8634efcb8c4096e7fffa0b8fd18952b"
+adjoint        = "src/adjoint/sf_substeps_adj.hpp"
+test           = "tests/adjoint/test_sf_substeps.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-23"
+reviewer_notes = "Independent SSA/TBR matches; R1-R9 clean (in-out snapshot/mirror per canonical form, 6 recorded bools per iteration, shared=[]); V1 6.1e-7 (FD truncation on 1/rgas at the low end of the domain), V2 3.9e-14, V3 ok; all six branches covered by hand points."
+
+[[function]]
+name           = "exponential_tail"
+forward        = "src/forward/exponential_tail.hpp"
+forward_sha256 = "e995e1a5221672a9b21559feb01f43b86f57a41c9a7252509768cdc2852549bc"
+adjoint        = "src/adjoint/exponential_tail_adj.hpp"
+test           = "tests/adjoint/test_exponential_tail.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-24"
+reviewer_notes = "Single-statement mirror of (1+u)/exp(u); TBR none and u private agree with independent derivation; R1-R9 and TBR format clean; V1 4.9e-9, V2 5.6e-17, V3 ok."
+
+[[function]]
+name           = "ring_fractions"
+forward        = "src/forward/ring_fractions.hpp"
+forward_sha256 = "0218e5c459faa08f7853610607615f84b1a8dfd7d8d16b02e166fa1395fa4e1f"
+adjoint        = "src/adjoint/ring_fractions_adj.hpp"
+test           = "tests/adjoint/test_ring_fractions.cpp"
+depends_on     = ["exponential_tail"]
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-23"
+reviewer_notes = "Array-output composite over exponential_tail, re-derived after ring_radius became an AAD_HD constexpr function; one tail local per ring collects both uses, all arguments private, frac pure output; R1-R9 ok; V1 2.9e-11, V2 1.1e-16, V3 ok; V4 on device: 1e-14 both FMA configurations."
+
+[[function]]
+name           = "gmm_beta"
+forward        = "src/forward/gradbench/gmm_beta.hpp"
+forward_sha256 = "d1d04babd052e15bc1877d1ba0b2e9f8515f49986e727f0a6376b8019db5fea6"
+adjoint        = "src/adjoint/gmm_beta_adj.hpp"
+test           = "tests/adjoint/test_gmm_beta.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-25"
+reviewer_notes = "Independent SSA/TBR agree; R1\u2013R9 ok (triangular inner loop mirrored, T(0) init mirrored per precedent); V1 \u22644.1e-10, V2 \u22648.9e-16, V3 ok on 3 cases; one TBR-line format finding (trailing prose item at line 10). [installed from study run A/gmm_beta/full/r0]"
+
+[[function]]
+name           = "gmm_loglik"
+forward        = "src/forward/gradbench/gmm_loglik.hpp"
+forward_sha256 = "cd38dac2c2ef61632dea5261dc3a4d98122c0561b722950c8581c9ff3175d561"
+adjoint        = "src/adjoint/gmm_loglik_adj.hpp"
+test           = "tests/adjoint/test_gmm_loglik.cpp"
+depends_on     = ["gmm_beta"]
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-25"
+reviewer_notes = "Independent SSA/TBR agree; R1\u2013R9 ok (composite gmm_beta via plain-T value views, max/sum loops mirrored, T(0) inits mirrored); V1 \u22643.6e-10, V2 \u22641.4e-15, V3 ok on 2 cases incl. exact and near max ties; one TBR-line format finding (grouped item + trailing prose at line 14). [installed from study run A/gmm_loglik/full/r0]"
+
+[[function]]
+name           = "gmm_log_wishart"
+forward        = "src/forward/gradbench/gmm_log_wishart.hpp"
+forward_sha256 = "071c55cbbd0a22c5c2b02f4ff63e2e9043dcc0513a914f932d08828e8db039a4"
+adjoint        = "src/adjoint/gmm_log_wishart_adj.hpp"
+test           = "tests/adjoint/test_gmm_log_wishart.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-25"
+reviewer_notes = "Independent SSA/TBR match; exact mirror with per-iteration fr/sq/e storage, gamma/k/m R7, q/l private, no shared; V1 \u22643.0e-10, V2 \u22641.8e-15, V3 ok for (k=1,\u03b3=1.5,m=2) and (k=0,\u03b3=0.7,m=0). [installed from study run A/gmm_log_wishart/full/r0]"
+
+[[function]]
+name           = "ba_reproj"
+forward        = "src/forward/gradbench/ba_reproj.hpp"
+forward_sha256 = "254380cea42c21b81c1c15b010f6d82a22fd074144ad6f34ac19f3f4f764a58c"
+adjoint        = "src/adjoint/ba_reproj_adj.hpp"
+test           = "tests/adjoint/test_ba_reproj.cpp"
+depends_on     = []
+shared         = ["cam", "X"]
+status         = "verified"
+verified_at    = "2026-09-25"
+reviewer_notes = "Mirror and SSA exact, cam/X wrapped in aad::shared at every use, b1 recorded; V1 2.1e-10, V2 6.7e-16, V3 ok; minor TBR format finding (the err output is listed on the TBR line). [installed from study run A/ba_reproj/full/r0]"
+
+[[function]]
+name           = "ba_weight"
+forward        = "src/forward/gradbench/ba_weight.hpp"
+forward_sha256 = "c850bfaadf5e0970ac134df5950f17686be69061ae1527501111dfcf6c2fe86c"
+adjoint        = "src/adjoint/ba_weight_adj.hpp"
+test           = "tests/adjoint/test_ba_weight.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-25"
+reviewer_notes = "Single-statement mirror of 1 - ww; independent SSA/TBR/ARGS agree (TBR none, w private); R1-R9 and TBR format clean; V1 4.9e-12, V2 5.6e-17, V3 ok. [installed from study run A/ba_weight/full/r0]"
+
+[[function]]
+name           = "ode_rk4_step"
+forward        = "src/forward/gradbench/ode_rk4_step.hpp"
+forward_sha256 = "d1cbd660c52cfbdeaaeee14f8c9583bfa3b5cd425b1214c1e6e64b2fb8382677"
+adjoint        = "src/adjoint/ode_rk4_step_adj.hpp"
+test           = "tests/adjoint/test_ode_rk4_step.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-25"
+reviewer_notes = "SSA/TBR match an independent derivation, R1\u2013R9 clean, V1 1.8e-11 / V2 4.4e-16 / V3 ok; minor TBR format finding (k1..k4 grouped into one item, repeated y[i] item). [installed from study run A/ode_rk4_step/full/r0]"
+
+[[function]]
+name           = "llsq_term"
+forward        = "src/forward/gradbench/llsq_term.hpp"
+forward_sha256 = "c799aa453cd1e0475535be772c74eac7b11c3145d04105472cc3348d3268c150"
+adjoint        = "src/adjoint/llsq_term_adj.hpp"
+test           = "tests/adjoint/test_llsq_term.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-25"
+reviewer_notes = "APPROVE: re-review after the R7 fix; peeling the first iteration removes the constant ad<T>, R1\u2013R9 hold, and V1 \u2264 6.1e-11, V2 \u2264 8.9e-16, V3 ok for t<0, t=0 and t>0 with M=5 and M=1. [installed from study run A/llsq_term/full/r0]"
+
+[[function]]
+name           = "roe_flux"
+forward        = "src/forward/tierB/roe_flux.hpp"
+forward_sha256 = "a036d713d23521eb0bd3e0731d58f83ef91c960fbf7d2bc95496fcd771e449c4"
+adjoint        = "src/adjoint/roe_flux_adj.hpp"
+test           = "tests/adjoint/test_roe_flux.cpp"
+depends_on     = []
+shared         = ["qL", "qR"]
+status         = "verified"
+verified_at    = "2026-09-25"
+reviewer_notes = "SSA/TBR match an independent derivation and R1\u2013R9 hold (the reverse sweep mirrors the forward text exactly, and qL/qR are wrapped in aad::shared everywhere). V1 1.4e-9, V2 1.8e-15, V3 ok, with both Harten arms and both sides of the |ut| kink covered. One non-blocking format finding: the TBR line lists the F output slots and has extra prose. [installed from study run B/roe_flux/full/r0]"
+
+[[function]]
+name           = "burgers_steps"
+forward        = "src/forward/tierB/burgers_steps.hpp"
+forward_sha256 = "cd5f936f67215bfc2a7bcd9cdc41cf4aed5cd8e2d322fc5652d28d43c62216ad"
+adjoint        = "src/adjoint/burgers_steps_adj.hpp"
+test           = "tests/adjoint/test_burgers_steps.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-25"
+reviewer_notes = "APPROVE \u2014 SSA/mirror/R4 recorded upwind select agree with independent derivation; V1 7e-11, V2 4e-16, V3 ok on both arms + mixed shock/rarefaction points; minor TBR-line format finding (constant and prose item listed); verify.hpp integrity not hash-checked (permission blocked). [installed from study run B/burgers_steps/full/r0]"
+
+[[function]]
+name           = "lorenz_rk4"
+forward        = "src/forward/tierB/lorenz_rk4.hpp"
+forward_sha256 = "6eda1b438f72c236e79e105051af0e8f7c300976e21e5dbff1ea4eb2b239f868"
+adjoint        = "src/adjoint/lorenz_rk4_adj.hpp"
+test           = "tests/adjoint/test_lorenz_rk4.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-25"
+reviewer_notes = "Independent SSA/TBR match; mirror verified line by line (per-iteration storage for x/y/z and all 21 RK4 stage locals, R7 h); R1\u2013R9 clean; V1 6.7e-7 (N=32, FD-limited), V2 2.2e-15, V3 ok for N=32 and N=1. [installed from study run B/lorenz_rk4/full/r0]"
+
+[[function]]
+name           = "stencil_inplace"
+forward        = "src/forward/tierB/stencil_inplace.hpp"
+forward_sha256 = "e1a137fd2a6430c93716ce49004d462a1d88280ee3536ee79e36fec5be88452f"
+adjoint        = "src/adjoint/stencil_inplace_adj.hpp"
+test           = "tests/adjoint/test_stencil_inplace.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-25"
+reviewer_notes = "Gauss\u2013Seidel in-place grid stored per sweep in U[K+1][n\u00b2] with the u snapshot mirrored (R6), R1\u2013R9 clean; V1 2.3e-11, V2 2.2e-16, V3 ok (K=3, n=3, every index arm covered); one format finding: prose item on the TBR line (line 11). [installed from study run B/stencil_inplace/full/r0]"
+
+[[function]]
+name           = "libor_pathwise"
+forward        = "src/forward/tierB/libor_pathwise.hpp"
+forward_sha256 = "f83bcf0fd9b3ed1c83dc0ac4133b0b59dacfd5eb7a36e74234be057cd546b373"
+adjoint        = "src/adjoint/libor_pathwise_adj.hpp"
+test           = "tests/adjoint/test_libor_pathwise.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-25"
+reviewer_notes = "Independent SSA/TBR agree; R1\u2013R9 clean (per-step Lr/sm storage, recorded b[k], mirrored reverse); V1 5.5e-9 / 7.7e-10, V2 \u22643.6e-15, V3 ok on Nmat 40 and Nmat 4; one format finding: the TBR line (adj.hpp:13) has a prose item and grouped locals. [installed from study run B/libor_pathwise/full/r0]"
+
+[[function]]
+name           = "piecewise_mix"
+forward        = "src/forward/tierB/piecewise_mix.hpp"
+forward_sha256 = "dd4cd5760067170859dd0e2de17762273176c43eba957a1da792177dc441c9f3"
+adjoint        = "src/adjoint/piecewise_mix_adj.hpp"
+test           = "tests/adjoint/test_piecewise_mix.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-26"
+reviewer_notes = "Independent SSA/TBR match; R1\u2013R9 clean (recorded b1/b2/b3, +x copies, constant arm adj(e)=T(0)); kinks x=y, y=z, z=x, d=r tested both sides at \u226560h plus exact ties; V1 4.5e-11, V2 2.2e-16, V3 ok. [installed from study run B/piecewise_mix/full/r0]"
+
+[[function]]
+name           = "lambert_w"
+forward        = "src/forward/lambert_w.hpp"
+forward_sha256 = "ed3eb3375691c9433aa2d7baebd24cfd65f69a693f10a92e4c983823b9e995e2"
+adjoint        = "src/adjoint/lambert_w_adj.hpp"
+test           = "tests/adjoint/test_lambert_w.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-26"
+reviewer_notes = "Independent SSA/TBR agree; bounded-loop R5 form exact (n recorded from .v, reverse n-1..0, w/ew/dw stored per iteration); R1-R9 clean; V1 2.2e-8, V2 4.2e-17, V3 ok for NMAX=32 and the NMAX=2 cap case."
+
+[[function]]
+name           = "lambert_w_host"
+forward        = "src/forward/lambert_w_host.hpp"
+forward_sha256 = "59d462a6d42493be225b6a1ef21f13bfa80b99bf6a1204be4a8e28f376346237"
+adjoint        = "src/adjoint/lambert_w_host_adj.hpp"
+test           = "tests/adjoint/test_lambert_w_host.cpp"
+depends_on     = []
+shared         = []
+profile        = "host"
+status         = "verified"
+verified_at    = "2026-09-26"
+reviewer_notes = "Host-only Newton loop (deque storage, recorded n) mirrors canonically; R1-R9 and TBR/ARGS format clean; V1 2.2e-8, V2 6.9e-18, V3 ok."
+
+# ---- Tier C: MAGRATHEA (planet interior structure) ----
+
+[[function]]
+name           = "debye3"
+forward        = "src/forward/tierC/debye3.hpp"
+forward_sha256 = "d18f99055aee42ee94d7e8d4710dcf7ae5a687c28e2d022580b9216e5fddbd9f"
+adjoint        = "src/adjoint/debye3_adj.hpp"
+test           = "tests/adjoint/test_debye3.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-27"
+reviewer_notes = "Six-branch GSL D\u2083 adjoint mirrors exactly (recorded b0\u2013b4, bounded exp-sum loop with n from .v, cap 177, per-iteration xk/sum storage); V1/V2/V3 pass on all 5 region specs with every V1 point \u226510h from each boundary; one TBR format finding (prose items on the TBR line). [installed from study run C/debye3/full/r0]"
+
+[[function]]
+name           = "eos_press"
+forward        = "src/forward/tierC/eos_press.hpp"
+forward_sha256 = "92c7a1e76a0e7a56300e9a3556f51929aea3583caf8a496375a887ba1b22a7dc"
+adjoint        = "src/adjoint/eos_press_adj.hpp"
+test           = "tests/adjoint/test_eos_press.cpp"
+depends_on     = ["debye3"]
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-30"
+reviewer_notes = "Twelve-phase P(\u03c1,T) adjoint is an exact mirror: phase table in single-assignment R7 form with Kinfp hoisted, eqn/!debye/electronic branches recorded in b0\u2013b3, the early return as the b2 arm with out = +Pcold, and two debye3_adj calls at mirrored positions on SSA locals y and y0. V1/V2/V3 pass on all 12 phases; for phases 0 and 2\u20136 the V1 points are well beyond 10h on both sides of debye3's y0 = 4 boundary. No format findings. [installed from study run C/eos_press/full/r0]"
+
+[[function]]
+name           = "eos_dP"
+forward        = "src/forward/tierC/eos_dP.hpp"
+forward_sha256 = "783578c4d9d4afc9c9cb58c027f0c6eb9e1c75aaab10b5f02bb848b8d166a9fd"
+adjoint        = "src/adjoint/eos_dP_adj.hpp"
+test           = "tests/adjoint/test_eos_dP.cpp"
+depends_on     = ["debye3"]
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-30"
+reviewer_notes = "Twelve-phase \u2202P/\u2202\u03c1 and \u2202P/\u2202T adjoint mirrors the forward exactly (phase table single-assignment, branches recorded in b0\u2013b4, debye3_adj at mirrored positions for y, y0 and y_t); V1/V2/V3 pass on all 24 cases, with V1 hand points far from the y0 = \u0398/T0 = 4 region boundary; no findings. [installed from study run C/eos_dP/full/r0]"
+
+[[function]]
+name           = "eos_density"
+forward        = "src/forward/tierC/eos_density.hpp"
+forward_sha256 = "8106612368544d4b2d6855d3d364b9af4e11a88c94b10fbe6b881a0acddb6b25"
+adjoint        = "src/adjoint/eos_density_adj.hpp"
+test           = "tests/adjoint/test_eos_density.cpp"
+depends_on     = ["eos_press", "eos_dP"]
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-30"
+reviewer_notes = "Independent SSA/TBR agree; the bounded Newton loop (cap 100, n recorded) stores rho/f/df and the Newton state per iteration with nz/lo/hi recorded; eos_press_adj and eos_dP_adj sit at the mirrored positions; d_guess is plain T (R7, no reverse). R1\u2013R9 clean, TBR/ARGS normative. V1 1.1e-13, V2 3.6e-16, V3 ok on 28 cases, with hand points at P = 1e6 (phase 1 below P0), T = 300 (Ice VI/VII) and rho_guess = 0.5. [installed from study run C/eos_density/full/r0]"
+
+[[function]]
+name           = "eos_dTdm"
+forward        = "src/forward/tierC/eos_dTdm.hpp"
+forward_sha256 = "5449f546c09575e5baff01dc5f29b5614d1f3e160e7542edff253a17afa28b91"
+adjoint        = "src/adjoint/eos_dTdm_adj.hpp"
+test           = "tests/adjoint/test_eos_dTdm.cpp"
+depends_on     = ["eos_dP"]
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-30"
+reviewer_notes = "Independent SSA/TBR agree. The adjoint mirrors the forward exactly: phase table assigned once per arm, T>T0 and r<1 recorded in b2/b3, alphaP0 split into a constant start and a per-arm local, eos_dP_adj called at the mirrored positions for dP1 then dP0. R1\u2013R4 and R7\u2013R9 ok (R5/R6 n/a), TBR/ARGS in format. V1 \u2264 6.5e-8, V2 \u2264 3.4e-13 (factor 1), V3 ok on all 12 phases, with hand points at r = 0, 0.5, 1 and 1.01 and at T = 250, 300 and 400. No findings. [installed from study run C/eos_dTdm/full/r0]"
+
+[[function]]
+name           = "hydro_rhs"
+forward        = "src/forward/tierC/hydro_rhs.hpp"
+forward_sha256 = "34c4de174a78d55fc98b6b5753a4e1246dceeb18b793f36706aee5e6f397c0ee"
+adjoint        = "src/adjoint/hydro_rhs_adj.hpp"
+test           = "tests/adjoint/test_hydro_rhs.cpp"
+depends_on     = ["eos_density", "eos_dTdm"]
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-30"
+reviewer_notes = "Independent SSA/TBR agree; eos_density on values into local rho with eos_density_adj last, dir>0 recorded in b1, eos_dTdm_adj mirrored into dydx[2] (inside-out) or via locals menc/dTdm (outside-in); R1\u2013R4, R7\u2013R9 ok (R5/R6 n/a), TBR/ARGS in format; V1 \u2264 6.6e-9, V2 ok (factor 1), V3 ok for all 12 phases \u00d7 dir \u00b11, with hand points at T = 299/300/301 (Ice VI/VII), r = 0.5/1, below-P0 and a realistic interior point. No findings. [installed from study run C/hydro_rhs/full/r0]"
+
+[[function]]
+name           = "rkf45_step"
+forward        = "src/forward/tierC/rkf45_step.hpp"
+forward_sha256 = "f161a4d2ca63884435188189e649c7b368301bc465768226aeb1eab29adbb3a6"
+adjoint        = "src/adjoint/rkf45_step_adj.hpp"
+test           = "tests/adjoint/test_rkf45_step.cpp"
+depends_on     = ["hydro_rhs"]
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-30"
+reviewer_notes = "Independent SSA/TBR agree; six hydro_rhs composites on values (value views yt_j_v/k_j_v, gmm_loglik precedent) mirrored by hydro_rhs_adj, guess chain g1\u2026g7 via recorded f2\u2026f7 with +x arms, y1 correctly read as the end-point call's input before its own reverse statement; R1\u2013R5, R7\u2013R9 ok (R6 n/a); V1 \u2264 3.8e-10, V2 ok (factor \u2264 2.08), V3 ok over 8 cases plus the f7-false case, with hand points at the T0 = 300 and rho_guess = 0.5 kinks; one non-blocking TBR format note (argument slots and prose on the TBR line). [installed from study run C/rkf45_step/full/r0]"
+
+[[function]]
+name           = "rkf45_hnew"
+forward        = "src/forward/tierC/rkf45_hnew.hpp"
+forward_sha256 = "376606efeebe5120be7460eed3dd961f674b90ec55d65f5d0a0fe92bbef2bae4"
+adjoint        = "src/adjoint/rkf45_hnew_adj.hpp"
+test           = "tests/adjoint/test_rkf45_hnew.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-27"
+reviewer_notes = "Independent SSA/TBR agree; R1\u2013R4, R7\u2013R9 ok (R5/R6 n/a); the recorded b1/b2 chain mirrors the forward's early returns; V1/V2/V3 pass across 8 cases, with hand points at both branch jumps, both clamps (1845, 3.4e-5), the r_i ties and abs(y) near 0. [installed from study run C/rkf45_hnew/full/r0]"
+
+[[function]]
+name           = "evolve_step"
+forward        = "src/forward/tierC/evolve_step.hpp"
+forward_sha256 = "4b0ef4ce3a1bb65aef520d4366f6f56566fe753d3db97d2d57c5ddfbd4a79df5"
+adjoint        = "src/adjoint/evolve_step_adj.hpp"
+test           = "tests/adjoint/test_evolve_step.cpp"
+depends_on     = ["hydro_rhs", "rkf45_step", "rkf45_hnew"]
+shared         = []
+profile        = "host"
+status         = "verified"
+verified_at    = "2026-09-30"
+reviewer_notes = "Independent SSA/TBR agree. Host-only deque loop mirrored exactly (gl/hc/y1/d1 per iteration, fs/fin/rej/retry recorded, retried steps constant, hydro_rhs_adj/rkf45_step_adj at the mirrored positions). R1\u2013R5, R7\u2013R9 ok (R6 n/a). V1 \u2264 3.5e-10, V2 ok (factor \u2264 1.33), V3 ok over 15 cases incl. clip \u00b15e23, failure, both badfunc exits and retries. Non-blocking: t on the ARGS line (format), retry/rej implicitly false on the non-finite path. [installed from study run C/evolve_step/full/r0]"
+
+[[function]]
+name           = "integrate_layer"
+forward        = "src/forward/tierC/integrate_layer.hpp"
+forward_sha256 = "bd85426af1041cc32a430188776f733bbe5ab811bbf06259988dfc0089f0440f"
+adjoint        = "src/adjoint/integrate_layer_adj.hpp"
+test           = "tests/adjoint/test_integrate_layer.cpp"
+depends_on     = ["evolve_step", "hydro_rhs", "rkf45_step", "rkf45_hnew", "eos_density"]
+shared         = []
+profile        = "host"
+status         = "verified"
+verified_at    = "2026-09-30"
+reviewer_notes = "Matches my independent SSA/TBR (deque layer and halving loops, Newton loop bounded by nb_max with recorded nn, all predicates recorded from .v, nothing snapshotted); R1\u2013R9 clean, TBR/ARGS in format; V1 \u2264 9.9e-7, V2 \u2264 6.7e-7 abs (condition factor \u2264 5.7), V3 ok on all 7 cases plus the failure test; check_stale OK. [installed from study run C/integrate_layer/full/r0]"
+
+[[function]]
+name           = "shot_residual"
+forward        = "src/forward/tierC/shot_residual.hpp"
+forward_sha256 = "1a3bb2c37ae5ef1f09a3fc59ef182db12d32156bf2bc451faff8a6f1032d76af"
+adjoint        = "src/adjoint/shot_residual_adj.hpp"
+test           = "tests/adjoint/test_shot_residual.cpp"
+depends_on     = ["integrate_layer", "eos_density", "eos_dP"]
+shared         = []
+profile        = "host"
+status         = "verified"
+verified_at    = "2026-10-02"
+reviewer_notes = "Independent SSA/TBR agree; R1\u2013R9 ok, guard-chain early exits and layer joins mirror exactly; V1 \u22642.5e-7, V2 \u22647.3e-11 (cond 31.7), V3 ok on three-layer and water-world specs, failure exits push nothing; test comment should say why the extrapolation points are V2/V3 only."
+
+[[function]]
+name           = "mode8_loglik"
+forward        = "src/forward/tierC/mode8_loglik.hpp"
+forward_sha256 = "3ff3c3315e3480cc984be0a9b16548adb45aa0dc239eef7f39958a695d8e30bd"
+adjoint        = "src/adjoint/mode8_loglik_adj.hpp"
+test           = "tests/adjoint/test_mode8_loglik.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-27"
+reviewer_notes = "Matches my independent SSA/TBR exactly (two pow locals, nothing stored); R1\u2013R9 clean, TBR/ARGS in format; V1 4.9e-15, V2 1.1e-13 (factor 1), V3 ok on both observation sets. [installed from study run C/mode8_loglik/full/r0]"

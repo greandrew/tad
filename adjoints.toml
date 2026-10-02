@@ -435,15 +435,15 @@ reviewer_notes = "Matches my independent SSA/TBR (deque layer and halving loops,
 [[function]]
 name           = "shot_residual"
 forward        = "src/forward/tierC/shot_residual.hpp"
-forward_sha256 = "bc60c1f6373ae1a6b12acd6d683aad14eb5887435b077eaa22ccc83b909ac9d2"
+forward_sha256 = "1a3bb2c37ae5ef1f09a3fc59ef182db12d32156bf2bc451faff8a6f1032d76af"
 adjoint        = "src/adjoint/shot_residual_adj.hpp"
 test           = "tests/adjoint/test_shot_residual.cpp"
-depends_on     = ["eos_density", "eos_dP", "integrate_layer"]
+depends_on     = ["integrate_layer", "eos_density", "eos_dP"]
 shared         = []
 profile        = "host"
 status         = "verified"
-verified_at    = "2026-09-29"
-reviewer_notes = "APPROVE: exact mirror of the guarded forward (sA\u2013sM chain, bf/bg/bm/bxi/bc/bxo recorded); R1\u2013R9 clean; TBR/ARGS in format; V1 \u2264 8.0e-7, V2 \u2264 9.3e-10 (condition factor 18.96) / 1.2e-14, V3 ok on all three cases, including the liquid-core (ph_c == 1) case that the previous review asked for. [installed from study run C/shot_residual/full/r0]"
+verified_at    = "2026-10-02"
+reviewer_notes = "Independent SSA/TBR agree; R1\u2013R9 ok, guard-chain early exits and layer joins mirror exactly; V1 \u22642.5e-7, V2 \u22647.3e-11 (cond 31.7), V3 ok on three-layer and water-world specs, failure exits push nothing; test comment should say why the extrapolation points are V2/V3 only. [installed from study run C/shot_residual/full/r0]"
 
 [[function]]
 name           = "mode8_loglik"

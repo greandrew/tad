@@ -1,0 +1,366 @@
+$ cmake --build build -j
+[  3%] Built target test_math
+[  5%] Built target adjoint_ba_reproj
+[  6%] Built target adjoint_ba_weight
+[  7%] Built target test_core
+[  8%] Built target adjoint_attenuate
+[ 12%] Built target adjoint_clamp_pow
+[ 12%] Built target adjoint_burgers_steps
+[ 14%] Built target adjoint_debye3
+[ 17%] Built target adjoint_chain
+[ 17%] Built target adjoint_f_example
+[ 18%] Built target adjoint_eos_density
+[ 20%] Built target adjoint_eos_dP
+[ 25%] Built target adjoint_gmm_beta
+[ 25%] Built target adjoint_exponential_tail
+[ 25%] Built target adjoint_gmm_loglik
+[ 26%] Built target adjoint_eos_dTdm
+[ 27%] Built target adjoint_hydro_rhs
+[ 29%] Built target adjoint_eos_press
+[ 31%] Built target adjoint_gmm_log_wishart
+[ 32%] Built target adjoint_integrate_layer
+[ 34%] Built target adjoint_lambert_w
+[ 36%] Built target adjoint_lambert_w_host
+[ 38%] Built target adjoint_libor_pathwise
+[ 38%] Built target adjoint_evolve_step
+[ 41%] Built target adjoint_llsq_term
+[ 41%] Built target adjoint_lorenz_rk4
+[ 42%] Built target adjoint_ode_rk4_step
+[ 44%] Built target adjoint_piecewise_mix
+[ 46%] Built target adjoint_poly
+[ 49%] Built target adjoint_mode8_loglik
+[ 49%] Built target adjoint_rational
+[ 50%] Built target adjoint_rkf45_hnew
+[ 52%] Built target adjoint_ring_fractions
+[ 56%] Built target adjoint_stencil_inplace
+[ 56%] Built target adjoint_rkf45_step
+[ 57%] Built target adjoint_sf_substeps
+[ 61%] Built target adjoint_shot_residual
+[ 61%] Built target primal_burgers_steps
+[ 63%] Built target primal_debye3
+[ 63%] Built target adjoint_roe_flux
+[ 65%] Built target primal_eos_dP
+[ 67%] Built target primal_eos_dTdm_water
+[ 67%] Built target primal_eos_dP_water
+[ 69%] Built target primal_eos_dTdm
+[ 71%] Built target primal_eos_density
+[ 73%] Built target primal_eos_density_water
+[ 74%] Built target primal_eos_press
+[ 76%] Built target primal_evolve_step
+[ 77%] Built target primal_eos_press_water
+[ 79%] Built target primal_hydro_rhs
+[ 80%] Built target primal_hydro_rhs_water
+[ 82%] Built target primal_integrate_layer
+[ 84%] Built target primal_libor_pathwise
+[ 85%] Built target primal_piecewise_mix
+[ 87%] Built target primal_integrate_layer_water
+[ 89%] Built target primal_mode8_loglik
+[ 90%] Built target primal_lorenz_rk4
+[ 93%] Built target primal_rkf45_hnew
+[ 93%] Built target primal_rkf45_step
+[ 94%] Built target primal_stencil_inplace
+[ 98%] Built target primal_roe_flux
+[ 98%] Built target primal_shot_residual
+[100%] Built target primal_shot_residual_water
+
+$ adjoint_shot_residual -tc='V1 finite difference: *'
+tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.84964e-17 <= 1e-06 )
+  logged: V1 shot_residual water world point 7 output 7 component 0 x=8.37825e+08 fd=8.15647e-09 ad=8.15647e-09 tangent rounding r=1.74848e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.31272e-23 <= 1e-06 )
+  logged: V1 shot_residual water world point 7 output 7 component 1 x=2.13632e+12 fd=5.94345e-13 ad=5.94345e-13 tangent rounding r=2.59632e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.01013e-16 <= 1e-06 )
+  logged: V1 shot_residual water world point 7 output 7 component 2 x=281.077 fd=8.0085e-06 ad=8.0085e-06 tangent rounding r=2.33429e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.76143e-10 <= 3.04447e-06 )
+  logged: V1 shot_residual water world point 7 output 7 component 3 x=0.995006 fd=-3.04447 ad=-3.04447 tangent rounding r=4.44089e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 4.50231e-11 <= 2.63745e-06 )
+  logged: V1 shot_residual water world point 7 output 7 component 4 x=0.0999838 fd=-2.63745 ad=-2.63745 tangent rounding r=7.54952e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.47404e-12 <= 1e-06 )
+  logged: V1 shot_residual water world point 7 output 7 component 5 x=0.100036 fd=-0.0026489 ad=-0.0026489 tangent rounding r=1.4099e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual water world point 7 output 7 component 6 x=0.777201 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual water world point 7 output 7 component 7 x=0.199193 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual water world point 7 output 7 component 8 x=0.853399 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.41408e-17 <= 1e-06 )
+  logged: V1 shot_residual water world point 7 output 8 component 0 x=8.37825e+08 fd=-2.41352e-17 ad=5.57744e-21 tangent rounding r=5.57691e-21
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.31904e-24 <= 1e-06 )
+  logged: V1 shot_residual water world point 7 output 8 component 1 x=2.13632e+12 fd=5.11549e-14 ad=5.11549e-14 tangent rounding r=5.81532e-16
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.65731e-14 <= 1e-06 )
+  logged: V1 shot_residual water world point 7 output 8 component 2 x=281.077 fd=0.00177812 ad=0.00177812 tangent rounding r=5.88505e-16
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 4.51747e-08 <= 1e-06 )
+  logged: V1 shot_residual water world point 7 output 8 component 3 x=0.995006 fd=-0.126356 ad=-0.126356 tangent rounding r=3.88578e-16
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.50098e-12 <= 1e-06 )
+  logged: V1 shot_residual water world point 7 output 8 component 4 x=0.0999838 fd=-0.925978 ad=-0.925978 tangent rounding r=4.44089e-16
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 8.55649e-13 <= 1e-06 )
+  logged: V1 shot_residual water world point 7 output 8 component 5 x=0.100036 fd=-0.3313 ad=-0.3313 tangent rounding r=1.66533e-16
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual water world point 7 output 8 component 6 x=0.777201 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual water world point 7 output 8 component 7 x=0.199193 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual water world point 7 output 8 component 8 x=0.853399 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:352: MESSAGE: V1 max rel err 2.52845e-07 (shot_residual water world, 8 points, 3 outputs)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 4 skipped
+[doctest] assertions: 513 | 513 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_shot_residual -tc='V2 dot-product: *'
+0.313708 <xbar,xdot>=0.313708 tangent rounding d=6.71685e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.66454e-15 <= 1e-12 )
+  logged: V2 shot_residual three-layer point 8 <ybar,ydot>=0.838879 <xbar,xdot>=0.838879 tangent rounding d=4.44089e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.996e-15 <= 1e-12 )
+  logged: V2 shot_residual three-layer point 9 <ybar,ydot>=-0.0786526 <xbar,xdot>=-0.0786526 tangent rounding d=1.9984e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 2.37657e-12 )
+  logged: V2 shot_residual three-layer point 10 <ybar,ydot>=2.37657 <xbar,xdot>=2.37657 tangent rounding d=1.49489e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.55351e-15 <= 1e-12 )
+  logged: V2 shot_residual three-layer point 11 <ybar,ydot>=-0.249304 <xbar,xdot>=-0.249304 tangent rounding d=3.88578e-16
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 shot_residual three-layer point 12 <ybar,ydot>=-0.371873 <xbar,xdot>=-0.371873 tangent rounding d=6.10623e-16
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 9.99201e-16 <= 1e-12 )
+  logged: V2 shot_residual three-layer point 13 <ybar,ydot>=-0.763439 <xbar,xdot>=-0.763439 tangent rounding d=3.10862e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 9.59233e-14 <= 8.82849e-12 )
+  logged: V2 shot_residual three-layer point 14 <ybar,ydot>=-7.33066 <xbar,xdot>=-7.33066 tangent rounding d=1.20432e-13
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 7.32996e-11 <= 8.8562e-10 )
+  logged: V2 shot_residual three-layer point 15 <ybar,ydot>=-255.392 <xbar,xdot>=-255.392 tangent rounding d=3.46769e-13
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.87512e-11 <= 7.36087e-10 )
+  logged: V2 shot_residual three-layer point 16 <ybar,ydot>=-23.2063 <xbar,xdot>=-23.2063 tangent rounding d=3.17193e-12
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.75877e-11 <= 6.36717e-10 )
+  logged: V2 shot_residual three-layer point 17 <ybar,ydot>=43.0392 <xbar,xdot>=43.0392 tangent rounding d=1.47939e-12
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 7.32996e-11 (shot_residual three-layer, condition factor 31.7193)
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-15 <= 3.34842e-12 )
+  logged: V2 shot_residual water world point 0 <ybar,ydot>=3.34842 <xbar,xdot>=3.34842 tangent rounding d=6.63133e-16
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.33227e-15 <= 1.42962e-12 )
+  logged: V2 shot_residual water world point 1 <ybar,ydot>=-1.42962 <xbar,xdot>=-1.42962 tangent rounding d=7.76588e-16
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 7.21645e-16 <= 1e-12 )
+  logged: V2 shot_residual water world point 2 <ybar,ydot>=-0.47088 <xbar,xdot>=-0.47088 tangent rounding d=3.88578e-16
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.55431e-15 <= 1.00052e-12 )
+  logged: V2 shot_residual water world point 3 <ybar,ydot>=1.00052 <xbar,xdot>=1.00052 tangent rounding d=2.66315e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.55112e-16 <= 1e-12 )
+  logged: V2 shot_residual water world point 4 <ybar,ydot>=0.460915 <xbar,xdot>=0.460915 tangent rounding d=1.66533e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 1.19388e-12 )
+  logged: V2 shot_residual water world point 5 <ybar,ydot>=1.19388 <xbar,xdot>=1.19388 tangent rounding d=5.57959e-16
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 9.99201e-16 <= 1e-12 )
+  logged: V2 shot_residual water world point 6 <ybar,ydot>=0.900305 <xbar,xdot>=0.900305 tangent rounding d=1.66533e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.66454e-15 <= 2.16498e-12 )
+  logged: V2 shot_residual water world point 7 <ybar,ydot>=2.16498 <xbar,xdot>=2.16498 tangent rounding d=2.05124e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.10862e-15 <= 2.75324e-12 )
+  logged: V2 shot_residual water world point 8 <ybar,ydot>=-2.75324 <xbar,xdot>=-2.75324 tangent rounding d=1.93556e-15
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 4.44089e-15 (shot_residual water world, condition factor 1)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 4 skipped
+[doctest] assertions: 27 | 27 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_shot_residual -tc='V3 contract: *'
+shot_residual water world point 7
+          slot 2 io=false xbar1=-0.00136167 xbar2=-0.00272334
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual water world point 7
+          slot 3 io=false xbar1=-0.693667 xbar2=-1.38733
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual water world point 7
+          slot 4 io=false xbar1=-1.86454 xbar2=-3.72908
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual water world point 7
+          slot 5 io=false xbar1=-0.403429 xbar2=-0.806858
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual water world point 7
+          slot 6 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual water world point 7
+          slot 7 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual water world point 7
+          slot 8 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual water world point 8
+          slot 0 io=false .v=8.37452e+08 expected=8.37452e+08
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual water world point 8
+          slot 1 io=false .v=2.1412e+12 expected=2.1412e+12
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual water world point 8
+          slot 2 io=false .v=282.526 expected=282.526
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual water world point 8
+          slot 3 io=false .v=1 expected=1
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual water world point 8
+          slot 4 io=false .v=0.1 expected=0.1
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual water world point 8
+          slot 5 io=false .v=0.10005 expected=0.10005
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual water world point 8
+          slot 6 io=true .v=-1.468e-10 expected=-1.468e-10
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual water world point 8
+          slot 7 io=true .v=-5.04499e-10 expected=-5.04499e-10
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual water world point 8
+          slot 8 io=true .v=-9.54282e-11 expected=-9.54282e-11
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual water world point 8
+          slot 0 io=false xbar1=-2.39191e-09 xbar2=-4.78381e-09
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual water world point 8
+          slot 1 io=false xbar1=-3.54864e-13 xbar2=-7.09729e-13
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual water world point 8
+          slot 2 io=false xbar1=0.000928256 xbar2=0.00185651
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual water world point 8
+          slot 3 io=false xbar1=1.21799 xbar2=2.43598
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual water world point 8
+          slot 4 io=false xbar1=2.07717 xbar2=4.15435
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual water world point 8
+          slot 5 io=false xbar1=0.329718 xbar2=0.659436
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual water world point 8
+          slot 6 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual water world point 8
+          slot 7 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual water world point 8
+          slot 8 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r0/tests/adjoint/verify.hpp:443: MESSAGE: V3 ok (shot_residual water world)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 4 skipped
+[doctest] assertions: 486 | 486 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+registry OK

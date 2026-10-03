@@ -16,6 +16,7 @@
 Writes inference.json and the figure study/results/tierC_stageB_inference.png.
 """
 import json
+import lzma
 from pathlib import Path
 
 import numpy as np
@@ -31,7 +32,8 @@ RICE = {"corrected": (0.162, 0.099), "earth": (0.069, 0.020)}
 
 
 def load(path):
-    rows = [l.split("\t") for l in path.read_text().splitlines() if l and not l.startswith("#")]
+    text = lzma.decompress(path.read_bytes()).decode() if path.suffix == ".xz" else path.read_text()
+    rows = [l.split("\t") for l in text.splitlines() if l and not l.startswith("#")]
     head, data = rows[0], np.array(rows[1:], float)
     return {h: data[:, i] for i, h in enumerate(head)}
 
@@ -43,7 +45,7 @@ def wquant(x, w, qs):
 
 
 def chain_summary(variant):
-    files = sorted((D / "chains").glob(f"{variant}_c*.tsv"))
+    files = sorted((D / "chains").glob(f"{variant}_c*.tsv")) + sorted((D / "chains").glob(f"{variant}_c*.tsv.xz"))   # the long chains are stored xz-compressed
     if not files:
         return None, None
     cs = [load(f) for f in files]

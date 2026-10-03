@@ -1,4 +1,4 @@
-# aad study handoff — Tier C complete but for the Stage B chains (Gate C-B: J1–J8 approved 2026-10-03); next Tier D
+# aad study handoff — Tier C complete (Gate C-B closed 2026-10-03); Tier D under way on `Paper_TierD`
 
 2026-10-03 · Andrew Green · branch `Paper_TierC` of `greandrew/tad` (tracks `origin/Paper_TierC`, local commits
 not yet pushed). Read this, then `study/PROTOCOL.md` (§13 and the Amendments from 2026-09-26 on) and
@@ -14,7 +14,7 @@ not yet pushed). Read this, then `study/PROTOCOL.md` (§13 and the Amendments fr
 | C1 Tier C setup | done | MAGRATHEA assessment, extraction (12 functions, `src/forward/tierC/`), primal regression, hidden tests (frozen `522e54c5…`), spec `study/tierC_spec.md` |
 | C2 Tier C derivations | done | all 12 verified and installed (levels 1–6 on layer 3: 44/45; levels 7–9 on layer 4: 15/15); hidden 60/60; end-to-end ∇θ log 𝓛 from the agents' adjoints; `study/results/tierC.md` |
 | C3 complete Tier C Stage A | done | corrected Mode 8 chain vs L-BFGS MAP; per-function, whole-gradient and baseline timing; V4 10/10 (amended criterion); Gate C item by item; `study/results/tierC.md` |
-| C4 Stage B (TRAPPIST-1 f) | done but for the broad-prior chains (running on the DL580; see Open issues) | 9 functions re-derived (one run each from level 2), 14/14 verified and hidden-test PASS; domain checks, MAP, grid, V4; Gate C-B draft with J1–J8 approved: `study/results/tierC/stageB/report_extra.md` |
+| C4 Stage B (TRAPPIST-1 f) | done (Gate C-B closed 2026-10-03; J10 and the re-run of perf steps 5–6 open) | 9 functions re-derived (one run each from level 2), 14/14 verified and hidden-test PASS; domain checks, MAP, grid, V4; Gate C-B draft with J1–J8 approved: `study/results/tierC/stageB/report_extra.md` |
 | **D1, D2, W** | **next** | prompt: **`study/D_PROMPT.md`**; Tier D size: 6 Tier B + 12 Tier C functions |
 
 ## Tier C in brief (details: `study/results/tierC.md`, `study/tierC/GRADIENT.md`)
@@ -65,7 +65,9 @@ not yet pushed). Read this, then `study/PROTOCOL.md` (§13 and the Amendments fr
   plateau 4.6e-10–8.4e-8, 6 directions ≤ 3.6e-7, every event count 0.
 - **Inference:** Earth-like MAP = exact fit (4/4 starts, f_w 7.36 %); broad: ridge (Hessian eigenvalue −3e-8), unique
   u-mode (4/4 starts, f_w 18.4 %). Grids: f_w 7.70 % ± 2.76 % (Earth-like; Rice 6.9 ± 2.0), 15.3 % ± 8.6 % (broad; Rice
-  16.2 ± 9.9). Earth-like chains pass; broad chains re-run as 80 × 8000 per sampler (J4).
+  16.2 ± 9.9). Earth-like chains pass; broad chains 80 × 8000 per sampler on the DL580 (J4): ESS ≥ 2798, corrected f_w 15.4 % vs
+  grid 0.70 MCSE, R̂ 1.03 accepted (J9); Mode 8's sampler as written is 6.5 MCSE off its grid target (a finding).
+  Chains stored as `.tsv.xz`.
 - **V4:** `cuda_test_device_tierC` 17/17 cases (7 ice) on both trees.
 - **Harness changes (C4):** the spend-limit notice is a usage limit (exit 6), also mid-session; `derive_run.py
   --resume-writer <r<k>.aborted-<n>.artifacts>`; `run_tierC.sh` takes `STAGE=B`, `REPEATS`; `run_chains_B.sh` takes
@@ -149,12 +151,10 @@ not yet pushed). Read this, then `study/PROTOCOL.md` (§13 and the Amendments fr
 
 - [x] **Gate C, last item:** the eleven C3 judgement calls confirmed by the experimenter on 2026-09-29; Gate C closed.
 - [x] **C4 judgement calls J1–J8** approved by the experimenter on 2026-10-03.
-- [ ] **Finish C4** (no agents): when `~/tad-chains/chains.out` on the DL580 ends in `exit 0`, copy
-      `~/tad-chains/tad/study/results/tierC/stageB/inference/chains/{corrected,mode8}_c*.tsv` back into the same path here;
-      `infer/analyse_B.py`; check R̂ ≤ 1.01, bulk ESS ≥ 400, chain vs grid ≤ 3 MCSE (if not, ask the experimenter); wait for
-      the local `run_perf_tierC_B.sh` (log in the C4 session's scratchpad, `perf_B.out`; results in `study/results/perf/C-B*`);
-      replace `CHAINS_PENDING`, `CHAINS_RESULT`, `PERF_RESULT` in `report_extra.md`; `study/tierC_report.py`; record Gate C-B
-      closed here; commit.
+- [x] **Finish C4:** chains analysed, report regenerated, Gate C-B closed 2026-10-03 (J9 approved).
+- [ ] **J10** for review, and re-run the Tier C Stage B performance steps 5–6 (CoDiPack/Enzyme matrix, repeat timings)
+      on a quiet machine — not while a Tier D batch runs: `study/tierC/run_perf_tierC_B.sh 5 6`, then
+      `study/tierC_report.py`.
 - [ ] **nvcc 13.0 fault:** report upstream with `study/tierC/cuda_repro/` (or re-test on a newer toolkit); until then Tier C device
       timing is not reported.
 - [ ] `study/tierB_report.py` still globs `perf/B-repeats`, which moved to `study/results/layer1/perf/B-repeats/` (regenerating

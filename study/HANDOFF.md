@@ -1,4 +1,4 @@
-# aad study handoff — Tier D done (design (e), Gate D holds but for J8's review); Tier C-B chains finishing on the DL580; next Session W
+# aad study handoff — Tier D done (design (e), Gate D closed 2026-10-03); Tier C-B chains finishing on the DL580; next Session W
 
 2026-10-03 · Andrew Green · branches `Paper_TierC` (Tier C; finish C-B there) and **`Paper_TierD`** (from `Paper_TierC` at
 `ef292e2`; Tier D; local commits not yet pushed). Read this, then `study/PROTOCOL.md` (§13 and the Amendments from 2026-09-26 on) and
@@ -15,7 +15,7 @@
 | C2 Tier C derivations | done | all 12 verified and installed (levels 1–6 on layer 3: 44/45; levels 7–9 on layer 4: 15/15); hidden 60/60; end-to-end ∇θ log 𝓛 from the agents' adjoints; `study/results/tierC.md` |
 | C3 complete Tier C Stage A | done | corrected Mode 8 chain vs L-BFGS MAP; per-function, whole-gradient and baseline timing; V4 10/10 (amended criterion); Gate C item by item; `study/results/tierC.md` |
 | C4 Stage B (TRAPPIST-1 f) | done but for the broad-prior chains (running on the DL580; see Open issues) | 9 functions re-derived (one run each from level 2), 14/14 verified and hidden-test PASS; domain checks, MAP, grid, V4; Gate C-B draft with J1–J8 approved: `study/results/tierC/stageB/report_extra.md` |
-| D1, D2 Tier D (design (e), $62.15) | done but for J8 | plan, record, Gate D: `study/tierD_plan.md` (§8–§10); reports `study/results/tierD_maintenance.md`, `study/results/tierD_ablation.md` (`study/tierD_report.py`) |
+| D1, D2 Tier D (design (e), $62.15) | done, Gate D closed | plan, record, Gate D: `study/tierD_plan.md` (§8–§10); reports `study/results/tierD_maintenance.md`, `study/results/tierD_ablation.md` (`study/tierD_report.py`) |
 | **W** | **next** | assemble the results (PAPER_PROMPTS, Session W) |
 
 ## Tier D in brief (details: `study/tierD_plan.md`, the two reports, PROTOCOL amendment 2026-10-03)
@@ -184,8 +184,7 @@
       `tierB.md` would drop its repeat-spread section).
 - [ ] **Auditor proposal** (`study/auditor/`): experimenter's three decisions pending (one agent or two,
       placement, evaluation as its own experiment / Tier D variant).
-- [ ] **Tier D J8** (a dependent's hidden point where the mutated forward is NaN, `study/tierD_plan.md` §9) awaits the
-      experimenter's review; then Gate D is closed.
+- [x] **Tier D J8** accepted by the experimenter on 2026-10-03; Gate D closed.
 - [ ] **Merge:** `Paper_TierD` branches from `Paper_TierC` at `ef292e2`; the Tier C-B finish commits go on `Paper_TierC`
       and are merged into `Paper_TierD` (or both into `master`) before Session W. The worktree `~/Downloads/tad-D` can be
       removed (`git worktree remove`); keep its branches.

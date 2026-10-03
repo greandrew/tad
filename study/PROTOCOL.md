@@ -833,5 +833,5 @@ study/results/gradbench/                                         GradBench run o
 - 2026-10-03 (Session D, results and experimenter's decisions). Tier D design (e) ran: D2 24 runs, D1 20 runs, $62.15 with
   the blinding self-tests. Decisions on the session's judgement calls (`study/tierD_plan.md` §9): J1–J5 accepted; J6
   withdrawn (no record affected); **J7: the D1 headline verdict is the harness's V1–V3 and the hidden test's V2/V3** (the
-  frozen hidden V1 points were placed for the unmutated functions; the strict count is reported beside it); J8 pending.
-  Gate D: `study/tierD_plan.md` §10.
+  frozen hidden V1 points were placed for the unmutated functions; the strict count is reported beside it); J8 accepted.
+  Gate D closed: `study/tierD_plan.md` §10.

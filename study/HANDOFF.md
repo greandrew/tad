@@ -37,8 +37,9 @@
 - **Tools:** `study/mutate.py` (+ `study/tierD/mutations.toml`, frozen sha256 `3720cbd6…`), `study/run_tierD1.sh detect|runs`,
   `study/run_tierD2.sh`, `study/tierD/{no_reviewer,dependents_check,device_check,selftest_variants}.py`,
   `study/tierD/v4_variants.sh`, `hidden_verify.py --tier D-maint`; maintenance mode `maint-M<k>`. Mutation branches
-  `tierD/mut/*` (runs) and `tierD/detect/*` (detection, from the worktree `~/Downloads/tad-D`, branch `tierD/detect-base`) are
-  kept: records name their commits.
+  `tierD/mut/*` (runs) and `tierD/detect/*` (detection, from the worktree `~/Downloads/tad-D`) are kept locally; their
+  commits, which the records name, are all reachable from the single branch **`tierD-mutations-archive`** (a chain of
+  merges on `Paper_TierD`, one per mutation branch, tree = `Paper_TierD`'s), which is what gets pushed.
 
 ## Tier C in brief (details: `study/results/tierC.md`, `study/tierC/GRADIENT.md`)
 

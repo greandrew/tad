@@ -1,6 +1,6 @@
 # Tier D — plan for the checkpoint (Session D, Part 1)
 
-2026-10-03 · **Status: draft for the experimenter's checkpoint; no agent run, nothing that costs money.** Branch
+2026-10-03 · **Status: design (e) chosen by the experimenter (2026-10-03, "too expensive" → budget ≈ $70; §8). §1–§7 are the first checkpoint draft, kept for the record; where §8 differs, §8 holds.** Branch
 `Paper_TierD` from `Paper_TierC` at `ef292e2`. This file sits under `study/`, so no derivation session can read it.
 
 Sources: `study/D_PROMPT.md`; PROTOCOL §1 (RQ3, RQ4), §3, §5, §7 and the amendments from 2026-09-25 on; PAPER_PROMPTS
@@ -339,3 +339,63 @@ false-success rates are reported for every variant.* Restated, **amendment items
 - **P4.** Observation, not changed (frozen layer): CLAUDE.md names `study/PROTOCOL.md §11` in every snapshot; HANDOFF
   decision 6 says nothing outside `study/` should. The deny rule blocks the read; a writer that tried would be recorded
   as a blinding violation. Removing the pointer needs an amendment; it was there for Tiers A–C too.
+
+---
+
+## 8. Chosen design (e) — ≈ $70 (experimenter's decision, 2026-10-03)
+
+Designs (a)–(c) were too expensive. Two observations made a cheaper design possible without dropping a research question:
+
+- **`no-reviewer` costs nothing.** Its writer session is the `full` writer's round 1 exactly: same prompt
+  (`/derive-adjoint <target>`), same snapshot (`no-reviewer` has no patch), same skill text (which never depends on
+  whether a review follows). All 239 recorded `full` runs of Tiers A–C keep their transcripts: in 209 the round-1
+  adjoint is the final one (round-1 APPROVE), in 30 it is rebuilt from the writer's Write/Edit calls in the transcript.
+  `study/tierD/no_reviewer.py` (free) does this per record: round-1 adjoint and test → the harness's V1–V3 in the
+  record's commit (as `reverify.py` does) and the hidden test (Tier B/C); the claim is the round-1 writer report's
+  `V3 ok`. Output: `study/results/tierD/no_reviewer/<tier>/<name>/r<k>.json` (derived records, not run records).
+  This answers the reviewer question for every tier and layer, composites included, with N = 239.
+- **Pairing Tier B on its layer-3 `full` runs** (§1c's second alternative), with the caveat stated in the report: the
+  ablation runs read layer 4, whose only difference an agent can see is DESIGN §3's zero-seed paragraph and one table
+  cell. The `no-reviewer` rung, from the same layer-3 runs, is on the full arm's layer exactly.
+
+### 8a. Runs
+
+| part | runs | cost (range) | wall |
+|---|---|---|---|
+| D2: Tier B (6) × `no-tbr`, `no-rules`, `no-skills`, `bare` × 1 | 24 | $42 ($17–55) | ≈ 2.5 h |
+| D1 re-derivations: `gmm_beta`, `ode_rk4_step`, `lorenz_rk4`, `piecewise_mix`, `debye3` × M3, M4, M5, M7 × 1 | 20 | $27 ($19–35) | ≈ 2 h |
+| `no-reviewer` (retrospective, 239 runs), D1 detection and old-adjoint checks (10 functions × M1–M7, M8a–d), dependents check (`debye3`: 9, `gmm_beta`: 1), hidden tests, static device check, V4 on `roe_flux` runs | — | $0 | CPU |
+| **total** | **44** | **≈ $70 ($36–90)** | ≈ 5 h of agent runs |
+
+Plus < $1 for the per-variant blinding self-tests. No `full` top-ups. The four D1 classes run through the agent are the
+structural ones (a new statement, branch, loop state, call); M1, M2, M6 are measured for detection and old-adjoint
+failure only. The five D1 functions are the cheapest with distinct forms; `debye3` keeps the 9-dependent MAGRATHEA
+chain for the signature-staleness evidence.
+
+### 8b. What it supports
+
+- `no-reviewer`: real rates — first-round pass and false success of the writer alone, per tier, with Clopper–Pearson
+  intervals (N = 239; e.g. 0 false successes → upper bound 1.5 %), paired per run with `full`'s final verdict.
+- `no-tbr`, `no-rules`, `no-skills`, `bare`: one run per Tier B function, 6 per variant, reported as counts with exact
+  intervals (6/6 → [54 %, 100 %]); they can show a collapse (e.g. `bare` failing most functions), not a moderate
+  drop. False successes are reported as counts.
+- D1: detection complete on 10 functions × 11 mutations (deterministic); re-derivation 20 runs (0 failures → upper
+  bound 17 %); the dependents check gives the staleness-rule evidence on 10 dependent pairs per re-derived `debye3`/`gmm_beta`.
+
+### 8c. Gate D for design (e) [A: replaces §5]
+
+1. **M8 control:** M8a and M8b produce no stale report (`check_stale.py`, hook) for all 10 functions; M8c/M8d reported.
+2. **Complete cells:** 24 D2 records and 20 D1 records, each complete (not aborted, superseded or off-pin);
+   `no-reviewer` derived for all 239 `full` records (or the exceptions listed with reasons).
+3. **False success** reported for every variant (rates with intervals for `no-reviewer`, counts for the others);
+   hidden test run on every Tier B/C record and part of the final verdict.
+4. **D1 measurements complete:** hook and `check_stale.py` (with transitive dependents) and the old adjoint's V1/V2
+   for every mutation; the dependents check for every verified `debye3`/`gmm_beta` re-derivation.
+5. **Judgement calls** reviewed by the experimenter.
+
+### 8d. Defaults taken with (e) (the §6 recommendations, unless the experimenter says otherwise)
+
+Maintenance mode as built (§2a); M8 split, no agent runs for M8 (§2c); the variant ladder and definitions (§3a); hidden
+test in the final verdict, D2 records under tier B (§3b); $10 session cap for `no-skills` and `bare` (§3c); the
+device check (§3d). Order: free work first (implementation, self-tests, `no-reviewer`, detection — builds wait until
+the Tier C perf job has finished, so its timings are not disturbed), then the 20 D1 runs, then the 24 D2 runs.

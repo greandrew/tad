@@ -146,7 +146,7 @@ def cmd_apply(name: str, cls: str) -> None:
     sp = spec(name, cls)
     base_branch = git("rev-parse", "--abbrev-ref", "HEAD")
     base = git("rev-parse", "HEAD")
-    branch = f"tierD/mut/{name}-{cls}"
+    branch = f"{os.environ.get('MUTATE_BRANCH_PREFIX', 'tierD/mut')}/{name}-{cls}"   # detection in a side worktree: tierD/detect
     path = S.REPO / entry(name)["forward"]
     if git("rev-parse", "--verify", "--quiet", branch, check=False):
         # applied before (detection, then the agent run): reuse it if it is this spec on this base

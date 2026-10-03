@@ -830,3 +830,8 @@ study/results/gradbench/                                         GradBench run o
   specifications `study/tierD/mutations.toml` (110 edits, checked unique, in scope and reversible by
   `study/mutate.py check`) are frozen before any measurement: the sha256 of `mutations.toml` is
   `3720cbd6e494bb55391a97a97747ce6a8d4bd7f2019d01d4c29e34dcec1e4d71`. (4) **Gate D** as restated in the plan §8c.
+- 2026-10-03 (Session D, results and experimenter's decisions). Tier D design (e) ran: D2 24 runs, D1 20 runs, $62.15 with
+  the blinding self-tests. Decisions on the session's judgement calls (`study/tierD_plan.md` §9): J1–J5 accepted; J6
+  withdrawn (no record affected); **J7: the D1 headline verdict is the harness's V1–V3 and the hidden test's V2/V3** (the
+  frozen hidden V1 points were placed for the unmutated functions; the strict count is reported beside it); J8 pending.
+  Gate D: `study/tierD_plan.md` §10.

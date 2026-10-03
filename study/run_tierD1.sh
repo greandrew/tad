@@ -49,3 +49,4 @@ case "${1:-}" in
     done ;;
   *) sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit 4 ;;
 esac
+exit 0

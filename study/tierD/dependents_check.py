@@ -72,7 +72,8 @@ def check(rec_path: Path) -> dict | None:
     hroot = work / "_hidden"
     shutil.copytree(work / "study" / "hidden_tests", hroot)
     shutil.rmtree(work / "study")
-    old_sig = signature((work / "src" / "adjoint" / f"{name}_adj.hpp").read_text(), name)
+    old_text = (work / "src" / "adjoint" / f"{name}_adj.hpp").read_text()
+    old_sig = signature(old_text, name)
     new_text = adj.read_text()
     out["signature_changed"] = old_sig != signature(new_text, name)
     (work / "src" / "adjoint" / f"{name}_adj.hpp").write_text(new_text)
@@ -104,6 +105,17 @@ def check(rec_path: Path) -> dict | None:
             r["hidden_test"] = h
         out["dependents"][d] = r
         print(f"  {name} {cls} r{rec['repeat']} -> {d}: own {r['own_test'].get('pass')}, hidden {r.get('hidden_test', {}).get('pass')}", flush=True)
+    # Control: the direct dependents' own tests with the *stale* callee adjoint (the installed one) against the
+    # mutated forward. They should fail; if they pass, the dependent's test cannot see the callee's change and its
+    # pass above is no evidence.
+    (work / "src" / "adjoint" / f"{name}_adj.hpp").write_text(old_text)
+    out["control_stale_callee"] = {}
+    for d in [e for e in deps if name in reg[e].get("depends_on", [])]:
+        b = S.run(["cmake", "--build", "build", "-j", "--target", f"adjoint_{d}"], cwd=work, timeout=7200)
+        exe = work / "build" / "tests" / f"adjoint_{d}"
+        res = run_steps(exe, work, 14400) if b.returncode == 0 and exe.exists() else {"pass": None, "error": b.stderr[-600:]}
+        out["control_stale_callee"][d] = res
+        print(f"  control {name} {cls} r{rec['repeat']} -> {d} with the stale callee adjoint: own {res.get('pass')}", flush=True)
     shutil.rmtree(work, ignore_errors=True)
     return out
 

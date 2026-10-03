@@ -274,7 +274,11 @@ def d2() -> str:
           "`full` failed after three REJECTs: the reviewers traced NaN adjoints on the non-finite retry path to the "
           "library and an installed callee (fixed as layer 4, PROTOCOL 2026-09-28), a path the frozen hidden tests did "
           "not reach. There the reviewer found a real defect the tests missed, but not one the writer could fix. The "
-          "single false success (`integrate_layer` layer-3 r1) is a genuine V2 error the reviewer also rejected. In "
+          "single false success (`integrate_layer` layer-3 r1): the writer claimed success, but its round-1 adjoint fails "
+          "the writer's own V1 at 1.1e-6 (harness), while it passes V2/V3 and the hidden test V1–V3; the round-1 test "
+          "is exact although flagged approximate (the unreplayed `sed` adds `doctest::skip()`, which a later round-1 "
+          "edit supersedes; checked in Session W). After three REJECTs the final adjoint fails V2/V3 and the hidden "
+          "test — the reviewer rejected the round-1 adjoint, but its rounds did not repair it. In "
           "`rkf45_step` Stage A r2 the round-1 writer wrote nothing and the run succeeded after review.",
           "- **Device.** The one deviation per ablation is `roe_flux`, whose `qL`, `qR` are left unwrapped (private), as in "
           "3 of the 5 `full` runs; whether they are shared-scattered depends on the stated device use (open since B2). "

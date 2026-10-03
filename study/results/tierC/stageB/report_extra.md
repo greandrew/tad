@@ -3,10 +3,10 @@
 | item | holds? | evidence |
 |---|---|---|
 | 1. registry: `check_stale.py` names exactly the predicted stale set, and nothing after installation | **yes** | after extraction: the 6 direct + 3 transitive adjoints of plan §2d, nothing else; after level 7: `registry OK` (`study/results/runs/C/Blevel7.ctest.log`) |
-| 2. every re-derived function has a verified repeat installed | **yes** | 9/9, 14 Stage B runs, all verified, $55.56 in total; first-round APPROVE in 13/14, `integrate_layer` r0 REJECT → APPROVE (judgement call J2); one derivation per function from level 2 on (J1), so pass rates rest on one run each |
+| 2. every re-derived function has a verified repeat installed | **yes** | 9/9, 14 Stage B runs, all verified, $55.57 in total; first-round APPROVE in 13/14, `integrate_layer` r0 REJECT → APPROVE (judgement call J2); one derivation per function from level 2 on (J1), so pass rates rest on one run each |
 | 3. every repeat passes the re-frozen hidden tests, incl. the non-finite retry points | **yes** | 14/14 PASS (`r*.hidden.json`), the `evolve_step` GSL_EBADFUNC pack and `integrate_layer`'s halving included |
 | 4. primal equivalence | **yes, with J5** | ice arms of `eos_press`/`eos_dTdm` bitwise, `eos_density` 5e-16; whole model vs MAGRATHEA R ≤ 9.3e-14 (tight) at 25 points; f_w = 0 within 0.2·ode_tol of Stage A's `shot_residual` after the D1 fix (bitwise before it) |
-| 5. gradient at B1–B3, near the faces and in Ice VI: on the tight FD plateau, ≥ 5 directions, event counts | **yes** | 7 points: adjoint = dual = implicit ≤ 7e-15, adjoint rows vs dual columns ≤ 3.4e-14, FD plateau 4.6e-10–8.4e-8, 6 directions each ≤ 3.6e-7, every event count 0 (`domain/check_p*.txt`, `counts_p*.txt`) |
+| 5. gradient at B1–B3, near the faces and in Ice VI: on the tight FD plateau, ≥ 5 directions, event counts | **yes** | 7 points: adjoint = dual = implicit ≤ 7e-15, adjoint rows vs dual columns ≤ 3.4e-14, FD plateau 4.6e-10–8.4e-8, 6 directions each ≤ 3.6e-7 relative to the directional derivative (≤ 6.4e-8 of \|g\|·\|Δθ\|, the domain table's measure), every event count 0 (`domain/check_p*.txt`, `counts_p*.txt`) |
 | 6a. Earth-like MAP = exact fit from ≥ 3 starts | **yes** | 4/4 starts → M 1.0390, f_c 0.3057, f_m 0.6207, f_w 0.0736, log L ≤ 2.6e-18; Hessian eigenvalues 719, 2603 at h = 1e-3 and 1e-4 |
 | 6b. broad prior: ridge documented, u-density mode unique | **yes** | broad-θ: the starts end on the ridge with log L ≈ 0 and a Hessian eigenvalue −3e-8 (the non-identifiable direction); broad-u: 4/4 starts → M 1.0376, f_c 0.5037, f_m 0.3125, f_w 0.1838 (spread ≤ 1.4e-6, objective equal to 4e-11 relative; three L-BFGS exits "ABNORMAL" at the noise floor, J6) |
 | 6c. chains: R̂ ≤ 1.01, bulk ESS ≥ 400 per parameter, chain vs grid within 3 MCSE | **yes, with J9** | Earth-like (4 × 5000): R̂ ≤ 1.002, ESS ≥ 2357, f_w 0.0771 vs grid 0.0770 (0.06 MCSE). Broad prior, 80 × 8000 per sampler (J4): corrected bulk ESS ≥ 2798, f_w 0.1539 vs grid 0.1527 (0.70 MCSE), R̂ 1.031–1.034 for f_c, f_m, f_w (1.002 for M) — above 1.01 (J9). Mode 8's sampler as written: ESS ≥ 3798, R̂ ≤ 1.021, f_w 0.1609 vs its grid target 0.1524, **6.5 MCSE off** — a finding, not a gate item: the bias of its truncated re-draw proposal (as C3 reported its mass double count) |
@@ -55,5 +55,5 @@ are provisional until re-run (J10).
   `run_perf_tierC_B.sh` was in step 5: steps 1–4 (per-function, whole gradient, profile, memory) finished at 09:12 UTC
   before its first commit (09:48); steps 5–6 (09:12–11:05) overlapped Tier D's builds, self-tests and D2 runs (from
   10:31). They are to be re-run when the machine is quiet: `study/tierC/run_perf_tierC_B.sh 5 6`.
-- **J8 — Stage B costs.** 14 runs, $55.56 (the resumed `integrate_layer` r0 $12.47 of it, its cut first writer
+- **J8 — Stage B costs.** 14 runs, $55.57 (the resumed `integrate_layer` r0 $12.47 of it, its cut first writer
   included); `shot_residual` r0 alone $14.10.

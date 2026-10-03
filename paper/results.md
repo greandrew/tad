@@ -137,7 +137,7 @@ gradient, L-BFGS reaches the MAP that the corrected sampler and the grid find.
 |---|---|---|
 | adjoint vs dual vs implicit dual | ≤ 1.1e-14 | ≤ 7e-15 |
 | FD plateau (relative), h = 1e-4…1e-6 | 3–7e-7 (= O(ode_tol), the executed-step-sequence gap) | 4.6e-10–8.4e-8 (per-point best) |
-| random directions | 90, max 6.3e-7 | 6 per point, max 6.4e-8 (table) **[§7.8]** |
+| random directions (error / (\|g\|·\|Δθ\|); relative to the directional derivative) | 90, max 6.3e-7 | 6 per point, max 6.4e-8; 3.6e-7 |
 | non-finite / extrapolation events on the path | 0 | 0 |
 | MAP by L-BFGS | 4/4 starts → M 1.0390, f_core 0.1235 (exact fit), 11–15 iterations | Earth-like 4/4 → f_w 7.36 %; broad: ridge (Hessian eigenvalue −3e-8), u-mode unique 4/4 |
 | posterior vs grid | corrected chain within 0.32 MCSE of its grid | Earth-like 0.06 MCSE; broad 0.70 MCSE (80 × 8000, J4/J9) |
@@ -357,7 +357,7 @@ Pass = harness V1–V3 on the round-1 adjoint and test, in the record's commit, 
 
 The table follows the report's `source` labels, so its K-rows split differently from Table 1. Excluded: 3 of 239
 (§7.7). Records: `tierD/no_reviewer/<tier>/<name>/<source>-r<k>.json`; `tierD_ablation.md`. Round-1 files rebuilt from
-transcripts: 30 runs; 14 of them are approximate (§6.3).
+transcripts: 30 runs; 14 of them are flagged approximate (§6.3; one flag, `integrate_layer` layer-3 r1, checked exact in W).
 
 **Table 6 — D2 ladder on Tier B.** Conditions: `full` and `no-reviewer` K-B3 (5 runs per function, 30); ablations K-D2
 (1 run per function, 6). Final verdict = harness V1–V3 **and** the frozen hidden test.
@@ -396,14 +396,14 @@ in its resumed record; `eos_dP` r2 left no session cost.
    code.
 3. **`no-reviewer` is derived, not run** (Tier D J1, J5). Its writer session is the `full` writer's round 1. For the 30
    multi-round runs, round-1 files are rebuilt by replaying Write/Edit calls, and shell edits are not replayed: **11
-   round-1 tests and 5 round-1 adjoints are approximate** (14 runs). Two weaker points follow:
-   - **The single false success** (`integrate_layer` layer-3 r1) fails only harness **V1, at 1.0998e-6, on an approximate
-     round-1 test**: its `sed` edit renaming the test cases was not replayed. The same round-1 adjoint passes the hidden
-     test V1–V3 and the harness's V2/V3. `tierD_ablation.md` calls it "a genuine V2 error the reviewer also rejected", but
-     that describes the final round-3 adjoint (`layer3/runs/C/integrate_layer/full/r1.json`: V2/V3 fail, hidden fail), not
-     round 1. So the "1/236" is weaker than stated. Also, after three REJECTs the final adjoint fails V2/V3, which the round-1 adjoint
-     passed.
-     (`tierD/no_reviewer/C/integrate_layer/layer3-r1.json`)
+   round-1 tests and 5 round-1 adjoints are flagged approximate** (14 runs; one test checked exact in W). Two weaker points follow:
+   - **The single false success** (`integrate_layer` layer-3 r1) fails only the writer's own V1, at 1.0998e-6 (harness).
+     The same round-1 adjoint passes V2/V3 and the hidden test V1–V3, so it is a marginal V1 failure, not a wrong
+     adjoint on the hidden points. The record is flagged approximate, but Session W checked the unreplayed `sed`
+     (it adds `doctest::skip()`): a later round-1 edit supersedes it, and the round-1 test is exact. The "genuine V2
+     error" in the earlier report wording was the final round-3 adjoint (`layer3/runs/C/integrate_layer/full/r1.json`:
+     V2/V3 fail, hidden fail). After three REJECTs, the final adjoint fails tests that the round-1 adjoint passed.
+     Reported as 1/236 with this description (decision W-6). (`tierD/no_reviewer/C/integrate_layer/layer3-r1.json`)
    - Of the five layer-3 runs where "the writer alone passes and `full` failed", `shot_residual` r3 and r4 rest on an
      approximate round-1 **adjoint**, and `integrate_layer` r2 and r4 on an approximate round-1 test.
 4. **D1 headline 20/20 uses hidden V2/V3** (Tier D J7). Strict hidden V1–V3 gives 17/20: `debye3` M4, `lorenz_rk4` M4 and
@@ -476,9 +476,9 @@ in its resumed record; `eos_dP` r2 left no session cost.
 ### 7.4 `git_dirty` records
 | records | commit | explanation |
 |---|---|---|
-| `runs/A/gmm_loglik/full/r1–r4.json` | `2f4408b` | **new in W:** no file list in the record and not in any report until now (`tierA.md` printed "none dirty"; fixed). r0 is clean and the batch ran straight on. Probably a tracked file under `study/` (stripped from every snapshot) changed after r0, as in Tier C — unconfirmed |
+| `runs/A/gmm_loglik/full/r1–r4.json` | `2f4408b` | **accepted as an anomaly (W-7):** no file list in the record, and no report mentioned it until W (`tierA.md` printed "none dirty"; fixed). r0 is clean and the batch ran straight on. As in Tier C, most likely a tracked file under `study/` (stripped from every snapshot) changed after r0; not confirmed. The adjoints pass their own tests and are reported as data |
 | `layer2/runs/C/eos_press/full/r1–r4.json`, `layer2/runs/C/eos_dP_fd/full/r1–r4.json` | `cb71b5e`, `b2c5952` | the tracked `runs/C/batch.log` that the batch appends to (PROTOCOL 2026-09-27 (3)); no snapshot differed |
-| `runs/C/integrate_layer/full/r0.json` (Stage B) | `a776b6a` | **new in W:** the resumed run; no file list, mentioned in no report. Its writer round 1 ran from `285c0f1` (the aborted attempt), while the record names `a776b6a` |
+| `runs/C/integrate_layer/full/r0.json` (Stage B) | `a776b6a` | **accepted as an anomaly (W-7):** the resumed run; no file list, and no report mentioned it until W. Its writer round 1 ran from `285c0f1` (the aborted attempt), while the record names `a776b6a`. The adjoint passes its hidden test, including the retry paths |
 | `runs/E0/f_example/full/r0.json` | `70236c2` | E0, excluded |
 
 ### 7.5 Off-pin sessions
@@ -507,9 +507,10 @@ nothing.
   normal agent times; cause unknown.
 - **`agent_seconds` > `wall_seconds`:** Stage B `integrate_layer` r0 (3394 s > 2269 s). Wall time covers the resumed run
   only; agent time includes the cut writer.
-- **Hand-written gate text vs generated tables:** Stage B gate item 5 and HANDOFF say "6 directions each ≤ 3.6e-7", while
-  the generated domain table's maximum is 6.4e-8 (3.6e-7 is a Stage A near-MAP figure). Stage B cost is "$55.56" in the
-  gate text against $55.568 summed from the records.
+- **Hand-written gate text vs generated tables** (resolved, W-8): the Stage B gate's "6 directions each ≤ 3.6e-7" uses
+  the error relative to the directional derivative (worst at the near f_m = 0 point), and the domain table uses
+  |g|·|Δθ| (max 6.4e-8). Both are right; the gate text now names its measure. The cost "$55.56" was corrected to $55.57
+  (the records sum to $55.568) in `report_extra.md` and HANDOFF.
 - **Absolute V2 errors in `summary.csv` are meaningless for Tier C** (e.g. 3.8e+11 and 4.7e+12 for Stage B `evolve_step`
   and `rkf45_step`). They are cgs magnitudes; the condition-aware V2 bound scales with them. Quote the pass flags, not the
   numbers.

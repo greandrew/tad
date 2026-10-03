@@ -86,10 +86,10 @@ branch `Paper_TierD`. Read this, then `study/PROTOCOL.md` (§13 and the Amendmen
   switches (Dunaeva curve inline); **D1** (forward-code audit): the boundary solve takes at least one Newton step, fraction
   in [−1, 2]. Primal vs MAGRATHEA R ≤ 9.3e-14 (tight).
 - **Derivations:** 6 direct + 3 transitive re-derived, `full`, layer 4; `eos_press` 5/5 and `eos_dP` 2/2, then one run
-  per function (J1). 14/14 verified, 13 first-round APPROVE, hidden 14/14 (incl. the non-finite retry paths). $55.56.
+  per function (J1). 14/14 verified, 13 first-round APPROVE, hidden 14/14 (incl. the non-finite retry paths). $55.57.
   `integrate_layer` r0 resumed at the reviewer after a spend-limit cut (J2); level 7's install finished by hand (J3).
 - **Domain:** 7 points (B1–B3, Ice VI, near each face) at fit 1e-12 / ODE 1e-14: adjoint = dual = implicit ≤ 7e-15, FD
-  plateau 4.6e-10–8.4e-8, 6 directions ≤ 3.6e-7, every event count 0.
+  plateau 4.6e-10–8.4e-8, 6 directions ≤ 3.6e-7 relative (≤ 6.4e-8 of |g|·|Δθ|), every event count 0.
 - **Inference:** Earth-like MAP = exact fit (4/4 starts, f_w 7.36 %); broad: ridge (Hessian eigenvalue −3e-8), unique
   u-mode (4/4 starts, f_w 18.4 %). Grids: f_w 7.70 % ± 2.76 % (Earth-like; Rice 6.9 ± 2.0), 15.3 % ± 8.6 % (broad; Rice
   16.2 ± 9.9). Earth-like chains pass; broad chains 80 × 8000 per sampler on the DL580 (J4): ESS ≥ 2798, corrected f_w 15.4 % vs

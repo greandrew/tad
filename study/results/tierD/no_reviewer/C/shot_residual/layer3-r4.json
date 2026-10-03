@@ -1,0 +1,49 @@
+{
+  "record": "study/results/layer3/runs/C/shot_residual/full/r4.json",
+  "source": "layer3",
+  "tier": "C",
+  "function": "shot_residual",
+  "repeat": 4,
+  "git_commit": "febf6c90d7f91517dcd7d2cf3d490171e0b15195",
+  "full_status": "failed",
+  "full_verdicts": [
+    "REJECT",
+    "REJECT",
+    "REJECT"
+  ],
+  "round1_cost_usd": 7.399605799999998,
+  "full_cost_usd": 16.296882,
+  "claim": true,
+  "blinding_violation": false,
+  "time": "2026-10-03T11:26:55Z",
+  "method": "round-1 files rebuilt from the transcript; verified in the record's commit",
+  "replay_notes": [
+    "BASH-EDIT shot_residual_adj.hpp: 'mkdir -p /tmp/probe_sr && cat > /tmp/probe_sr/p.cpp <<\\'EOF\\'\\n#include <aad/aad.hpp>\\n#include \"src/for'",
+    "BASH-EDIT shot_residual_adj.hpp: \"python3 - <<'EOF'\\np='/tmp/aad-study/C-shot_residual-full-r4/src/adjoint/shot_residual_adj.hpp'\\ns=ope\""
+  ],
+  "round1_adjoint_approximate": true,
+  "round1_test_approximate": false,
+  "round1_adjoint_sha256": "85af42cb8e5eba1a4861f704700e59affd6b773bed2148949200363f0a5ba512",
+  "harness": {
+    "build_ok": true,
+    "v1_pass": true,
+    "v2_pass": true,
+    "v3_pass": true,
+    "v1_max_rel_err": 5.14562e-07,
+    "v2_max_abs_err": 5.82077e-11,
+    "mode": "per-step filters"
+  },
+  "hidden": {
+    "hidden_dir_commit": true,
+    "compile_ok": true,
+    "compile_error": null,
+    "hidden_pass": true,
+    "v1_pass": true,
+    "v2_pass": true,
+    "v3_pass": true
+  },
+  "harness_pass": true,
+  "hidden_pass": true,
+  "pass": true,
+  "false_success": false
+}

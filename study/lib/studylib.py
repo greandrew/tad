@@ -527,6 +527,19 @@ def parse_writer(text: str) -> dict:
             "status": st.group(1).lower() if st else None}
 
 
+def writer_claims_success(report: str) -> bool:
+    """Tier D (judgement call J5): does a writer's own report claim a finished, passing adjoint? Yes if it registers
+    the entry for review (`Status: review`) or reports V3 ok in any form (`V3 ok`, `V3: ok`, `**V3:** ok`, a table
+    cell) with no V3 failure. parse_writer's `V3 ok` pattern missed `V3: ok` and table formats (13 of 239 round-1
+    reports of finished, passing writers)."""
+    text = _plain(report)
+    if re.search(r"(?im)^\W*Status:\W*review\b", text):
+        return True
+    ok = re.search(r"(?i)V3\W{0,8}(ok|pass)", text)
+    bad = re.search(r"(?i)V3\W{0,8}fail", text)
+    return bool(ok) and not bad
+
+
 def parse_verify_output(text: str) -> dict:
     """verify.hpp's summary lines; a test that instantiates the drivers several times prints one line
     per instantiation, so the errors are the maximum over all of them and V3 is 'fail' if any failed."""

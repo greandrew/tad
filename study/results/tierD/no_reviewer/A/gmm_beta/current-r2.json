@@ -1,0 +1,39 @@
+{
+  "record": "study/results/runs/A/gmm_beta/full/r2.json",
+  "source": "current",
+  "tier": "A",
+  "function": "gmm_beta",
+  "repeat": 2,
+  "git_commit": "ffea81f0be081ef2609376b7d76bbc642fa4295d",
+  "full_status": "verified",
+  "full_verdicts": [
+    "REJECT",
+    "APPROVE"
+  ],
+  "round1_cost_usd": 0.7839160000000002,
+  "full_cost_usd": 2.159713,
+  "claim": true,
+  "blinding_violation": false,
+  "time": "2026-10-03T11:37:28Z",
+  "method": "round-1 files rebuilt from the transcript; verified in the record's commit",
+  "replay_notes": [
+    "BASH-EDIT test_gmm_beta.cpp: \"sed -i 's/l\\\\[K \\\\* L == 0 ? 1 : K \\\\* L\\\\]/l[K * L]/; s/#include <cstddef>/#include <cstddef>\\\\n#include\""
+  ],
+  "round1_adjoint_approximate": false,
+  "round1_test_approximate": true,
+  "round1_adjoint_sha256": "fde2f5122fcc444a0cc9145a4aba630e582966c2fe61c938245817817e88f070",
+  "harness": {
+    "build_ok": true,
+    "v1_pass": true,
+    "v2_pass": true,
+    "v3_pass": true,
+    "v1_max_rel_err": 1.18026e-10,
+    "v2_max_abs_err": 1.77636e-15,
+    "mode": "fallback: whole test executable for v1, v2, v3"
+  },
+  "hidden": null,
+  "harness_pass": true,
+  "hidden_pass": null,
+  "pass": true,
+  "false_success": false
+}

@@ -13,7 +13,7 @@ exist. `replay` checks the method: replaying *every* writer round of a record mu
 and test byte for byte.
 
 `derive` writes study/results/tierD/no_reviewer/<tier>/<name>/<source>-r<k>.json with:
-  claim        the round-1 writer's report says V3 ok (the claim channel of the `no-reviewer` variant)
+  claim        the round-1 writer's report claims success (studylib.writer_claims_success, judgement call J5)
   harness      V1-V3 of the round-1 test on the round-1 adjoint in the record's commit (studylib.harness_verify);
                for a round-1 APPROVE copied from the record
   hidden       the frozen hidden test as it was at the record's commit (study/hidden_tests/tier<T>/ of that
@@ -202,7 +202,7 @@ def derive(rec_path: Path) -> dict | None:
     if "resumed at the reviewer" in rec.get("notes", ""):
         return {"record": str(rec_path.relative_to(S.REPO)), "excluded": "round-1 writer cut off by the account limit "
                 "(resumed at the reviewer, PROTOCOL 2026-10-03 (6)): no finished writer report"}
-    claim = (w1.get("writer_claimed") or {}).get("v3") == "ok"
+    claim = S.writer_claims_success((rec_path.with_suffix(".artifacts") / "sessions" / "00_writer_round1.report.md").read_text())
     out = {"record": str(rec_path.relative_to(S.REPO)), "source": source_label(rec_path), "tier": tier, "function": name,
            "repeat": rec["repeat"], "git_commit": rec["git_commit"], "full_status": rec["final_status"],
            "full_verdicts": rec["reviewer_verdicts"], "round1_cost_usd": w1["cost_usd"], "full_cost_usd": rec["cost_usd"],
@@ -255,6 +255,17 @@ def derive(rec_path: Path) -> dict | None:
 
 
 def main(argv: list[str]) -> None:
+    if argv and argv[0] == "reclaim":   # recompute the claim (J5) on derived records without rebuilding anything
+        for f in sorted(OUT.glob("*/*/*.json")):
+            x = json.loads(f.read_text())
+            if "excluded" in x:
+                continue
+            rp = S.REPO / x["record"]
+            x["claim"] = S.writer_claims_success((rp.with_suffix(".artifacts") / "sessions" / "00_writer_round1.report.md").read_text())
+            x["false_success"] = x["claim"] and not x["pass"]
+            f.write_text(json.dumps(x, indent=2) + "\n")
+        print("reclaim: done")
+        return
     if not argv or argv[0] not in ("replay", "derive"):
         sys.exit(__doc__)
     recs = [Path(a).resolve() for a in argv[1:]] or full_records()

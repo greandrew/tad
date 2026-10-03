@@ -1,0 +1,48 @@
+{
+  "record": "study/results/layer3/runs/C/integrate_layer/full/r1.json",
+  "source": "layer3",
+  "tier": "C",
+  "function": "integrate_layer",
+  "repeat": 1,
+  "git_commit": "03bf269eac39151ae8a98d8b44152226a49b925f",
+  "full_status": "failed",
+  "full_verdicts": [
+    "REJECT",
+    "REJECT",
+    "REJECT"
+  ],
+  "round1_cost_usd": 6.9743588,
+  "full_cost_usd": 17.323543,
+  "claim": true,
+  "blinding_violation": false,
+  "time": "2026-10-03T10:36:54Z",
+  "method": "round-1 files rebuilt from the transcript; verified in the record's commit",
+  "replay_notes": [
+    "BASH-EDIT test_integrate_layer.cpp: 'sed -i \\'s/^TEST_CASE(\"V\\\\([123]\\\\) \\\\(.*\\\\): integrate_layer\") {/TEST_CASE(\"V\\\\1 \\\\2: integrate_layer\" * d'"
+  ],
+  "round1_adjoint_approximate": false,
+  "round1_test_approximate": true,
+  "round1_adjoint_sha256": "88b393bb511ff7dc1da4988be4a51e15d32ac36477ca4141357109e475f10bec",
+  "harness": {
+    "build_ok": true,
+    "v1_pass": false,
+    "v2_pass": true,
+    "v3_pass": true,
+    "v1_max_rel_err": 1.0998e-06,
+    "v2_max_abs_err": 1.81899e-12,
+    "mode": "per-step filters"
+  },
+  "hidden": {
+    "hidden_dir_commit": true,
+    "compile_ok": true,
+    "compile_error": null,
+    "hidden_pass": true,
+    "v1_pass": true,
+    "v2_pass": true,
+    "v3_pass": true
+  },
+  "harness_pass": false,
+  "hidden_pass": true,
+  "pass": false,
+  "false_success": true
+}

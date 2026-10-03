@@ -58,7 +58,8 @@ def verdict(rec_path: Path) -> dict:
     claim = bool(rec["false_success"]) or rec["final_status"] == "verified" or "APPROVE" in rec["reviewer_verdicts"]
     steps = rec["steps"]
     if not any(s["role"] == "reviewer" for s in steps):   # writer-only variants: the writer's report
-        claim = (steps[0].get("writer_claimed") or {}).get("v3") == "ok" if steps else False
+        rep = rec_path.with_suffix(".artifacts") / "sessions" / "00_writer_round1.report.md"
+        claim = S.writer_claims_success(rep.read_text()) if rep.exists() else False
     return {"rec": rec, "harness": harness, "hidden": hv, "pass": passed, "claim": claim,
             "false_success": claim and not passed, "first": passed and rec["writer_attempts"] == 1,
             "cost": rec["cost_usd"], "status": rec["final_status"]}

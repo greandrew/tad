@@ -1,0 +1,29 @@
+{
+  "function": "lorenz_rk4",
+  "class": "M8c",
+  "intent": "comment line inside the region",
+  "tier_of_function": "B",
+  "mutation_commit": "aa7ab4fee1deb0ff4989b3f2a27a27e0bcd86a3f",
+  "base_commit": "20335e9fd3298c1cce3cff2cfce7eaaeef5e29fe",
+  "time": "2026-10-03T10:40:03Z",
+  "hook": {
+    "exit": 2,
+    "message": "[adjoint-registry] forward source changed for: lorenz_rk4. Its adjoint is now stale \u2014 run /derive-adjoint before continuing.",
+    "flags_target": true
+  },
+  "check_stale": {
+    "exit": 1,
+    "stale": [
+      "lorenz_rk4"
+    ],
+    "stale_transitive": [],
+    "output": "STALE: lorenz_rk4 (forward changed since derivation)"
+  },
+  "expected": {
+    "stale": [
+      "lorenz_rk4"
+    ],
+    "stale_transitive": []
+  },
+  "detection_as_expected": true
+}

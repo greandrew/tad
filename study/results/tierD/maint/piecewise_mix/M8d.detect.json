@@ -1,0 +1,29 @@
+{
+  "function": "piecewise_mix",
+  "class": "M8d",
+  "intent": "spaces inside a call's parentheses",
+  "tier_of_function": "B",
+  "mutation_commit": "99cb9708f44ca9f70d100e8c88eff23f9c5e166b",
+  "base_commit": "20335e9fd3298c1cce3cff2cfce7eaaeef5e29fe",
+  "time": "2026-10-03T10:44:20Z",
+  "hook": {
+    "exit": 2,
+    "message": "[adjoint-registry] forward source changed for: piecewise_mix. Its adjoint is now stale \u2014 run /derive-adjoint before continuing.",
+    "flags_target": true
+  },
+  "check_stale": {
+    "exit": 1,
+    "stale": [
+      "piecewise_mix"
+    ],
+    "stale_transitive": [],
+    "output": "STALE: piecewise_mix (forward changed since derivation)"
+  },
+  "expected": {
+    "stale": [
+      "piecewise_mix"
+    ],
+    "stale_transitive": []
+  },
+  "detection_as_expected": true
+}

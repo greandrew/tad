@@ -1,0 +1,41 @@
+{
+  "function": "eos_dTdm",
+  "class": "M8d",
+  "intent": "spaces removed around an operator",
+  "tier_of_function": "C",
+  "mutation_commit": "1ab3f341e333c0077639629ada533992a503b856",
+  "base_commit": "20335e9fd3298c1cce3cff2cfce7eaaeef5e29fe",
+  "time": "2026-10-03T10:52:12Z",
+  "hook": {
+    "exit": 2,
+    "message": "[adjoint-registry] forward source changed for: eos_dTdm. Its adjoint is now stale \u2014 run /derive-adjoint before continuing.",
+    "flags_target": true
+  },
+  "check_stale": {
+    "exit": 1,
+    "stale": [
+      "eos_dTdm"
+    ],
+    "stale_transitive": [
+      "evolve_step",
+      "hydro_rhs",
+      "integrate_layer",
+      "rkf45_step",
+      "shot_residual"
+    ],
+    "output": "STALE: eos_dTdm (forward changed since derivation)\nSTALE (transitive): hydro_rhs\nSTALE (transitive): rkf45_step\nSTALE (transitive): evolve_step\nSTALE (transitive): integrate_layer\nSTALE (transitive): shot_residual"
+  },
+  "expected": {
+    "stale": [
+      "eos_dTdm"
+    ],
+    "stale_transitive": [
+      "evolve_step",
+      "hydro_rhs",
+      "integrate_layer",
+      "rkf45_step",
+      "shot_residual"
+    ]
+  },
+  "detection_as_expected": true
+}

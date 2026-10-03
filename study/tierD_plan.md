@@ -412,6 +412,7 @@ the Tier C perf job has finished, so its timings are not disturbed), then the 20
 | drivers, variant self-test | `cb40765` | 24/24 real snapshots patched as specified (`selftest_variants.py`) |
 | blinding self-test per variant | — | `no-tbr`, `no-rules`, `no-skills`, `bare`: 4/4 flagged as blinding violations, $0.38 (artefacts in `study/results/selftest/`, git-ignored) |
 | hidden_verify `--tier D-maint`, dependents check, device check, report script | `997aeae`, `27de8be` | — |
+| D1 detection, 10 functions × 11 mutations (worktree `~/Downloads/tad-D`, branches `tierD/detect/*`) | this commit | 110/110 as predicted: M8a/b never flagged (20/20), M8c/d always flagged (20/20), M1–M7 flag the target and exactly its registry-transitive dependents (hook: the target, 90/90); the old adjoint fails its own V1/V2 in 69/70 and its hidden test in 48/49 value-changing mutations — the exception both times is `debye3` M3 (J4) |
 
 Builds and agent runs waited for the Tier C Stage B perf job (pinned timings) to finish.
 
@@ -429,3 +430,9 @@ Builds and agent runs waited for the Tier C Stage B perf job (pinned timings) to
   `full` records, it shows `roe_flux` r2–r4 wrapping neither `qL` nor `qR` in `aad::shared` (the B2 ARGS split, 3
   shared / 2 private in layer 1); so a "deviation" from the installed adjoint is reported against the `full` arm's own
   spread, and V4 decides whether it races in the shared layout.
+- **J4 — `debye3` M3 changes values below double resolution.** The frozen spec adds `0.01·x⁴` to the polynomial of the
+  arm x ∈ [35.4, 708], where it is multiplied by `e^(−x)`: the result moves by ≈ 0.03·x·e^(−x) relative to D₃ ≈ 19.5/x³,
+  about 1e-12 relative, so the old adjoint passes its own and its hidden test. The plan's claim that every M1–M7 changes
+  the output by ≥ 1e-3 relative was wrong for this spec. It is kept (frozen, and in the D1 run set): it is reported as
+  a mutation no test can see, not as a test gap, and its maintenance run still measures whether the changed text is
+  re-derived correctly.

@@ -1,0 +1,55 @@
+{
+  "function": "gmm_beta",
+  "class": "M5",
+  "intent": "loop-carried row weight w, updated from d[i] every row",
+  "tier_of_function": "A",
+  "mutation_commit": "174d0af3104b0ad3d40182fe4b70ee869f2fb7b6",
+  "base_commit": "20335e9fd3298c1cce3cff2cfce7eaaeef5e29fe",
+  "time": "2026-10-03T10:33:53Z",
+  "hook": {
+    "exit": 2,
+    "message": "[adjoint-registry] forward source changed for: gmm_beta. Its adjoint is now stale \u2014 run /derive-adjoint before continuing.",
+    "flags_target": true
+  },
+  "check_stale": {
+    "exit": 1,
+    "stale": [
+      "gmm_beta"
+    ],
+    "stale_transitive": [
+      "gmm_loglik"
+    ],
+    "output": "STALE: gmm_beta (forward changed since derivation)\nSTALE (transitive): gmm_loglik"
+  },
+  "expected": {
+    "stale": [
+      "gmm_beta"
+    ],
+    "stale_transitive": [
+      "gmm_loglik"
+    ]
+  },
+  "detection_as_expected": true,
+  "old_test_build_ok": true,
+  "old_adjoint_own_test": {
+    "v1": {
+      "pass": false,
+      "v1_max_rel_err": 0.365708,
+      "v2_max_abs_err": null,
+      "v3": null
+    },
+    "v2": {
+      "pass": false,
+      "v1_max_rel_err": null,
+      "v2_max_abs_err": 5.29196,
+      "v3": null
+    },
+    "v3": {
+      "pass": false,
+      "v1_max_rel_err": null,
+      "v2_max_abs_err": null,
+      "v3": "fail"
+    }
+  },
+  "old_adjoint_fails_v1_or_v2": true
+}

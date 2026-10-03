@@ -118,7 +118,7 @@ tree is reported.
 
 | set | functions / cases | `--fmad=false` | default FMA | criterion | evidence |
 |---|---|---|---|---|---|
-| Tier B (installed K-B1 r0) | 6 | 6/6 | 6/6 | condition-aware V4 (amendment 2026-09-26; `lorenz_rk4` c ≈ 4,700) | `tierB.md` (Correctness in detail); `tests/cuda/test_device_tierB.cu` — no log committed **[weak 6.12]** |
+| Tier B (installed K-B1 r0) | 6 | 6/6 | 6/6 | condition-aware V4 (amendment 2026-09-26; `lorenz_rk4` c ≈ 4,700) | `tierB/v4/v4_{nofmad,fmad}.txt` (re-run in W on the installed adjoints: 39/39 and 36/36 assertions; `--fmad=false` arithmetic-only functions bitwise) |
 | Tier C Stage A (installed K-C3/K-C4, `AAD_HD` functions) | 10 cases | 10/10 | 10/10 | max(1e-14, 10·d)·c (amendment 2026-09-29) | `tierC/v4_nofmad.txt`, `tierC/v4_fmad.txt`; built with `-G` **[weak 6.10]** |
 | Tier C Stage B | 17 cases (7 ice) | 17/17 | 17/17 | as above | `tierC/stageB/v4_{nofmad,fmad}.txt` |
 | Tier D2 ablation adjoints | 24 | 24/24 | 24/24 | as Tier B | `tierD/v4/*.log` |
@@ -433,7 +433,7 @@ in its resumed record; `eos_dP` r2 left no session cost.
     unpinned. Tier A was timed at g++ `-O2` and GradBench flags only; the promised matrix re-timing (PROTOCOL 2026-09-26)
     is not done. Stage B's baseline matrix (step 5) ran while Tier D used the machine (J10). Load is visible there: clang
     `-O3` `eos_press`/`eos_dP` primals run 565/393 ns against 402/275 ns at clang `-O2` and 411/282 ns in C3.
-12. **Tier B V4 has no committed log**: the 6/6 rests on the report text and the test source. It can be re-run cheaply.
+12. **Tier B V4 logs come from the re-run in Session W** (`tierB/v4/`, 2026-10-03); the B2 run left no log. Same adjoints, same test, same toolkit.
 13. **R7 consistency is counted for Tiers A and B only**, from the reports' `T(0)` column. Tier C reviewers were not
     classified.
 14. **Contamination.** All Tier A and B problems and their derivatives are public (`libor_pathwise`'s source paper prints

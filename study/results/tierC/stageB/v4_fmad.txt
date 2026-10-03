@@ -1,0 +1,280 @@
+UpdateCTestConfiguration  from :/home/andrew/GitHub/tad/build-cuda/DartConfiguration.tcl
+Parse Config file:/home/andrew/GitHub/tad/build-cuda/DartConfiguration.tcl
+Test project /home/andrew/GitHub/tad/build-cuda
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 64
+    Start 64: cuda_test_device
+
+64: Test command: /home/andrew/GitHub/tad/build-cuda/tests/cuda_test_device
+64: Working Directory: /home/andrew/GitHub/tad/build-cuda/tests
+64: Test timeout computed to be: 1500
+64: [doctest] doctest version is "2.4.12"
+64: [doctest] run with "--help" for options
+64: ===============================================================================
+64: /home/andrew/GitHub/tad/tests/cuda/test_device.cu:197:
+64: TEST CASE:  device: f_example and f_example_adj per thread on 1e6 points; V2 and V3 in the kernel
+64: 
+64: /home/andrew/GitHub/tad/tests/cuda/test_device.cu:219: MESSAGE: f_example fmad=on: max rel dev y 2.22006e-16 g1 4.17756e-16 g2 2.22045e-16; bitwise mismatches y 41738 g1 291882 g2 101089 of 1000000
+64: 
+64: /home/andrew/GitHub/tad/tests/cuda/test_device.cu:226: MESSAGE: device V2 max err 4.44089e-16; V3 failures 0
+64: 
+64: ===============================================================================
+64: /home/andrew/GitHub/tad/tests/cuda/test_device.cu:231:
+64: TEST CASE:  device: chain (arithmetic only) is bitwise with --fmad=false, 1e-14 with contraction
+64: 
+64: /home/andrew/GitHub/tad/tests/cuda/test_device.cu:242: MESSAGE: chain fmad=on (1e-14): mismatches out 0 gx 0 gy 0; max rel dev 1.20782e-15
+64: 
+64: ===============================================================================
+64: /home/andrew/GitHub/tad/tests/cuda/test_device.cu:249:
+64: TEST CASE:  device: sf_substeps (L-Galaxies-AD, 3 in-out slots, 20 substeps) per thread
+64: 
+64: /home/andrew/GitHub/tad/tests/cuda/test_device.cu:278: MESSAGE: sf_substeps fmad=on: max rel dev post 1.11118e-15 grad 1.99427e-15; bitwise mismatches post 37891/3000000 grad 3675118/12000000
+64: 
+64: ===============================================================================
+64: /home/andrew/GitHub/tad/tests/cuda/test_device.cu:284:
+64: TEST CASE:  device: ring_fractions (L-Galaxies-AD, composite call, array output) per thread
+64: 
+64: /home/andrew/GitHub/tad/tests/cuda/test_device.cu:309: MESSAGE: ring_fractions fmad=on: max rel dev frac 5.27356e-16 grad 4.71845e-16; bitwise mismatches frac 1128200/12000000 grad 3328715/5000000
+64: 
+64: ===============================================================================
+64: /home/andrew/GitHub/tad/tests/cuda/test_device.cu:315:
+64: TEST CASE:  device: shared-scattered leaves accumulate through aad::shared (atomicAdd)
+64: 
+64: /home/andrew/GitHub/tad/tests/cuda/test_device.cu:337: MESSAGE: shared leaves: 97 slots, ~20618 contributors each; max abs err 1.20792e-12 (tol up to 3.02946e-08)
+64: 
+64: ===============================================================================
+64: /home/andrew/GitHub/tad/tests/cuda/test_device.cu:340:
+64: TEST CASE:  device: uniform-parameter reduction strategies (§8 measurement)
+64: 
+64: /home/andrew/GitHub/tad/tests/cuda/test_device.cu:357: MESSAGE: atomic per thread: sum -43.3512 host -43.3512 err 7.95808e-13 (tol 4.33512e-08); 1.36294 ns/point (1.36294 ms per 1e6)
+64: 
+64: /home/andrew/GitHub/tad/tests/cuda/test_device.cu:357: MESSAGE: warp shuffle + atomic per warp: sum -43.3512 host -43.3512 err 1.36922e-11 (tol 4.33512e-08); 0.0453632 ns/point (0.0453632 ms per 1e6)
+64: 
+64: /home/andrew/GitHub/tad/tests/cuda/test_device.cu:357: MESSAGE: block reduce + atomic per block: sum -43.3512 host -43.3512 err 9.09495e-12 (tol 4.33512e-08); 0.014848 ns/point (0.014848 ms per 1e6)
+64: 
+64: ===============================================================================
+64: [doctest] test cases:   6 |   6 passed | 0 failed | 0 skipped
+64: [doctest] assertions: 225 | 225 passed | 0 failed |
+64: [doctest] Status: SUCCESS!
+1/5 Test #64: cuda_test_device .................   Passed    2.73 sec
+test 65
+    Start 65: cuda_test_device_loops
+
+65: Test command: /home/andrew/GitHub/tad/build-cuda/tests/cuda_test_device_loops
+65: Working Directory: /home/andrew/GitHub/tad/build-cuda/tests
+65: Test timeout computed to be: 1500
+65: [doctest] doctest version is "2.4.12"
+65: [doctest] run with "--help" for options
+65: ===============================================================================
+65: /home/andrew/GitHub/tad/tests/cuda/test_device_loops.cu:182:
+65: TEST CASE:  device V4: lambert_w<32> (bounded loop, run-time trip count)
+65: 
+65: /home/andrew/GitHub/tad/tests/cuda/test_device_loops.cu:169: MESSAGE: lambert_w<32> fmad=on, 262144 points: tangent dev 2.22045e-16 -> c = 1; max rel dev vs host 2.22045e-16 (bound 1e-14), bitwise mismatches 131088/524288; V2 max residual 2.22045e-16 (bound 1e-12); V3 max err 2.22045e-16 (bound 1e-14), inputs changed at 0 points
+65: 
+65: ===============================================================================
+65: [doctest] test cases: 1 | 1 passed | 0 failed | 0 skipped
+65: [doctest] assertions: 6 | 6 passed | 0 failed |
+65: [doctest] Status: SUCCESS!
+2/5 Test #65: cuda_test_device_loops ...........   Passed    0.60 sec
+test 66
+    Start 66: cuda_test_device_tierB
+
+66: Test command: /home/andrew/GitHub/tad/build-cuda/tests/cuda_test_device_tierB
+66: Working Directory: /home/andrew/GitHub/tad/build-cuda/tests
+66: Test timeout computed to be: 1500
+66: [doctest] doctest version is "2.4.12"
+66: [doctest] run with "--help" for options
+66: ===============================================================================
+66: /home/andrew/GitHub/tad/tests/cuda/test_device_tierB.cu:321:
+66: TEST CASE:  device V4: roe_flux (shared-scattered qL, qR through aad::shared)
+66: 
+66: /home/andrew/GitHub/tad/tests/cuda/test_device_tierB.cu:308: MESSAGE: roe_flux fmad=on, 262144 points: tangent dev 9.32587e-15 -> c = 9.32587; max rel dev vs host 6.27276e-15 (bound 9.32587e-14), bitwise mismatches 1212539/2359296; V2 max residual 6.63429e-15 (bound 9.32587e-12); V3 max err 4.43915e-16 (bound 9.32587e-14), inputs changed at 0 points
+66: 
+66: ===============================================================================
+66: /home/andrew/GitHub/tad/tests/cuda/test_device_tierB.cu:322:
+66: TEST CASE:  device V4: burgers_steps<16,16>
+66: 
+66: /home/andrew/GitHub/tad/tests/cuda/test_device_tierB.cu:308: MESSAGE: burgers_steps<16,16> fmad=on, 262144 points: tangent dev 0 -> c = 1; max rel dev vs host 9.38138e-15 (bound 1e-14), bitwise mismatches 1316082/4456448; V2 max residual 2.66454e-14 (bound 1e-12); V3 max err 0 (bound 1e-14), inputs changed at 0 points
+66: 
+66: ===============================================================================
+66: /home/andrew/GitHub/tad/tests/cuda/test_device_tierB.cu:323:
+66: TEST CASE:  device V4: lorenz_rk4<32>
+66: 
+66: /home/andrew/GitHub/tad/tests/cuda/test_device_tierB.cu:308: MESSAGE: lorenz_rk4<32> fmad=on, 262144 points: tangent dev 4.69014e-12 -> c = 4690.14; max rel dev vs host 3.79741e-12 (bound 4.69014e-11), bitwise mismatches 1647335/1835008; V2 max residual 2.79887e-12 (bound 4.69014e-09); V3 max err 1.28047e-13 (bound 4.69014e-11), inputs changed at 0 points
+66: 
+66: ===============================================================================
+66: /home/andrew/GitHub/tad/tests/cuda/test_device_tierB.cu:324:
+66: TEST CASE:  device V4: stencil_inplace<4,4> (in-out array)
+66: 
+66: /home/andrew/GitHub/tad/tests/cuda/test_device_tierB.cu:308: MESSAGE: stencil_inplace<4,4> fmad=on, 262144 points: tangent dev 0 -> c = 1; max rel dev vs host 3.33067e-16 (bound 1e-14), bitwise mismatches 2426713/16777216; V2 max residual 1.33227e-15 (bound 1e-12); V3 max err 4.44089e-16 (bound 1e-14), inputs changed at 0 points
+66: 
+66: ===============================================================================
+66: /home/andrew/GitHub/tad/tests/cuda/test_device_tierB.cu:325:
+66: TEST CASE:  device V4: libor_pathwise<4>
+66: 
+66: /home/andrew/GitHub/tad/tests/cuda/test_device_tierB.cu:308: MESSAGE: libor_pathwise<4> fmad=on, 65536 points: tangent dev 4.77396e-15 -> c = 4.77396; max rel dev vs host 1.4182e-15 (bound 4.77396e-14), bitwise mismatches 1292476/6029312; V2 max residual 8.10463e-15 (bound 4.77396e-12); V3 max err 2.22045e-16 (bound 4.77396e-14), inputs changed at 0 points
+66: 
+66: ===============================================================================
+66: /home/andrew/GitHub/tad/tests/cuda/test_device_tierB.cu:326:
+66: TEST CASE:  device V4: piecewise_mix
+66: 
+66: /home/andrew/GitHub/tad/tests/cuda/test_device_tierB.cu:308: MESSAGE: piecewise_mix fmad=on, 262144 points: tangent dev 2.36092e-15 -> c = 2.36092; max rel dev vs host 3.32968e-15 (bound 2.36092e-14), bitwise mismatches 318771/1048576; V2 max residual 1.52656e-15 (bound 2.36092e-12); V3 max err 8.88178e-16 (bound 2.36092e-14), inputs changed at 0 points
+66: 
+66: ===============================================================================
+66: [doctest] test cases:  6 |  6 passed | 0 failed | 0 skipped
+66: [doctest] assertions: 36 | 36 passed | 0 failed |
+66: [doctest] Status: SUCCESS!
+3/5 Test #66: cuda_test_device_tierB ...........   Passed    5.20 sec
+test 67
+    Start 67: cuda_test_device_tierC
+
+67: Test command: /home/andrew/GitHub/tad/build-cuda/tests/cuda_test_device_tierC
+67: Working Directory: /home/andrew/GitHub/tad/build-cuda/tests
+67: Test timeout computed to be: 1500
+67: [doctest] doctest version is "2.4.12"
+67: [doctest] run with "--help" for options
+67: ===============================================================================
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:473:
+67: TEST CASE:  device V4: debye3
+67: 
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:457: MESSAGE: debye3 on NVIDIA GeForce RTX 4090, fmad=on, 16384 points, kernel local frame 24464 B: tangent dev 1.38778e-17 -> c = 1; max rel dev vs host 4.51028e-16, max host split defect d 2.53686e-14, max dev/bound 0.0017779 (bound max(1e-14, 10 d)·c), over bound 0 (over the fixed 1e-14·c: 0), bitwise mismatches 34/32768, NaN mismatches 0; V2 max residual 9.67976e-15, max split defect d 2.53686e-14, max residual/bound 0.00967976 (bound max(1e-12, 10d)·1); V3 max err 1.19349e-15 (bound 1e-14), seeds/inputs changed at 0 points
+67: 
+67: ===============================================================================
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:474:
+67: TEST CASE:  device V4: rkf45_hnew
+67: 
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:457: MESSAGE: rkf45_hnew on NVIDIA GeForce RTX 4090, fmad=on, 16384 points, kernel local frame 3216 B: tangent dev 1.33227e-15 -> c = 1.33227; max rel dev vs host 9.13905e-16, max host split defect d 6.4726e-14, max dev/bound 0.00105982 (bound max(1e-14, 10 d)·c), over bound 0 (over the fixed 1e-14·c: 0), bitwise mismatches 12896/147456, NaN mismatches 0; V2 max residual 1.24727e-15, max split defect d 8.10879e-14, max residual/bound 0.000936198 (bound max(1e-12, 10d)·1.33227); V3 max err 0 (bound 1.33227e-14), seeds/inputs changed at 0 points
+67: 
+67: ===============================================================================
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:475:
+67: TEST CASE:  device V4: mode8_loglik
+67: 
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:457: MESSAGE: mode8_loglik on NVIDIA GeForce RTX 4090, fmad=on, 16384 points, kernel local frame 1416 B: tangent dev 2.84217e-14 -> c = 28.4217; max rel dev vs host 4.48443e-16, max host split defect d 7.9586e-14, max dev/bound 1.98253e-05 (bound max(1e-14, 10 d)·c), over bound 0 (over the fixed 1e-14·c: 0), bitwise mismatches 5555/49152, NaN mismatches 0; V2 max residual 5.31797e-14, max split defect d 7.9586e-14, max residual/bound 0.00187109 (bound max(1e-12, 10d)·28.4217); V3 max err 0 (bound 2.84217e-13), seeds/inputs changed at 0 points
+67: 
+67: ===============================================================================
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:476:
+67: TEST CASE:  device V4: eos_press
+67: 
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:457: MESSAGE: eos_press on NVIDIA GeForce RTX 4090, fmad=on, 16384 points, kernel local frame 35120 B: tangent dev 9.76996e-15 -> c = 9.76996; max rel dev vs host 1.36223e-13, max host split defect d 1.12244e-13, max dev/bound 0.0124222 (bound max(1e-14, 10 d)·c), over bound 0 (over the fixed 1e-14·c: 2), bitwise mismatches 9016/49152, NaN mismatches 0; V2 max residual 6.32411e-14, max split defect d 1.12244e-13, max residual/bound 0.00576693 (bound max(1e-12, 10d)·9.76996); V3 max err 4.92318e-16 (bound 9.76996e-14), seeds/inputs changed at 0 points
+67: 
+67: ===============================================================================
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:477:
+67: TEST CASE:  device V4: eos_dP wrt rho
+67: 
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:457: MESSAGE: eos_dP (wrt rho) on NVIDIA GeForce RTX 4090, fmad=on, 16384 points, kernel local frame 46720 B: tangent dev 3.42477e-14 -> c = 34.2477; max rel dev vs host 2.36533e-13, max host split defect d 2.36478e-13, max dev/bound 0.00292059 (bound max(1e-14, 10 d)·c), over bound 0 (over the fixed 1e-14·c: 0), bitwise mismatches 9190/49152, NaN mismatches 0; V2 max residual 1.13243e-13, max split defect d 2.36478e-13, max residual/bound 0.00262175 (bound max(1e-12, 10d)·34.2477); V3 max err 4.25196e-16 (bound 3.42477e-13), seeds/inputs changed at 0 points
+67: 
+67: ===============================================================================
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:478:
+67: TEST CASE:  device V4: eos_dP wrt T
+67: 
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:457: MESSAGE: eos_dP (wrt T) on NVIDIA GeForce RTX 4090, fmad=on, 16384 points, kernel local frame 46720 B: tangent dev 3.44872e-12 -> c = 3448.72; max rel dev vs host 2.92146e-12, max host split defect d 5.86364e-12, max dev/bound 1.44469e-05 (bound max(1e-14, 10 d)·c), over bound 0 (over the fixed 1e-14·c: 0), bitwise mismatches 11040/49152, NaN mismatches 0; V2 max residual 8.14349e-13, max split defect d 5.86364e-12, max residual/bound 9.72711e-05 (bound max(1e-12, 10d)·3448.72); V3 max err 2.88033e-16 (bound 3.44872e-11), seeds/inputs changed at 0 points
+67: 
+67: ===============================================================================
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:479:
+67: TEST CASE:  device V4: eos_density
+67: 
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:457: MESSAGE: eos_density on NVIDIA GeForce RTX 4090, fmad=on, 16384 points, kernel local frame 66824 B: tangent dev 3.87884e-15 -> c = 3.87884; max rel dev vs host 2.66922e-14, max host split defect d 3.07046e-15, max dev/bound 0.224119 (bound max(1e-14, 10 d)·c), over bound 0 (over the fixed 1e-14·c: 0), bitwise mismatches 25103/65536, NaN mismatches 0; V2 max residual 1.97585e-15, max split defect d 2.96985e-15, max residual/bound 0.000509392 (bound max(1e-12, 10d)·3.87884); V3 max err 4.44089e-16 (bound 3.87884e-14), seeds/inputs changed at 0 points
+67: 
+67: ===============================================================================
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:480:
+67: TEST CASE:  device V4: eos_dTdm
+67: 
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:457: MESSAGE: eos_dTdm on NVIDIA GeForce RTX 4090, fmad=on, 16384 points, kernel local frame 52416 B: tangent dev 5.55112e-17 -> c = 1; max rel dev vs host 5.55112e-17, max host split defect d 3.1225e-17, max dev/bound 0.00555112 (bound max(1e-14, 10 d)·c), over bound 0 (over the fixed 1e-14·c: 0), bitwise mismatches 28871/81920, NaN mismatches 0; V2 max residual 1.38778e-17, max split defect d 2.42861e-17, max residual/bound 1.38778e-05 (bound max(1e-12, 10d)·1); V3 max err 3.46945e-18 (bound 1e-14), seeds/inputs changed at 0 points
+67: 
+67: ===============================================================================
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:481:
+67: TEST CASE:  device V4: hydro_rhs
+67: 
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:457: MESSAGE: hydro_rhs on NVIDIA GeForce RTX 4090, fmad=on, 16384 points, kernel local frame 69240 B: tangent dev 2.95039e-14 -> c = 29.5039; max rel dev vs host 5.13478e-15, max host split defect d 3.05561e-13, max dev/bound 5.69566e-05 (bound max(1e-14, 10 d)·c), over bound 0 (over the fixed 1e-14·c: 0), bitwise mismatches 56070/163840, NaN mismatches 0; V2 max residual 8.22675e-14, max split defect d 3.84009e-13, max residual/bound 0.00278836 (bound max(1e-12, 10d)·29.5039); V3 max err 6.08212e-16 (bound 2.95039e-13), seeds/inputs changed at 0 points
+67: 
+67: ===============================================================================
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:482:
+67: TEST CASE:  device V4: rkf45_step
+67: 
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:457: MESSAGE: rkf45_step on NVIDIA GeForce RTX 4090, fmad=on, 16384 points, kernel local frame 84144 B: tangent dev 3.10516e-14 -> c = 31.0516; max rel dev vs host 2.9976e-15, max host split defect d 5.53446e-14, max dev/bound 0.000174428 (bound max(1e-14, 10 d)·c), over bound 0 (over the fixed 1e-14·c: 0), bitwise mismatches 61809/278528, NaN mismatches 0; V2 max residual 1.36557e-14, max split defect d 5.53446e-14, max residual/bound 0.000439777 (bound max(1e-12, 10d)·31.0516); V3 max err 1.51834e-15 (bound 3.10516e-13), seeds/inputs changed at 0 points
+67: 
+67: ===============================================================================
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:484:
+67: TEST CASE:  device V4: eos_press (ice)
+67: 
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:457: MESSAGE: eos_press (ice) on NVIDIA GeForce RTX 4090, fmad=on, 16384 points, kernel local frame 35120 B: tangent dev 1.51459e-15 -> c = 1.51459; max rel dev vs host 9.32587e-15, max host split defect d 2.42029e-14, max dev/bound 0.0254407 (bound max(1e-14, 10 d)·c), over bound 0 (over the fixed 1e-14·c: 0), bitwise mismatches 3661/49152, NaN mismatches 0; V2 max residual 1.14212e-15, max split defect d 2.15748e-14, max residual/bound 0.00075408 (bound max(1e-12, 10d)·1.51459); V3 max err 0 (bound 1.51459e-14), seeds/inputs changed at 0 points
+67: 
+67: ===============================================================================
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:485:
+67: TEST CASE:  device V4: eos_dP wrt rho (ice)
+67: 
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:457: MESSAGE: eos_dP (wrt rho, ice) on NVIDIA GeForce RTX 4090, fmad=on, 16384 points, kernel local frame 46720 B: tangent dev 1.85844e-15 -> c = 1.85844; max rel dev vs host 1.59889e-15, max host split defect d 3.83027e-14, max dev/bound 0.00224616 (bound max(1e-14, 10 d)·c), over bound 0 (over the fixed 1e-14·c: 0), bitwise mismatches 2432/49152, NaN mismatches 0; V2 max residual 1.48838e-15, max split defect d 3.83027e-14, max residual/bound 0.000800874 (bound max(1e-12, 10d)·1.85844); V3 max err 0 (bound 1.85844e-14), seeds/inputs changed at 0 points
+67: 
+67: ===============================================================================
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:486:
+67: TEST CASE:  device V4: eos_dP wrt T (ice)
+67: 
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:457: MESSAGE: eos_dP (wrt T, ice) on NVIDIA GeForce RTX 4090, fmad=on, 16384 points, kernel local frame 46720 B: tangent dev 0 -> c = 1; max rel dev vs host 0, max host split defect d 0, max dev/bound 0 (bound max(1e-14, 10 d)·c), over bound 0 (over the fixed 1e-14·c: 0), bitwise mismatches 0/49152, NaN mismatches 0; V2 max residual 0, max split defect d 0, max residual/bound 0 (bound max(1e-12, 10d)·1); V3 max err 0 (bound 1e-14), seeds/inputs changed at 0 points
+67: 
+67: ===============================================================================
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:487:
+67: TEST CASE:  device V4: eos_density (ice)
+67: 
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:457: MESSAGE: eos_density (ice) on NVIDIA GeForce RTX 4090, fmad=on, 16384 points, kernel local frame 66824 B: tangent dev 2.22045e-16 -> c = 1; max rel dev vs host 5.55112e-16, max host split defect d 1.66533e-16, max dev/bound 0.0555112 (bound max(1e-14, 10 d)·c), over bound 0 (over the fixed 1e-14·c: 0), bitwise mismatches 12748/65536, NaN mismatches 0; V2 max residual 8.32667e-17, max split defect d 1.66533e-16, max residual/bound 8.32667e-05 (bound max(1e-12, 10d)·1); V3 max err 0 (bound 1e-14), seeds/inputs changed at 0 points
+67: 
+67: ===============================================================================
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:488:
+67: TEST CASE:  device V4: eos_dTdm (ice)
+67: 
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:457: MESSAGE: eos_dTdm (ice) on NVIDIA GeForce RTX 4090, fmad=on, 16384 points, kernel local frame 52416 B: tangent dev 8.13152e-20 -> c = 1; max rel dev vs host 8.13152e-20, max host split defect d 1.21973e-19, max dev/bound 8.13152e-06 (bound max(1e-14, 10 d)·c), over bound 0 (over the fixed 1e-14·c: 0), bitwise mismatches 6328/81920, NaN mismatches 0; V2 max residual 1.0842e-19, max split defect d 1.21973e-19, max residual/bound 1.0842e-07 (bound max(1e-12, 10d)·1); V3 max err 0 (bound 1e-14), seeds/inputs changed at 0 points
+67: 
+67: ===============================================================================
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:489:
+67: TEST CASE:  device V4: hydro_rhs (ice)
+67: 
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:457: MESSAGE: hydro_rhs (ice) on NVIDIA GeForce RTX 4090, fmad=on, 16384 points, kernel local frame 69240 B: tangent dev 4.16334e-15 -> c = 4.16334; max rel dev vs host 1.18462e-15, max host split defect d 1.31006e-14, max dev/bound 0.00217193 (bound max(1e-14, 10 d)·c), over bound 0 (over the fixed 1e-14·c: 0), bitwise mismatches 35780/163840, NaN mismatches 0; V2 max residual 4.66294e-15, max split defect d 8.10463e-15, max residual/bound 0.00112 (bound max(1e-12, 10d)·4.16334); V3 max err 6.83103e-16 (bound 4.16334e-14), seeds/inputs changed at 0 points
+67: 
+67: ===============================================================================
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:490:
+67: TEST CASE:  device V4: rkf45_step (ice)
+67: 
+67: /home/andrew/GitHub/tad/tests/cuda/test_device_tierC.cu:457: MESSAGE: rkf45_step (ice) on NVIDIA GeForce RTX 4090, fmad=on, 16384 points, kernel local frame 84144 B: tangent dev 3.76221e-15 -> c = 3.76221; max rel dev vs host 1.39189e-15, max host split defect d 1.33227e-14, max dev/bound 0.00277696 (bound max(1e-14, 10 d)·c), over bound 0 (over the fixed 1e-14·c: 0), bitwise mismatches 51335/278528, NaN mismatches 0; V2 max residual 4.83641e-15, max split defect d 1.01397e-14, max residual/bound 0.00128552 (bound max(1e-12, 10d)·3.76221); V3 max err 1.3703e-15 (bound 3.76221e-14), seeds/inputs changed at 0 points
+67: 
+67: ===============================================================================
+67: [doctest] test cases:  17 |  17 passed | 0 failed | 0 skipped
+67: [doctest] assertions: 153 | 153 passed | 0 failed |
+67: [doctest] Status: SUCCESS!
+4/5 Test #67: cuda_test_device_tierC ...........   Passed   37.80 sec
+test 68
+    Start 68: cuda_test_device_tierC_primal
+
+68: Test command: /home/andrew/GitHub/tad/build-cuda/tests/cuda_test_device_tierC_primal
+68: Working Directory: /home/andrew/GitHub/tad/build-cuda/tests
+68: Test timeout computed to be: 1500
+68: [doctest] doctest version is "2.4.12"
+68: [doctest] run with "--help" for options
+68: debye3        device vs host: max rel 1.09e-15 (tolerance 1e-14), bitwise 1833/2048, dual tangent max rel 7.34e-16
+68: eos_press     device vs host: max rel 4.10e-15 (tolerance 1e-14), bitwise 1278/2048, dual tangent max rel 1.59e-15
+68: eos_dP        device vs host: max rel 2.02e-14 (tolerance 1e-12), bitwise 1392/2048, dual tangent max rel 1.38e-13
+68: eos_density   device vs host: max rel 4.56e-16 (tolerance 1e-13), bitwise 1426/2048, dual tangent max rel 2.32e-16
+68: eos_dTdm      device vs host: max rel 1.55e-15 (tolerance 1e-13), bitwise 1211/2048, dual tangent max rel 1.62e-15
+68: hydro_rhs     device vs host: max rel 4.03e-15 (tolerance 1e-13), bitwise 5412/8192, dual tangent max rel 3.82e-15
+68: rkf45_step    device vs host: max rel 3.49e-14 (tolerance 1e-12), bitwise 11328/20480, dual tangent max rel 2.87e-15
+68: rkf45_hnew    device vs host: max rel 4.26e-16 (tolerance 1e-14), bitwise 1756/2048, dual tangent max rel 2.93e-16
+68: mode8_loglik  device vs host: max rel 4.25e-16 (tolerance 1e-14), bitwise 1557/2048, dual tangent max rel 3.05e-16
+68: ===============================================================================
+68: [doctest] test cases:      9 |      9 passed | 0 failed | 0 skipped
+68: [doctest] assertions: 129087 | 129087 passed | 0 failed |
+68: [doctest] Status: SUCCESS!
+5/5 Test #68: cuda_test_device_tierC_primal ....   Passed    0.84 sec
+
+The following tests passed:
+	cuda_test_device
+	cuda_test_device_loops
+	cuda_test_device_tierB
+	cuda_test_device_tierC
+	cuda_test_device_tierC_primal
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =  47.18 sec

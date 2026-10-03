@@ -1,8 +1,8 @@
 # aad study handoff — Tiers A–D complete; Session W in progress (results draft at the experimenter's checkpoint)
 
 2026-10-03 · Andrew Green · branch **`Paper_W`** (from `master` at `2e1d92f` = PRs #5, #6 merged, plus the
-`handoff-archive-local` fix `6a370ed`; local commits not yet pushed). Session W: `paper/results.md` is a draft awaiting the
-experimenter's decisions on the open items below; nothing beyond `results.md` is written to `paper/` until then. Before W:
+`handoff-archive-local` fix `6a370ed`; local commits not yet pushed). Session W: `paper/results.md` is a draft; the
+experimenter's decisions W-1 … W-8 are done (below); nothing beyond `results.md` is written to `paper/` until then. Before W:
 branch `Paper_TierD`. Read this, then `study/PROTOCOL.md` (§13 and the Amendments from 2026-09-26 on) and
 `study/tierC_spec.md` before touching Tier C. Tier D starts from **`study/D_PROMPT.md`** (paste it as the first message).
 
@@ -176,20 +176,21 @@ branch `Paper_TierD`. Read this, then `study/PROTOCOL.md` (§13 and the Amendmen
 
 ## Open issues
 
-**Session W checkpoint (2026-10-03), the experimenter decides:**
-- [ ] **J10 / Stage B perf:** re-run step 5 (`study/tierC/run_perf_tierC_B.sh 5`, ≈ 2 h, CPU, quiet machine) — proposed;
-      drop step 6 (times only r0 of three composites, no report reads `perf/C-B-repeats/`) — proposed.
-- [ ] **Tier A on the compiler matrix:** no script exists; proposed: adapt `study/baselines/tierB/run_baselines.sh` to the
-      21 Tier A `study/bench` entries (aad + CoDiPack, Enzyme if it compiles), < 1 h to run after ~1–2 h of work.
-- [ ] **nvcc 13.0 fault:** re-checked 2026-10-03 (V13.0.88, driver 580.105.08): still faults; proposed: limitation, upstream
-      report by the experimenter (outward-facing), no newer C++20 toolkit installed.
-- [ ] **R7 variance:** done in `paper/results.md` §1.6 (Tier A 4/5 rejected, Tier B 1/22); Tier C not classified.
-- [ ] **`no-reviewer` false success** (`integrate_layer` layer-3 r1) rests on harness V1 1.1e-6 on an approximate round-1
-      test; its round-1 adjoint passes the hidden test; `tierD_ablation.md`'s "genuine V2 error" describes the round-3
-      adjoint (`paper/results.md` §6.3). Decide the wording (report prose in `study/tierD_report.py`).
-- [ ] New anomalies (`paper/results.md` §7): `gmm_loglik` r1–r4 and Stage B `integrate_layer` r0 `git_dirty` (no file
-      list); two `no-skills` records with `agent_seconds` ≈ 16 s; Stage B gate text "≤ 3.6e-7" vs table 6.4e-8; no
-      committed Tier B V4 log.
+**Session W decisions (2026-10-03), all as recommended (W-1 … W-8), done:**
+- [x] W-1/J10: Stage B perf step 5 re-run alone on core 2 (18:39–20:27 UTC, records clean, `c8c0b98`); CoDiPack/aad moved
+      by a median 0.6 %; `tierC.md` regenerated; J10 resolved in `report_extra.md`.
+- [x] W-2: step 6 dropped (one run per function; no report reads `perf/C-B-repeats/`).
+- [x] W-3: Tier A on the g++/clang × `-O2`/`-O3` matrix — `study/baselines/tierA/`, `perf/A-baselines/`, section in
+      `tierA.md`: CoDiPack/aad 2.56–24.56 (84/84 cells), Enzyme/aad 0.31–1.20; **Enzyme's `gmm_loglik` gradient is wrong**
+      in 3 cells (d32 `-O2`, d64 `-O2`/`-O3`; correct at `-O0`; not a driver effect).
+- [x] W-4: Tier B V4 logs on both CUDA trees committed (`study/results/tierB/v4/`).
+- [x] W-5: nvcc 13.0 fault reported as a limitation (re-checked 2026-10-03); upstream report is the experimenter's to file.
+- [x] W-6: `no-reviewer` false success kept at 1/236 with a corrected description (own V1 1.1e-6; the round-1 test is exact,
+      checked; the round-1 adjoint passes V2/V3 and the hidden test; `tierD_report.py` prose fixed).
+- [x] W-7: `gmm_loglik` r1–r4 and Stage B `integrate_layer` r0 `git_dirty` accepted as anomalies.
+- [x] W-8: Stage B gate text names its direction measure (3.6e-7 relative vs 6.4e-8 of |g|·|Δθ|); $55.56 → $55.57.
+- [ ] **Next in W:** the experimenter reviews `paper/results.md` (§6 weaknesses, §7 anomalies, §8 judgement calls) and
+      decides what to re-run before anything else is written to `paper/`.
 
 - [x] **Gate C, last item:** the eleven C3 judgement calls confirmed by the experimenter on 2026-09-29; Gate C closed.
 - [x] **C4 judgement calls J1–J8** approved by the experimenter on 2026-10-03.

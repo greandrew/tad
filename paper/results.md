@@ -1,9 +1,10 @@
 # Results (draft, Session W)
 
-Draft of 2026-10-03, branch `Paper_W`, built from `study/results/` as regenerated at `0bf2330` (`study/collect.py`,
-`study/tier{A,B,C,D}_report.py`, `study/tierB_layers.py`). Every claim is followed by the table that supports it and the
-records it comes from; paths are relative to `study/results/` unless they start with `study/`. Marks: **[prov]** rests on
-data the experimenter has not yet accepted (J10); **[weak]** points to an entry in §6.
+Draft of 2026-10-03, branch `Paper_W`, built from `study/results/` as regenerated in Session W (`study/collect.py`,
+`study/tier{A,B,C,D}_report.py`, `study/tierB_layers.py`), updated with the experimenter's decisions W-1 … W-8 (Tier A
+compiler matrix, quiet re-run of Stage B perf step 5, Tier B V4 logs; §6–§8). Every claim is followed by the table that supports it and the
+records it comes from; paths are relative to `study/results/` unless they start with `study/`. Marks: **[weak]** points to an
+entry in §6.
 
 Not in this file: introduction, related work, methods prose. §6 (weaknesses), §7 (anomalies) and §8 (judgement calls) are
 working lists for the experimenter and are removed before submission.
@@ -183,13 +184,14 @@ ratio grows with composite depth, because each composite level re-runs its calle
 
 | tier (adjoints timed) | entries | adjoint / primal, range | timing commit | records |
 |---|---|---|---|---|
-| A (K-A r0) | 21 (gmm grid, ba, llsq, ode n = 1e3–1e5) | 1.82 (`ba_weight`) – 7.43 (`ode_rk4_step` n = 1e5) | `a13ac77`, `a92c8ec` | `perf/A/*.json`; `tierA.md` |
+| A (K-A r0) | 21 (gmm grid, ba, llsq, ode n = 1e3–1e5) | 1.82 (`ba_weight`) – 7.43 (`ode_rk4_step` n = 1e5); across the g++/clang × `-O2`/`-O3` matrix 1.74–10.01 | `a13ac77`, `a92c8ec`; matrix `c8c0b98` | `perf/A/*.json`, `perf/A-baselines/*.json`; `tierA.md` |
 | B (K-B1 r0) | 7 | 2.07 (`piecewise_mix`) – 5.61 (`libor_pathwise` Nmat 40) | `a61d41d` | `perf/B/*.json`; `tierB.md` |
 | C Stage A (installed) | 13 | 2.66 (`rkf45_hnew`) – 10.49 (`shot_residual`); `mode8_loglik` 22 (2 ns primal) | `5e78e28` | `perf/C/*.json`; `tierC.md` |
 | C Stage B (installed) | 21 | 2.64 – 11.21 (`shot_residual`), ice entries 3.08–7.22 | `71ea2db` | `perf/C-B/*.json`; `tierC.md` (Stage B performance) |
 
-The g++ `-O2` figures are the least favourable build for aad (Tier B matrix, §2.3). Tier A is not yet timed on the matrix
-**[weak 6.11]**.
+For Tier B the g++ `-O2` figures are the least favourable build for aad (§2.3). Tier A does not follow that pattern: its
+largest ODE step costs 7.5–8.3× its primal under g++ and 9.9–10.0× under clang, and the other entries move by less than
+1.5× between builds (`tierA.md`, Baselines on the compiler matrix).
 
 ### 2.2 The agents' variability does not show in the adjoint's speed
 
@@ -207,7 +209,8 @@ Stage B has no repeats to time (J1).
 
 ### 2.3 Against a taping tool (CoDiPack) across the compiler matrix
 
-**Claim.** On Tier B's kernels the agent-written adjoints beat CoDiPack in 27 of 28 build × entry cells, by 1.3–12.6×. The
+**Claim.** On Tier A's GradBench functions the agent-written adjoints beat CoDiPack, on the same headers, in all 84 build ×
+entry cells, by 2.6–24.6×. On Tier B's kernels they beat it in 27 of 28 cells, by 1.3–12.6×. The
 exception is g++ `-O2` at Nmat = 40 (0.71). Its cause was measured: one expression node is not inlined there, and raising
 the inlining limit halves the adjoint. On Tier C the advantage shrinks up the call tree and reverses on the core layer
 (0.61–0.86), because each composite level re-runs everything below it while the tape records each statement once. In
@@ -215,23 +218,26 @@ memory, aad's peak heap is 125× below the tape.
 
 | tier | entries × builds | CoDiPack / aad (> 1: aad faster) | where aad loses | memory | records |
 |---|---|---|---|---|---|
+| A (K-A r0) | 21 × 4 | 2.56–24.56; 84/84 cells > 1 | — | — | `perf/A-baselines/*.json` (`c8c0b98`); `tierA.md` (Baselines on the compiler matrix) |
 | B (K-B1 r0) | 7 × 4 | 1.33–12.57; 27/28 cells > 1 | `libor_pathwise` Nmat 40 gcc-O2 0.71 | — | `perf/B-baselines/*.json` (`4a18bec`); `tierB.md` (Baselines) |
 | C Stage A | 13 × 4 | leaves 1.56–2.73; `rkf45_hnew` 4.78–5.15; `evolve_step` 1.16–1.35; mantle 1.44–1.95; **core 0.66–0.86**; shot 0.84–1.12 | core layer (all builds), shot under clang | tape 442 MB per shot vs aad heap 3.55 MB | `perf/C-baselines/*.json` (`33b9a2a`); `tierC.md` |
-| C Stage B **[prov]** | 21 × 4 | shot 0.83–1.10; core 0.61–0.78; ice `integrate_layer_water` 0.48–0.53; `rkf45_step_ice` 0.67–0.73 | composites and two ice leaves | tape 451 MB per three-layer shot vs heap 30.3 MB | `perf/C-B-baselines/*.json` (`358d895`, timed under load, J10) |
+| C Stage B | 21 × 4 | leaves 1.45–2.88; mantle 1.41–2.10; **core 0.61–0.77**; shot 0.83–1.09 (three-layer 0.80–1.07); ice `integrate_layer_water` 0.48–0.53, `rkf45_step_ice` 0.67–0.73, `hydro_rhs_ice` 0.83–0.91 | composites and two ice leaves | tape 451 MB per three-layer shot vs heap 30.3 MB | `perf/C-B-baselines/*.json` (re-run on a quiet machine in W, built at `7bc6bf1`; J10 resolved) |
 
 The whole Tier C gradient (implicit rule, one reverse shot) is about the same with either tool: CoDiPack 1.53–1.63×
 T_primal against aad's 1.59× (an estimate from the shot timings; `tierC.md`, Whole gradient per tool).
 
 ### 2.4 Against a source-transformation tool (Enzyme)
 
-**Claim.** Enzyme is level with aad on two Tier B kernels and faster on three. It is faster on every Tier C leaf
-(0.40–0.80). It differentiates neither the host-only adaptive-loop functions nor anything above them, and it gives a wrong
-`libor_pathwise` gradient at `-O1`–`-O3`.
+**Claim.** Enzyme is faster than aad in 31 of its 39 valid Tier A cells (0.31–1.20). It is level with aad on two Tier B
+kernels and faster on three, and faster on every Tier C Stage A leaf (0.40–0.80). It differentiates neither the host-only
+adaptive-loop functions nor anything above them. It gives wrong gradients at optimisation levels where CoDiPack and aad
+agree exactly: `libor_pathwise` at `-O1`–`-O3`, and `gmm_loglik` in 3 of 10 matrix cells.
 
 | tier | Enzyme / aad (< 1: Enzyme faster) | failures | records |
 |---|---|---|---|
+| A (clang builds) | 0.31–1.20; slower than aad only on `gmm_loglik` d ≤ 10, `ba_weight` and `gmm_beta` d10_k10 | `gmm_loglik` gradient wrong at d32_k50 `-O2` and d64_k100 `-O2`/`-O3` (4.6, 7.8 relative); in the smoke tests also `-O1` from d = 20; correct at `-O0` and on separate data buffers **[weak 6.10]** | `perf/A-baselines/`; `tierA.md` |
 | B (clang builds) | `lorenz_rk4` 1.02–1.05, `roe_flux` 0.90–1.20, `burgers_steps` 0.60–1.02, `piecewise_mix` 0.74–0.75, `stencil_inplace` 0.37–0.38 | `libor_pathwise` gradient wrong at `-O1`–`-O3` (5.3e-2 / 3.3e-1 relative; correct at `-O0`) **[weak 6.10]** | `perf/B-baselines/`; `tierB.md` |
-| C Stage A | leaves 0.40–0.80, `evolve_step` 0.46–0.47, `rkf45_hnew` 0.96–1.24 | aborts on `integrate_layer` (and so `shot_residual`): Enzyme 0.0.172 internal assertion; a newer build (ef0adc1) "Illegal replace ficticious phi" | `perf/C-baselines/`; `tierC.md` |
+| C Stage A (Stage B re-run: leaves 0.41–0.84, ice leaves 0.87–1.61) | leaves 0.40–0.80, `evolve_step` 0.46–0.47, `rkf45_hnew` 0.96–1.24 | aborts on `integrate_layer` (and so `shot_residual`): Enzyme 0.0.172 internal assertion; a newer build (ef0adc1) "Illegal replace ficticious phi" | `perf/C-baselines/`; `tierC.md` |
 
 The stencil gap has a cause in the agents' code: every `stencil_inplace` writer records the index-only grid-edge
 selections as branches (four `bool` arrays per sweep), which is correct but costly. No reviewer raised it.
@@ -426,13 +432,13 @@ in its resumed record; `eos_dP` r2 left no session cost.
    item). The corrected broad-prior chains pass on total ESS ≥ 2798 and 0.70 MCSE from the grid, with R̂ 1.03 (J9, above
    the 1.01 gate).
 10. **Tool gaps in the performance comparison.** Enzyme's `libor_pathwise` gradient is wrong at `-O1`–`-O3` (cause not
-    isolated), so it has no Enzyme timing. Enzyme aborts on `integrate_layer`. **Tier C device timing is off**: nvcc 13.0
+    isolated), so it has no Enzyme timing. Its `gmm_loglik` gradient is wrong in 3 of 10 Tier A matrix cells (found in W;
+    not a driver effect, cause not isolated); GradBench's own Enzyme gmm, a different implementation, validates. Enzyme aborts on `integrate_layer`. **Tier C device timing is off**: nvcc 13.0
     (V13.0.88, driver 580.105.08) still faults at NVVM `-O2`/`-O3` with a global-memory leaf (`study/tierC/cuda_repro/`,
     re-run 2026-10-03: VAR 2/4 illegal address, correct at `-Xcicc -O1/-O0` and `-G`). V4 for Tier C ran on a `-G` build.
-11. **Timing conditions.** Every number was taken under `schedutil`, not `performance`. GradBench's containers are
-    unpinned. Tier A was timed at g++ `-O2` and GradBench flags only; the promised matrix re-timing (PROTOCOL 2026-09-26)
-    is not done. Stage B's baseline matrix (step 5) ran while Tier D used the machine (J10). Load is visible there: clang
-    `-O3` `eos_press`/`eos_dP` primals run 565/393 ns against 402/275 ns at clang `-O2` and 411/282 ns in C3.
+11. **Timing conditions.** Every number was taken under `schedutil`, not `performance`, on a desktop machine (load ≈ 1
+    from a browser session during the W re-runs). GradBench's containers are unpinned. The Tier A matrix and the Stage B
+    step-5 re-run were taken in Session W (2026-10-03), a week after the Tier A GradBench timings, on the same machine.
 12. **Tier B V4 logs come from the re-run in Session W** (`tierB/v4/`, 2026-10-03); the B2 run left no log. Same adjoints, same test, same toolkit.
 13. **R7 consistency is counted for Tiers A and B only**, from the reports' `T(0)` column. Tier C reviewers were not
     classified.
@@ -526,7 +532,7 @@ calls" in run notes are agent output, not listed.
 | C3 (Stage A) | 1 chain likelihood at the tightened solve, fixed seeds · 2 corrected sampler (Hastings term, rejection) · 3 chain length and diagnostics · 4 MAP objective without the logit Jacobian · 5 plateau checked one Laplace sd from the MAP · 6 `schedutil`, core 2, no Tier C device timing · 7 benchmark points · 8 baseline adaptations (CoDiPack adapters, Enzyme excluded where it aborts, elasticity-scaled check, per-tool gradient estimated) · 9 V4 units, criterion, `-G`, resampled `rkf45_step` starts · 10 tool edits · 11 profiling by an instrumented copy | all 11 **confirmed** 2026-09-29 (`tierC.md`) |
 | C4 Part 1 (`study/tierC_stageB_plan.md` §11) | 1 probes on unmodified MAGRATHEA · 2 noise estimator · 3 publication-era build · 4 scan points · 5 interpolated "reached" thresholds | plan approved as proposed 2026-09-30 (B0–B11); **no explicit status per call** |
 | C4 Part 2 | J1 one derivation per function · J2 `integrate_layer` r0 resumed · J3 level 7 finished by hand · J4 longer broad chains on the DL580 · J5 f_w = 0 within 0.2·ode_tol, not bitwise · J6 L-BFGS ABNORMAL exits · J7 largest FD step skipped near f_w = 0 · J8 Stage B costs · J9 R̂ 1.03 accepted | **approved** 2026-10-03 |
-| C4 Part 2 | J10 performance steps 5–6 provisional | **pending** |
+| C4 Part 2 | J10 performance steps 5–6 provisional | **resolved** in W (W-1: step 5 re-run on a quiet machine; W-2: step 6 dropped) |
 | D Part 1 (`study/tierD_plan.md` §7) | P1 `no-tbr` keeps ARGS and R5/R6 storage · P2 `no-rules` keeps DESIGN §3 · P3 `no-skills` keeps DESIGN.md's pointer · P4 CLAUDE.md names `study/PROTOCOL.md` (observation) | taken as §8d defaults with design (e); **no explicit status per call** |
 | D Part 2 | J1 shell edits flagged, not replayed · J2 `runs/B/batch.log` untracked · J3 device check against the `full` arm | **approved** 2026-10-03 |
 | D Part 2 | J4 `debye3` M3 below resolution · J5 writer claim from the whole report | **accepted** 2026-10-03 |

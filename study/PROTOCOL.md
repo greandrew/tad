@@ -789,3 +789,21 @@ study/results/gradbench/                                         GradBench run o
   it; no Stage A spec has one. (4) **Batch:** `STAGE=B study/run_tierC.sh` runs the nine functions in seven levels,
   leaves first; its per-level ctest leaves out the tests of later levels' still-stale Stage A adjoints (after the D1
   fix they differentiate an older forward).
+- 2026-10-03 (Session C4, experimenter's decisions, continued). (5) **One derivation per function** (decided
+  2026-09-30, after level 1): `REPEATS=1` for levels 2–7; level 1 keeps the repeats already run (`eos_press` 5/5,
+  `eos_dP` 2/2). Stage B pass rates therefore rest on one run per function and are reported as such; the variant stays
+  `full` (writer, reviewer, harness V1–V3), so Stage B stays comparable with Tiers A–C Stage A run by run.
+  (6) **Spend limit.** Claude Code 2.1.285 reports the account's spend limit as "You've hit your monthly spend limit"
+  and may cut a session off mid-run; the harness recognises both (`is_usage_limit`) and aborts with exit 6 as for the
+  usage limit. `derive_run.py --resume-writer` resumes a run whose writer finished its adjoint and test before the cut:
+  the harness does the writer's mechanical registry step and the run continues at the reviewer, the cut writer session
+  counting as round 1 (its cost and transcripts kept). Used once: `integrate_layer` r0 (first attempt kept as
+  `r0.aborted-1`; round-1 REJECT for a development block the cut writer had not yet removed, round-2 APPROVE). Level 7's
+  install, ctest and commit were finished by hand after the batch script stopped (ctest 65/65, registry OK).
+  (7) **Longer broad-prior chains.** At 4 × 5000 steps the corrected and Mode 8 broad-prior chains missed R̂ ≤ 1.01 and
+  bulk ESS ≥ 400 (R̂ 1.07–1.10, ESS 36–42; their f_w means within 1.4 MCSE of the grid); they are kept in
+  `chains_5000/` and re-run as 80 chains × 8000 steps per sampler (seeds 20260930 + c) on a second machine (HP DL580
+  Gen9, 4 × Xeon E7-8890 v4, g++ 13.3), whose sampler reproduces the primary host's chain bit for bit (checked on the
+  first 30 steps of seed 20260930). The Earth-like chains (4 × 5000) pass and are unchanged.
+  (8) **Production policy.** A write-once, gate-on-the-tests derivation policy for use after the study is drafted in
+  `study/production/`; it is not part of the frozen layer and changes nothing in Tiers A–D.

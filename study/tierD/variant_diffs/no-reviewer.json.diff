@@ -1,0 +1,20 @@
+2,5c2,7
+<     "name": "full",
+<     "description": "Baseline: the complete agentic layer. /derive-adjoint forks into adjoint-writer; adjoint-reviewer reviews from <file>::<name> only; writer->reviewer loop capped at 3 rounds; the harness runs verify-adjoint independently at the end.",
+<     "reviewer": true,
+<     "max_rounds": 3,
+---
+>     "name": "no-reviewer",
+>     "description": "Tier D2 ablation, one change from `full`: no reviewer. The writer runs exactly as in `full` (/derive-adjoint forks into adjoint-writer); its own report is final: the agents claim success when the report's Tests line says V3 ok. No snapshot patch; the harness's V1-V3 and the hidden tests decide.",
+>     "parent": "full",
+>     "change": "no reviewer. The writer runs exactly as in `full` (/derive-adjoint forks into adjoint-writer); its own report is final: the agents claim success when the report's Tests line says V3 ok. No snapshot patch; the harness's V1-V3 and the hidden tests decide.",
+>     "reviewer": false,
+>     "max_rounds": 1,
+8,10c10,12
+<     "writer_rederive_prompt": "/derive-adjoint {target}\n\nThis is a re-derivation: the previous adjoint of {name} was REJECTED by adjoint-reviewer and its registry entry set to failed. Fix every finding below, following derive-adjoint from step 1, and leave the entry at status = \"review\" again.\n\nReviewer findings:\n{findings}",
+<     "reviewer_agent": "adjoint-reviewer",
+<     "reviewer_prompt": "{target}",
+---
+>     "writer_rederive_prompt": null,
+>     "reviewer_agent": null,
+>     "reviewer_prompt": null,

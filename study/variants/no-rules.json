@@ -1,0 +1,24 @@
+{
+  "name": "no-rules",
+  "description": "Tier D2 ablation, one change from `full`: the rule set removed (patches/no_rules.py): DESIGN.md §5 (R1-R9), the aad-semantics Rules and Canonical forms sections (the TBR/ARGS block definition kept), derive-adjoint's canonical-form bullets, the writer's rule item, the reviewer's R1-R9 checklist and Rules line, and every rule tag; the assignment semantics (§3) and contracts (§4) stay.",
+  "parent": "full",
+  "change": "the rule set removed (patches/no_rules.py): DESIGN.md §5 (R1-R9), the aad-semantics Rules and Canonical forms sections (the TBR/ARGS block definition kept), derive-adjoint's canonical-form bullets, the writer's rule item, the reviewer's R1-R9 checklist and Rules line, and every rule tag; the assignment semantics (§3) and contracts (§4) stay.",
+  "reviewer": true,
+  "max_rounds": 3,
+  "writer_prompt": "/derive-adjoint {target}",
+  "writer_agent": null,
+  "writer_rederive_prompt": "/derive-adjoint {target}\n\nThis is a re-derivation: the previous adjoint of {name} was REJECTED by adjoint-reviewer and its registry entry set to failed. Fix every finding below, following derive-adjoint from step 1, and leave the entry at status = \"review\" again.\n\nReviewer findings:\n{findings}",
+  "reviewer_agent": "adjoint-reviewer",
+  "reviewer_prompt": "{target}",
+  "extra_cli_args": [],
+  "append_system_prompt": null,
+  "snapshot_patch": "variants/patches/no_rules.py",
+  "effort": "high",
+  "model_note": "Model policy (PROTOCOL.md §5): Opus >= 5.5 or Fable >= 5.1 allowed. From 2026-09-25 (after Tier A) both roles are pinned to Opus 5.5 so every tier runs on one model: all Tier A writers already ran on Opus 5.5 (Fable 5.1 was refused by the account usage limit), and Fable 5.1's safeguards refuse the adjoint-reviewer prompt ([reasoning_extraction], 3/3 in Session E0). A Fable writer is an optional robustness check in a separate variant.",
+  "writer_models": [
+    "claude-opus-5-5"
+  ],
+  "reviewer_models": [
+    "claude-opus-5-5"
+  ]
+}

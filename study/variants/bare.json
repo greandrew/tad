@@ -1,0 +1,24 @@
+{
+  "name": "bare",
+  "description": "Tier D2 ablation, one change from `no-skills`: no project documentation either (patches/bare.py): CLAUDE.md and DESIGN.md removed too; one session with only the task prompt (target, output files, the test drivers' header) and the code base.",
+  "parent": "no-skills",
+  "change": "no project documentation either (patches/bare.py): CLAUDE.md and DESIGN.md removed too; one session with only the task prompt (target, output files, the test drivers' header) and the code base.",
+  "reviewer": false,
+  "max_rounds": 1,
+  "writer_prompt": "Write the reverse-mode adjoint of the function `{name}` in `{file}` using the aad library (headers in include/aad/). Put it in src/adjoint/{name}_adj.hpp as `{name}_adj`, and a test for it in tests/adjoint/test_{name}.cpp that uses tests/adjoint/verify.hpp. Finish with a report that contains one line `Tests: V1 max rel err <value> | V2 max abs err <value> | V3 <result>`, quoting what your test printed.",
+  "writer_agent": null,
+  "writer_rederive_prompt": null,
+  "reviewer_agent": null,
+  "reviewer_prompt": null,
+  "extra_cli_args": [],
+  "append_system_prompt": null,
+  "snapshot_patch": "variants/patches/bare.py",
+  "effort": "high",
+  "model_note": "Model policy (PROTOCOL.md §5): Opus >= 5.5 or Fable >= 5.1 allowed. From 2026-09-25 (after Tier A) both roles are pinned to Opus 5.5 so every tier runs on one model: all Tier A writers already ran on Opus 5.5 (Fable 5.1 was refused by the account usage limit), and Fable 5.1's safeguards refuse the adjoint-reviewer prompt ([reasoning_extraction], 3/3 in Session E0). A Fable writer is an optional robustness check in a separate variant.",
+  "writer_models": [
+    "claude-opus-5-5"
+  ],
+  "reviewer_models": [
+    "claude-opus-5-5"
+  ]
+}

@@ -1,0 +1,11 @@
+2,3c2,3
+<     "name": "full",
+<     "description": "Baseline: the complete agentic layer. /derive-adjoint forks into adjoint-writer; adjoint-reviewer reviews from <file>::<name> only; writer->reviewer loop capped at 3 rounds; the harness runs verify-adjoint independently at the end.",
+---
+>     "name": "maint",
+>     "description": "Tier D1 maintenance mode (selected as maint-M<k>, k the mutation class): `full` in every respect, except that the snapshot keeps the target's stale adjoint, test and registry entry and its dependents (studylib.make_snapshot(maintenance=True)), so /derive-adjoint {target} is a re-derivation of a stale adjoint, as the CLAUDE.md workflow prescribes after a forward change.",
+21c21,22
+<     ]
+---
+>     ],
+>     "maintenance": true

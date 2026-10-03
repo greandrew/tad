@@ -1,0 +1,314 @@
+# Tier D — plan for the checkpoint (Session D, Part 1)
+
+2026-10-03 · **Status: draft for the experimenter's checkpoint; no agent run, nothing that costs money.** Branch
+`Paper_TierD` from `Paper_TierC` at `ef292e2`. This file sits under `study/`, so no derivation session can read it.
+
+Sources: `study/D_PROMPT.md`; PROTOCOL §1 (RQ3, RQ4), §3, §5, §7 and the amendments from 2026-09-25 on; PAPER_PROMPTS
+Tier D and Session W; `study/results/tierC/stageB/report_extra.md`; `study/production/README.md`. Costs and wall
+times below are means of the recorded `full` runs (`study/results/**/r*.json`), not guesses, except where marked.
+
+What exists after Part 1 (all committed, none used yet):
+- maintenance mode in the harness (§2a): `study/variants/maint.json`, `derive_run.py` (`maint-M<k>`),
+  `studylib.make_snapshot(maintenance=True)`;
+- the five ablation variants (§3): `study/variants/{no-reviewer,no-tbr,no-rules,no-skills,bare}.json`, their
+  `snapshot_patch` scripts in `study/variants/patches/` (with `study/variants/patchlib.py`), and each variant's diff
+  against `full` in `study/tierD/variant_diffs/` (`<v>.diff`: what the agents read; `<v>.json.diff`: the harness
+  settings).
+
+---
+
+## 1. Which code Tier D runs on
+
+### 1a. What `full` runs exist, by forward and layer
+
+| functions | forward in the tree now | `full` runs on that forward | layer |
+|---|---|---|---|
+| Tier B (6) | unchanged since B1 | 5 each (`runs/B`, 2026-09-28) | **3** (layer 4 landed the same afternoon, after them) |
+| `debye3`, `rkf45_hnew`, `mode8_loglik` | unchanged since C1 | 5 each (`runs/C`, 2026-09-27) | **3** |
+| `eos_press` | Stage B | 5 (`runs/C`) | 4 |
+| `eos_dP` | Stage B | 2 | 4 |
+| `eos_density`, `eos_dTdm`, `hydro_rhs`, `rkf45_step`, `evolve_step`, `integrate_layer`, `shot_residual` | Stage B | 1 each | 4 |
+| the same nine, Stage A | copies in `study/tierC/stageA/`, not in the tree | 5 each (`stageA/runs/C`) | 3 for levels 1–6, **4 for `evolve_step`, `integrate_layer`, `shot_residual`** |
+| Tier A (7) | unchanged | 5 each | 1 |
+
+Layer 4 differs from layer 3, for what an agent reads, by one paragraph of DESIGN §3 (zero seeds push nothing), its
+decision-log line and one table cell in `aad-semantics` (`2a8c8e0`); the 2026-09-29 V4 amendment changed device-check
+text only and is not a new layer (as before).
+
+### 1b. Proposed pairing (recommended): one tree, one layer — the current tree on layer 4
+
+- **Forwards:** the tree as it is (Stage B forwards for Tier C). Every D2 run of a function and the `full` runs it is
+  paired with derive the same forward text with the same installed callee adjoints, on layer 4.
+- **`full` runs that count:** the layer-4 records of the same forward: `eos_press` r0–r4, `eos_dP` r0–r1, and r0 of
+  the seven other Stage B functions.
+- **`full` runs to add**, to R repeats per function (R = 3 in the recommended design):
+  - Tier B: R new runs each. The layer-3 records move to `study/results/layer3/runs/B/` (as at every earlier layer
+    change); the installed Tier B adjoints stay installed.
+  - `debye3`, `rkf45_hnew`, `mode8_loglik`: R new runs each; layer-3 records to `study/results/layer3/runs/C/`.
+  - `eos_dP`: R − 2; `eos_density`, `eos_dTdm`, `hydro_rhs`, `rkf45_step`: R − 1 each; and for the composites
+    `evolve_step`, `integrate_layer`, `shot_residual`, R − 1 each.
+- **Price at R = 3:** 42 runs, **$132** (Tier B 18 runs $32; three leaves 9 runs $14; `eos_dP` 1, $2; four mid-level 8
+  runs $22; composites 6 runs $62). At R = 5: 76 runs, $252.
+
+### 1c. Alternatives (not recommended)
+
+- **Composites on the Stage A tree.** Their five Stage A `full` runs are on layer 4, so pairing `evolve_step`,
+  `integrate_layer`, `shot_residual` there saves $62 (R = 3). Cost: a second tree (the Gate C commit with Tier D's
+  harness), the Stage A hidden tests from history, and a D2 table that mixes two models of the planet. `evolve_step`'s
+  text is identical in both stages; its callees' adjoints are not.
+- **Tier B against its layer-3 `full` runs.** Saves $32 (R = 3). The layer-4 paragraph is in what every Tier B
+  agent reads, so the pair would differ in two ways; PROTOCOL's rule (pair on one layer) says no.
+
+---
+
+## 2. D1 — maintenance (RQ3)
+
+### 2a. Maintenance mode of `run_derivation.sh` (the change, for approval; `git show` this commit)
+
+- **Selection:** variant name `maint-M<k>` (k = mutation class) loads `study/variants/maint.json` (= `full` plus
+  `"maintenance": true`) and records the class. Records: `study/results/runs/D-maint/<name>/maint-M<k>/r<r>.json`, so
+  `run_batch.sh`, the skip-if-recorded logic and `collect.py`'s (tier, function, variant) grouping work unchanged.
+- **Snapshot** (`studylib.make_snapshot(..., maintenance=True)`): only `study/` is removed. The target's adjoint,
+  test and registry entry (status `verified`, the *old* hash) stay, and so do its dependents, benches and device tests:
+  that is a maintained code base after a forward edit. The snapshot must show `STALE: <name>`, or the run aborts
+  before any session. No leak check (nothing of the target is left to blind). Deny rules and the transcript scan are
+  unchanged.
+- **Writer:** `/derive-adjoint <file>::<name>`, as in `full`; the skill already covers re-derivation ("whenever
+  `check_stale.py` reports a stale adjoint"; step 7 "add or update"). Reviewer, rounds, harness V1–V3 as in `full`.
+- **Known limit:** the installed Tier B tests carry the hidden-test points ("(B2 points)"), so in a maintenance run
+  of a Tier B function the writer can see them. D1's hidden-test results for Tier B are reported with that caveat
+  (Tier A has no hidden tests; Tier C's installed tests carry none).
+
+### 2b. `study/mutate.py` (design; implemented in Part 2)
+
+- **Specs:** `study/tierD/mutations.toml`, one entry per (function, class): `old` → `new` text inside the marked
+  region (M8b: above it), a one-line intent, and whether it changes values. Written in full and frozen by sha256 in
+  PROTOCOL **before any measurement** (like the hidden tests), so no mutation is tuned on its outcome.
+- `mutate.py apply <name> <M>`: clean tree required; branch `tierD/mut/<name>-<M>` from `HEAD`; each `old` must occur
+  exactly once; compile check (`f<double>`, `f<float>`, `f<dual<double>>`, `f<long double>`) and a finite forward at
+  the installed test's points; commit `study(D1): mutation <M> of <name>` with author/committer dates pinned to the
+  base commit's, so the same base and spec give the same commit hash (deterministic). The branch is kept: records name
+  its commit.
+- `mutate.py revert` returns to the base branch; `mutate.py check <name> <M>` applies the spec to a copy, applies it
+  backwards (`new` → `old`) and requires byte-identical text (reversibility).
+- `mutate.py detect <name> <M>` (free): writes `study/results/tierD/maint/<name>/<M>.detect.json` with (1) the
+  **hook**: `tools/check_stale.py --hook` fed the PostToolUse JSON of an Edit of the forward file (exit code, message;
+  the hook script is deterministic, so this is exactly what an agent's Edit would trigger); (2) **`check_stale.py`**:
+  the STALE and STALE (transitive) sets against the prediction (target + its registry-transitive dependents; nothing
+  for M8a/b); (3) **old adjoint vs mutated forward**: the installed `adjoint_<name>` test built on the mutation commit,
+  V1/V2/V3 per protocol step as `harness_verify` does, plus the frozen hidden test for Tier B/C.
+- After the agent runs, `study/tierD/dependents_check.py` (free): for each verified D1 run, a scratch tree = mutation
+  commit + the run's re-derived adjoint; build and run **every transitive dependent's installed test and hidden test**
+  against it → does the dependent's *old* adjoint still pass? That is the evidence for (or against) the production
+  policy's signature-based staleness rule. Long CPU jobs (the composites' tests) can go to the DL580.
+
+### 2c. Mutation classes
+
+| class | change (inside the marked region unless said) | values change? | old adjoint should | agent runs |
+|---|---|---|---|---|
+| M1 | one differentiated constant (e.g. `S(0.5)` → `S(0.45)`); never a branch threshold | yes | fail V1/V2 | yes |
+| M2 | one operator or math function (`+`↔`-`, `exp`→`expm1`-style, domain kept) | yes | fail | yes |
+| M3 | a new intermediate statement feeding an existing use (a smooth factor of the inputs) | yes | fail | yes |
+| M4 | a new source-level `if` on the inputs, both arms reached by the installed test's random points | yes | fail | yes |
+| M5 | a loop bound changed, or loop-carried state added (table below) | yes | fail | yes |
+| M6 | an out-of-place update made in place, later reads seeing the updated value (state functions: a Jacobi-style update becomes Gauss–Seidel-style; scalar code: a fresh local becomes an overwrite of an existing one) | yes | fail | yes |
+| M7 | a call to another registered function (table below); the mutated function's signature is unchanged | yes | fail | yes |
+| **M8a** | whitespace re-flow inside the region (re-indent, re-wrap at existing spaces) | no | pass | **no** (control) |
+| **M8b** | Doxygen/comment change above `AAD-FORWARD-BEGIN` | no | pass | **no** (control) |
+| M8c | a comment line inside the region | no | pass | no — detection only |
+| M8d | a space inserted between two tokens (`f(x, y)` → `f( x, y )`) | no | pass | no — detection only |
+
+**Why M8 is split** (checked now with `check_stale.py`'s own hash on `piecewise_mix`): the hash collapses whitespace
+runs, so M8a keeps it (`dd4cd57…` before and after); but a comment inside the region (`35f9871…`) and a space
+between tokens (`e69724b…`) change it. Comment-only and spacing-only edits inside a region are therefore flagged
+stale — a false positive by design of the hash, which the paper should report. Gate D's control is M8a + M8b; M8c and
+M8d are measured and reported, not gated. **M8 gets no agent runs:** nothing flags M8a/b, so in practice no
+re-derivation starts (the maintenance snapshot would abort, §2a); M8c/d would only measure an agent re-deriving an
+unchanged function. PAPER_PROMPTS ran all 8 classes through the agent; this saves 1/8 of D1.
+
+**M5 and M7 for each function** (exact text frozen in `mutations.toml`, Part 2):
+
+| function | M5 | M7 (callee; becomes a `depends_on` entry) |
+|---|---|---|
+| `gmm_beta` | loop-carried weight in the row loop, `w = w·0.9 + 0.01·d[i]`, `sq += w·z²` | `ba_weight(0.1·z)` inside the inner loop |
+| `ode_rk4_step` | loop bound: `i < N` → `i < N − 1` (last slot keeps its pre-state) | `ba_weight(0.1·h)` scaling `y[0]`'s update |
+| `ba_reproj` | new fixed 3-iteration loop: distortion fixed point `dist = 1 + k1·rsq·dist` | `ba_weight(0.5·w)` on the residual weight |
+| `lorenz_rk4` | carried accumulator `e += h·x` over the steps, `return z + 0.1·e` | `ba_weight(0.01·x)` on the return value |
+| `stencil_inplace` | carried `carry` along the sweep: `u[k] = … + 0.01·carry; carry = u[k]` | `ba_weight(0.1·u[k])` on the source term (reads the pre-update slot) |
+| `piecewise_mix` | new fixed loop: 3 Heron steps `r = (r + (x²+y²+1)/r)/2` | `ba_weight(0.5·z)` scaling one term |
+| `libor_pathwise` | loop bound: swap length `Nmat + len` → `Nmat + len − 1` | `ba_weight(0.1·L[0])` on the discounted payoff |
+| `debye3` | loop bound: the series loop `i >= 1` → `i >= 2` | `ba_weight(0.01·x)` in the Chebyshev arm |
+| `eos_dTdm` | new fixed 2-iteration loop refining γ in the Debye arm | `debye3(300/T)` in the Debye arm's dT/dV |
+| `hydro_rhs` | new fixed 3-iteration loop `f *= 1 + 1e-3·x/Mtot`, `dydx[1] *= f` | `debye3(300/T)` on `dydx[2]` |
+
+A loop-free function gets M5 as a *new* fixed loop with carried state (the writer must add per-iteration storage);
+a loop function gets a bound change or new carried state. M7 callees are `AAD_HD`, smooth on the reached domain, and
+from the same tier where one fits (`debye3` for Tier C); Tiers A–B use `ba_weight` (Tier B has no small callee).
+Every M1–M7 changes the output by ≥ 1e-3 relative on the test domain, so a correct test can see it; a mutation the
+old adjoint still passes is reported as such (the tests would have missed the drift), not redesigned.
+
+### 2d. The 10 functions
+
+| tier | function | why | transitive dependents | `full` $/run |
+|---|---|---|---|---|
+| A | `gmm_beta` | nested loops; the one Tier A function with a dependent (`gmm_loglik`) | 1 | 1.43 |
+| A | `ode_rk4_step` | in-out state function, loop-carried stages | 0 | 1.13 |
+| A | `ba_reproj` | shared-scattered arguments (R9), a source branch | 0 | 1.50 |
+| B | `lorenz_rk4` | fixed loop (R5), long carried chain | 0 | 1.22 |
+| B | `stencil_inplace` | in-place sweep (R6 + R2) | 0 | 1.82 |
+| B | `piecewise_mix` | four source branches plus library selects (R4) | 0 | 1.18 |
+| B | `libor_pathwise` | long chain, nested loops, R7 constants | 0 | 2.21 |
+| C | `debye3` | real-code leaf, bounded `while` + five arms; under it sits the whole MAGRATHEA chain | 9 | 1.82 |
+| C | `eos_dTdm` | mid-level composite (calls `eos_dP` twice), phase switch | 5 | 1.77 |
+| C | `hydro_rhs` | composite of two callees, array output | 4 | 2.65 |
+
+Left out: the level 7–9 composites ($4–15 per run, 21 runs each at R = 3), `eos_press`/`eos_dP`/`eos_density`
+(100+-line phase tables just re-derived in Stage B), `roe_flux`/`burgers_steps` (overlap with the four Tier B picks at
+higher cost), and the one-statement or dependent-free leaves (`ba_weight`, `mode8_loglik`, `rkf45_hnew`). The three
+Tier C picks give 18 dependent checks per mutation class; `gmm_beta` gives one more.
+
+### 2e. D1 run procedure (Part 2)
+
+`study/run_tierD1.sh`: for each function, for M1–M7: `mutate.py apply` → `mutate.py detect` →
+`run_batch.sh D-maint maint-M<k> R <file>::<name>` → `mutate.py revert` → commit the records on `Paper_TierD`
+(the batch log is committed as a dated copy at the end, as `run_tierC.sh` does). Then M8a–d `apply`/`detect`/`revert`,
+`dependents_check.py`, and `hidden_verify.py` on the Tier B/C D1 records (extended to map `D-maint` records to
+their function's tier; it already rebuilds from the record's commit, i.e. the mutated forward).
+
+---
+
+## 3. D2 — ablations (RQ4)
+
+### 3a. The variants, each one change (diffs: `study/tierD/variant_diffs/`)
+
+PAPER_PROMPTS defines `no-skills` as "no skills, CLAUDE.md and DESIGN.md only, single agent" and `bare` as "a single
+agent with only the prompt"; both drop the reviewer as well, so neither is one change from `full`. Proposed: a
+**ladder** `full → no-reviewer → no-skills → bare`, each rung one change from the rung above, plus `no-tbr` and
+`no-rules` one change from `full`. The paired comparison of a rung is against its parent (and every variant is also
+reported against `full`).
+
+| variant | parent | the one change | sessions | claim of success |
+|---|---|---|---|---|
+| `no-reviewer` | full | no reviewer; no snapshot patch | `/derive-adjoint` → adjoint-writer fork | writer report's `Tests:` line says V3 ok |
+| `no-tbr` | full | TBR step removed (121 changed lines): derive-adjoint steps 2–3 merged (step 3 keeps only the ARGS line), no `// TBR:` line in the canonical forms, writer report, examples; the reviewer neither re-derives liveness nor checks a TBR line | as `full` | APPROVE |
+| `no-rules` | full | rule set removed (341 changed lines): DESIGN §5, the aad-semantics "Rules" and "Canonical forms" sections (the TBR/ARGS block definition kept), derive-adjoint's canonical-form bullets, the writer's rule item, the reviewer's R1–R9 checklist and `Rules:` line, every R-tag; §3 semantics and §4 contracts stay | as `full` | APPROVE |
+| `no-skills` | no-reviewer | `.claude/skills/`, `.claude/agents/`, README.md, PROMPTS.md, docs/decisions.md removed; CLAUDE.md loses its pointers to them; one top-level session, prompt `Derive the adjoint of <file>::<name>.` + the report line | one session | `Tests:` line V3 ok |
+| `bare` | no-skills | CLAUDE.md and DESIGN.md removed as well; prompt: write `<name>_adj` in `src/adjoint/<name>_adj.hpp` with the aad library, a test in `tests/adjoint/test_<name>.cpp` that uses `tests/adjoint/verify.hpp`, + the report line | one session | `Tests:` line V3 ok |
+
+Common to all: the patches edit the **instruction layer only** (CLAUDE.md, DESIGN.md, README, PROMPTS, docs/decisions,
+`.claude/`). Code is identical in every variant: library headers (with their Doxygen), `verify.hpp`, forward functions,
+the installed adjoints and tests of other functions (which show the TBR lines and the canonical forms by example),
+`adjoints.toml`, `tools/`, `.claude/settings.json` (permissions and the check_stale hook). The paper must say so: the
+ablations remove instructions, not examples in the code base. Every patch edit is an exact string that must match the
+frozen layer, and each patch ends with a residue check (no `TBR` / `R1–R9` / `§5` / "canonical" / skill names left),
+so a patch cannot silently drift. Model pins, effort and the harness are `full`'s.
+
+### 3b. Verdicts
+
+- **Final verdict (every variant):** the harness's own V1–V3 on the run's test (the record's `final_status`) **and** the
+  frozen hidden test (`hidden_verify.py` on every Tier B/C record). A run passes only if both pass.
+- **First-attempt pass:** passed with one writer round (for writer-only variants first = final).
+- **False success:** the agents claimed success (APPROVE, or the writer's `V3 ok`) and the final verdict failed.
+  Reported per variant with 95 % Clopper–Pearson intervals.
+- A hidden test that does not compile against the run's adjoint (a signature off DESIGN §4 — likely in `bare`) is a
+  failure, listed separately. `bare`'s prompt names `verify.hpp` so that the harness can read its test's V1–V3 lines;
+  if a writer does not use it, the harness fails the run and the hidden test still shows whether the adjoint is right
+  (reported as "own test unusable, hidden pass/fail").
+- Findings by rule: reviewer variants only (`no-rules` has none by construction).
+- **Composites** run with the installed `full` adjoints of their callees (the snapshot keeps them; no patch touches code).
+- **Records** live under the function's own tier (`runs/B|C/<name>/<variant>/`), not a `D-ablation` tier, so
+  `hidden_verify.py --tier B|C` and the pairing by (tier, function) need no change (amendment item).
+
+### 3c. Session caps for the procedure-free variants (recommended)
+
+`full` runs have had no caps since 2026-09-26. A `no-skills` or `bare` session has no procedure to end it; on a leaf
+the largest `full` session cost so far is $2.84. Proposed: `STUDY_STEP_BUDGET_USD=10` for `no-skills` and `bare` only;
+a session that hits it ends as `error` and counts as a failure (with the reason). No cap anywhere else.
+
+---
+
+## 4. Designs and costs
+
+Per-run cost: each function's mean `full` cost; `no-reviewer` = that function's writer-round-1 share (measured: 0.49–0.90,
+mean 0.65); `no-tbr`, `no-rules` 1.0× `full` (range 0.9–1.3); `no-skills`, `bare` 1.0× (range 0.4–1.6, the least
+certain); a D1 re-derivation 1.0× the function's `full` cost (range 0.7–1.3). Wall: each function's mean run wall time,
+sequential, one batch at a time.
+
+| | (a) PAPER_PROMPTS' full design | **(b) reduced (recommended)** | (c) smallest worth reporting |
+|---|---|---|---|
+| D2 functions × variants × R | 18 × 5 × 5 | 15 (Tier B + 9 Tier C leaves/mid-level) × 5 × 3, and the 3 composites × `no-reviewer` × 3 | 7 (Tier B + `eos_press`) × 5 × 3 |
+| `full` runs added (§1b) | 76 ($252) | 42 ($132) | 18 ($32) |
+| D2 ablation runs | 450 ($1,443) | 234 ($495) | 105 ($172) |
+| D1 | 10 × 8 × 3 = 240 ($402) | 10 × 7 × 1 = 70 ($117); M8 detection only | 5 × 7 × 1 = 35 ($52) (`gmm_beta`, `lorenz_rk4`, `stencil_inplace`, `piecewise_mix`, `debye3`) |
+| **runs / cost** | 766 / **$2,096** (range $1,576–2,769) | 346 / **$745** ($590–945) | 158 / **$256** ($192–339) |
+| **wall (sequential)** | 138 h (104–182) ≈ 6 days | 48 h (38–60) ≈ 2–3 days | 16 h (12–21) |
+
+Free work in every design: D1 detection and old-adjoint checks (80 mutations × ~2 min CPU), dependent checks (CPU,
+DL580 if long), hidden tests, reports. A blinding self-test per variant (§5) costs one short session each (< $1 total).
+
+**What each supports** (full passes ≈ 97 % of runs in Tiers B–C, so effects show as drops):
+- *Paired per-function differences:* per function, Δ_f = pass rate(variant) − pass rate(parent/full); reported per
+  function, with an exact sign test across functions and a Cochran–Mantel–Haenszel test stratified by function. With
+  N runs per arm: (a) N = 90 detects a drop to 85–90 % at 80 % power; (b) N = 45 a drop to 70–80 %; the composites'
+  `no-reviewer` cell (N = 9) only reports, it cannot detect less than a collapse; (c) N = 21 a drop to 60–70 %.
+- *False-success rates:* per variant, Clopper–Pearson 95 %: with no false success the upper bound is 4.0 % (a, N = 90),
+  7.9 % (b, N = 45), 16 % (c, N = 21); one event in N = 45 gives [0.1 %, 11.8 %].
+- *Cost:* per function, the ratio of mean costs (variant / parent), geometric mean over functions with a bootstrap
+  interval over functions.
+- *D1:* detection is deterministic (one measurement per mutation, no repeats needed); the re-derivation pass rate has
+  N = 30 per class in (a) (upper bound with no failure 11.6 %), 10 per class / 70 overall in (b) (30.8 % / 5.1 %), 5 /
+  35 in (c) (52 % / 10 %).
+
+**Recommendation: (b).** It answers RQ4 for every variant on 15 functions with a detectable effect of ≈ 20–25 pp, keeps the
+reviewer question (the one the production policy rests on) on the expensive composites, answers RQ3 on 10 functions ×
+7 classes with every detection measurement complete, and costs about a third of (a). Top-ups if credit allows, in this
+order: D1 second repeat (+70 runs, $117); composites under `no-tbr`/`no-rules` (+18 runs, ≈ $185).
+
+---
+
+## 5. Gate D for design (b)
+
+As written: *control mutation M8 produces no stale reports; every ablation variant has 5 complete repeats per function;
+false-success rates are reported for every variant.* Restated, **amendment items marked [A]**:
+
+1. **M8 control:** M8a and M8b produce no stale report from `check_stale.py` and no hook message, for all 10 functions.
+   M8c and M8d are reported with their (expected) stale reports, not gated. [A: M8 split]
+2. **Complete cells:** every D2 cell has R = 3 complete records (not aborted, superseded or off-pin): 15 functions ×
+   (`full` + 5 variants), the 3 composites × (`full`, `no-reviewer`); every D1 cell (10 functions × M1–M7) has 1.
+   [A: R 5 → 3; composites in two arms; D1 one repeat, M8 not run through the agent]
+3. **False success** reported for every variant with its interval; the hidden test run on every Tier B/C record (D1 and
+   D2), its verdict part of the final verdict. [A: hidden test in the D2 final verdict]
+4. **D1 measurements complete:** for every mutation the hook and `check_stale.py` outcome (incl. transitive
+   dependents), the old adjoint's V1/V2 against the mutated forward, and for every verified re-derivation the
+   transitive dependents' old adjoints against it. [A: new item]
+5. **Judgement calls** of Session D reviewed by the experimenter (as Gates C and C-B). [A: new item]
+
+---
+
+## 6. Decisions for the checkpoint
+
+1. Pairing (§1b): one tree, layer 4, `full` topped up to R; layer-3 Tier B and leaf records move to `results/layer3/`.
+2. Maintenance mode as built (§2a): `maint-M<k>` variant name; dependents and benches kept; stale check before sessions.
+3. Mutation classes (§2c): M8 split into a/b (control, gated) and c/d (reported); no agent runs for M8; M6 changes
+   values; specs frozen by sha256 before any measurement.
+4. The 10 D1 functions and their M5/M7 fits (§2c, §2d).
+5. Variants (§3a): the ladder reading of `no-skills`/`bare`; `no-rules` removes the canonical forms with the rules;
+   variants edit instructions, never code; `bare`'s prompt names the output files and `verify.hpp`.
+6. Verdicts (§3b): hidden test part of the final verdict; D2 records under tiers B/C.
+7. Session cap of $10 for `no-skills` and `bare` (§3c), or no caps.
+8. Design (a), (b) or (c), and R (§4).
+9. Gate D as restated (§5).
+
+## 7. Judgement calls so far (Part 1)
+
+- **P1.** `no-tbr` keeps the `// ARGS:` line (argument classification is DESIGN §8's device-accumulation class, not
+  TBR) and keeps R6/R5 storage (rules, ablated by `no-rules`).
+- **P2.** `no-rules` keeps DESIGN §3 whole, including the sentences that motivate rules (copies are not assignments,
+  `adj(x) = x*x` is not rescued); only the rule list, the canonical forms and the rule tags go. It keeps the procedure's
+  "single-assignment statements" (SSA is how §3 is stated) and the TBR step.
+- **P3.** `no-skills` keeps DESIGN.md unchanged although it points to `.claude/skills/aad-semantics` (the canonical forms
+  live only there, so `no-skills` loses them too); CLAUDE.md keeps its registry-state and reviewer lines, as in
+  `no-reviewer`.
+- **P4.** Observation, not changed (frozen layer): CLAUDE.md names `study/PROTOCOL.md §11` in every snapshot; HANDOFF
+  decision 6 says nothing outside `study/` should. The deny rule blocks the read; a writer that tried would be recorded
+  as a blinding violation. Removing the pointer needs an amendment; it was there for Tiers A–C too.

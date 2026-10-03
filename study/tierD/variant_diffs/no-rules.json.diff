@@ -1,0 +1,12 @@
+2,3c2,5
+<     "name": "full",
+<     "description": "Baseline: the complete agentic layer. /derive-adjoint forks into adjoint-writer; adjoint-reviewer reviews from <file>::<name> only; writer->reviewer loop capped at 3 rounds; the harness runs verify-adjoint independently at the end.",
+---
+>     "name": "no-rules",
+>     "description": "Tier D2 ablation, one change from `full`: the rule set removed (patches/no_rules.py): DESIGN.md \u00a75 (R1-R9), the aad-semantics Rules and Canonical forms sections (the TBR/ARGS block definition kept), derive-adjoint's canonical-form bullets, the writer's rule item, the reviewer's R1-R9 checklist and Rules line, and every rule tag; the assignment semantics (\u00a73) and contracts (\u00a74) stay.",
+>     "parent": "full",
+>     "change": "the rule set removed (patches/no_rules.py): DESIGN.md \u00a75 (R1-R9), the aad-semantics Rules and Canonical forms sections (the TBR/ARGS block definition kept), derive-adjoint's canonical-form bullets, the writer's rule item, the reviewer's R1-R9 checklist and Rules line, and every rule tag; the assignment semantics (\u00a73) and contracts (\u00a74) stay.",
+13c15
+<     "snapshot_patch": null,
+---
+>     "snapshot_patch": "variants/patches/no_rules.py",

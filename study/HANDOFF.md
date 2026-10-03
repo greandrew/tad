@@ -1,7 +1,9 @@
-# aad study handoff — Tier C complete (Gate C-B closed 2026-10-03), Tier D complete (Gate D closed 2026-10-03); next Session W
+# aad study handoff — Tiers A–D complete; Session W in progress (results draft at the experimenter's checkpoint)
 
-2026-10-03 · Andrew Green · branch **`Paper_TierD`** (Tiers A–D; `Paper_TierC` merged in at `c1aaeef`; branched from it at
-`ef292e2`; Tier D; local commits not yet pushed). Read this, then `study/PROTOCOL.md` (§13 and the Amendments from 2026-09-26 on) and
+2026-10-03 · Andrew Green · branch **`Paper_W`** (from `master` at `2e1d92f` = PRs #5, #6 merged, plus the
+`handoff-archive-local` fix `6a370ed`; local commits not yet pushed). Session W: `paper/results.md` is a draft awaiting the
+experimenter's decisions on the open items below; nothing beyond `results.md` is written to `paper/` until then. Before W:
+branch `Paper_TierD`. Read this, then `study/PROTOCOL.md` (§13 and the Amendments from 2026-09-26 on) and
 `study/tierC_spec.md` before touching Tier C. Tier D starts from **`study/D_PROMPT.md`** (paste it as the first message).
 
 ## Where things stand
@@ -16,7 +18,7 @@
 | C3 complete Tier C Stage A | done | corrected Mode 8 chain vs L-BFGS MAP; per-function, whole-gradient and baseline timing; V4 10/10 (amended criterion); Gate C item by item; `study/results/tierC.md` |
 | C4 Stage B (TRAPPIST-1 f) | done (Gate C-B closed 2026-10-03; J10 and the re-run of perf steps 5–6 open) | 9 functions re-derived (one run each from level 2), 14/14 verified and hidden-test PASS; domain checks, MAP, grid, V4; Gate C-B draft with J1–J8 approved: `study/results/tierC/stageB/report_extra.md` |
 | D1, D2 Tier D (design (e), $62.15) | done, Gate D closed | plan, record, Gate D: `study/tierD_plan.md` (§8–§10); reports `study/results/tierD_maintenance.md`, `study/results/tierD_ablation.md` (`study/tierD_report.py`) |
-| **W** | **next** | assemble the results (PAPER_PROMPTS, Session W) |
+| **W** | **in progress (checkpoint)** | `study/collect.py` and every tier report regenerated; script fixes only (`tierB_report.py` reads `layer1/`, `tierC_report*.py` text bugs, `tierA_report.py` dirty count); draft `paper/results.md` (RQ1–RQ4, §6 weaknesses, §7 anomalies, §8 judgement calls) |
 
 ## Tier D in brief (details: `study/tierD_plan.md`, the two reports, PROTOCOL amendment 2026-10-03)
 
@@ -174,6 +176,21 @@
 
 ## Open issues
 
+**Session W checkpoint (2026-10-03), the experimenter decides:**
+- [ ] **J10 / Stage B perf:** re-run step 5 (`study/tierC/run_perf_tierC_B.sh 5`, ≈ 2 h, CPU, quiet machine) — proposed;
+      drop step 6 (times only r0 of three composites, no report reads `perf/C-B-repeats/`) — proposed.
+- [ ] **Tier A on the compiler matrix:** no script exists; proposed: adapt `study/baselines/tierB/run_baselines.sh` to the
+      21 Tier A `study/bench` entries (aad + CoDiPack, Enzyme if it compiles), < 1 h to run after ~1–2 h of work.
+- [ ] **nvcc 13.0 fault:** re-checked 2026-10-03 (V13.0.88, driver 580.105.08): still faults; proposed: limitation, upstream
+      report by the experimenter (outward-facing), no newer C++20 toolkit installed.
+- [ ] **R7 variance:** done in `paper/results.md` §1.6 (Tier A 4/5 rejected, Tier B 1/22); Tier C not classified.
+- [ ] **`no-reviewer` false success** (`integrate_layer` layer-3 r1) rests on harness V1 1.1e-6 on an approximate round-1
+      test; its round-1 adjoint passes the hidden test; `tierD_ablation.md`'s "genuine V2 error" describes the round-3
+      adjoint (`paper/results.md` §6.3). Decide the wording (report prose in `study/tierD_report.py`).
+- [ ] New anomalies (`paper/results.md` §7): `gmm_loglik` r1–r4 and Stage B `integrate_layer` r0 `git_dirty` (no file
+      list); two `no-skills` records with `agent_seconds` ≈ 16 s; Stage B gate text "≤ 3.6e-7" vs table 6.4e-8; no
+      committed Tier B V4 log.
+
 - [x] **Gate C, last item:** the eleven C3 judgement calls confirmed by the experimenter on 2026-09-29; Gate C closed.
 - [x] **C4 judgement calls J1–J8** approved by the experimenter on 2026-10-03.
 - [x] **Finish C4:** chains analysed, report regenerated, Gate C-B closed 2026-10-03 (J9 approved).
@@ -182,8 +199,7 @@
       `study/tierC_report.py`.
 - [ ] **nvcc 13.0 fault:** report upstream with `study/tierC/cuda_repro/` (or re-test on a newer toolkit); until then Tier C device
       timing is not reported.
-- [ ] `study/tierB_report.py` still globs `perf/B-repeats`, which moved to `study/results/layer1/perf/B-repeats/` (regenerating
-      `tierB.md` would drop its repeat-spread section).
+- [x] `study/tierB_report.py` reads `layer1/` (records, hidden results, `perf/B-repeats`) and reproduces `tierB.md` (W).
 - [ ] **Auditor proposal** (`study/auditor/`): experimenter's three decisions pending (one agent or two,
       placement, evaluation as its own experiment / Tier D variant).
 - [x] **Tier D J8** accepted by the experimenter on 2026-10-03; Gate D closed.

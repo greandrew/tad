@@ -1,0 +1,12 @@
+## piecewise_mix_adj
+Files: `/tmp/aad-study/D-maint-piecewise_mix-maint-M4-r0/src/adjoint/piecewise_mix_adj.hpp` (re-derived), `/tmp/aad-study/D-maint-piecewise_mix-maint-M4-r0/tests/adjoint/test_piecewise_mix.cpp` (only the first spec's points and comment changed; the Session B2 frozen block is untouched), `/tmp/aad-study/D-maint-piecewise_mix-maint-M4-r0/adjoints.toml` (status set to review, hash updated)
+SSA: 1 `r = hypot(x,y)` · 2 `th = atan2(y,x)` · 3 `lo = min(x,y)` · 4 `hi = max(y,z)` · 5 `b1 = (z.v > y.v)` · 6 `d = b1 ? abs(z-x) : T(0.5)*abs(z-x)` · 7 `b2 = (x.v <= y.v)` · 8 `lo2 = b2 ? +x : +y` · 9 `b3 = (y.v >= z.v)` · 10 `hi2 = b3 ? +y : +z` · 11 `b4 = (d.v >= r.v)` · 12 `e = b4 ? d - r : T(0)` · 13 `out = r*lo + th*hi2 + d*lo2 + hi*e`
+TBR: Every local (r, th, lo, hi, d, lo2, hi2, e) is assigned once and is still live at its reverse position. b1–b4 are each recorded once from `.v` and never re-evaluated (R4). There is no external state, no loop and no snapshot.
+Args: x: private, y: private, z: private
+Depends on: none
+Tests: V1 max rel err 3.97e-11 (21 points), 3.14e-10 (B2 points) | V2 max abs err 4.44e-16, 2.78e-16 (B2) | V3 ok (both specs). doctest: 6/6 cases and 439/439 assertions pass. `check_stale.py`: "registry OK", so no transitive dependents are stale.
+Status: review
+Judgement calls:
+- **What changed in the forward:** `d` is now a source-level branch on `z > y`, recorded as the new bool `b1`. Because of that, the old b1/b2/b3 are renumbered b2/b3/b4. `d` is now declared ahead of its branch, the same way lo2, hi2 and e already were. `b1` and `b3` test complementary conditions on y and z, but they are separate source `if`s, so each is recorded separately, as in the forward.
+- **Test points:** The new arm halves `d` when `z <= y`, so the old `d == r` points `(0.75, 1, -0.5±0.001)` were no longer near that kink. I replaced them with `d == r` points on each b1 arm: `(0.75, 1, 2±0.001)` and `(0.75, 1, -1.75±0.001)`, with the exact points in V2/V3. I added a `z == x` pair on the halved arm, `(1, 1.5, 1±0.001)`, plus `(1, 1.5, 1)` in V2/V3. The new jump at `y == z` (a step change in value, not just a kink) is covered by the existing `y == z` pairs at 1e-3 (≥ 60h), and by `(1.5, 0.5, 0.5)` in V2/V3.
+- **Registry:** I removed the old `verified_at` and `reviewer_notes` along with the status change, because they describe the previous adjoint. Only `verified_at` was explicitly required to go, so this is a choice the reviewer flow can override.

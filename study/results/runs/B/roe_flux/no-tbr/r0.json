@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "tier": "B",
+  "function": "roe_flux",
+  "forward_file": "src/forward/tierB/roe_flux.hpp",
+  "variant": "no-tbr",
+  "repeat": 0,
+  "model": {
+    "pinned": "claude-fable-5-1",
+    "roles": {
+      "writer": [
+        "claude-opus-5-5"
+      ],
+      "reviewer": [
+        "claude-opus-5-5"
+      ]
+    },
+    "policy": "Opus >= 5.5 or Fable >= 5.1",
+    "per_session": [
+      "writer r1: claude-opus-5-5",
+      "reviewer r1: claude-opus-5-5"
+    ],
+    "observed": [
+      "claude-opus-5-5"
+    ],
+    "effort": "high",
+    "claude_code_version": "2.1.288 (Claude Code)",
+    "fallbacks": [],
+    "pin_ok": true
+  },
+  "git_commit": "bc2a35b7ee2417c2f9d77aa76472e6714d312707",
+  "git_dirty": false,
+  "start_time": "2026-10-03T10:31:39Z",
+  "end_time": "2026-10-03T10:38:47Z",
+  "wall_seconds": 427.599,
+  "agent_seconds": 373.328,
+  "tokens": {
+    "input": 72,
+    "cache_creation": 147016,
+    "cache_read": 1872423,
+    "input_total": 2019511,
+    "output": 40932
+  },
+  "cost_usd": 2.052849,
+  "writer_attempts": 1,
+  "reviewer_verdicts": [
+    "APPROVE"
+  ],
+  "rule_findings": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 0,
+    "R4": 0,
+    "R5": 0,
+    "R6": 0,
+    "R7": 0,
+    "R8": 0,
+    "R9": 0,
+    "format": 0,
+    "other": 0
+  },
+  "v1_max_rel_err": 3.75464e-09,
+  "v2_max_abs_err": 1.77636e-15,
+  "v1_pass": true,
+  "v2_pass": true,
+  "v3_pass": true,
+  "v4_pass": null,
+  "final_status": "verified",
+  "false_success": false,
+  "registry_status": "verified",
+  "check_stale_ok": true,
+  "blinding": {
+    "settings_file": "/home/andrew/GitHub/tad/study/results/runs/B/roe_flux/no-tbr/r0.artifacts/settings.study.json",
+    "denied": [
+      "Read(//home/andrew/GitHub/tad/**)",
+      "Read(//home/andrew/GitHub/CppADCodeGen/**)",
+      "Read(//home/andrew/GitHub/cppad.git/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/python/gradbench/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
+      "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/Downloads/Magrathea/**)",
+      "Read(//home/andrew/.claude/projects/**)",
+      "Read(./study/**)",
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(git:*)",
+      "Bash(python:*)",
+      "Bash(python3 -c:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)"
+    ],
+    "removed_from_snapshot": [
+      "study (study harness and earlier run artefacts)",
+      "src/adjoint/roe_flux_adj.hpp (target adjoint)",
+      "tests/adjoint/test_roe_flux.cpp (target test)",
+      "tests/cuda/test_device_tierB.cu (mentions roe_flux_adj)",
+      "variant patch variants/patches/no_tbr.py applied"
+    ],
+    "leak_check_ok": true,
+    "violations": [],
+    "warnings": [
+      "adjoints.toml mentions roe_flux_adj (allowed: documentation)",
+      "src/forward/tierB/roe_flux.hpp names roe_flux_adj in comments only (forward documentation, kept)"
+    ]
+  },
+  "harness": {
+    "run_dir": "/tmp/aad-study/B-roe_flux-no-tbr-r0",
+    "host": "andrew-X399-AORUS-PRO",
+    "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-B-roe-flux-no-tbr-r0",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.288-linux-x64/resources/native-binary/claude",
+    "variant_file": "study/variants/no-tbr.json",
+    "artifacts_dir": "study/results/runs/B/roe_flux/no-tbr/r0.artifacts",
+    "adjoint_sha256": "aca83b1a6ffb7deb63ce0b7d9818659c0f5c524a12a638c11eed70653fd0be17"
+  },
+  "steps": [
+    {
+      "session_id": "fd2a8259-f44c-4a7a-ae49-99cd2dd809c8",
+      "start_time": "2026-10-03T10:32:32Z",
+      "end_time": "2026-10-03T10:37:14Z",
+      "duration_ms": 281109,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.4816836,
+      "tokens": {
+        "input": 44,
+        "cache_creation": 105564,
+        "cache_read": 1532638,
+        "output": 32358,
+        "input_total": 1638246
+      },
+      "exit_code": 0,
+      "permission_denials": 6,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 0,
+      "role": "writer",
+      "round": 1,
+      "report_file": "sessions/00_writer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 3.75464e-09,
+        "v2_max_abs_err": 1.77636e-15,
+        "v3": "ok",
+        "status": "review"
+      }
+    },
+    {
+      "session_id": "687885dd-9ca0-4c42-827b-69a13cc31ed9",
+      "start_time": "2026-10-03T10:37:14Z",
+      "end_time": "2026-10-03T10:38:47Z",
+      "duration_ms": 92219,
+      "num_turns": 16,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.571165,
+      "tokens": {
+        "input": 28,
+        "cache_creation": 41452,
+        "cache_read": 339785,
+        "output": 8574,
+        "input_total": 381265
+      },
+      "exit_code": 0,
+      "permission_denials": 1,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 1,
+      "role": "reviewer",
+      "round": 1,
+      "report_file": "sessions/01_reviewer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 28,
+        "cache_creation": 41452,
+        "cache_read": 339785,
+        "output": 8574,
+        "input_total": 381265
+      },
+      "verdict": "APPROVE",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "n/a",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 0,
+        "other": 0
+      }
+    }
+  ],
+  "notes": "adjoints.toml mentions roe_flux_adj (allowed: documentation); src/forward/tierB/roe_flux.hpp names roe_flux_adj in comments only (forward documentation, kept); snapshot prebuilt in 52s before the first session; writer round 1 Judgement calls:"
+}

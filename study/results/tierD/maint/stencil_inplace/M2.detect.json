@@ -1,0 +1,58 @@
+{
+  "function": "stencil_inplace",
+  "class": "M2",
+  "intent": "the source term's sign",
+  "tier_of_function": "B",
+  "mutation_commit": "abc34e57f9846982b478c5ccaa9b540a007bb059",
+  "base_commit": "20335e9fd3298c1cce3cff2cfce7eaaeef5e29fe",
+  "time": "2026-10-03T10:40:24Z",
+  "hook": {
+    "exit": 2,
+    "message": "[adjoint-registry] forward source changed for: stencil_inplace. Its adjoint is now stale \u2014 run /derive-adjoint before continuing.",
+    "flags_target": true
+  },
+  "check_stale": {
+    "exit": 1,
+    "stale": [
+      "stencil_inplace"
+    ],
+    "stale_transitive": [],
+    "output": "STALE: stencil_inplace (forward changed since derivation)"
+  },
+  "expected": {
+    "stale": [
+      "stencil_inplace"
+    ],
+    "stale_transitive": []
+  },
+  "detection_as_expected": true,
+  "old_test_build_ok": true,
+  "old_adjoint_own_test": {
+    "v1": {
+      "pass": false,
+      "v1_max_rel_err": 0.125,
+      "v2_max_abs_err": null,
+      "v3": null
+    },
+    "v2": {
+      "pass": false,
+      "v1_max_rel_err": null,
+      "v2_max_abs_err": 0.0828221,
+      "v3": null
+    },
+    "v3": {
+      "pass": false,
+      "v1_max_rel_err": null,
+      "v2_max_abs_err": null,
+      "v3": "fail"
+    }
+  },
+  "old_adjoint_fails_v1_or_v2": true,
+  "old_adjoint_hidden_test": {
+    "compile_ok": true,
+    "v1_pass": false,
+    "v2_pass": false,
+    "v3_pass": false,
+    "hidden_pass": false
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "function": "eos_dTdm",
+  "class": "M4",
+  "intent": "dT/dV scaled by 0.95 at or below 1000 K",
+  "tier_of_function": "C",
+  "mutation_commit": "b7ddbfde93fe52342b7354d082e0bca9035e280f",
+  "base_commit": "20335e9fd3298c1cce3cff2cfce7eaaeef5e29fe",
+  "time": "2026-10-03T10:50:55Z",
+  "hook": {
+    "exit": 2,
+    "message": "[adjoint-registry] forward source changed for: eos_dTdm. Its adjoint is now stale \u2014 run /derive-adjoint before continuing.",
+    "flags_target": true
+  },
+  "check_stale": {
+    "exit": 1,
+    "stale": [
+      "eos_dTdm"
+    ],
+    "stale_transitive": [
+      "evolve_step",
+      "hydro_rhs",
+      "integrate_layer",
+      "rkf45_step",
+      "shot_residual"
+    ],
+    "output": "STALE: eos_dTdm (forward changed since derivation)\nSTALE (transitive): hydro_rhs\nSTALE (transitive): rkf45_step\nSTALE (transitive): evolve_step\nSTALE (transitive): integrate_layer\nSTALE (transitive): shot_residual"
+  },
+  "expected": {
+    "stale": [
+      "eos_dTdm"
+    ],
+    "stale_transitive": [
+      "evolve_step",
+      "hydro_rhs",
+      "integrate_layer",
+      "rkf45_step",
+      "shot_residual"
+    ]
+  },
+  "detection_as_expected": true,
+  "old_test_build_ok": true,
+  "old_adjoint_own_test": {
+    "v1": {
+      "pass": false,
+      "v1_max_rel_err": 0.0526291,
+      "v2_max_abs_err": null,
+      "v3": null
+    },
+    "v2": {
+      "pass": false,
+      "v1_max_rel_err": null,
+      "v2_max_abs_err": 206.039,
+      "v3": null
+    },
+    "v3": {
+      "pass": false,
+      "v1_max_rel_err": null,
+      "v2_max_abs_err": null,
+      "v3": "fail"
+    }
+  },
+  "old_adjoint_fails_v1_or_v2": true,
+  "old_adjoint_hidden_test": {
+    "compile_ok": true,
+    "v1_pass": false,
+    "v2_pass": false,
+    "v3_pass": false,
+    "hidden_pass": false
+  }
+}

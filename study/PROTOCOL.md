@@ -807,3 +807,31 @@ study/results/gradbench/                                         GradBench run o
   first 30 steps of seed 20260930). The Earth-like chains (4 × 5000) pass and are unchanged.
   (8) **Production policy.** A write-once, gate-on-the-tests derivation policy for use after the study is drafted in
   `study/production/`; it is not part of the frozen layer and changes nothing in Tiers A–D.
+- 2026-10-03 (Session D, experimenter's decisions): **Tier D, design (e)** (`study/tierD_plan.md` §8; the first
+  checkpoint designs (a)–(c), $256–2,096, were too expensive). (1) **`no-reviewer` is derived, not run:** its writer
+  session is the `full` writer's round 1 exactly (same prompt and snapshot, no patch), so `study/tierD/no_reviewer.py`
+  takes the round-1 adjoint and test of all 239 recorded `full` runs of Tiers A–C — the final files when round 1 was
+  approved (209), otherwise rebuilt by replaying round 1's Write/Edit calls from the transcripts (the replay of all
+  rounds reproduces every run's final adjoint, and 236/239 final tests; shell edits are flagged, not replayed) — and
+  runs the harness's V1–V3 and the hidden test as frozen at the run's commit on them. (2) **D2** runs `no-tbr`,
+  `no-rules`, `no-skills`, `bare` once per Tier B function (24 runs) on layer 4, paired with Tier B's layer-3 `full`
+  runs (the only layer-4 text an agent reads is DESIGN §3's zero-seed paragraph); the variants are a ladder
+  `full → no-reviewer → no-skills → bare` plus `no-tbr`, `no-rules`, each one change from its parent; their patches
+  edit the instruction layer only (`study/variants/patches/`, diffs in `study/tierD/variant_diffs/`); records under
+  `runs/B/<name>/<variant>/`; final verdict = the harness's V1–V3 and the hidden test; `no-skills` and `bare` sessions
+  capped at $10 (`STUDY_STEP_BUDGET_USD`; a capped session is an error and a failure). (3) **D1:** maintenance mode
+  (`maint-M<k>`, `studylib.make_snapshot(maintenance=True)`: the target's stale adjoint, test, registry entry and
+  dependents stay; the run aborts unless `check_stale.py` reports the target stale); re-derivations of `gmm_beta`,
+  `ode_rk4_step`, `lorenz_rk4`, `piecewise_mix`, `debye3` × M3, M4, M5, M7 × 1 (20 runs); detection, the old
+  adjoint's own and hidden tests against the mutated forward, for 10 functions × M1–M7 and M8a–d (no agent runs), and
+  the transitive dependents' old adjoints against each re-derived callee. M8 is split: M8a (whitespace re-flow) and
+  M8b (documentation above the region) are the control; M8c (comment inside the region) and M8d (spacing between
+  tokens) change `check_stale.py`'s hash by construction and are reported as false positives. The mutation
+  specifications `study/tierD/mutations.toml` (110 edits, checked unique, in scope and reversible by
+  `study/mutate.py check`) are frozen before any measurement: the sha256 of `mutations.toml` is
+  `3720cbd6e494bb55391a97a97747ce6a8d4bd7f2019d01d4c29e34dcec1e4d71`. (4) **Gate D** as restated in the plan §8c.
+- 2026-10-03 (Session D, results and experimenter's decisions). Tier D design (e) ran: D2 24 runs, D1 20 runs, $62.15 with
+  the blinding self-tests. Decisions on the session's judgement calls (`study/tierD_plan.md` §9): J1–J5 accepted; J6
+  withdrawn (no record affected); **J7: the D1 headline verdict is the harness's V1–V3 and the hidden test's V2/V3** (the
+  frozen hidden V1 points were placed for the unmutated functions; the strict count is reported beside it); J8 accepted.
+  Gate D closed: `study/tierD_plan.md` §10.

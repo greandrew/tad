@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import sys
 import time
@@ -37,6 +38,14 @@ STATUS_EXIT = {"verified": 0, "failed": 1, "error": 2, "blinding_violation": 3}
 
 def load_variant(name: str) -> tuple[dict, Path]:
     p = S.STUDY / "variants" / f"{name}.json"
+    # Tier D1 maintenance runs: variant maint-M<k> is variants/maint.json with mutation class M<k>
+    # (one record directory per class: runs/D-maint/<name>/maint-M<k>/r<r>.json).
+    m = re.fullmatch(r"maint-(M[1-8][a-z]?)", name)
+    if not p.exists() and m:
+        p = S.STUDY / "variants" / "maint.json"
+        v = json.loads(p.read_text())
+        v["mutation"] = m.group(1)
+        return v, p
     if not p.exists():
         sys.exit(f"study: unknown variant {name!r} (no {p})")
     return json.loads(p.read_text()), p
@@ -142,7 +151,10 @@ def main() -> int:
         notes.append("working tree had uncommitted tracked changes at snapshot time (the snapshot is the working tree)")
 
     print(f"[study] {tag}: snapshot of {commit[:12]} -> {run_dir}", flush=True)
-    snap = S.make_snapshot(S.REPO, run_dir, name, forward_file)
+    snap = S.make_snapshot(S.REPO, run_dir, name, forward_file, maintenance=bool(variant.get("maintenance")))
+    if variant.get("maintenance"):
+        notes.append(f"maintenance mode (Tier D1), mutation {variant.get('mutation', '?')}: the target's stale adjoint, "
+                     f"test and registry entry and its dependents are kept in the snapshot")
     if variant.get("snapshot_patch"):
         patch = S.STUDY / variant["snapshot_patch"]
         r = S.run([sys.executable, str(patch), str(run_dir), name], timeout=300)
@@ -285,7 +297,7 @@ def main() -> int:
     agents_claim_success = False
     for rnd in range(1, max_rounds + 1):
         tmpl = variant["writer_prompt"] if rnd == 1 else variant.get("writer_rederive_prompt", variant["writer_prompt"])
-        prompt = tmpl.format(target=target, name=name, findings=findings_text)
+        prompt = tmpl.format(target=target, name=name, file=forward_file, findings=findings_text)
         if rnd == 1 and resumed_writer is not None:
             w = resumed_writer
             steps.append(w)
@@ -303,7 +315,7 @@ def main() -> int:
             agents_claim_success = (w["writer_claimed"].get("v3") == "ok")
             status = "verified" if agents_claim_success else "failed"
             break
-        rprompt = variant["reviewer_prompt"].format(target=target, name=name)
+        rprompt = variant["reviewer_prompt"].format(target=target, name=name, file=forward_file)
         r = session("reviewer", rnd, rprompt, variant.get("reviewer_agent"))
         pr = S.parse_review(r["_report"])
         r.update({"verdict": "ERROR" if r["is_error"] else pr["verdict"], "rules": pr["rules"],

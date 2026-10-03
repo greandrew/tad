@@ -1,0 +1,24 @@
+{
+  "name": "no-reviewer",
+  "description": "Tier D2 ablation, one change from `full`: no reviewer. The writer runs exactly as in `full` (/derive-adjoint forks into adjoint-writer); its own report is final: the agents claim success when the report's Tests line says V3 ok. No snapshot patch; the harness's V1-V3 and the hidden tests decide.",
+  "parent": "full",
+  "change": "no reviewer. The writer runs exactly as in `full` (/derive-adjoint forks into adjoint-writer); its own report is final: the agents claim success when the report's Tests line says V3 ok. No snapshot patch; the harness's V1-V3 and the hidden tests decide.",
+  "reviewer": false,
+  "max_rounds": 1,
+  "writer_prompt": "/derive-adjoint {target}",
+  "writer_agent": null,
+  "writer_rederive_prompt": null,
+  "reviewer_agent": null,
+  "reviewer_prompt": null,
+  "extra_cli_args": [],
+  "append_system_prompt": null,
+  "snapshot_patch": null,
+  "effort": "high",
+  "model_note": "Model policy (PROTOCOL.md §5): Opus >= 5.5 or Fable >= 5.1 allowed. From 2026-09-25 (after Tier A) both roles are pinned to Opus 5.5 so every tier runs on one model: all Tier A writers already ran on Opus 5.5 (Fable 5.1 was refused by the account usage limit), and Fable 5.1's safeguards refuse the adjoint-reviewer prompt ([reasoning_extraction], 3/3 in Session E0). A Fable writer is an optional robustness check in a separate variant.",
+  "writer_models": [
+    "claude-opus-5-5"
+  ],
+  "reviewer_models": [
+    "claude-opus-5-5"
+  ]
+}

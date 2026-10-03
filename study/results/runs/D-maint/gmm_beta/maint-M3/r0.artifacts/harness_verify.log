@@ -1,0 +1,387 @@
+$ cmake --build build -j
+[  2%] Built target adjoint_attenuate
+[  4%] Built target test_math
+[  6%] Built target adjoint_burgers_steps
+[  8%] Built target adjoint_ba_reproj
+[  9%] Built target adjoint_chain
+[ 11%] Built target adjoint_clamp_pow
+[ 13%] Built target adjoint_debye3
+[ 14%] Built target adjoint_ba_weight
+[ 15%] Built target test_core
+[ 18%] Built target adjoint_eos_dTdm
+[ 18%] Built target adjoint_eos_dP
+[ 19%] Built target adjoint_eos_density
+[ 20%] Built target adjoint_evolve_step
+[ 25%] Built target adjoint_eos_press
+[ 25%] Built target adjoint_gmm_beta
+[ 25%] Built target adjoint_exponential_tail
+[ 27%] Built target adjoint_gmm_log_wishart
+[ 29%] Built target adjoint_hydro_rhs
+[ 30%] Built target adjoint_gmm_loglik
+[ 33%] Built target adjoint_f_example
+[ 34%] Built target adjoint_lambert_w
+[ 35%] Built target adjoint_libor_pathwise
+[ 37%] Built target adjoint_lambert_w_host
+[ 38%] Built target adjoint_integrate_layer
+[ 40%] Built target adjoint_llsq_term
+[ 41%] Built target adjoint_lorenz_rk4
+[ 43%] Built target adjoint_mode8_loglik
+[ 44%] Built target adjoint_ode_rk4_step
+[ 48%] Built target adjoint_piecewise_mix
+[ 48%] Built target adjoint_ring_fractions
+[ 50%] Built target adjoint_rational
+[ 51%] Built target adjoint_poly
+[ 54%] Built target adjoint_roe_flux
+[ 54%] Built target adjoint_rkf45_hnew
+[ 57%] Built target adjoint_sf_substeps
+[ 57%] Built target adjoint_stencil_inplace
+[ 58%] Built target adjoint_rkf45_step
+[ 60%] Built target primal_burgers_steps
+[ 61%] Built target primal_debye3
+[ 63%] Built target adjoint_shot_residual
+[ 64%] Built target primal_eos_dP_water
+[ 66%] Built target primal_eos_dP
+[ 68%] Built target primal_eos_dTdm
+[ 70%] Built target primal_eos_density
+[ 73%] Built target primal_eos_density_water
+[ 73%] Built target primal_eos_dTdm_water
+[ 75%] Built target primal_eos_press_water
+[ 76%] Built target primal_eos_press
+[ 77%] Built target primal_evolve_step
+[ 80%] Built target primal_hydro_rhs_water
+[ 80%] Built target primal_hydro_rhs
+[ 82%] Built target primal_integrate_layer
+[ 84%] Built target primal_lorenz_rk4
+[ 86%] Built target primal_rkf45_hnew
+[ 86%] Built target primal_libor_pathwise
+[ 88%] Built target primal_integrate_layer_water
+[ 90%] Built target primal_piecewise_mix
+[ 91%] Built target primal_mode8_loglik
+[ 93%] Built target primal_shot_residual_water
+[ 94%] Built target primal_stencil_inplace
+[ 96%] Built target primal_shot_residual
+[ 97%] Built target primal_rkf45_step
+[100%] Built target primal_roe_flux
+
+$ adjoint_gmm_beta -tc='V1 finite difference: *'
+a-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 9.10383e-15 <= 1.35e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 8 component 25 x=0.25 fd=1.2 ad=1.2 tangent rounding r=6.66134e-16
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 9.10383e-15 <= 1.35e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 8 component 26 x=0.25 fd=1.2 ad=1.2 tangent rounding r=2.22045e-16
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.35e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 8 component 27 x=0.25 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.35e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 8 component 28 x=0.25 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.35e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 8 component 29 x=0.25 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.35e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 8 component 30 x=0.25 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.35e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 8 component 31 x=0.25 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.35e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 8 component 32 x=0.25 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.35e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 8 component 33 x=0.25 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.35e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 8 component 34 x=0.25 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.35e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 8 component 35 x=0.25 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.35e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 8 component 36 x=0.25 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.35e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 8 component 37 x=0.25 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.35e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 8 component 38 x=0.25 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.35e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 8 component 39 x=0.25 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.35e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 8 component 40 x=0.25 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.35e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 8 component 41 x=0.25 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.35e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 8 component 42 x=0.25 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.35e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 8 component 43 x=0.25 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.35e-06 )
+  logged: V1 gmm_beta D4 K3 k2 point 8 component 44 x=0.25 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:170: MESSAGE: V1 max rel err 4.48805e-11 (gmm_beta D4 K3 k2, 9 points)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 765 | 765 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_gmm_beta -tc='V2 dot-product: *'
+56284 <xbar,xdot>=0.56284 tangent rounding d=3.33067e-16
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 gmm_beta D3 K2 k0 point 8 <ybar,ydot>=-0.0397052 <xbar,xdot>=-0.0397052 tangent rounding d=1.38778e-17
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 7.10543e-15 (gmm_beta D3 K2 k0, condition factor 1)
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.32667e-17 <= 1e-12 )
+  logged: V2 gmm_beta D3 K2 k1 point 0 <ybar,ydot>=0.137338 <xbar,xdot>=0.137338 tangent rounding d=1.94289e-16
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 gmm_beta D3 K2 k1 point 1 <ybar,ydot>=0.397112 <xbar,xdot>=0.397112 tangent rounding d=2.22045e-16
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 2.89164e-12 )
+  logged: V2 gmm_beta D3 K2 k1 point 2 <ybar,ydot>=-2.89164 <xbar,xdot>=-2.89164 tangent rounding d=3.07154e-16
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 2.42193e-12 )
+  logged: V2 gmm_beta D3 K2 k1 point 3 <ybar,ydot>=2.42193 <xbar,xdot>=2.42193 tangent rounding d=3.66723e-16
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.10155e-16 <= 1e-12 )
+  logged: V2 gmm_beta D3 K2 k1 point 4 <ybar,ydot>=-0.00640048 <xbar,xdot>=-0.00640048 tangent rounding d=1.26635e-16
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 gmm_beta D3 K2 k1 point 5 <ybar,ydot>=-0.561688 <xbar,xdot>=-0.561688 tangent rounding d=2.22045e-16
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 gmm_beta D3 K2 k1 point 6 <ybar,ydot>=0.836121 <xbar,xdot>=0.836121 tangent rounding d=2.22045e-16
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 4.41128e-12 )
+  logged: V2 gmm_beta D3 K2 k1 point 7 <ybar,ydot>=-4.41128 <xbar,xdot>=-4.41128 tangent rounding d=2.01342e-16
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 gmm_beta D3 K2 k1 point 8 <ybar,ydot>=-0.301738 <xbar,xdot>=-0.301738 tangent rounding d=5.55112e-17
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 8.88178e-16 (gmm_beta D3 K2 k1, condition factor 1)
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.16334e-17 <= 1e-12 )
+  logged: V2 gmm_beta D4 K3 k2 point 0 <ybar,ydot>=-0.115357 <xbar,xdot>=-0.115357 tangent rounding d=1.38778e-16
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1.50904e-12 )
+  logged: V2 gmm_beta D4 K3 k2 point 1 <ybar,ydot>=-1.50904 <xbar,xdot>=-1.50904 tangent rounding d=2.94285e-16
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.249e-16 <= 1e-12 )
+  logged: V2 gmm_beta D4 K3 k2 point 2 <ybar,ydot>=-0.0264093 <xbar,xdot>=-0.0264093 tangent rounding d=6.59195e-17
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.38778e-16 <= 1e-12 )
+  logged: V2 gmm_beta D4 K3 k2 point 3 <ybar,ydot>=0.208857 <xbar,xdot>=0.208857 tangent rounding d=1.66533e-16
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 1.47769e-12 )
+  logged: V2 gmm_beta D4 K3 k2 point 4 <ybar,ydot>=-1.47769 <xbar,xdot>=-1.47769 tangent rounding d=1.05185e-15
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.22125e-15 <= 1e-12 )
+  logged: V2 gmm_beta D4 K3 k2 point 5 <ybar,ydot>=-0.52399 <xbar,xdot>=-0.52399 tangent rounding d=1.66533e-15
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.33681e-19 <= 1e-12 )
+  logged: V2 gmm_beta D4 K3 k2 point 6 <ybar,ydot>=0.00264475 <xbar,xdot>=0.00264475 tangent rounding d=1.30104e-18
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.33067e-16 <= 1e-12 )
+  logged: V2 gmm_beta D4 K3 k2 point 7 <ybar,ydot>=0.866237 <xbar,xdot>=0.866237 tangent rounding d=4.44089e-16
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 gmm_beta D4 K3 k2 point 8 <ybar,ydot>=0.256885 <xbar,xdot>=0.256885 tangent rounding d=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 1.22125e-15 (gmm_beta D4 K3 k2, condition factor 1)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 27 | 27 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_gmm_beta -tc='V3 contract: *'
+   input 22 xbar1=0 xbar2=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 8 ybar=0.727108
+          y.v=1.35 f(x)=1.35
+          input 23 xbar1=0.87253 xbar2=1.74506
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 8 ybar=0.727108
+          y.v=1.35 f(x)=1.35
+          input 24 xbar1=0.87253 xbar2=1.74506
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 8 ybar=0.727108
+          y.v=1.35 f(x)=1.35
+          input 25 xbar1=0.87253 xbar2=1.74506
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 8 ybar=0.727108
+          y.v=1.35 f(x)=1.35
+          input 26 xbar1=0.87253 xbar2=1.74506
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 8 ybar=0.727108
+          y.v=1.35 f(x)=1.35
+          input 27 xbar1=0 xbar2=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 8 ybar=0.727108
+          y.v=1.35 f(x)=1.35
+          input 28 xbar1=0 xbar2=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 8 ybar=0.727108
+          y.v=1.35 f(x)=1.35
+          input 29 xbar1=0 xbar2=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 8 ybar=0.727108
+          y.v=1.35 f(x)=1.35
+          input 30 xbar1=0 xbar2=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 8 ybar=0.727108
+          y.v=1.35 f(x)=1.35
+          input 31 xbar1=0 xbar2=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 8 ybar=0.727108
+          y.v=1.35 f(x)=1.35
+          input 32 xbar1=0 xbar2=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 8 ybar=0.727108
+          y.v=1.35 f(x)=1.35
+          input 33 xbar1=0 xbar2=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 8 ybar=0.727108
+          y.v=1.35 f(x)=1.35
+          input 34 xbar1=0 xbar2=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 8 ybar=0.727108
+          y.v=1.35 f(x)=1.35
+          input 35 xbar1=0 xbar2=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 8 ybar=0.727108
+          y.v=1.35 f(x)=1.35
+          input 36 xbar1=0 xbar2=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 8 ybar=0.727108
+          y.v=1.35 f(x)=1.35
+          input 37 xbar1=0 xbar2=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 8 ybar=0.727108
+          y.v=1.35 f(x)=1.35
+          input 38 xbar1=0 xbar2=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 8 ybar=0.727108
+          y.v=1.35 f(x)=1.35
+          input 39 xbar1=0 xbar2=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 8 ybar=0.727108
+          y.v=1.35 f(x)=1.35
+          input 40 xbar1=0 xbar2=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 8 ybar=0.727108
+          y.v=1.35 f(x)=1.35
+          input 41 xbar1=0 xbar2=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 8 ybar=0.727108
+          y.v=1.35 f(x)=1.35
+          input 42 xbar1=0 xbar2=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 8 ybar=0.727108
+          y.v=1.35 f(x)=1.35
+          input 43 xbar1=0 xbar2=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 gmm_beta D4 K3 k2 point 8 ybar=0.727108
+          y.v=1.35 f(x)=1.35
+          input 44 xbar1=0 xbar2=0
+
+/tmp/aad-study/D-maint-gmm_beta-maint-M3-r0/tests/adjoint/verify.hpp:261: MESSAGE: V3 ok (gmm_beta D4 K3 k2)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 1611 | 1611 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+registry OK

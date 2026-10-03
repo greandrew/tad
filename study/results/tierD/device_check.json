@@ -1,0 +1,862 @@
+[
+  {
+    "record": "study/results/runs/B/burgers_steps/no-tbr/r0.json",
+    "function": "burgers_steps",
+    "variant": "no-tbr",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "u0 private"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "u0 private"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/B/libor_pathwise/no-tbr/r0.json",
+    "function": "libor_pathwise",
+    "variant": "no-tbr",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "L0 uniform; lam uniform"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "L0 uniform; lam uniform"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/B/lorenz_rk4/no-tbr/r0.json",
+    "function": "lorenz_rk4",
+    "variant": "no-tbr",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x0 private; y0 private; z0 private; sigma uniform; rho uniform; beta uniform"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x0 private; y0 private; z0 private; sigma uniform; rho uniform; beta uniform"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/B/piecewise_mix/no-tbr/r0.json",
+    "function": "piecewise_mix",
+    "variant": "no-tbr",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x private; y private; z private"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x private; y private; z private"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/B/roe_flux/no-tbr/r0.json",
+    "function": "roe_flux",
+    "variant": "no-tbr",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [
+        "qL",
+        "qR"
+      ],
+      "device_primitives": [],
+      "args_line": "qL shared-scattered; qR shared-scattered; F private"
+    },
+    "reference_registry_shared": [
+      "qL",
+      "qR"
+    ],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "qL private; qR private; F private"
+    },
+    "run_registry_shared": [],
+    "deviation": "aad::shared on [] (installed: ['qL', 'qR']); registry shared [] (installed: ['qL', 'qR'])"
+  },
+  {
+    "record": "study/results/runs/B/stencil_inplace/no-tbr/r0.json",
+    "function": "stencil_inplace",
+    "variant": "no-tbr",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "u private; west private; east private; south private; north private; f private"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "u private; west private; east private; south private; north private; f private"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/B/burgers_steps/no-rules/r0.json",
+    "function": "burgers_steps",
+    "variant": "no-rules",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "u0 private"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "u0 private"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/B/libor_pathwise/no-rules/r0.json",
+    "function": "libor_pathwise",
+    "variant": "no-rules",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "L0 uniform; lam uniform"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "L0 uniform; lam uniform"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/B/lorenz_rk4/no-rules/r0.json",
+    "function": "lorenz_rk4",
+    "variant": "no-rules",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x0 private; y0 private; z0 private; sigma uniform; rho uniform; beta uniform"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x0 private; y0 private; z0 private; sigma uniform; rho uniform; beta uniform"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/B/piecewise_mix/no-rules/r0.json",
+    "function": "piecewise_mix",
+    "variant": "no-rules",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x private; y private; z private"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x private; y private; z private"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/B/roe_flux/no-rules/r0.json",
+    "function": "roe_flux",
+    "variant": "no-rules",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [
+        "qL",
+        "qR"
+      ],
+      "device_primitives": [],
+      "args_line": "qL shared-scattered; qR shared-scattered; F private"
+    },
+    "reference_registry_shared": [
+      "qL",
+      "qR"
+    ],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "qL private; qR private; F private"
+    },
+    "run_registry_shared": [],
+    "deviation": "aad::shared on [] (installed: ['qL', 'qR']); registry shared [] (installed: ['qL', 'qR'])"
+  },
+  {
+    "record": "study/results/runs/B/stencil_inplace/no-rules/r0.json",
+    "function": "stencil_inplace",
+    "variant": "no-rules",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "u private; west private; east private; south private; north private; f private"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "u private; west private; east private; south private; north private; f private"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/B/burgers_steps/no-skills/r0.json",
+    "function": "burgers_steps",
+    "variant": "no-skills",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "u0 private"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "u0 private"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/B/libor_pathwise/no-skills/r0.json",
+    "function": "libor_pathwise",
+    "variant": "no-skills",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "L0 uniform; lam uniform"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "L0 uniform; lam uniform"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/B/lorenz_rk4/no-skills/r0.json",
+    "function": "lorenz_rk4",
+    "variant": "no-skills",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x0 private; y0 private; z0 private; sigma uniform; rho uniform; beta uniform"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x0 private; y0 private; z0 private; sigma uniform; rho uniform; beta uniform"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/B/piecewise_mix/no-skills/r0.json",
+    "function": "piecewise_mix",
+    "variant": "no-skills",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x private; y private; z private"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x private; y private; z private"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/B/roe_flux/no-skills/r0.json",
+    "function": "roe_flux",
+    "variant": "no-skills",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [
+        "qL",
+        "qR"
+      ],
+      "device_primitives": [],
+      "args_line": "qL shared-scattered; qR shared-scattered; F private"
+    },
+    "reference_registry_shared": [
+      "qL",
+      "qR"
+    ],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "qL private; qR private; F private"
+    },
+    "run_registry_shared": [],
+    "deviation": "aad::shared on [] (installed: ['qL', 'qR']); registry shared [] (installed: ['qL', 'qR'])"
+  },
+  {
+    "record": "study/results/runs/B/stencil_inplace/no-skills/r0.json",
+    "function": "stencil_inplace",
+    "variant": "no-skills",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "u private; west private; east private; south private; north private; f private"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "u private; west private; east private; south private; north private; f private"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/B/burgers_steps/bare/r0.json",
+    "function": "burgers_steps",
+    "variant": "bare",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "u0 private"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "u0 private"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/B/libor_pathwise/bare/r0.json",
+    "function": "libor_pathwise",
+    "variant": "bare",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "L0 uniform; lam uniform"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "L0 uniform; lam uniform"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/B/lorenz_rk4/bare/r0.json",
+    "function": "lorenz_rk4",
+    "variant": "bare",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x0 private; y0 private; z0 private; sigma uniform; rho uniform; beta uniform"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x0 private; y0 private; z0 private; sigma private; rho private; beta private"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/B/piecewise_mix/bare/r0.json",
+    "function": "piecewise_mix",
+    "variant": "bare",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x private; y private; z private"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x private; y private; z private"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/B/roe_flux/bare/r0.json",
+    "function": "roe_flux",
+    "variant": "bare",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [
+        "qL",
+        "qR"
+      ],
+      "device_primitives": [],
+      "args_line": "qL shared-scattered; qR shared-scattered; F private"
+    },
+    "reference_registry_shared": [
+      "qL",
+      "qR"
+    ],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "qL private; qR private; F private"
+    },
+    "run_registry_shared": [],
+    "deviation": "aad::shared on [] (installed: ['qL', 'qR']); registry shared [] (installed: ['qL', 'qR'])"
+  },
+  {
+    "record": "study/results/runs/B/stencil_inplace/bare/r0.json",
+    "function": "stencil_inplace",
+    "variant": "bare",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "u private; west private; east private; south private; north private; f private"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "u private; west private; east private; south private; north private; f private"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/D-maint/debye3/maint-M3/r0.json",
+    "function": "debye3",
+    "variant": "maint-M3",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x private"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x private"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/D-maint/debye3/maint-M4/r0.json",
+    "function": "debye3",
+    "variant": "maint-M4",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x private"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x private"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/D-maint/debye3/maint-M5/r0.json",
+    "function": "debye3",
+    "variant": "maint-M5",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x private"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x private"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/D-maint/debye3/maint-M7/r0.json",
+    "function": "debye3",
+    "variant": "maint-M7",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x private"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x private"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/D-maint/gmm_beta/maint-M3/r0.json",
+    "function": "gmm_beta",
+    "variant": "maint-M3",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "alpha uniform; mu uniform; q uniform; l uniform"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "alpha uniform; mu uniform; q uniform; l uniform"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/D-maint/gmm_beta/maint-M4/r0.json",
+    "function": "gmm_beta",
+    "variant": "maint-M4",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "alpha uniform; mu uniform; q uniform; l uniform"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "alpha uniform; mu uniform; q uniform; l uniform"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/D-maint/gmm_beta/maint-M5/r0.json",
+    "function": "gmm_beta",
+    "variant": "maint-M5",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "alpha uniform; mu uniform; q uniform; l uniform"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "alpha uniform; mu uniform; q uniform; l uniform"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/D-maint/gmm_beta/maint-M7/r0.json",
+    "function": "gmm_beta",
+    "variant": "maint-M7",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "alpha uniform; mu uniform; q uniform; l uniform"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "alpha uniform; mu uniform; q uniform; l uniform"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/D-maint/lorenz_rk4/maint-M3/r0.json",
+    "function": "lorenz_rk4",
+    "variant": "maint-M3",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x0 private; y0 private; z0 private; sigma uniform; rho uniform; beta uniform"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x0 private; y0 private; z0 private; sigma uniform; rho uniform; beta uniform"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/D-maint/lorenz_rk4/maint-M4/r0.json",
+    "function": "lorenz_rk4",
+    "variant": "maint-M4",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x0 private; y0 private; z0 private; sigma uniform; rho uniform; beta uniform"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x0 private; y0 private; z0 private; sigma uniform; rho uniform; beta uniform"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/D-maint/lorenz_rk4/maint-M5/r0.json",
+    "function": "lorenz_rk4",
+    "variant": "maint-M5",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x0 private; y0 private; z0 private; sigma uniform; rho uniform; beta uniform"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x0 private; y0 private; z0 private; sigma uniform; rho uniform; beta uniform"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/D-maint/lorenz_rk4/maint-M7/r0.json",
+    "function": "lorenz_rk4",
+    "variant": "maint-M7",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x0 private; y0 private; z0 private; sigma uniform; rho uniform; beta uniform"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x0 private; y0 private; z0 private; sigma uniform; rho uniform; beta uniform"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/D-maint/ode_rk4_step/maint-M3/r0.json",
+    "function": "ode_rk4_step",
+    "variant": "maint-M3",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "y private; x private"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "y private; x private"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/D-maint/ode_rk4_step/maint-M4/r0.json",
+    "function": "ode_rk4_step",
+    "variant": "maint-M4",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "y private; x private"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "y private; x private"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/D-maint/ode_rk4_step/maint-M5/r0.json",
+    "function": "ode_rk4_step",
+    "variant": "maint-M5",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "y private; x private"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "y private; x private"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/D-maint/ode_rk4_step/maint-M7/r0.json",
+    "function": "ode_rk4_step",
+    "variant": "maint-M7",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "y private; x private"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "y private; x private"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/D-maint/piecewise_mix/maint-M3/r0.json",
+    "function": "piecewise_mix",
+    "variant": "maint-M3",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x private; y private; z private"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x private; y private; z private"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/D-maint/piecewise_mix/maint-M4/r0.json",
+    "function": "piecewise_mix",
+    "variant": "maint-M4",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x private; y private; z private"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x private; y private; z private"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/D-maint/piecewise_mix/maint-M5/r0.json",
+    "function": "piecewise_mix",
+    "variant": "maint-M5",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x private; y private; z private"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x private; y private; z private"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  },
+  {
+    "record": "study/results/runs/D-maint/piecewise_mix/maint-M7/r0.json",
+    "function": "piecewise_mix",
+    "variant": "maint-M7",
+    "final_status": "verified",
+    "reference": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x private; y private; z private"
+    },
+    "reference_registry_shared": [],
+    "run": {
+      "shared_wrapped": [],
+      "device_primitives": [],
+      "args_line": "x private; y private; z private"
+    },
+    "run_registry_shared": [],
+    "deviation": null
+  }
+]

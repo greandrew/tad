@@ -1,7 +1,7 @@
-# aad study handoff — Tier C complete (Gate C-B closed 2026-10-03); Tier D under way on `Paper_TierD`
+# aad study handoff — Tier C complete (Gate C-B closed 2026-10-03), Tier D complete (Gate D closed 2026-10-03); next Session W
 
-2026-10-03 · Andrew Green · branch `Paper_TierC` of `greandrew/tad` (tracks `origin/Paper_TierC`, local commits
-not yet pushed). Read this, then `study/PROTOCOL.md` (§13 and the Amendments from 2026-09-26 on) and
+2026-10-03 · Andrew Green · branch **`Paper_TierD`** (Tiers A–D; `Paper_TierC` merged in at `c1aaeef`; branched from it at
+`ef292e2`; Tier D; local commits not yet pushed). Read this, then `study/PROTOCOL.md` (§13 and the Amendments from 2026-09-26 on) and
 `study/tierC_spec.md` before touching Tier C. Tier D starts from **`study/D_PROMPT.md`** (paste it as the first message).
 
 ## Where things stand
@@ -15,7 +15,31 @@ not yet pushed). Read this, then `study/PROTOCOL.md` (§13 and the Amendments fr
 | C2 Tier C derivations | done | all 12 verified and installed (levels 1–6 on layer 3: 44/45; levels 7–9 on layer 4: 15/15); hidden 60/60; end-to-end ∇θ log 𝓛 from the agents' adjoints; `study/results/tierC.md` |
 | C3 complete Tier C Stage A | done | corrected Mode 8 chain vs L-BFGS MAP; per-function, whole-gradient and baseline timing; V4 10/10 (amended criterion); Gate C item by item; `study/results/tierC.md` |
 | C4 Stage B (TRAPPIST-1 f) | done (Gate C-B closed 2026-10-03; J10 and the re-run of perf steps 5–6 open) | 9 functions re-derived (one run each from level 2), 14/14 verified and hidden-test PASS; domain checks, MAP, grid, V4; Gate C-B draft with J1–J8 approved: `study/results/tierC/stageB/report_extra.md` |
-| **D1, D2, W** | **next** | prompt: **`study/D_PROMPT.md`**; Tier D size: 6 Tier B + 12 Tier C functions |
+| D1, D2 Tier D (design (e), $62.15) | done, Gate D closed | plan, record, Gate D: `study/tierD_plan.md` (§8–§10); reports `study/results/tierD_maintenance.md`, `study/results/tierD_ablation.md` (`study/tierD_report.py`) |
+| **W** | **next** | assemble the results (PAPER_PROMPTS, Session W) |
+
+## Tier D in brief (details: `study/tierD_plan.md`, the two reports, PROTOCOL amendment 2026-10-03)
+
+- **Design (e)** (the experimenter's budget, ≈ $70; designs (a)–(c), $256–2,096, were too expensive): `no-reviewer` derived
+  from the 239 `full` runs' transcripts (free); D2 = Tier B × `no-tbr`, `no-rules`, `no-skills`, `bare` × 1 (24 runs) paired
+  with Tier B's layer-3 `full`; D1 = maintenance re-derivations of 5 functions × M3, M4, M5, M7 (20 runs), detection for 10
+  functions × 11 mutations, dependents check. Variants are a ladder `full → no-reviewer → no-skills → bare` plus `no-tbr`,
+  `no-rules`, each one change; their patches edit instructions only (`study/variants/patches/`).
+- **RQ4:** writer alone (no reviewer) passes 229/236 `full` runs, 1 false success (layer-3 `integrate_layer` r1); the
+  reviewer's other effect was on layer-3 composites, where it rejected adjoints that passed every test of the time and traced
+  the layer-3 NaN bug. All 24 ablation runs pass harness and hidden tests, `bare` included: the writers learned the conventions
+  from the 35 installed adjoints in the code base (4–16 reads per session). V4 of all 24 passes on both CUDA trees.
+- **RQ3:** detection 110/110 as predicted (control M8a/b never flagged; comment/spacing edits inside a region always are — a
+  false-positive source of the hash); old adjoints fail 69/70 value-changing mutations (J4: `debye3` M3 is below double
+  resolution); maintenance re-derivations 20/20 (headline, hidden V2/V3; 17/20 strict, J7), 19 first-round APPROVE, $1.27 each;
+  dependents' old adjoints pass against re-derived callees 40/40 own tests, 35/36 hidden on V2/V3 (J8), and fail with the
+  stale callee 10/12 — evidence for the production policy's signature-based staleness rule.
+- **Tools:** `study/mutate.py` (+ `study/tierD/mutations.toml`, frozen sha256 `3720cbd6…`), `study/run_tierD1.sh detect|runs`,
+  `study/run_tierD2.sh`, `study/tierD/{no_reviewer,dependents_check,device_check,selftest_variants}.py`,
+  `study/tierD/v4_variants.sh`, `hidden_verify.py --tier D-maint`; maintenance mode `maint-M<k>`. Mutation branches
+  `tierD/mut/*` (runs) and `tierD/detect/*` (detection, from the worktree `~/Downloads/tad-D`) are kept locally; their
+  commits, which the records name, are all reachable from the single branch **`tierD-mutations-archive`** (a chain of
+  merges on `Paper_TierD`, one per mutation branch, tree = `Paper_TierD`'s), which is what gets pushed.
 
 ## Tier C in brief (details: `study/results/tierC.md`, `study/tierC/GRADIENT.md`)
 
@@ -161,7 +185,11 @@ not yet pushed). Read this, then `study/PROTOCOL.md` (§13 and the Amendments fr
       `tierB.md` would drop its repeat-spread section).
 - [ ] **Auditor proposal** (`study/auditor/`): experimenter's three decisions pending (one agent or two,
       placement, evaluation as its own experiment / Tier D variant).
-- [ ] **Push** `Paper_TierC` and open a pull request into `master` when you choose.
+- [x] **Tier D J8** accepted by the experimenter on 2026-10-03; Gate D closed.
+- [x] **Merge:** `Paper_TierC` (Gate C-B closed, `c1aaeef`) merged into `Paper_TierD` on 2026-10-03; Session W starts
+      from `Paper_TierD`. The worktree `~/Downloads/tad-D` can be
+      removed (`git worktree remove`); keep its branches.
+- [ ] **Push** `Paper_TierC` and `Paper_TierD` and open pull requests into `master` when you choose.
 - [ ] Carried over: R7 reviewer consistency (reported as variance); re-time Tier A on the matrix after Tier D;
       which Tier A `llsq_term` repeat to report; index-only conditions recorded as branches; `schedutil`.
 - [ ] Tier B report (`study/results/tierB.md`) still describes layer 1 with the layer-1 installed adjoints;

@@ -168,10 +168,17 @@ def export_worktree(repo: Path, dest: Path) -> int:
     return n
 
 
-def make_snapshot(repo: Path, run_dir: Path, name: str, forward_file: str) -> dict:
+def make_snapshot(repo: Path, run_dir: Path, name: str, forward_file: str, maintenance: bool = False) -> dict:
     """Export the working tree into run_dir (no .git), remove every derivative of `name`, reset
     its registry entry to pending, and check that nothing outside the allow-list still mentions
     <name>_adj.
+
+    maintenance=True (Tier D1, PROTOCOL amendment of 2026-10-0x): only study/ is removed; the
+    target's adjoint, test and registry entry — stale after the mutation the working tree carries —
+    and its dependents stay, as they would in a maintained code base, and the writer re-derives
+    from them. There is nothing of the target left to blind, so no leak check; the snapshot must
+    show the target as STALE, or the run aborts. Every other blinding layer (deny rules, transcript
+    scan) is unchanged.
 
     Returns {"removed": [...], "warnings": [...], "leak_check_ok": bool, "leaks": [...]}.
     """
@@ -197,6 +204,14 @@ def make_snapshot(repo: Path, run_dir: Path, name: str, forward_file: str) -> di
         raise SystemExit(f"study: {name} has no entry in adjoints.toml; register it as pending first")
     if entry.get("forward") != forward_file:
         raise SystemExit(f"study: registry says {name} lives in {entry.get('forward')}, not {forward_file}")
+    if maintenance:
+        env = {k: v for k, v in os.environ.items() if k != "CLAUDE_PROJECT_DIR"}
+        cs = run([sys.executable, "tools/check_stale.py"], cwd=run_dir, timeout=120, env=env)
+        if not re.search(rf"(?m)^STALE: {re.escape(name)} ", cs.stdout):
+            raise SystemExit(f"study: maintenance run, but check_stale.py does not report {name} stale:\n{cs.stdout}{cs.stderr}")
+        warnings.append(f"maintenance mode: {name}'s stale adjoint, test and registry entry and its dependents kept "
+                        f"(check_stale: {'; '.join(l for l in cs.stdout.splitlines() if l.startswith('STALE'))})")
+        return {"removed": removed, "warnings": warnings, "leak_check_ok": True, "leaks": []}
     rm(entry.get("adjoint", f"src/adjoint/{name}_adj.hpp"), "target adjoint")
     rm(entry.get("test", f"tests/adjoint/test_{name}.cpp"), "target test")
     registry_set(reg, name, forward_sha256="", status="pending", verified_at="", reviewer_notes="", depends_on=[], shared=[])
@@ -510,6 +525,19 @@ def parse_writer(text: str) -> dict:
             "v2_max_abs_err": num(r"V2 max abs err\s*[:=]?\s*([0-9.eE+-]+)"),
             "v3": v3.group(1).lower() if v3 else None,
             "status": st.group(1).lower() if st else None}
+
+
+def writer_claims_success(report: str) -> bool:
+    """Tier D (judgement call J5): does a writer's own report claim a finished, passing adjoint? Yes if it registers
+    the entry for review (`Status: review`) or reports V3 ok in any form (`V3 ok`, `V3: ok`, `**V3:** ok`, a table
+    cell) with no V3 failure. parse_writer's `V3 ok` pattern missed `V3: ok` and table formats (13 of 239 round-1
+    reports of finished, passing writers)."""
+    text = _plain(report)
+    if re.search(r"(?im)^\W*Status:\W*review\b", text):
+        return True
+    ok = re.search(r"(?i)V3\W{0,8}(ok|pass)", text)
+    bad = re.search(r"(?i)V3\W{0,8}fail", text)
+    return bool(ok) and not bad
 
 
 def parse_verify_output(text: str) -> dict:

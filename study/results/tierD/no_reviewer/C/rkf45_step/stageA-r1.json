@@ -1,0 +1,79 @@
+{
+  "record": "study/results/stageA/runs/C/rkf45_step/full/r1.json",
+  "source": "stageA",
+  "tier": "C",
+  "function": "rkf45_step",
+  "repeat": 1,
+  "git_commit": "adb705a90998775eb8d3e58c5d59769c85f63138",
+  "full_status": "verified",
+  "full_verdicts": [
+    "APPROVE"
+  ],
+  "round1_cost_usd": 1.8883185999999996,
+  "full_cost_usd": 2.758535,
+  "claim": true,
+  "blinding_violation": false,
+  "time": "2026-10-03T11:57:05Z",
+  "method": "round 1 is the final round: the record's harness verdict and hidden result",
+  "harness": {
+    "v1_pass": true,
+    "v2_pass": true,
+    "v3_pass": true,
+    "v1_max_rel_err": 3.2191e-10,
+    "v2_max_abs_err": 2.66454e-15
+  },
+  "hidden": {
+    "record": "study/results/runs/C/rkf45_step/full/r1.json",
+    "tier": "C",
+    "function": "rkf45_step",
+    "variant": "full",
+    "repeat": 1,
+    "record_status": "verified",
+    "time": "2026-09-28T14:08:16Z",
+    "harness_commit": "418a9a1",
+    "hidden_sums_sha256": "522e54c565cbd5482c636c8340681f7a88d7f3b9bd45f54f2459fa4262d289d8",
+    "adjoint_sha256": "e7445c8c99c9409784294dabf8016c351d2cbfd093aa148fcb58b9d977bbe6bf",
+    "compile_ok": true,
+    "compile_error": null,
+    "cases": {
+      "hidden V1: rkf45_step outside-in Brg": {
+        "pass": true,
+        "first_failure": null
+      },
+      "hidden V1: rkf45_step inside-out Fe": {
+        "pass": true,
+        "first_failure": null
+      },
+      "hidden V2: rkf45_step outside-in Brg": {
+        "pass": true,
+        "first_failure": null
+      },
+      "hidden V2: rkf45_step inside-out Fe": {
+        "pass": true,
+        "first_failure": null
+      },
+      "hidden V3: rkf45_step outside-in Brg": {
+        "pass": true,
+        "first_failure": null
+      },
+      "hidden V3: rkf45_step inside-out Fe": {
+        "pass": true,
+        "first_failure": null
+      },
+      "hidden V3: rkf45_step non-differentiated output err": {
+        "pass": true,
+        "first_failure": null
+      }
+    },
+    "v1_pass": true,
+    "v2_pass": true,
+    "v3_pass": true,
+    "v1_max_rel_err": 2.33613e-10,
+    "v2_max_abs_err": 2.27374e-13,
+    "hidden_pass": true
+  },
+  "harness_pass": true,
+  "hidden_pass": true,
+  "pass": true,
+  "false_success": false
+}

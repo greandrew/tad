@@ -1,0 +1,29 @@
+{
+  "function": "ba_reproj",
+  "class": "M8c",
+  "intent": "comment line inside the region",
+  "tier_of_function": "A",
+  "mutation_commit": "fa33b0aa89321506e87ac2d3e713cf55a66d4118",
+  "base_commit": "20335e9fd3298c1cce3cff2cfce7eaaeef5e29fe",
+  "time": "2026-10-03T10:37:50Z",
+  "hook": {
+    "exit": 2,
+    "message": "[adjoint-registry] forward source changed for: ba_reproj. Its adjoint is now stale \u2014 run /derive-adjoint before continuing.",
+    "flags_target": true
+  },
+  "check_stale": {
+    "exit": 1,
+    "stale": [
+      "ba_reproj"
+    ],
+    "stale_transitive": [],
+    "output": "STALE: ba_reproj (forward changed since derivation)"
+  },
+  "expected": {
+    "stale": [
+      "ba_reproj"
+    ],
+    "stale_transitive": []
+  },
+  "detection_as_expected": true
+}

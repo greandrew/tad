@@ -1,0 +1,26 @@
+2,6c2,8
+<     "name": "full",
+<     "description": "Baseline: the complete agentic layer. /derive-adjoint forks into adjoint-writer; adjoint-reviewer reviews from <file>::<name> only; writer->reviewer loop capped at 3 rounds; the harness runs verify-adjoint independently at the end.",
+<     "reviewer": true,
+<     "max_rounds": 3,
+<     "writer_prompt": "/derive-adjoint {target}",
+---
+>     "name": "bare",
+>     "description": "Tier D2 ablation, one change from `no-skills`: no project documentation either (patches/bare.py): CLAUDE.md and DESIGN.md removed too; one session with only the task prompt (target, output files, the test drivers' header) and the code base.",
+>     "parent": "no-skills",
+>     "change": "no project documentation either (patches/bare.py): CLAUDE.md and DESIGN.md removed too; one session with only the task prompt (target, output files, the test drivers' header) and the code base.",
+>     "reviewer": false,
+>     "max_rounds": 1,
+>     "writer_prompt": "Write the reverse-mode adjoint of the function `{name}` in `{file}` using the aad library (headers in include/aad/). Put it in src/adjoint/{name}_adj.hpp as `{name}_adj`, and a test for it in tests/adjoint/test_{name}.cpp that uses tests/adjoint/verify.hpp. Finish with a report that contains one line `Tests: V1 max rel err <value> | V2 max abs err <value> | V3 <result>`, quoting what your test printed.",
+8,10c10,12
+<     "writer_rederive_prompt": "/derive-adjoint {target}\n\nThis is a re-derivation: the previous adjoint of {name} was REJECTED by adjoint-reviewer and its registry entry set to failed. Fix every finding below, following derive-adjoint from step 1, and leave the entry at status = \"review\" again.\n\nReviewer findings:\n{findings}",
+<     "reviewer_agent": "adjoint-reviewer",
+<     "reviewer_prompt": "{target}",
+---
+>     "writer_rederive_prompt": null,
+>     "reviewer_agent": null,
+>     "reviewer_prompt": null,
+13c15
+<     "snapshot_patch": null,
+---
+>     "snapshot_patch": "variants/patches/bare.py",

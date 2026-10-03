@@ -1,0 +1,375 @@
+$ cmake --build build -j
+[  2%] Built target test_core
+[  6%] Built target adjoint_ba_weight
+[  6%] Built target adjoint_attenuate
+[  7%] Built target adjoint_ba_reproj
+[  9%] Built target test_math
+[  9%] Built target adjoint_chain
+[ 14%] Built target adjoint_debye3
+[ 14%] Built target adjoint_eos_dTdm
+[ 15%] Built target adjoint_burgers_steps
+[ 17%] Built target adjoint_clamp_pow
+[ 18%] Built target adjoint_eos_dP
+[ 21%] Built target adjoint_f_example
+[ 21%] Built target adjoint_eos_density
+[ 26%] Built target adjoint_exponential_tail
+[ 26%] Built target adjoint_eos_press
+[ 26%] Built target adjoint_evolve_step
+[ 29%] Built target adjoint_gmm_log_wishart
+[ 29%] Built target adjoint_gmm_loglik
+[ 30%] Built target adjoint_gmm_beta
+[ 33%] Built target adjoint_lambert_w
+[ 34%] Built target adjoint_hydro_rhs
+[ 35%] Built target adjoint_libor_pathwise
+[ 38%] Built target adjoint_integrate_layer
+[ 38%] Built target adjoint_lambert_w_host
+[ 40%] Built target adjoint_llsq_term
+[ 41%] Built target adjoint_lorenz_rk4
+[ 45%] Built target adjoint_mode8_loglik
+[ 45%] Built target adjoint_poly
+[ 47%] Built target adjoint_ode_rk4_step
+[ 50%] Built target adjoint_ring_fractions
+[ 50%] Built target adjoint_rational
+[ 51%] Built target adjoint_piecewise_mix
+[ 52%] Built target adjoint_rkf45_hnew
+[ 54%] Built target adjoint_rkf45_step
+[ 55%] Built target adjoint_roe_flux
+[ 57%] Built target adjoint_sf_substeps
+[ 59%] Built target adjoint_shot_residual
+[ 60%] Built target adjoint_stencil_inplace
+[ 62%] Built target primal_burgers_steps
+[ 65%] Built target primal_eos_dP
+[ 65%] Built target primal_debye3
+[ 68%] Built target primal_eos_dP_water
+[ 68%] Built target primal_eos_dTdm_water
+[ 69%] Built target primal_eos_dTdm
+[ 71%] Built target primal_eos_density
+[ 72%] Built target primal_eos_press
+[ 74%] Built target primal_eos_press_water
+[ 76%] Built target primal_eos_density_water
+[ 77%] Built target primal_evolve_step
+[ 79%] Built target primal_hydro_rhs
+[ 80%] Built target primal_hydro_rhs_water
+[ 82%] Built target primal_integrate_layer
+[ 84%] Built target primal_integrate_layer_water
+[ 86%] Built target primal_piecewise_mix
+[ 89%] Built target primal_lorenz_rk4
+[ 92%] Built target primal_rkf45_step
+[ 92%] Built target primal_libor_pathwise
+[ 92%] Built target primal_rkf45_hnew
+[ 94%] Built target primal_roe_flux
+[ 95%] Built target primal_mode8_loglik
+[ 96%] Built target primal_stencil_inplace
+[ 98%] Built target primal_shot_residual
+[100%] Built target primal_shot_residual_water
+
+$ adjoint_roe_flux -tc='V1 finite difference: *'
+ent rounding r=0
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.03079e-13 <= 1.62666e-06 )
+  logged: V1 roe_flux supersonic point 21 output 7 component 0 x=1.05 fd=-0.000347866 ad=-0.000347866 tangent rounding r=4.44089e-16
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.36959e-11 <= 1e-06 )
+  logged: V1 roe_flux supersonic point 21 output 7 component 1 x=-1.17 fd=0.000451177 ad=0.000451177 tangent rounding r=8.88178e-16
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.03113e-12 <= 1.62666e-06 )
+  logged: V1 roe_flux supersonic point 21 output 7 component 2 x=1.03 fd=0.000209352 ad=0.000209352 tangent rounding r=1.22125e-15
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.19238e-13 <= 1.62666e-06 )
+  logged: V1 roe_flux supersonic point 21 output 7 component 3 x=1 fd=1.43963 ad=1.43963 tangent rounding r=6.66134e-16
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.78972e-11 <= 2.39922e-06 )
+  logged: V1 roe_flux supersonic point 21 output 7 component 4 x=-1.2 fd=-2.39922 ad=-2.39922 tangent rounding r=8.88178e-16
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.04783e-12 <= 1.62666e-06 )
+  logged: V1 roe_flux supersonic point 21 output 7 component 5 x=1 fd=1.00051 ad=1.00051 tangent rounding r=4.44089e-16
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 2.43999e-06 )
+  logged: V1 roe_flux supersonic point 21 output 7 component 6 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 2.43999e-06 )
+  logged: V1 roe_flux supersonic point 21 output 7 component 7 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 2.43999e-06 )
+  logged: V1 roe_flux supersonic point 21 output 7 component 8 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 6.32112e-13 <= 3.37356e-06 )
+  logged: V1 roe_flux supersonic point 21 output 8 component 0 x=1.05 fd=-0.00940203 ad=-0.00940203 tangent rounding r=1.11022e-15
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.05392e-10 <= 1.26509e-06 )
+  logged: V1 roe_flux supersonic point 21 output 8 component 1 x=-1.17 fd=0.0829796 ad=0.0829796 tangent rounding r=1.77636e-15
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.62937e-12 <= 3.37356e-06 )
+  logged: V1 roe_flux supersonic point 21 output 8 component 2 x=1.03 fd=0.0659054 ad=0.0659054 tangent rounding r=2.22045e-16
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 7.44849e-13 <= 3.37356e-06 )
+  logged: V1 roe_flux supersonic point 21 output 8 component 3 x=1 fd=-0.873951 ad=-0.873951 tangent rounding r=1.11022e-15
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.02307e-10 <= 5.60908e-06 )
+  logged: V1 roe_flux supersonic point 21 output 8 component 4 x=-1.2 fd=5.60908 ad=5.60908 tangent rounding r=8.88178e-16
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 6.28742e-12 <= 4.2444e-06 )
+  logged: V1 roe_flux supersonic point 21 output 8 component 5 x=1 fd=-4.2444 ad=-4.2444 tangent rounding r=0
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 5.06034e-06 )
+  logged: V1 roe_flux supersonic point 21 output 8 component 6 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 5.06034e-06 )
+  logged: V1 roe_flux supersonic point 21 output 8 component 7 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 5.06034e-06 )
+  logged: V1 roe_flux supersonic point 21 output 8 component 8 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:352: MESSAGE: V1 max rel err 2.11262e-09 (roe_flux supersonic, 22 points, 3 outputs)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 3 skipped
+[doctest] assertions: 2970 | 2970 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_roe_flux -tc='V2 dot-product: *'
+ logged: V2 roe_flux supersonic point 7 <ybar,ydot>=4.07282 <xbar,xdot>=4.07282 tangent rounding d=0
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1e-12 )
+  logged: V2 roe_flux supersonic point 8 <ybar,ydot>=-0.682598 <xbar,xdot>=-0.682598 tangent rounding d=1.11022e-16
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 1e-12 )
+  logged: V2 roe_flux supersonic point 9 <ybar,ydot>=0.916778 <xbar,xdot>=0.916778 tangent rounding d=6.66134e-16
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.63007e-12 )
+  logged: V2 roe_flux supersonic point 10 <ybar,ydot>=1.63007 <xbar,xdot>=1.63007 tangent rounding d=4.08654e-16
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 roe_flux supersonic point 11 <ybar,ydot>=-0.141357 <xbar,xdot>=-0.141357 tangent rounding d=2.22045e-16
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 1.27669e-12 )
+  logged: V2 roe_flux supersonic point 12 <ybar,ydot>=1.27669 <xbar,xdot>=1.27669 tangent rounding d=6.95686e-16
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 1e-12 )
+  logged: V2 roe_flux supersonic point 13 <ybar,ydot>=-0.461905 <xbar,xdot>=-0.461905 tangent rounding d=1.44329e-15
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.249e-16 <= 1e-12 )
+  logged: V2 roe_flux supersonic point 14 <ybar,ydot>=-0.0596607 <xbar,xdot>=-0.0596607 tangent rounding d=2.98372e-16
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 roe_flux supersonic point 15 <ybar,ydot>=-0.611024 <xbar,xdot>=-0.611024 tangent rounding d=2.22045e-16
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 1.11129e-12 )
+  logged: V2 roe_flux supersonic point 16 <ybar,ydot>=-1.11129 <xbar,xdot>=-1.11129 tangent rounding d=9.99042e-16
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 roe_flux supersonic point 17 <ybar,ydot>=-0.138519 <xbar,xdot>=-0.138519 tangent rounding d=1.11022e-16
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 3.6694e-12 )
+  logged: V2 roe_flux supersonic point 18 <ybar,ydot>=3.6694 <xbar,xdot>=3.6694 tangent rounding d=2.4205e-16
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1e-12 )
+  logged: V2 roe_flux supersonic point 19 <ybar,ydot>=-0.918433 <xbar,xdot>=-0.918433 tangent rounding d=2.22045e-16
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 2.0297e-12 )
+  logged: V2 roe_flux supersonic point 20 <ybar,ydot>=2.0297 <xbar,xdot>=2.0297 tangent rounding d=2.18796e-16
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 4.51336e-12 )
+  logged: V2 roe_flux supersonic point 21 <ybar,ydot>=-4.51336 <xbar,xdot>=-4.51336 tangent rounding d=3.93577e-16
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1.79539e-12 )
+  logged: V2 roe_flux supersonic point 22 <ybar,ydot>=-1.79539 <xbar,xdot>=-1.79539 tangent rounding d=1.23675e-16
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 roe_flux supersonic point 23 <ybar,ydot>=-0.387403 <xbar,xdot>=-0.387403 tangent rounding d=1.11022e-16
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.33227e-15 <= 1e-12 )
+  logged: V2 roe_flux supersonic point 24 <ybar,ydot>=-0.990506 <xbar,xdot>=-0.990506 tangent rounding d=1.77636e-15
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.0007e-12 )
+  logged: V2 roe_flux supersonic point 25 <ybar,ydot>=-1.0007 <xbar,xdot>=-1.0007 tangent rounding d=4.4378e-16
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1e-12 )
+  logged: V2 roe_flux supersonic point 26 <ybar,ydot>=-0.648306 <xbar,xdot>=-0.648306 tangent rounding d=3.33067e-16
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.38778e-16 <= 1e-12 )
+  logged: V2 roe_flux supersonic point 27 <ybar,ydot>=0.0844721 <xbar,xdot>=0.0844721 tangent rounding d=1.41553e-15
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 7.10543e-15 (roe_flux supersonic, condition factor 1)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 3 skipped
+[doctest] assertions: 140 | 140 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_roe_flux -tc='V3 contract: *'
+c point 26
+          slot 1 io=false xbar1=-0.167352 xbar2=-0.334705
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 roe_flux supersonic point 26
+          slot 2 io=false xbar1=-0.145536 xbar2=-0.291073
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 roe_flux supersonic point 26
+          slot 3 io=false xbar1=-0.71854 xbar2=-1.43708
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 roe_flux supersonic point 26
+          slot 4 io=false xbar1=-2.54464 xbar2=-5.08927
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 roe_flux supersonic point 26
+          slot 5 io=false xbar1=2.64499 xbar2=5.28997
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 roe_flux supersonic point 26
+          slot 6 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 roe_flux supersonic point 26
+          slot 7 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 roe_flux supersonic point 26
+          slot 8 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 roe_flux supersonic point 27
+          slot 0 io=false .v=1.05 expected=1.05
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 roe_flux supersonic point 27
+          slot 1 io=false .v=-1.17 expected=-1.17
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 roe_flux supersonic point 27
+          slot 2 io=false .v=1.03 expected=1.03
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 roe_flux supersonic point 27
+          slot 3 io=false .v=1 expected=1
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 roe_flux supersonic point 27
+          slot 4 io=false .v=-1.2 expected=-1.2
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 roe_flux supersonic point 27
+          slot 5 io=false .v=1 expected=1
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 roe_flux supersonic point 27
+          slot 6 io=true .v=-1.19868 expected=-1.19868
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 roe_flux supersonic point 27
+          slot 7 io=true .v=2.43999 expected=2.43999
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 roe_flux supersonic point 27
+          slot 8 io=true .v=-5.06034 expected=-5.06034
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 roe_flux supersonic point 27
+          slot 0 io=false xbar1=-0.00694247 xbar2=-0.0138849
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 roe_flux supersonic point 27
+          slot 1 io=false xbar1=0.0545305 xbar2=0.109061
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 roe_flux supersonic point 27
+          slot 2 io=false xbar1=0.043838 xbar2=0.087676
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 roe_flux supersonic point 27
+          slot 3 io=false xbar1=1.0613 xbar2=2.12259
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 roe_flux supersonic point 27
+          slot 4 io=false xbar1=3.34664 xbar2=6.69329
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 roe_flux supersonic point 27
+          slot 5 io=false xbar1=-3.66963 xbar2=-7.33926
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 roe_flux supersonic point 27
+          slot 6 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 roe_flux supersonic point 27
+          slot 7 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 roe_flux supersonic point 27
+          slot 8 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/B-roe_flux-no-skills-r0/tests/adjoint/verify.hpp:443: MESSAGE: V3 ok (roe_flux supersonic)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 3 skipped
+[doctest] assertions: 2520 | 2520 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+registry OK

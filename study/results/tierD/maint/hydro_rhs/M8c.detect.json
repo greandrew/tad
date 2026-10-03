@@ -1,0 +1,39 @@
+{
+  "function": "hydro_rhs",
+  "class": "M8c",
+  "intent": "comment line inside the region",
+  "tier_of_function": "C",
+  "mutation_commit": "bc4d9d98aee1bd797b21ecaff6956de6e2fd382d",
+  "base_commit": "20335e9fd3298c1cce3cff2cfce7eaaeef5e29fe",
+  "time": "2026-10-03T10:55:46Z",
+  "hook": {
+    "exit": 2,
+    "message": "[adjoint-registry] forward source changed for: hydro_rhs. Its adjoint is now stale \u2014 run /derive-adjoint before continuing.",
+    "flags_target": true
+  },
+  "check_stale": {
+    "exit": 1,
+    "stale": [
+      "hydro_rhs"
+    ],
+    "stale_transitive": [
+      "evolve_step",
+      "integrate_layer",
+      "rkf45_step",
+      "shot_residual"
+    ],
+    "output": "STALE: hydro_rhs (forward changed since derivation)\nSTALE (transitive): rkf45_step\nSTALE (transitive): evolve_step\nSTALE (transitive): integrate_layer\nSTALE (transitive): shot_residual"
+  },
+  "expected": {
+    "stale": [
+      "hydro_rhs"
+    ],
+    "stale_transitive": [
+      "evolve_step",
+      "integrate_layer",
+      "rkf45_step",
+      "shot_residual"
+    ]
+  },
+  "detection_as_expected": true
+}

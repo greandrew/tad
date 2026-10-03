@@ -1,0 +1,340 @@
+$ cmake --build build -j
+[  3%] Built target adjoint_attenuate
+[  3%] Built target adjoint_ba_reproj
+[  7%] Built target adjoint_burgers_steps
+[  7%] Built target test_math
+[  8%] Built target adjoint_ba_weight
+[ 10%] Built target test_core
+[ 12%] Built target adjoint_clamp_pow
+[ 13%] Built target adjoint_chain
+[ 16%] Built target adjoint_eos_dP
+[ 16%] Built target adjoint_debye3
+[ 17%] Built target adjoint_eos_density
+[ 19%] Built target adjoint_f_example
+[ 22%] Built target adjoint_exponential_tail
+[ 25%] Built target adjoint_eos_dTdm
+[ 25%] Built target adjoint_eos_press
+[ 26%] Built target adjoint_gmm_beta
+[ 27%] Built target adjoint_evolve_step
+[ 28%] Built target adjoint_gmm_loglik
+[ 30%] Built target adjoint_hydro_rhs
+[ 33%] Built target adjoint_lambert_w
+[ 33%] Built target adjoint_integrate_layer
+[ 35%] Built target adjoint_gmm_log_wishart
+[ 37%] Built target adjoint_lambert_w_host
+[ 38%] Built target adjoint_libor_pathwise
+[ 40%] Built target adjoint_llsq_term
+[ 41%] Built target adjoint_lorenz_rk4
+[ 42%] Built target adjoint_ode_rk4_step
+[ 46%] Built target adjoint_poly
+[ 46%] Built target adjoint_mode8_loglik
+[ 48%] Built target adjoint_piecewise_mix
+[ 49%] Built target adjoint_rational
+[ 50%] Built target adjoint_rkf45_hnew
+[ 54%] Built target adjoint_ring_fractions
+[ 54%] Built target adjoint_roe_flux
+[ 55%] Built target adjoint_rkf45_step
+[ 58%] Built target adjoint_stencil_inplace
+[ 58%] Built target adjoint_shot_residual
+[ 60%] Built target adjoint_sf_substeps
+[ 62%] Built target primal_burgers_steps
+[ 64%] Built target primal_eos_dP
+[ 65%] Built target primal_eos_dP_water
+[ 67%] Built target primal_debye3
+[ 68%] Built target primal_eos_dTdm
+[ 69%] Built target primal_eos_dTdm_water
+[ 71%] Built target primal_eos_press
+[ 74%] Built target primal_eos_density
+[ 74%] Built target primal_eos_density_water
+[ 76%] Built target primal_eos_press_water
+[ 77%] Built target primal_evolve_step
+[ 80%] Built target primal_hydro_rhs_water
+[ 80%] Built target primal_hydro_rhs
+[ 84%] Built target primal_integrate_layer
+[ 84%] Built target primal_integrate_layer_water
+[ 88%] Built target primal_mode8_loglik
+[ 88%] Built target primal_libor_pathwise
+[ 88%] Built target primal_lorenz_rk4
+[ 91%] Built target primal_piecewise_mix
+[ 93%] Built target primal_rkf45_hnew
+[ 93%] Built target primal_rkf45_step
+[ 95%] Built target primal_roe_flux
+[ 96%] Built target primal_shot_residual
+[100%] Built target primal_shot_residual_water
+[100%] Built target primal_stencil_inplace
+
+$ adjoint_ode_rk4_step -tc='V1 finite difference: *'
+889e-17
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.6205e-16 <= 1e-06 )
+  logged: V1 ode_rk4_step point 9 output 1 component 5 x=-0.7 fd=0.0625 ad=0.0625 tangent rounding r=0
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 ode_rk4_step point 9 output 1 component 6 x=-2 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 ode_rk4_step point 9 output 1 component 7 x=-0.2 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.35842e-15 <= 1.14375e-06 )
+  logged: V1 ode_rk4_step point 9 output 2 component 0 x=0.5 fd=0.175 ad=0.175 tangent rounding r=8.32667e-17
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.11022e-16 <= 1.14375e-06 )
+  logged: V1 ode_rk4_step point 9 output 2 component 1 x=-0.3 fd=-1 ad=-1 tangent rounding r=2.22045e-16
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 8.99281e-15 <= 1.14375e-06 )
+  logged: V1 ode_rk4_step point 9 output 2 component 2 x=0.8 fd=1 ad=1 tangent rounding r=1.11022e-16
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.14375e-06 )
+  logged: V1 ode_rk4_step point 9 output 2 component 3 x=-1 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.55112e-16 <= 1e-06 )
+  logged: V1 ode_rk4_step point 9 output 2 component 4 x=-1.5 fd=0.0291667 ad=0.0291667 tangent rounding r=1.21431e-16
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.91354e-15 <= 1e-06 )
+  logged: V1 ode_rk4_step point 9 output 2 component 5 x=-0.7 fd=-0.0625 ad=-0.0625 tangent rounding r=2.22045e-16
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.60902e-15 <= 1e-06 )
+  logged: V1 ode_rk4_step point 9 output 2 component 6 x=-2 fd=-0.171875 ad=-0.171875 tangent rounding r=5.55112e-17
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 ode_rk4_step point 9 output 2 component 7 x=-0.2 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 ode_rk4_step point 9 output 3 component 0 x=0.5 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 ode_rk4_step point 9 output 3 component 1 x=-0.3 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 ode_rk4_step point 9 output 3 component 2 x=0.8 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 ode_rk4_step point 9 output 3 component 3 x=-1 fd=1 ad=1 tangent rounding r=0
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 ode_rk4_step point 9 output 3 component 4 x=-1.5 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 ode_rk4_step point 9 output 3 component 5 x=-0.7 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 ode_rk4_step point 9 output 3 component 6 x=-2 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 ode_rk4_step point 9 output 3 component 7 x=-0.2 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:352: MESSAGE: V1 max rel err 1.44411e-14 (ode_rk4_step, 10 points, 4 outputs)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 320 | 320 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_ode_rk4_step -tc='V2 dot-product: *'
+[doctest] doctest version is "2.4.12"
+[doctest] run with "--help" for options
+===============================================================================
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/test_ode_rk4_step.cpp:60:
+TEST CASE:  V2 dot-product: ode_rk4_step
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 ode_rk4_step point 0 <ybar,ydot>=-0.195359 <xbar,xdot>=-0.195359 tangent rounding d=1.11022e-16
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 ode_rk4_step point 1 <ybar,ydot>=0.592224 <xbar,xdot>=0.592224 tangent rounding d=1.11022e-16
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 ode_rk4_step point 2 <ybar,ydot>=-0.598033 <xbar,xdot>=-0.598033 tangent rounding d=0
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 ode_rk4_step point 3 <ybar,ydot>=-0.576179 <xbar,xdot>=-0.576179 tangent rounding d=1.11022e-16
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 7.28584e-17 <= 1e-12 )
+  logged: V2 ode_rk4_step point 4 <ybar,ydot>=-0.0105676 <xbar,xdot>=-0.0105676 tangent rounding d=1.11022e-16
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.35922e-16 <= 1e-12 )
+  logged: V2 ode_rk4_step point 5 <ybar,ydot>=-0.112231 <xbar,xdot>=-0.112231 tangent rounding d=3.05311e-16
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 ode_rk4_step point 6 <ybar,ydot>=-0.83788 <xbar,xdot>=-0.83788 tangent rounding d=1.11022e-16
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 ode_rk4_step point 7 <ybar,ydot>=-0.396389 <xbar,xdot>=-0.396389 tangent rounding d=1.66533e-16
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 2.50892e-12 )
+  logged: V2 ode_rk4_step point 8 <ybar,ydot>=2.50892 <xbar,xdot>=2.50892 tangent rounding d=1.77004e-16
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 2.33286e-12 )
+  logged: V2 ode_rk4_step point 9 <ybar,ydot>=2.33286 <xbar,xdot>=2.33286 tangent rounding d=0
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 4.44089e-16 (ode_rk4_step, condition factor 1)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 10 | 10 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_ode_rk4_step -tc='V3 contract: *'
+mp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step point 8
+          slot 7 io=false .v=4 expected=4
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step point 8
+          slot 0 io=true xbar1=-0.780567 xbar2=-0.780567
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step point 8
+          slot 1 io=true xbar1=0.562893 xbar2=0.562893
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step point 8
+          slot 2 io=true xbar1=0.909478 xbar2=0.909478
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step point 8
+          slot 3 io=true xbar1=0.994384 xbar2=0.994384
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step point 8
+          slot 4 io=false xbar1=-0.417322 xbar2=-0.834644
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step point 8
+          slot 5 io=false xbar1=-0.0433231 xbar2=-0.0866462
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step point 8
+          slot 6 io=false xbar1=0.0378949 xbar2=0.0757899
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step point 8
+          slot 7 io=false xbar1=0 xbar2=0
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step point 9
+          slot 0 io=true .v=-0.25 expected=-0.25
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step point 9
+          slot 1 io=true .v=-0.34375 expected=-0.34375
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step point 9
+          slot 2 io=true .v=1.14375 expected=1.14375
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step point 9
+          slot 3 io=true .v=-1 expected=-1
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step point 9
+          slot 4 io=false .v=-1.5 expected=-1.5
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step point 9
+          slot 5 io=false .v=-0.7 expected=-0.7
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step point 9
+          slot 6 io=false .v=-2 expected=-2
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step point 9
+          slot 7 io=false .v=-0.2 expected=-0.2
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step point 9
+          slot 0 io=true xbar1=-1.3365 xbar2=-1.3365
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step point 9
+          slot 1 io=true xbar1=1.87331 xbar2=1.87331
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step point 9
+          slot 2 io=true xbar1=-0.92699 xbar2=-0.92699
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step point 9
+          slot 3 io=true xbar1=0.516684 xbar2=0.516684
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step point 9
+          slot 4 io=false xbar1=-0.531374 xbar2=-1.06275
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step point 9
+          slot 5 io=false xbar1=0.117082 xbar2=0.234164
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step point 9
+          slot 6 io=false xbar1=0.159326 xbar2=0.318653
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 ode_rk4_step point 9
+          slot 7 io=false xbar1=0 xbar2=0
+
+/tmp/aad-study/D-maint-ode_rk4_step-maint-M5-r0/tests/adjoint/verify.hpp:443: MESSAGE: V3 ok (ode_rk4_step)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 160 | 160 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+registry OK

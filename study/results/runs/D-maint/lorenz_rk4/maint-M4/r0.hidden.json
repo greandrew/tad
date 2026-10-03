@@ -1,0 +1,46 @@
+{
+  "record": "study/results/runs/D-maint/lorenz_rk4/maint-M4/r0.json",
+  "tier": "D-maint",
+  "function": "lorenz_rk4",
+  "variant": "maint-M4",
+  "repeat": 0,
+  "record_status": "verified",
+  "time": "2026-10-03T15:50:42Z",
+  "harness_commit": "3ffaab0",
+  "hidden_sums_sha256": "155b5752505031c0e35923c79af70a855dc2833127d309f1f750a56661e2fa43",
+  "adjoint_sha256": "902957b04b0ee1fa6690595026dcd8882ff0aa3571e28ccd9196057ad6861c2a",
+  "compile_ok": true,
+  "compile_error": null,
+  "cases": {
+    "hidden V1: lorenz_rk4<32>": {
+      "pass": false,
+      "first_failure": "V1 hidden:lorenz_rk4<32> point 9 component 0 x=0 fd=-8.53055 ad=0 tangent rounding r=0"
+    },
+    "hidden V1: lorenz_rk4<1>": {
+      "pass": true,
+      "first_failure": null
+    },
+    "hidden V2: lorenz_rk4<32>": {
+      "pass": true,
+      "first_failure": null
+    },
+    "hidden V2: lorenz_rk4<1>": {
+      "pass": true,
+      "first_failure": null
+    },
+    "hidden V3: lorenz_rk4<32>": {
+      "pass": true,
+      "first_failure": null
+    },
+    "hidden V3: lorenz_rk4<1>": {
+      "pass": true,
+      "first_failure": null
+    }
+  },
+  "v1_pass": false,
+  "v2_pass": true,
+  "v3_pass": true,
+  "v1_max_rel_err": 1.0,
+  "v2_max_abs_err": 1.77636e-14,
+  "hidden_pass": false
+}

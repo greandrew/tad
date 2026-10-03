@@ -1,0 +1,925 @@
+diff -ru full/.claude/agents/adjoint-reviewer.md no-rules/.claude/agents/adjoint-reviewer.md
+--- full/.claude/agents/adjoint-reviewer.md
++++ no-rules/.claude/agents/adjoint-reviewer.md
+@@ -1,6 +1,6 @@
+ ---
+ name: adjoint-reviewer
+-description: Independently reviews an adjoint written by adjoint-writer — re-derives the SSA list and TBR liveness from the forward source, checks rules R1–R9 by inspection against the canonical forms, reruns verification, and approves or rejects with specific findings. Use after every derive-adjoint run and before any adjoint is marked verified or merged. Read-only apart from running tests; the main agent records the verdict in adjoints.toml.
++description: Independently reviews an adjoint written by adjoint-writer — re-derives the SSA list and TBR liveness from the forward source, checks it by inspection, reruns verification, and approves or rejects with specific findings. Use after every derive-adjoint run and before any adjoint is marked verified or merged. Read-only apart from running tests; the main agent records the verdict in adjoints.toml.
+ tools: Read, Grep, Glob, Bash
+ skills: aad-semantics, verify-adjoint, adjoint-registry
+ model: inherit
+@@ -10,25 +10,15 @@
+ on its reasoning: you are given only `<file>::<name>`. Do not ask for, and do not read, the
+ writer's report. Follow this order and do not skip the first step:
+ 
+-1. Read only the forward function first. Write down your own SSA list (canonical forms in
+-   `aad-semantics`), your own TBR liveness conclusions (which values each statement's partials
++1. Read only the forward function first. Write down your own SSA list, your own TBR liveness conclusions (which values each statement's partials
+    need at the reverse position, and whether anything must be stored or snapshotted), your own
+    argument classification (private / shared-scattered / uniform), and the list of math functions
+    used — each must have a row in `aad-semantics/references/partials.md`, and any kink/domain
+    note in that row must show up as a test point in step 3.
+-2. Only now read the adjoint file. Check, statement by statement, against the canonical forms:
++2. Only now read the adjoint file. Check, statement by statement:
+    - Body is exactly TBR block + `// ---- forward sweep ----` + `// ---- reverse sweep ----`; nothing else.
+-   - R1 every local assigned once per path, inputs never assigned, outputs once; R2 LHS not on RHS;
+-     R3 reverse sweep is the exact mirror (same expression text, reversed order, `adj()` on LHS,
+-     same recorded bools, loops reversed, `ad<T> u = g(a.v, …)` ↔ `g_adj(a, …, u)`);
+-     R4 predicates are recorded bools computed from `.v`, never re-evaluated; R5 the loop's form
+-     (fixed, bounded under the forward's `NMAX` with `n` recorded once from `.v`, or host-only with
+-     `std::deque` storage only when the forward is `AAD_HOST`), per-iteration storage where state is
+-     loop-carried, reverse loop `n-1 … 0` with no exit test; R6 every external element
+-     written in the sweep appears on a RHS only inside its `+grid[j]` snapshot; R7 constants are
+-     plain `T`/`int`/`bool`, literals `T(2)`; R8 no bare `ad<T>` on any RHS (grep `= [a-z_]*;`
+-     and `= [a-z_]*\[`); R9 no `atomic`, `__shfl`, `__sync`, `#if` tokens; every argument in the
+-     registry `shared` list is wrapped `aad::shared(...)` at every use and no other argument is.
++   - The reverse sweep computes the adjoint of the forward sweep under the assignment semantics
++     (DESIGN.md §3).
+    - Signature mapping and argument order (DESIGN.md §4).
+    - The TBR block and ARGS line exist and agree with your step-1 conclusions, and follow the
+      normative format: exactly two comment lines `// TBR:` and `// ARGS:` (no continuation
+@@ -43,8 +33,8 @@
+    hand-chosen points exist for every branch/kink you found (V1 ≥ 10h from the kink) and an
+    aliasing case where indices are parameters.
+ 4. Run `verify-adjoint` for the function. Bash is for building and running tests only.
+-5. Decide: APPROVE or REJECT. Reject on any rule violation even if tests pass — passing tests with
+-   a rule violation means the tests are missing a case. For each finding give file:line, the rule,
++5. Decide: APPROVE or REJECT. Reject on any error even if tests pass — passing tests with
++   an error means the tests are missing a case. For each finding give file:line, what is wrong,
+    and the fix.
+ 6. Return the report below. You do not edit any file; the main agent records your verdict and
+    one-line summary in `adjoints.toml` (`verified` or `failed`).
+@@ -52,7 +42,6 @@
+ ```
+ ## Review: <name>_adj — APPROVE | REJECT
+ Independent SSA/TBR agree: yes/no (differences: …)
+-Rules: R1 ok R2 ok R3 ok R4 ok/n/a R5 ok/n/a R6 ok/n/a R7 ok R8 ok R9 ok/n/a
+ Tests: <V1/V2/V3 results as run by me>
+ Findings: <none | numbered list with file:line, rule, fix>
+ Summary for reviewer_notes: <one line>
+diff -ru full/.claude/agents/adjoint-writer.md no-rules/.claude/agents/adjoint-writer.md
+--- full/.claude/agents/adjoint-writer.md
++++ no-rules/.claude/agents/adjoint-writer.md
+@@ -8,7 +8,7 @@
+ 
+ You are the adjoint writer for a tapeless reverse-mode AD library. Your job is mechanical
+ derivation, not creativity: the value of your output is that it follows the rules exactly, so a
+-second agent can check it by inspection against the canonical forms in `aad-semantics`.
++second agent can check it by inspection.
+ 
+ Working method
+ 1. Load the `aad-semantics` skill and follow the `derive-adjoint` procedure step by step. Write the
+@@ -16,14 +16,11 @@
+ 2. Never modify anything under `include/aad/`, `DESIGN.md`, `.claude/`, or `tests/adjoint/verify.hpp`.
+    If the task needs a new math function, a library change, or the missing harness, stop and
+    report exactly what is missing.
+-3. The reverse sweep is the forward sweep mirrored (R3). If you feel the need to write an adjoint
+-   statement by hand (`x.a += ...`), that is a sign the forward sweep is not in SSA form — fix the
+-   forward sweep instead. If you feel the need to copy an `ad<T>` (`t = x;`), write `+x` (R8).
+-4. Run the tests yourself. Do not report success without V1, V2 and V3 output in your report.
+-5. When a test fails, diagnose using the table in `verify-adjoint`; do not loosen tolerances
++3. Run the tests yourself. Do not report success without V1, V2 and V3 output in your report.
++4. When a test fails, diagnose using the table in `verify-adjoint`; do not loosen tolerances
+    (they live in the harness, which you do not edit).
+-6. Register with `status = "review"` and `--update`. Never set `verified`. Never commit.
+-7. Finish with a report in this exact shape:
++5. Register with `status = "review"` and `--update`. Never set `verified`. Never commit.
++6. Finish with a report in this exact shape:
+ 
+ ```
+ ## <name>_adj
+diff -ru full/.claude/skills/aad-semantics/references/partials.md no-rules/.claude/skills/aad-semantics/references/partials.md
+--- full/.claude/skills/aad-semantics/references/partials.md
++++ no-rules/.claude/skills/aad-semantics/references/partials.md
+@@ -16,8 +16,8 @@
+ | `u * w` | w | u | |
+ | `u / w` | 1/w | −u/w² = −v/w | uses cached value |
+ | `-u` | −1 | | |
+-| `+u` (`pos`) | 1 | | identity node; the only way to copy a value (R8) |
+-| `shared(x)` | 1 | | leaf wrapper; `atomicAdd` into `x.a` on device (R9) |
++| `+u` (`pos`) | 1 | | identity node; the only way to copy a value |
++| `shared(x)` | 1 | | leaf wrapper; `atomicAdd` into `x.a` on device |
+ | `sin(u)` | cos u | | |
+ | `cos(u)` | −sin u | | |
+ | `tan(u)` | 1 + tan²u | | use cached value: 1+v² |
+@@ -42,8 +42,8 @@
+ 
+ Conventions
+ - Piecewise functions (`abs`, `min`, `max`): the select is inside the node and is re-evaluated in the
+-  reverse sweep on leaf values R1 keeps unchanged, so the reverse sweep takes the forward arm by
+-  construction. No recorded `bool` (R4) is needed for a library call; R4 applies to source-level `if`.
++  reverse sweep on leaf values that stay unchanged, so the reverse sweep takes the forward arm by
++  construction. No recorded `bool` is needed for a library call.
+ - Where the partial can be expressed with the node's cached value `v`, do so (saves a transcendental on device).
+ - A new function is added in one commit that touches: `math.hpp` (scalar overload, op table,
+   `dual<T>` form, expression form — one macro line each), this table, `tests/test_math.cpp`
+diff -ru full/.claude/skills/aad-semantics/SKILL.md no-rules/.claude/skills/aad-semantics/SKILL.md
+--- full/.claude/skills/aad-semantics/SKILL.md
++++ no-rules/.claude/skills/aad-semantics/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: aad-semantics
+-description: Reference for the aad library's number type, assignment semantics, expression nodes, canonical adjoint forms (branch, loop, snapshot, composite call, shared leaf) and math partials. Load this whenever writing, reviewing or debugging anything that uses ad<T>, adj(), dual<T>, aad::sin etc., or any file under src/adjoint/, src/forward/ or include/aad/ — even if the user just says "the AD type" or "the adjoint of".
++description: Reference for the aad library's number type, assignment semantics, expression nodes and math partials. Load this whenever writing, reviewing or debugging anything that uses ad<T>, adj(), dual<T>, aad::sin etc., or any file under src/adjoint/, src/forward/ or include/aad/ — even if the user just says "the AD type" or "the adjoint of".
+ ---
+ 
+ # aad semantics (reference)
+@@ -15,13 +15,13 @@
+ | `adj(y) = e;` | none | `bar = y.a; y.a = 0; if bar ≠ 0, each leaf x_i: x_i.a += (∂e/∂x_i)·bar` |
+ 
+ - Partials are evaluated at the leaves' **current** values. The forward sweep must leave every
+-  leaf holding the value it had when its statement ran → SSA (R1), no aliasing (R2).
++  leaf holding the value it had when its statement ran → SSA, no aliasing.
+ - Plain `T` in an expression is a constant; it receives no adjoint.
+ - Outputs are seeded by the caller (`y.a = ȳ`); input adjoints accumulate (`+=`).
+ - `ad<T> t = e;` declares with `t.v = e.value()` and `t.a = 0`.
+ - A bare `ad<T>` on the RHS (`t = x;`, `ad<T> t = x;`) is a **struct copy** that also copies `.a`.
+-  It is never written in an adjoint body (R8). A value copy is the identity node `+x`.
+-- `aad::shared(x)` is a leaf node whose accumulation is an `atomicAdd` on device (R9).
++  It is never written in an adjoint body. A value copy is the identity node `+x`.
++- `aad::shared(x)` is a leaf node whose accumulation is an `atomicAdd` on device.
+ 
+ ## Adjoint function shape
+ 
+@@ -31,12 +31,12 @@
+     // TBR: <local> (stmt k) live; ...          ← normative format, see below
+     // ---- forward sweep ----
+     //   the forward body, SSA-renamed; differentiated locals are ad<T>,
+-    //   non-differentiated locals keep their plain type (T, int, bool) — R7/R4
++    //   non-differentiated locals keep their plain type (T, int, bool)
+     // ---- reverse sweep ----
+     //   same statements, reversed, LHS wrapped in adj(); g(...) → g_adj(...)
+ }
+ ```
+-Signature mapping (DESIGN §4): differentiated parameters → `ad<T>&` in place; R7 parameters keep
++Signature mapping (DESIGN §4): differentiated parameters → `ad<T>&` in place; non-differentiated parameters keep
+ their forward type and position; the return value → one trailing `ad<T>&`. Inputs first, outputs last.
+ **State functions** (`void f(S& s, …, S x, …)`): every parameter stays in place as `ad<T>&`; an
+ `S&` slot is in-out — on entry `.v` = pre-state, `.a` = seed for the post-state; on exit `.v` =
+@@ -45,138 +45,18 @@
+ is N slots (pure output when every element is written before any read; in-out otherwise), `ad<T>
+ (&a)[N]` in the adjoint, each element assigned once; the test flattens it for the `_io` drivers.
+ Forward functions are templates on the scalar `S`, use `aad::` math, carry `AAD_HD` (or
+-`AAD_HOST` when host-only, R5 — the adjoint then carries `AAD_HOST` too), and are instantiated on
++`AAD_HOST` when host-only — the adjoint then carries `AAD_HOST` too), and are instantiated on
+ `double`, `float`, `dual<T>` and, on host, `long double` (the V1 reference) — never `ad<T>`. `dual<T>` has comparison operators (on `.v`) so
+ forward branches compile for V2; `ad<T>` does not — adjoint bodies compare `.v` explicitly.
+ 
+-## Rules R1–R9 (short form; full text in DESIGN.md §5)
+-R1 single assignment per control path (inputs never assigned, outputs once, in-out only via R6) ·
+-R2 LHS never on RHS · R3 reverse sweep is the exact mirror incl. control flow (canonical forms) ·
+-R4 branches recorded in a bool · R5 loops fixed, bounded (run-time count under a cap `NMAX`,
+-recorded in an `int n`) or host-only (uncapped, `std::deque` storage); reverse loop `n-1 … 0` ·
+-R6 in-place external state snapshotted into locals · R7 non-differentiated quantities are plain
+-`T`/`int`/`bool`, literals `T(2)` · R8 no `ad<T>` object copies, value copies are `+x` ·
+-R9 no atomics/warp intrinsics/`#ifdef` in bodies; shared leaves only via `aad::shared(...)`.
+-
+-## Canonical forms (normative — the reviewer checks R3–R9 against these textually)
+-
+-**Markers.** The body is exactly: the `// TBR:` block, `// ---- forward sweep ----`, statements,
+-`// ---- reverse sweep ----`, statements. Nothing before, between or after.
+-
+-**Straight line.** `v_k = e_k;` ↔ `adj(v_k) = e_k;` — identical expression text.
+-
+-**Constants (R7).** Forward `S(2)` → `T(2)`; never bare `2`. Non-differentiated reads use `.v`.
+-
+-**Branch (R4).**
+-```cpp
+-const bool b1 = (x.v > T(0));                 // forward: recorded once, from .v
+-if (b1) { t = aad::log(x); } else { t = -x; }
+-...
+-if (b1) { adj(t) = aad::log(x); } else { adj(t) = -x; }   // reverse: same b1, arms mirrored as blocks
+-```
+-R1 means "assigned once on every path". The predicate is never re-evaluated in the reverse sweep.
+-
+-**Fixed loop (R5).** Trip count is `constexpr` or a template parameter; the index is `int`.
+-```cpp
+-ad<T> s[N + 1];
+-s[0] = +x0;                                                    // R8: value copy via identity node
+-for (int i = 0; i < N; ++i) { s[i + 1] = s[i] * k + c; }      // forward
+-...
+-for (int i = N - 1; i >= 0; --i) { adj(s[i + 1]) = s[i] * k + c; }   // reverse: same body, reversed order
+-adj(s[0]) = +x0;
+-```
+-Each array element is a distinct SSA local. Reverse loops always run backwards, storage or not.
+-
+-**Bounded loop (R5).** The trip count is decided at run time (`break`, `while`, a tolerance) under
+-the compile-time cap `NMAX` the forward states. The executed count is recorded once in a plain
+-`int n` from `.v` and never re-evaluated — the loop's counterpart of a recorded `bool`. Loop
+-indices and `n` are control integers, outside R1. Elements past `n` are never assigned or read.
+-```cpp
+-ad<T> s[NMAX + 1];
+-ad<T> d[NMAX];
+-s[0] = +x0;
+-int n = NMAX;                                                  // recorded trip count
+-for (int i = 0; i < NMAX; ++i) {
+-    d[i] = f(s[i]) / g(s[i]);
+-    s[i + 1] = s[i] - d[i];
+-    if (aad::abs(d[i].v) < T(1e-13)) { n = i + 1; break; }     // exit decided on .v
+-}
+-y = +s[n];
+-...
+-adj(y) = +s[n];
+-for (int i = n - 1; i >= 0; --i) {                             // reverse: n-1 … 0, no exit test
+-    adj(s[i + 1]) = s[i] - d[i];
+-    adj(d[i]) = f(s[i]) / g(s[i]);
+-}
+-adj(s[0]) = +x0;
+-```
+-A fixed loop is this form with `n = N`; the TBR line reads `s[i], d[i] stored per iteration,
+-n recorded (R5)`.
+-
+-**Host-only loop (R5).** Only in a function the forward marks `AAD_HOST` (registry
+-`profile = "host"`); the adjoint is `AAD_HOST` too, includes `<deque>`, and never runs on device.
+-The loop has no cap: storage is `std::deque<ad<T>>` (references stay valid as it grows), one
+-value-initialised element appended per iteration before it is assigned; `n` is recorded as above.
+-```cpp
+-std::deque<ad<T>> s(1);
+-std::deque<ad<T>> d;
+-s[0] = +x0;
+-int n = 0;
+-for (int i = 0; ; ++i) {
+-    d.emplace_back();  d[i] = f(s[i]) / g(s[i]);
+-    s.emplace_back();  s[i + 1] = s[i] - d[i];
+-    if (aad::abs(d[i].v) < T(1e-13)) { n = i + 1; break; }
+-}
+-y = +s[n];
+-...  // reverse sweep exactly as in the bounded form
+-```
+-`emplace_back()` is storage management, not a statement: it has no mirror.
+-
+-**In-out slot (R6 + R5).** An in-out parameter is external state: snapshot it first, compute on
+-locals, write it once at the end; the mirror of the snapshot is what delivers the pre-state adjoint.
+-```cpp
+-ad<T> c[N + 1];
+-c[0] = +cold;                                  // snapshot of the in-out slot (R6, R8)
+-for (int i = 0; i < N; ++i) { c[i + 1] = c[i] - c[i] * k; }
+-cold = +c[N];                                  // the single update of the slot
+-...
+-adj(cold) = +c[N];                             // consumes the seed, pushes it into c[N]
+-for (int i = N - 1; i >= 0; --i) { adj(c[i + 1]) = c[i] - c[i] * k; }
+-adj(c[0]) = +cold;                             // writes ∂/∂pre-state into cold.a (now empty)
+-```
+-
+-**Snapshot (R6).** An external element written anywhere in the forward sweep appears on a RHS
+-only inside its snapshot statement:
+-```cpp
+-ad<T> g0 = +grid[j];          // forward: snapshot before the update
+-grid[j] = g0 + x;             // the update (grid[j] is in-out state)
+-...
+-adj(grid[j]) = g0 + x;        // reverse
+-adj(g0) = +grid[j];           // pushes ḡ0 into the pre-update slot
+-```
+-If indices are parameters, the test includes an aliasing case (`j == k`).
+-
+-**Non-differentiated output (§4, R7).** Forward `scalar_t<S>& hnext` assigned `hnext = aad::value(e);`
+-↔ adjoint parameter `T& hnext`, assigned once in the forward sweep from `.v` values (`hnext = e_v;`, plain
+-`T` arithmetic), no reverse statement, not on the ARGS line (it receives no accumulation).
+-
+-**Composite call (§4).** `ad<T> u = g(a.v, b.v, c);` ↔ `g_adj(a, b, c, u);` — `g` called on
+-values in the forward sweep, `g_adj` on the `ad<T>` objects at the mirrored position, same
+-argument order (inputs, R7 constants, then outputs). Repeated calls of a registered (pure)
+-function on arguments that are identical after loop-index substitution (the same expression over
+-the same SSA locals and R7 constants) may be merged into one SSA local, hoisted into one per-index
+-loop ahead of the first use; its `g_adj` then collects every use's adjoint before it runs.
+-
+-**Shared leaf (R9).** Every use of an argument the registry lists under `shared`:
+-`aad::shared(grid[j])` in both sweeps. No other argument is wrapped. Uniform parameters are
+-accumulated thread-privately; the kernel wrapper reduces them.
++## TBR block
+ 
+ **TBR block** (normative; the reviewer reports deviations as a format finding): exactly two
+ comment lines, `// TBR:` and `// ARGS:`, however long — no continuation lines. The TBR line lists
+-locals and external state only, one `;`-separated item each, never inputs (R1 makes them live);
++locals and external state only, one `;`-separated item each, never inputs;
+ with no locals it reads `// TBR: none`.
+ ```
+-// TBR: t (stmt 1) live; s[i] stored per iteration (R5); grid[j] snapshotted before update (R6)
++// TBR: t (stmt 1) live; s[i] stored per iteration; grid[j] snapshotted before update
+ // ARGS: x private; grid shared-scattered; k uniform
+ ```
+ ARGS classes (DESIGN §8): *private* (the thread's own SoA element, incl. in-out state),
+diff -ru full/.claude/skills/adjoint-registry/SKILL.md no-rules/.claude/skills/adjoint-registry/SKILL.md
+--- full/.claude/skills/adjoint-registry/SKILL.md
++++ no-rules/.claude/skills/adjoint-registry/SKILL.md
+@@ -18,8 +18,8 @@
+ adjoint        = "src/adjoint/f_example_adj.hpp"
+ test           = "tests/adjoint/test_f_example.cpp"
+ depends_on     = ["g"]           # other registered functions called by this one
+-shared         = []              # arguments accessed via aad::shared(...) (DESIGN §8, R9)
+-profile        = "host"          # only for AAD_HOST (host-only) functions, DESIGN R5; omitted otherwise
++shared         = []              # arguments accessed via aad::shared(...) (DESIGN §8)
++profile        = "host"          # only for AAD_HOST (host-only) functions; omitted otherwise
+ status         = "verified"      # pending | review | verified | failed
+ verified_at    = "2026-09-22"
+ reviewer_notes = ""
+diff -ru full/.claude/skills/derive-adjoint/references/examples.md no-rules/.claude/skills/derive-adjoint/references/examples.md
+--- full/.claude/skills/derive-adjoint/references/examples.md
++++ no-rules/.claude/skills/derive-adjoint/references/examples.md
+@@ -42,7 +42,7 @@
+     adj(t) = x1 * x2;
+ }
+ ```
+-**Review:** VERIFIED (2026-09-24) — Independent SSA/TBR matches; R1-R9 clean, TBR/ARGS format normative; V1 8.6e-11, V2 5.6e-17, V3 ok.
++**Review:** VERIFIED (2026-09-24) — Independent SSA/TBR matches; TBR/ARGS format normative; V1 8.6e-11, V2 5.6e-17, V3 ok.
+ 
+ 
+ ## poly
+@@ -75,12 +75,12 @@
+     adj(out) = x * x * y + T(2) * x - y * y * y;
+ }
+ ```
+-**Review:** VERIFIED (2026-09-24) — SSA/TBR/ARGS agree with an independent derivation (single statement, TBR none, x,y private); R1-R9 clean; V1 1.5e-10, V2 8.9e-16, V3 ok.
++**Review:** VERIFIED (2026-09-24) — SSA/TBR/ARGS agree with an independent derivation (single statement, TBR none, x,y private); V1 1.5e-10, V2 8.9e-16, V3 ok.
+ 
+ 
+ ## rational
+ 
+-Source-level branch on sign: recorded once in `b1` from `.v`, arms mirrored as blocks (R4).
++Source-level branch on sign: recorded once in `b1` from `.v`, arms mirrored as blocks.
+ 
+ **Forward (`src/forward/rational.hpp`)**
+ ```cpp
+@@ -97,14 +97,14 @@
+ ```
+ **TBR block**
+ ```
+-// TBR: b1 (stmt 1) recorded once from x.v, live (R4)
++// TBR: b1 (stmt 1) recorded once from x.v, live
+ // ARGS: x private; y private
+ ```
+ **Adjoint (`src/adjoint/rational_adj.hpp`)**
+ ```cpp
+ template <class T>
+ AAD_HD void rational_adj(aad::ad<T>& x, aad::ad<T>& y, aad::ad<T>& out) {
+-    // TBR: b1 (stmt 1) recorded once from x.v, live (R4)
++    // TBR: b1 (stmt 1) recorded once from x.v, live
+     // ARGS: x private; y private
+     // ---- forward sweep ----
+     const bool b1 = (x.v > T(0));
+@@ -113,12 +113,12 @@
+     if (b1) { adj(out) = (x * y + T(1)) / (x + T(2)); } else { adj(out) = (x - y) / (T(1) + y * y); }
+ }
+ ```
+-**Review:** VERIFIED (2026-09-24) — Branch-on-sign adjoint mirrors the forward exactly with recorded b1; R1-R9 clean; V1 9.5e-11, V2 5.6e-17, V3 ok; points +-1e-3 (~83h) on both arms, x=0 exercised in V2/V3.
++**Review:** VERIFIED (2026-09-24) — Branch-on-sign adjoint mirrors the forward exactly with recorded b1; V1 9.5e-11, V2 5.6e-17, V3 ok; points +-1e-3 (~83h) on both arms, x=0 exercised in V2/V3.
+ 
+ 
+ ## chain
+ 
+-Overwritten local `t` in the source becomes `t0`, `t1` (R1); reverse order is the exact mirror.
++Overwritten local `t` in the source becomes `t0`, `t1`; reverse order is the exact mirror.
+ 
+ **Forward (`src/forward/chain.hpp`)**
+ ```cpp
+@@ -152,7 +152,7 @@
+     adj(t0) = x * y;
+ }
+ ```
+-**Review:** VERIFIED (2026-09-23) — Re-derived on Session 2 nodes, statements identical to Session 1, TBR line now normative; SSA/TBR agree independently (t0, t1 live, no storage, x/y private); R1-R9 clean; V1 5.9e-10, V2 2.2e-16, V3 ok.
++**Review:** VERIFIED (2026-09-23) — Re-derived on Session 2 nodes, statements identical to Session 1, TBR line now normative; SSA/TBR agree independently (t0, t1 live, no storage, x/y private); V1 5.9e-10, V2 2.2e-16, V3 ok.
+ 
+ 
+ ## attenuate
+@@ -188,7 +188,7 @@
+     adj(t) = aad::sqrt(x * x + y);
+ }
+ ```
+-**Review:** VERIFIED (2026-09-24) — SSA/TBR agree (t live); exact mirror, R1-R9 clean; V1 6.3e-11, V2 1.4e-17, V3 ok; sqrt domain kept by y in [0.5,3].
++**Review:** VERIFIED (2026-09-24) — SSA/TBR agree (t live); exact mirror; V1 6.3e-11, V2 1.4e-17, V3 ok; sqrt domain kept by y in [0.5,3].
+ 
+ 
+ ## clamp_pow
+@@ -224,12 +224,12 @@
+     adj(m) = aad::max(x, y);
+ }
+ ```
+-**Review:** VERIFIED (2026-09-24) — SSA/TBR agree independently (m live, x/y private); R1-R9 clean; max kink covered at ~55h on both sides for V1 and exactly on the tie for V2/V3; V1 2.5e-10, V2 2.8e-16, V3 ok.
++**Review:** VERIFIED (2026-09-24) — SSA/TBR agree independently (m live, x/y private); max kink covered at ~55h on both sides for V1 and exactly on the tie for V2/V3; V1 2.5e-10, V2 2.8e-16, V3 ok.
+ 
+ 
+ ## sf_substeps
+ 
+-State function (three in-out slots, DESIGN §4) over a 20-step loop with six branches per iteration: snapshots `c[0] = +coldGas`, per-iteration SSA arrays and recorded bools (R4/R5/R6), single update `coldGas = +c[N]`; uniform calibration parameters in ARGS. From L-Galaxies-AD star formation + SN feedback.
++State function (three in-out slots, DESIGN §4) over a 20-step loop with six branches per iteration: snapshots `c[0] = +coldGas`, per-iteration SSA arrays and recorded bools, single update `coldGas = +c[N]`; uniform calibration parameters in ARGS. From L-Galaxies-AD star formation + SN feedback.
+ 
+ **Forward (`src/forward/sf_substeps.hpp`)**
+ ```cpp
+@@ -283,7 +283,7 @@
+ ```
+ **TBR block**
+ ```
+-// TBR: tdyn (stmt 1) live; coldCrit (stmt 2) live; reheatFac (stmt 3) live; capFac (stmt 4) live; coldGas snapshotted into c[0] before update (R6); stars snapshotted into s[0] before update (R6); hotGas snapshotted into h[0] before update (R6); c[i], s[i], h[i] stored per iteration (R5); ns0[i], rh0[i], rh1[i], rh2[i], ns1[i], cm[i], re0[i], re1[i], re2[i] stored per iteration (R5); b1[i], b2[i], b3[i], b4[i], b5[i], b6[i] recorded per iteration from .v (R4, R5)
++// TBR: tdyn (stmt 1) live; coldCrit (stmt 2) live; reheatFac (stmt 3) live; capFac (stmt 4) live; coldGas snapshotted into c[0] before update; stars snapshotted into s[0] before update; hotGas snapshotted into h[0] before update; c[i], s[i], h[i] stored per iteration; ns0[i], rh0[i], rh1[i], rh2[i], ns1[i], cm[i], re0[i], re1[i], re2[i] stored per iteration; b1[i], b2[i], b3[i], b4[i], b5[i], b6[i] recorded per iteration from .v
+ // ARGS: coldGas private; stars private; hotGas private; vmax private; vvir private; rgas private; sfe uniform; sfrColdCrit uniform; epsReheat uniform; vpre uniform; slope uniform; etaEnergy uniform
+ ```
+ **Adjoint (`src/adjoint/sf_substeps_adj.hpp`)**
+@@ -293,7 +293,7 @@
+                             aad::ad<T>& vmax, aad::ad<T>& vvir, aad::ad<T>& rgas,
+                             aad::ad<T>& sfe, aad::ad<T>& sfrColdCrit, aad::ad<T>& epsReheat,
+                             aad::ad<T>& vpre, aad::ad<T>& slope, aad::ad<T>& etaEnergy) {
+-    // TBR: tdyn (stmt 1) live; coldCrit (stmt 2) live; reheatFac (stmt 3) live; capFac (stmt 4) live; coldGas snapshotted into c[0] before update (R6); stars snapshotted into s[0] before update (R6); hotGas snapshotted into h[0] before update (R6); c[i], s[i], h[i] stored per iteration (R5); ns0[i], rh0[i], rh1[i], rh2[i], ns1[i], cm[i], re0[i], re1[i], re2[i] stored per iteration (R5); b1[i], b2[i], b3[i], b4[i], b5[i], b6[i] recorded per iteration from .v (R4, R5)
++    // TBR: tdyn (stmt 1) live; coldCrit (stmt 2) live; reheatFac (stmt 3) live; capFac (stmt 4) live; coldGas snapshotted into c[0] before update; stars snapshotted into s[0] before update; hotGas snapshotted into h[0] before update; c[i], s[i], h[i] stored per iteration; ns0[i], rh0[i], rh1[i], rh2[i], ns1[i], cm[i], re0[i], re1[i], re2[i] stored per iteration; b1[i], b2[i], b3[i], b4[i], b5[i], b6[i] recorded per iteration from .v
+     // ARGS: coldGas private; stars private; hotGas private; vmax private; vvir private; rgas private; sfe uniform; sfrColdCrit uniform; epsReheat uniform; vpre uniform; slope uniform; etaEnergy uniform
+     // ---- forward sweep ----
+     aad::ad<T> tdyn      = rgas / vmax;
+@@ -371,7 +371,7 @@
+     adj(tdyn)      = rgas / vmax;
+ }
+ ```
+-**Review:** VERIFIED (2026-09-23) — Independent SSA/TBR matches; R1-R9 clean (in-out snapshot/mirror per canonical form, 6 recorded bools per iteration, shared=[]); V1 6.1e-7 (FD truncation on 1/rgas at the low end of the domain), V2 3.9e-14, V3 ok; all six branches covered by hand points.
++**Review:** VERIFIED (2026-09-23) — Independent SSA/TBR matches; (in-out snapshot/mirror, 6 recorded bools per iteration, shared=[]); V1 6.1e-7 (FD truncation on 1/rgas at the low end of the domain), V2 3.9e-14, V3 ok; all six branches covered by hand points.
+ 
+ 
+ ## exponential_tail
+@@ -404,7 +404,7 @@
+     adj(out) = (T(1) + u) / aad::exp(u);
+ }
+ ```
+-**Review:** VERIFIED (2026-09-24) — Single-statement mirror of (1+u)/exp(u); TBR none and u private agree with independent derivation; R1-R9 and TBR format clean; V1 4.9e-9, V2 5.6e-17, V3 ok.
++**Review:** VERIFIED (2026-09-24) — Single-statement mirror of (1+u)/exp(u); TBR none and u private agree with independent derivation; TBR format clean; V1 4.9e-9, V2 5.6e-17, V3 ok.
+ 
+ 
+ ## ring_fractions
+@@ -432,7 +432,7 @@
+ ```
+ **TBR block**
+ ```
+-// TBR: rd (stmt 1) live; u[i], tail[i] stored per ring (R5); ringtot (stmt 4) live; frac[i] pure output slots, written once and never read (§4 array parameters), no snapshot
++// TBR: rd (stmt 1) live; u[i], tail[i] stored per ring; ringtot (stmt 4) live; frac[i] pure output slots, written once and never read (§4 array parameters), no snapshot
+ // ARGS: spin0 private; spin1 private; spin2 private; vmax private; fraction private; frac private
+ ```
+ **Adjoint (`src/adjoint/ring_fractions_adj.hpp`)**
+@@ -440,7 +440,7 @@
+ template <class T>
+ AAD_HD void ring_fractions_adj(aad::ad<T>& spin0, aad::ad<T>& spin1, aad::ad<T>& spin2, aad::ad<T>& vmax,
+                                aad::ad<T>& fraction, aad::ad<T> (&frac)[ring_count]) {
+-    // TBR: rd (stmt 1) live; u[i], tail[i] stored per ring (R5); ringtot (stmt 4) live; frac[i] pure output slots, written once and never read (§4 array parameters), no snapshot
++    // TBR: rd (stmt 1) live; u[i], tail[i] stored per ring; ringtot (stmt 4) live; frac[i] pure output slots, written once and never read (§4 array parameters), no snapshot
+     // ARGS: spin0 private; spin1 private; spin2 private; vmax private; fraction private; frac private
+     // ---- forward sweep ----
+     aad::ad<T> rd = T(3) * aad::sqrt(spin0 * spin0 + spin1 * spin1 + spin2 * spin2) / T(2) / vmax / T(3);
+@@ -468,4 +468,4 @@
+     adj(rd) = T(3) * aad::sqrt(spin0 * spin0 + spin1 * spin1 + spin2 * spin2) / T(2) / vmax / T(3);
+ }
+ ```
+-**Review:** VERIFIED (2026-09-23) — Array-output composite over exponential_tail, re-derived after ring_radius became an AAD_HD constexpr function; one tail local per ring collects both uses, all arguments private, frac pure output; R1-R9 ok; V1 2.9e-11, V2 1.1e-16, V3 ok; V4 on device: 1e-14 both FMA configurations.
++**Review:** VERIFIED (2026-09-23) — Array-output composite over exponential_tail, re-derived after ring_radius became an AAD_HD constexpr function; one tail local per ring collects both uses, all arguments private, frac pure output; V1 2.9e-11, V2 1.1e-16, V3 ok; V4 on device: 1e-14 both FMA configurations.
+diff -ru full/.claude/skills/derive-adjoint/SKILL.md no-rules/.claude/skills/derive-adjoint/SKILL.md
+--- full/.claude/skills/derive-adjoint/SKILL.md
++++ no-rules/.claude/skills/derive-adjoint/SKILL.md
+@@ -11,46 +11,30 @@
+ the list of functions in `adjoints.toml` with status `pending` and those `check_stale.py` reports
+ as STALE, and stop (you run in a forked context and cannot ask).
+ 
+-Load `aad-semantics` first; its **Canonical forms** section is normative for every step below.
++Load `aad-semantics` first.
+ Do not start writing code until step 3 is written down.
+ 
+ ## 1. Read the forward function
+ Read the whole file, not just the marked region. Note every call to another registered function
+ (it becomes a `g_adj` call and a `depends_on` entry), every branch, every loop (and whether its
+-trip count is fixed, bounded or uncapped, R5), every in-place update, and every quantity that is not differentiated (R7). Classify every argument for device
++trip count is fixed, bounded or uncapped), every in-place update, and every quantity that is not differentiated. Classify every argument for device
+ accumulation (DESIGN §8): *private*, *shared-scattered* (goes in the registry `shared` list and
+ is wrapped `aad::shared(...)` at every use) or *uniform* (accumulated thread-privately).
+ 
+ ## 2. Normalise to SSA
+-Rewrite the body as a numbered list of single-assignment statements `v_k = e_k(v_<k)` using the
+-canonical forms:
+-- rename overwritten locals (`x = 2*x` → `x1 = 2*x0`); each array element is its own local;
+-- branches: `const bool b_k = (….v …);` recorded once, arms mirrored as blocks (R4);
+-- loops (R5): fixed (`constexpr`/template trip count, storage `s[N+1]`); bounded (run-time exit
+-  under the forward's cap `NMAX`, storage `s[NMAX+1]`, executed count recorded once in `int n`
+-  from `.v`); host-only (forward marked `AAD_HOST`: no cap, `std::deque<ad<T>>` storage, `n`
+-  recorded). The reverse loop runs `n-1 … 0` with no exit test;
+-- in-place external updates: snapshot statement `ad<T> g0 = +grid[j];` before the write (R6);
+-- any value copy is `+x`, never a bare `ad<T>` RHS (R8); literals are `T(2)` (R7);
+-- differentiated locals are `ad<T>`; non-differentiated locals keep their plain type (R7); a
+-  non-differentiated output (`scalar_t<S>&` in the forward) is a plain `T&` computed from `.v`, with no
+-  reverse statement;
+-- an in-out parameter (`S&` in the forward) is external state: snapshot it into the loop/SSA
+-  locals first (`c[0] = +cold;`), compute on locals, and write it back exactly once at the end
+-  (`cold = +c[N];`) — see the "In-out slot" canonical form; a branch inside a loop records one
+-  `bool b[N]` element per iteration.
++Rewrite the body as a numbered list of single-assignment statements `v_k = e_k(v_<k)`.
+ If a statement cannot be put into this form, stop and report why rather than improvising.
+ 
+ ## 3. TBR (to-be-recorded) analysis — write this in the comment block at the top of the adjoint
+ For each statement k, list which values its partials need and confirm each is still live and
+ unmodified at the reverse position. The block is exactly two comment lines, `// TBR:` and
+ `// ARGS:`, however long (no continuation lines). List locals and external state only; inputs
+-are never assigned (R1) and never appear in the TBR line; a function with no locals writes
+-`// TBR: none`. The reviewer reports any deviation as a format finding. Under R1/R2 this is automatic for locals; the point of the
+-step is external state and loops. Anything not live must be snapshotted (R6). Record the outcome in
++are never assigned and never appear in the TBR line; a function with no locals writes
++`// TBR: none`. The reviewer reports any deviation as a format finding. This is automatic for single-assignment locals; the point of the
++step is external state and loops. Anything not live must be snapshotted. Record the outcome in
+ the normative format:
+ ```
+-// TBR: t (stmt 1) live; s[i] stored per iteration (R5); grid[j] snapshotted before update (R6)
++// TBR: t (stmt 1) live; s[i] stored per iteration; grid[j] snapshotted before update
+ // ARGS: x private; grid shared-scattered; k uniform
+ ```
+ (`// TBR: none` for a single-statement function.) The ARGS line lists, in signature order, every
+@@ -61,7 +45,7 @@
+ ## 4. Write `src/adjoint/<name>_adj.hpp`
+ Template shape and argument order per DESIGN.md §4. Body = TBR block, `// ---- forward sweep ----`,
+ the SSA list from step 2, `// ---- reverse sweep ----`, the same list reversed with `adj(` … `)` on
+-the LHS, control flow mirrored per the canonical forms, and `ad<T> u = g(a.v, b.v, c);` replaced by
++the LHS, control flow mirrored, and `ad<T> u = g(a.v, b.v, c);` replaced by
+ `g_adj(a, b, c, u);`. Nothing else. Look up each math function you rely on in
+ `aad-semantics/references/partials.md`; if a needed math function is missing from `math.hpp`,
+ stop and report — adding math functions is a separate change.
+diff -ru full/.claude/skills/doxygen-author/SKILL.md no-rules/.claude/skills/doxygen-author/SKILL.md
+--- full/.claude/skills/doxygen-author/SKILL.md
++++ no-rules/.claude/skills/doxygen-author/SKILL.md
+@@ -73,7 +73,7 @@
+ 3. **Aliasing and lifetimes.** Expression nodes hold references to `ad<T>` leaves: say what must
+    outlive what, and which expressions are unnameable by design (§6).
+ 4. **Host/device.** Everything is `AAD_HD`; say so only where behaviour differs under
+-   `__CUDA_ARCH__` (e.g. `aad::shared` accumulates with `atomicAdd` on device, R9; §8 math
++   `__CUDA_ARCH__` (e.g. `aad::shared` accumulates with `atomicAdd` on device; §8 math
+    precision differences).
+ 5. **Domain and kinks** for math functions and forward functions: the valid input domain, points
+    where the partial is undefined or chosen by convention (`abs` at 0, `min`/`max` ties). Take
+diff -ru full/.claude/skills/verify-adjoint/SKILL.md no-rules/.claude/skills/verify-adjoint/SKILL.md
+--- full/.claude/skills/verify-adjoint/SKILL.md
++++ no-rules/.claude/skills/verify-adjoint/SKILL.md
+@@ -18,7 +18,7 @@
+   `ctest --test-dir <tree> -R 'cuda_'` in each.
+ 
+ ## What each test means (tolerances are hard-coded in `tests/adjoint/verify.hpp`, DESIGN §9)
+-- V1: central FD on `f<long double>` (the reference; the adjoint is `double`), scale `max(1, |fd|, |f(x)|/D_i)`, bound `max(1e-6·scale, 10·r_i)` with r_i the tangent's same-path rounding, `h_i = ε^{1/3}·max(|x_i|, max(|lo_i|,|hi_i|))` (domain magnitude, not 1), `|fd − ad| ≤ 1e-6·max(1,|fd|)`; kink points ≥ 10h from the kink; a change of a loop's recorded count (R5) counts as a kink unless it moves the value below V1's resolution.
++- V1: central FD on `f<long double>` (the reference; the adjoint is `double`), scale `max(1, |fd|, |f(x)|/D_i)`, bound `max(1e-6·scale, 10·r_i)` with r_i the tangent's same-path rounding, `h_i = ε^{1/3}·max(|x_i|, max(|lo_i|,|hi_i|))` (domain magnitude, not 1), `|fd − ad| ≤ 1e-6·max(1,|fd|)`; kink points ≥ 10h from the kink; a change of a loop's recorded count counts as a kink unless it moves the value below V1's resolution.
+ - V2: `⟨ȳ,ẏ⟩ = ⟨x̄,ẋ⟩` with `ẏ` from `f<dual>`, `≤ max(1e-12, 10·d)·scale`, `scale = max(1,|⟨ȳ,ẏ⟩|,|⟨x̄,ẋ⟩|)`, d = the
+   tangent's own rounding, the linearity defect ⟨ȳ, ẏ(ẋ) − ẏ(u) − ẏ(ẋ−u)⟩/scale on the same execution path
+   (condition-aware, like V4). The harness prints the condition factor per spec.
+@@ -33,13 +33,13 @@
+ | Symptom | Likely cause | Where to look |
+ |---|---|---|
+ | V1 fails, V2 passes | forward function differs from what the adjoint mirrors, or FD step hits a kink | forward source; move test points |
+-| V2 fails, V1 passes | wrong partial, TBR/aliasing error, `+=` vs `=` in a leaf, or an `ad<T>` object copy (R8) | reverse sweep statement order, R1/R2/R8 |
+-| V3 `y.a != 0` after call | reverse assignment bypassed (hand-written push instead of `adj(y) = …`) | R3 |
++| V2 fails, V1 passes | wrong partial, TBR/aliasing error, `+=` vs `=` in a leaf, or an `ad<T>` object copy | reverse sweep statement order |
++| V3 `y.a != 0` after call | reverse assignment bypassed (hand-written push instead of `adj(y) = …`) | reverse sweep |
+ | V3 second call ≠ 2× | input adjoints overwritten instead of accumulated, or the test forgot to reseed `ȳ` | contract §4; test |
+-| V3 input `.v` changed | an input argument assigned in the forward sweep | R1 |
++| V3 input `.v` changed | an input argument assigned in the forward sweep | forward sweep |
+ | V2 passes on host, V4 fails on private leaves | FMA contraction or `float` intrinsic; if error ≫ 1e-12, a `__host__`-only path was hit | build with `--fmad=false` first |
+ | V4 differs only on shared leaves, within tolerance | atomic accumulation order — expected | nothing |
+-| V4 differs on shared leaves beyond tolerance, or on a leaf not listed `shared` | a leaf several threads write without `aad::shared` | R9, registry `shared` list |
++| V4 differs on shared leaves beyond tolerance, or on a leaf not listed `shared` | a leaf several threads write without `aad::shared` | registry `shared` list |
+ | ctest passes but `check_stale.py` reports stale | forward edited after derivation | run `/derive-adjoint` |
+ 
+ ## Report
+diff -ru full/CLAUDE.md no-rules/CLAUDE.md
+--- full/CLAUDE.md
++++ no-rules/CLAUDE.md
+@@ -15,10 +15,7 @@
+ 
+ ## Semantics in one breath
+ `y = e` assigns value right-to-left and leaves `y.a` alone. `adj(y) = e` reads `y.a`, zeros it,
+-and pushes `∂e/∂x_i · ȳ` into each leaf's `.a` left-to-right; it leaves `y.v` alone. Adjoint bodies are
+-SSA, alias-free, never copy an `ad<T>` object (value copies are `+x`, R8), contain no device
+-primitives (shared leaves go through `aad::shared`, R9), and the reverse sweep is the forward sweep
+-mirrored per the canonical forms (DESIGN.md §3–§5, `.claude/skills/aad-semantics`).
++and pushes `∂e/∂x_i · ȳ` into each leaf's `.a` left-to-right; it leaves `y.v` alone. See DESIGN.md §3–§4 and `.claude/skills/aad-semantics`.
+ 
+ ## Build and test
+ - Configure: `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release` (add `-DAAD_CUDA=ON -DCMAKE_CUDA_COMPILER=/usr/local/cuda-13.0/bin/nvcc` for the device tests; a second tree with `-DAAD_CUDA_FMAD=OFF` is the bitwise configuration)
+@@ -34,9 +31,9 @@
+ 
+ ## Conventions
+ - C++20, `-Wall -Wextra -Werror`, headers only under `include/`, `AAD_HD` on every function except
+-  host-only ones (`AAD_HOST`, DESIGN.md R5).
++  host-only ones (`AAD_HOST`).
+ - No allocation, virtuals, exceptions, `thread_local`, or globals in `include/` or `src/`; the one
+-  exception is a host-only adjoint's `std::deque` loop storage (R5).
++  exception is a host-only adjoint's `std::deque` loop storage.
+ - Math via `aad::sin(...)` etc., never bare `std::` in forward or adjoint functions.
+ - Tests use doctest (`tests/doctest.h`), one executable per adjoint, registered with ctest as `adjoint_<name>`.
+ - Commits: `feat(core)`, `feat(math)`, `adj(<name>)`, `test(<name>)`, `fix`, `docs`, `agents`.
+diff -ru full/DESIGN.md no-rules/DESIGN.md
+--- full/DESIGN.md
++++ no-rules/DESIGN.md
+@@ -15,10 +15,10 @@
+ - Zero abstraction overhead in the forward sweep: expression templates, everything inlinable.
+ - One source compiles for host (C++20; GCC 13+ / Clang 17+) and device (CUDA 13+, nvcc,
+   `-std=c++20 --expt-relaxed-constexpr`). A function whose loops have no compile-time bound may
+-  instead be declared **host-only** (R5): it is plain C++ on the CPU and never runs on device.
++  instead be declared **host-only**: it is plain C++ on the CPU and never runs on device.
+ - No dynamic allocation, virtual functions, exceptions, RTTI, `thread_local`, or global mutable state
+   in the library and in host-and-device functions; a host-only adjoint may keep its per-iteration
+-  storage in a `std::deque` (R5). `ad<T>` is trivially copyable and standard-layout so it can live
++  storage in a `std::deque`. `ad<T>` is trivially copyable and standard-layout so it can live
+   in SoA/AoS device arrays.
+ 
+ Non-goals for v0.x
+@@ -37,12 +37,12 @@
+ | `Expr<Derived>` | CRTP base for expression nodes. |
+ | nodes | `binary<L,R,Op>`, `unary<X,Op>` (Op tables `op_add, op_mul, op_sin, op_exp, …`), identity `pos<X>`, leaf wrapper `shared_leaf<T>` (§3); each has `value()` and `propagate(bar)`. |
+ | `AAD_HD` | Expands to `__host__ __device__` under nvcc, empty otherwise. |
+-| `AAD_HOST` | Expands to `__host__` under nvcc, empty otherwise: marks a host-only function (R5) and its adjoint. |
++| `AAD_HOST` | Expands to `__host__` under nvcc, empty otherwise: marks a host-only function and its adjoint. |
+ 
+ **Why the mode lives on the assignment, not on the storage.** Kernels and SoA arrays want one
+ storage type. Putting the mode on a proxy means forward and reverse sweeps are written with
+ *identical statement text*, differing only in `adj(...)` around the LHS and statement order.
+-That makes adjoint code mechanically derivable and mechanically reviewable (§5).
++That makes adjoint code mechanically derivable and mechanically reviewable.
+ 
+ ---
+ 
+@@ -72,7 +72,7 @@
+ 
+ Leaf rules: an `ad<T>` leaf's `propagate(bar)` is `a += bar`. A plain `T` leaf is a constant:
+ `propagate` is a no-op. Node partials are evaluated at the **current** leaf values, which is why
+-the forward sweep must leave every leaf holding the value it had when the statement ran (§5).
++the forward sweep must leave every leaf holding the value it had when the statement ran.
+ 
+ **Declarations.** `ad<T> t = e;` (e an expression node or a plain `T`) is `ad<T> t; t = e;`:
+ `t.v = e.value()`, `t.a = 0`. Every `ad<T>` starts with `.a == 0` (default member initialisers;
+@@ -80,13 +80,13 @@
+ 
+ **Copies are not assignments.** `ad<T> t = x;` and `t = x;` with a bare `ad<T>` on the RHS are
+ struct copies (trivially copyable) and copy `.a` as well — they are *not* forward assignments and
+-never appear in adjoint bodies (rule R8). A value copy is written with the identity node
++never appear in adjoint bodies. A value copy is written with the identity node
+ `+x` (`pos`, partial 1): `ad<T> t = +x;` sets `t.v = x.v`, `t.a = 0`, and its mirror
+ `adj(t) = +x;` pushes `t̄` into `x.a`.
+ 
+ **Shared leaves.** `aad::shared(x)` is a leaf node with value `x.v` whose `propagate(bar)` is
+ `atomicAdd(&x.a, bar)` under `__CUDA_ARCH__` and `x.a += bar` on host. It is the only way an
+-adjoint body may accumulate into a leaf that another device thread may also touch (§8, R9).
++adjoint body may accumulate into a leaf that another device thread may also touch (§8).
+ 
+ Consequences the agents rely on:
+ 1. Output adjoints are **seeded by the caller** (`y.a = ȳ`) before calling `f_adj`.
+@@ -94,7 +94,7 @@
+ 3. After `adj(y) = e;`, `y.a == 0`. Calling the reverse statement twice is *not* idempotent —
+    the second call pushes zero. This is the intended adjoint of a single assignment.
+ 4. The order `read bar → zero → propagate` makes `adj(x) = 2*x;` produce the correct `x̄ ← 2x̄`.
+-   It does **not** rescue `adj(x) = x*x;` (partial depends on the overwritten value). Hence rule R2.
++   It does **not** rescue `adj(x) = x*x;` (partial depends on the overwritten value).
+ 
+ ---
+ 
+@@ -112,11 +112,11 @@
+ // AAD-FORWARD-END f_example
+ ```
+ Math is called as `aad::sin`, `aad::exp`, … (§7). The marker comments delimit what the registry hashes.
+-A host-only function (R5) is marked `AAD_HOST` instead of `AAD_HD`, and so is its adjoint.
++A host-only function is marked `AAD_HOST` instead of `AAD_HD`, and so is its adjoint.
+ 
+ **Adjoint function** — named `<name>_adj`, `void`, `AAD_HD`. Signature mapping from the forward
+ function: each differentiated parameter becomes `ad<T>&` in the same position; each
+-non-differentiated parameter (R7: `int n`, a `T` constant) keeps its forward type and position;
++non-differentiated parameter (`int n`, a `T` constant) keeps its forward type and position;
+ the return value becomes one trailing `ad<T>&` output. Inputs first, then outputs:
+ ```cpp
+ // src/adjoint/f_example_adj.hpp
+@@ -138,7 +138,7 @@
+ only, never on `ad<T>`, so the forward sweep calls `g` on values and the reverse sweep calls
+ `g_adj` on the `ad<T>` objects at the mirrored position:
+ ```cpp
+-ad<T> u = g(a.v, b.v, c);     // forward sweep  (c is an R7 constant)
++ad<T> u = g(a.v, b.v, c);     // forward sweep  (c is a constant)
+ g_adj(a, b, c, u);            // reverse sweep, mirrored position
+ ```
+ `g_adj` recomputes `g` internally (tapeless recompute) and obeys the contract above, so `u.a` is
+@@ -152,7 +152,7 @@
+ the post-state and `.a` holds the adjoint with respect to the pre-state — the seed is consumed by
+ the update's reverse statement and the pre-state adjoint is written into the now-empty slot
+ (it is *replaced*, not accumulated onto a caller-supplied value). Pure inputs and outputs follow
+-the contract above. In the adjoint body the in-out slot is external state under R6: the forward
++the contract above. In the adjoint body the in-out slot is external state: the forward
+ sweep snapshots it (`ad<T> s0 = +s;`), all computation reads the snapshot and the SSA locals, and
+ the update is the single statement `s = +sN;` (or an expression over locals); the reverse sweep
+ mirrors it, so `adj(s0) = +s;` is what writes the pre-state adjoint. The caller (test driver or
+@@ -161,7 +161,7 @@
+ **not yet specified** — the callee would need the pre-state the caller has overwritten — and is
+ rejected by the reviewer until it is.
+ 
+-**Non-differentiated outputs (R7).** A value the program computes and returns but that is not
++**Non-differentiated outputs.** A value the program computes and returns but that is not
+ differentiated — an adaptive integrator's suggested next step or error estimate, a status — is a
+ `scalar_t<S>&` parameter (`T` for `S = T` and for `S = dual<T>`, `include/aad/dual.hpp`) assigned only
+ from `aad::value(...)`, so on `dual<T>` it carries no tangent; an `int&`/`bool&` status is the same
+@@ -172,56 +172,11 @@
+ **Fixed-size array parameters** `S (&a)[N]` are N slots
+ with the contract above applied element-wise (in-out if any element is read before it is written,
+ pure output otherwise); the adjoint takes `ad<T> (&a)[N]` in the same position and assigns each
+-element exactly once (R1). Verification of state functions: §9, `*_io` drivers; an array
++element exactly once. Verification of state functions: §9, `*_io` drivers; an array
+ parameter is flattened into the driver's argument list by the test.
+ 
+ ---
+ 
+-## 5. Rules for adjoint bodies (checked by `adjoint-reviewer`)
+-
+-- **R1 SSA.** In the adjoint body every local is assigned exactly once on every control path.
+-  Rewrite `x = 2*x` in the source as `x1 = 2*x0`. Each element of a local array is a distinct
+-  local. Input arguments are never assigned; each output argument is assigned exactly once;
+-  in-out external state (arrays updated in place) is assigned only under R6.
+-- **R2 No aliasing.** The LHS variable never appears on the RHS of the same statement.
+-- **R3 Mirror.** The reverse sweep is exactly the forward sweep's statements in reverse order with
+-  `adj()` on the LHS, with control flow mirrored per the canonical forms in
+-  `.claude/skills/aad-semantics` (branch: same recorded `bool`; loop: same bounds, reversed;
+-  call: `g(...)` → `g_adj(...)`). Nothing else appears in the reverse sweep.
+-- **R4 Branches.** Record the branch decision in a `bool` in the forward sweep; the reverse sweep
+-  takes the same branch. At a kink the derivative is that of the branch taken.
+-- **R5 Loops.** The reverse loop runs the iterations the forward loop executed, backwards
+-  (`i = n-1 … 0`). Loop-carried state is stored per iteration; constant-index loops over
+-  independent elements need no storage. Three forms (canonical forms in `aad-semantics`):
+-  - *fixed* — the trip count `N` is `constexpr` or a template parameter; storage `ad<T> s[N+1]`.
+-  - *bounded* — the trip count is decided at run time (`break`, `while`, iterate to a tolerance, an
+-    adaptive number of steps) under a compile-time cap `NMAX` that the forward function states
+-    (template parameter or `constexpr`). The forward sweep records the executed count in a plain
+-    `int n`, decided on `.v` and never re-evaluated — the loop's counterpart of R4's recorded
+-    `bool`; storage `ad<T> s[NMAX+1]`, elements past `n` never assigned or read. Host and device.
+-  - *host-only* — a function declared `AAD_HOST` instead of `AAD_HD` (registry `profile = "host"`)
+-    may loop with no cap. Its adjoint keeps per-iteration state in `std::deque<ad<T>>` (element
+-    references stay valid while it grows), appends one value-initialised element per iteration
+-    (`s.emplace_back();`) before assigning it (`s[i + 1] = …;`), and records `n` as in the bounded
+-    form. It never runs on device.
+-  Loop indices and the recorded count are control integers, outside R1. Where the recorded count
+-  changes with the inputs, the derivative is that of the iterations executed, as at a branch (R4).
+-- **R6 Snapshots.** If R1/R2 cannot be satisfied for external state (in-place array updates), the
+-  forward sweep copies the pre-update values into locals before the update, and the reverse sweep
+-  reads the copies. This is the only form of "recording" allowed.
+-- **R7 Constants.** Anything not differentiated is a plain `T`, never an `ad<T>` with a dead adjoint;
+-  that includes non-differentiated outputs (§4: `scalar_t<S>&` in the forward, `T&` in the adjoint).
+-  Literals are written `T(2)`, never bare `2`; predicates and other non-differentiated reads use `.v`.
+-- **R8 No object copies.** An `ad<T>` is never copied from or assigned another `ad<T>` in an
+-  adjoint body (§3: a struct copy carries `.a`). Value copies — snapshots (R6), loop-state
+-  initialisation (R5) — are written `+x`.
+-- **R9 No device primitives.** Adjoint bodies contain no atomics, warp intrinsics, `__syncthreads`
+-  or `#ifdef` forks. A leaf that other device threads may also accumulate into is accessed only
+-  through `aad::shared(...)` (§8), in both sweeps, and the function's registry entry lists it under
+-  `shared`. Reductions of uniform parameters belong to the kernel wrapper, not the adjoint.
+-
+----
+-
+ ## 6. Expression templates
+ 
+ - `template<class D> struct Expr { AAD_HD const D& self() const; }` — CRTP, no data.
+@@ -237,7 +192,7 @@
+   `x.a += bar` on host.
+ - Comparison operators (`<`, `<=`, `>`, `>=`, `==`, `!=`) exist for `dual<T>` (compare `.v`) so
+   forward functions with branches instantiate on `dual<T>` for V2. They do **not** exist for
+-  `ad<T>` or nodes: adjoint bodies compare `.v` explicitly (R7).
++  `ad<T>` or nodes: adjoint bodies compare `.v` explicitly.
+ - Operators are `AAD_HD constexpr` free functions constrained (concept `IsExpr`) so `ad<T>`,
+   nodes and `T` scalars mix freely; `ad<T> op ad<T>` must never fall back to an implicit conversion.
+ - No `ad<T>` implicit conversion to `T`. Use `.v` explicitly.
+@@ -272,14 +227,14 @@
+ atan atan2 erf hypot`. `abs`, `min`, `max` are piecewise: the partial is that of
+ the selected branch; at ties `min`/`max` choose the first argument, and `abs` takes
+ `sign(0) = +1`. The select lives inside the node and is re-evaluated in the reverse sweep on leaf
+-values that R1 guarantees unchanged, so it always takes the forward arm: an adjoint body needs no
+-recorded `bool` (R4) for a library `abs`/`min`/`max` call, only for a source-level `if`.
++values that stay unchanged, so it always takes the forward arm: an adjoint body needs no
++recorded `bool` for a library `abs`/`min`/`max` call, only for a source-level `if`.
+ 
+ ---
+ 
+ ## 8. CUDA
+ 
+-- `AAD_HD` on every function except host-only ones (R5), which carry `AAD_HOST` and are never
++- `AAD_HD` on every function except host-only ones, which carry `AAD_HOST` and are never
+   called from device code. Headers must compile with plain `g++` and with `nvcc -x cu`.
+ - No `std::function`, no `<iostream>` in headers, no `throw`. Asserts via `AAD_ASSERT` (host only).
+ - Device tests: one kernel that runs `f` and `f_adj` per thread on an SoA array, results copied back
+@@ -306,7 +261,7 @@
+ - *uniform parameter* — one value read by all threads (a constant being calibrated): the adjoint
+   accumulates into a thread-private `ad<T>` copy; the kernel wrapper reduces (warp shuffle, then
+   one `atomicAdd` per warp, or a block reduction). Warp collectives never appear inside an
+-  adjoint body (R9): under R4 divergence they are unsafe, and keeping `f_adj` free of them keeps it
++  adjoint body: under divergent branches they are unsafe, and keeping `f_adj` free of them keeps it
+   host/device identical and testable by V1–V3.
+ **Reduction strategy (decided Session 3, measured in `tests/cuda/test_device.cu` on an RTX 4090,
+ 1e6 points):** one `atomicAdd` per thread 1.36 ns/point; warp shuffle + one atomic per warp
+@@ -326,11 +281,11 @@
+ | V3 contract | seed `y.a = ȳ`, call: `y.a == 0`, `y.v` matches `f<double>`, input `.v` unchanged; **reseed** `ȳ`, call again: `x̄` doubled (§3 consequence 3: without the reseed the second call pushes zero) | `y.a` exact; value `≤ 1e-14·max(1,|y|)`; doubling `≤ 1e-14·max(1,|x̄|)` |
+ | V4 device | V2 and V3 repeated inside a kernel | thread-private leaves of **arithmetic-only** functions: bitwise with `--fmad=false`, ≤ 1e-14·c with defaults; functions calling §7 math: ≤ max(1e-14, 10·d_s) with `--fmad=false`, ≤ max(1e-14, 10·d_s)·c with defaults, d_s the largest host V2 split defect over the test points (the function's own same-path rounding, as V2 measures it; CUDA device math is not glibc: observed ≤ 5e-16 relative with 4–30 % of values differing in the last bit, amplified by the function's own cancellation); shared / reduced leaves: ≤ 1e-12·scale·√(contributors)·c against the host serial run (atomic order is not reproducible). With defaults the in-kernel V2 and V3 bounds are also multiplied by c. **c = max(1, 10·d/1e-14)**, d the largest relative device-vs-host deviation of the forward-mode tangent `f<dual>` on the same points and tangents: under FMA contraction the adjoint may deviate no more than ten times the function's own tangent does (c = 1 for well-conditioned functions) |
+ 
+-V1–V3 run on host in CI. V4 runs where a GPU is available; host-only functions (R5) have no V4. Test inputs: 8 random points from a
++V1–V3 run on host in CI. V4 runs where a GPU is available; host-only functions have no V4. Test inputs: 8 random points from a
+ seeded generator, drawn from a per-argument domain the test declares (so `log`, `sqrt`, `pow` get
+ valid inputs), plus hand-chosen points near branches/kinks. V1 kink points sit at distance ≥ 10h
+ from the kink on each side (a central difference straddling a kink fails by construction); V2/V3
+-may sit exactly on it. A change of a loop's recorded count (R5) is treated as a kink: V1 points
++may sit exactly on it. A change of a loop's recorded count is treated as a kink: V1 points
+ keep the count the same at `x ± h`, unless the change moves the value by less than V1 resolves
+ (an iteration converged to a tolerance far below it). Error definitions: V1 `|fd − ad| ≤ max(1e-6·max(1, |fd|, |f(x)|/D_i), 10·r_i)`, fd on `f<long double>`; V2
+ `scale = max(1, |⟨ȳ,ẏ⟩|, |⟨x̄,ẋ⟩|)`, bound `max(1e-12, 10·d)·scale`; V3 doubling `|x̄₂ − 2x̄₁| ≤ 1e-14·max(1,|x̄₁|)`. The doubling is
+@@ -367,12 +322,12 @@
+ ## 11. Decision log
+ 
+ - 2026-09-22 Mode on assignment proxy, not storage (§2).
+-- 2026-09-22 Reverse assignment does not write `y.v`; values are forward values held by SSA (§3, R1).
++- 2026-09-22 Reverse assignment does not write `y.v`; values are forward values held by SSA (§3).
+ - 2026-09-22 Eager node values (§6).
+ - 2026-09-22 Adjoint functions recompute their forward sweep; no caller-side tapes (§4).
+ - 2026-09-22 Registry state machine `pending → review → verified | failed`; `stale` is derived (registry skill).
+-- 2026-09-22 Identity node `+x` and R8: `ad<T>` objects are never copied in adjoint bodies (§3).
+-- 2026-09-22 Device accumulation policy on the leaf access (`aad::shared`), never in the body (§8, R9).
++- 2026-09-22 Identity node `+x`: `ad<T>` objects are never copied in adjoint bodies (§3).
++- 2026-09-22 Device accumulation policy on the leaf access (`aad::shared`), never in the body (§8).
+ - 2026-09-23 Phase-1 operators return `lin<T,N>` linear-form nodes (§6 note); replaced by expression templates in Session 2.
+ - 2026-09-23 V3 doubling check is `≤ 1e-14·max(1,|x̄|)`, not bitwise (§9).
+ - 2026-09-23 V1 step floor is the argument's domain magnitude, not 1 (a 0.1 % step on `rgas ≈ 0.005` left V1 at 6e-7); TBR lines naming inputs or using prose/continuation lines are a reviewer format finding (§9, skills).
+@@ -381,8 +336,8 @@
+ - 2026-09-23 In-out parameters (state functions) specified for leaf adjoints: seed in, pre-state adjoint out, slot replaced not accumulated; composite calls with in-out arguments still open (§4, §9).
+ - 2026-09-24 `// ARGS:` line lists inputs, in-out slots and array output slots in signature order, never the scalar return output (seeded, not accumulated); an omission or an output on the line is a reviewer format finding (§8, skills).
+ - 2026-09-23 §6 nodes landed (Session 2): child storage is a constraint on the node templates; scalar children never have their partial evaluated; math partials live once, in the op tables, shared by the `dual<T>` forms (§6, §7).
+-- 2026-09-26 R5 relaxed: besides fixed trip counts, *bounded* loops (run-time count under a compile-time cap `NMAX`, recorded in an `int n` as R4 records a `bool`; host and device) and *host-only* functions (`AAD_HOST`, registry `profile = "host"`, uncapped loops with per-iteration state in `std::deque<ad<T>>`; no V4). Fixed-count loops are the bounded form with `n = N`, so existing adjoints are unaffected (§1, §4, §5, §8, §9).
++- 2026-09-26 Loops relaxed: besides fixed trip counts, *bounded* loops (run-time count under a compile-time cap `NMAX`, recorded in an `int n` as a branch records a `bool`; host and device) and *host-only* functions (`AAD_HOST`, registry `profile = "host"`, uncapped loops with per-iteration state in `std::deque<ad<T>>`; no V4). Fixed-count loops are the bounded form with `n = N`, so existing adjoints are unaffected (§1, §4, §8, §9).
+ - 2026-09-27 V1 and V2 condition-aware (layer 3): V1's reference difference is taken on `f<long double>`, its scale gains the unit-invariant term `|f(x)|/D_i`, and its bound the same-path tangent rounding `10·r_i`; V2's bound is `max(1e-12, 10·d)·scale`, d the tangent's own rounding measured on the same execution path as the linearity defect `ẏ(ẋ) − ẏ(u) − ẏ(ẋ−u)`; `long double` scalar forms on host (§7). Reason: a real application's functions (MAGRATHEA, Tier C) carry tangents through ~1,400 adaptive steps (rounding 1e-11–5e-10) and cgs magnitudes (derivatives up to 1e24 of arguments with elasticity 1e-14), so the fixed bounds rejected correct adjoints. A `long double` V2 reference was tried and rejected: adaptive code takes a different step sequence in `long double`, so it is a different program. Same principle as V4's condition factor; every earlier adjoint test runs at d ≤ 1e-13 (bound unchanged) (§7, §9).
+-- 2026-09-27 Non-differentiated outputs (layer 3, §4, R7): `scalar_t<S>&` in the forward, assigned from `aad::value(...)`, plain `T&` in the adjoint, no reverse statement, not checked by V1–V3. Reason: at tight tolerances an adaptive integrator's error estimate is rounding and its suggested next step inherits that noise, so their derivatives are meaningless and fail V1/V2 even for a correct adjoint (Tier C `rkf45_step`, `evolve_step`, `integrate_layer`).
++- 2026-09-27 Non-differentiated outputs (layer 3, §4): `scalar_t<S>&` in the forward, assigned from `aad::value(...)`, plain `T&` in the adjoint, no reverse statement, not checked by V1–V3. Reason: at tight tolerances an adaptive integrator's error estimate is rounding and its suggested next step inherits that noise, so their derivatives are meaningless and fail V1/V2 even for a correct adjoint (Tier C `rkf45_step`, `evolve_step`, `integrate_layer`).
+ - 2026-09-29 V4 for functions calling §7 math is condition-aware without contraction too: bound max(1e-14, 10·d_s)(·c), d_s the largest host V2 split defect over the test points. Reason: with `--fmad=false`, MAGRATHEA's EOS adjoints (Tier C: `eos_press`, `eos_dP`) deviate from host by up to 3e-12 because device math differs from glibc in the last bit and their partials cancel; their own tangent rounding (V2 split defect up to 6e-12) shows the same conditioning, and the fixed 1e-14 separates nothing. Arithmetic-only functions stay bitwise; every earlier device test passes under the fixed bound, which implies the new one (§9; study PROTOCOL amendment of 2026-09-29).
+ - 2026-09-28 Zero seeds push nothing (layer 4, §3): `adj(y) = e` skips `e.propagate` when the consumed seed is exactly 0. Reason: Tier C's adaptive integrator discards non-finite attempts (P < 0 gives ρ = NaN) and retries; the mirrored discarded work carried zero seeds through NaN partials and poisoned the input adjoints (5 of 7 failed Tier C runs). No finite result changes.
+diff -ru full/docs/decisions.md no-rules/docs/decisions.md
+--- full/docs/decisions.md
++++ no-rules/docs/decisions.md
+@@ -8,14 +8,14 @@
+ - 2026-09-22 — Adjoints recompute their own forward sweep — no caller-side state, composable — rejected caller-managed checkpoints (v0.x scope).
+ - 2026-09-22 — Verification is V1 FD + V2 dot-product + V3 contract, all mandatory — V2 catches TBR errors V1 misses.
+ - 2026-09-22 — Registry state machine `pending → review → verified | failed`, `stale` derived by tooling — reviewer stays read-only, main agent transcribes the verdict — rejected reviewer editing adjoints.toml (no scoped Edit tool) and writer self-marking `verified`.
+-- 2026-09-22 — Identity node `+x` and rule R8 (never copy an `ad<T>` object in an adjoint body) — trivially-copyable `ad<T>` copies `.a`, so naive snapshots/loop-init double-count the seed — rejected value-only copy assignment (loses trivial copyability, needed for SoA device arrays).
+-- 2026-09-22 — Device accumulation policy lives on the leaf access (`aad::shared`, atomicAdd under `__CUDA_ARCH__`), rule R9 keeps atomics/warp intrinsics out of adjoint bodies; uniform parameters reduced by the kernel wrapper — keeps R3 textual mirroring and host/device-identical adjoints — rejected `ad<T,Policy>` storage tags and in-body warp shuffles (unsafe under R4 divergence).
++- 2026-09-22 — Identity node `+x` — trivially-copyable `ad<T>` copies `.a`, so naive snapshots/loop-init double-count the seed — rejected value-only copy assignment (loses trivial copyability, needed for SoA device arrays).
++- 2026-09-22 — Device accumulation policy lives on the leaf access (`aad::shared`, atomicAdd under `__CUDA_ARCH__`); uniform parameters reduced by the kernel wrapper — keeps host/device-identical adjoints — rejected `ad<T,Policy>` storage tags and in-body warp shuffles (unsafe under divergent branches).
+ - 2026-09-22 — OPEN: forward-signature conventions for multi-output and array/in-out parameters (decide with the first Session 4 function); warp-level vs block-level reduction for uniform parameters and a single-writer fallback for `shared()` (decide in Session 3 with measurements).
+ - 2026-09-23 — Phase-1 operators return `lin<T,N>` (value + leaf/partial/shared entries) instead of `ad<T>` temporaries — an `ad<T>` temporary cannot propagate into leaves, so `adj(y) = x1*x2` would be impossible; `ad.hpp` constrains the RHS on `IsExpr` so Session 2 swaps `ops.hpp` only — rejected returning `ad<T>`; rejected building the §6 CRTP nodes early.
+ - 2026-09-23 — V1 step `h_i = ε^{1/3}·max(|x_i|, max(|lo_i|,|hi_i|))` replaces the floor of 1 — sf_substeps' rgas (0.005–0.02) had a 0.1 % step and 6e-7 truncation error against the 1e-6 limit; O(1) domains are unchanged — rejected a per-test step (tests must not own tolerances or steps).
+ - 2026-09-23 — TBR block format (inputs never listed, exactly `// TBR:` and `// ARGS:` lines, `// TBR: none` when there are no locals) is a reviewer finding — it recurred in 5 of 11 reviews as a "harmless" note, so the skill text alone did not prevent it.
+ - 2026-09-23 — Session 3 (CUDA 13.0, RTX 4090): headers, adjoints, dual<T> and doctest compiled under nvcc with the strict flags unchanged; the only forced host change is "no namespace-scope constant arrays" (device code cannot index a host constexpr array) → rule in §8. V4 "bitwise with --fmad=false" holds for arithmetic-only functions (chain: 0 mismatches of 3e6) and cannot hold for §7 math (CUDA libm ≠ glibc, ≤ 5e-16 relative) → §9 reworded. Uniform-parameter reduction: block-level (0.015 ns/pt) beats per-warp (0.045) and per-thread atomics (1.36) → kernel wrappers reduce block-level; `shared()` stays an unconditional atomicAdd — rejected a compile-time single-writer fallback (no measured need yet).
+-- 2026-09-23 — In-out parameters: `S&` in the forward, `ad<T>&` in place in the adjoint; `.a` carries the post-state seed in and the pre-state adjoint out (replaced, not accumulated) — the R6 snapshot form already produces exactly this, so no new rule; composite calls with in-out arguments deferred (the callee needs a pre-state the caller has overwritten; solving it needs caller-side restore statements that break R3) — rejected separate pre/post slots (doubles SoA storage on device) and rejected accumulating onto the seed slot (the seed would leak into the pre-state adjoint).
++- 2026-09-23 — In-out parameters: `S&` in the forward, `ad<T>&` in place in the adjoint; `.a` carries the post-state seed in and the pre-state adjoint out (replaced, not accumulated) — the snapshot form already produces exactly this; composite calls with in-out arguments deferred (the callee needs a pre-state the caller has overwritten; solving it needs caller-side restore statements that break the mirror) — rejected separate pre/post slots (doubles SoA storage on device) and rejected accumulating onto the seed slot (the seed would leak into the pre-state adjoint).
+ - 2026-09-23 — §6 nodes replace `lin<T,N>` (Session 2): child storage (`ad<T>&` / node by value / scalar by value) is a *constraint* on `binary`/`unary`/`pos`, so a node referencing a temporary is unnameable, not merely unconstructible — rejected a `static_assert` in the node body (turns the compile-time test into a hard error) and rejected forwarding-reference operators (greedy under ADL, no better diagnostics). Math partials live once in the op tables, reused by the `dual<T>` forms; a scalar child's partial is never evaluated (`pow(x,c)` never calls `log`); `abs`/`min`/`max` are selects in every form for the V4 bitwise property — rejected `fabs`/`fmin` (different `-0.0`/NaN/tie behaviour across forms).
+ - 2026-09-23 — V3 doubling tolerance `1e-14·max(1,|x̄|)` replaces "exact" — the second call accumulates onto a nonzero sum and ≥ 2 contributions per leaf round differently (~5 % of points) — rejected zeroing inputs before the second call (would no longer test accumulation).
+ - 2026-09-24 — Doxygen (`docs` target, `doxygen-author` skill, `documentation-engineer` agent, modelled on L-Galaxies-AD): `///` blocks sit above `// AAD-FORWARD-BEGIN` so comments never change a registry hash; every header gets a bare `/// @file` because Doxygen silently drops undocumented files' global functions (all forward functions); `src/adjoint/` is excluded and never hand-documented — rejected L-Galaxies' "no `@file`" rule (its functions are class/namespace members) and rejected hashing with comments stripped (would change check_stale.py semantics for a docs feature).
+diff -ru full/PROMPTS.md no-rules/PROMPTS.md
+--- full/PROMPTS.md
++++ no-rules/PROMPTS.md
+@@ -13,7 +13,7 @@
+ > Read CLAUDE.md, DESIGN.md, adjoints.toml, everything under .claude/, and tools/check_stale.py.
+ > Do not write any C++ yet. Produce a critique of the agentic layer against DESIGN.md: (a) any
+ > statement in the skills or agent prompts that contradicts DESIGN.md; (b) any rule in DESIGN.md
+-> §3–§5 that the derive-adjoint procedure does not operationalise; (c) any check the reviewer
++> §3–§4 that the derive-adjoint procedure does not operationalise; (c) any check the reviewer
+ > cannot actually perform by inspection. Propose concrete edits. Show me the list before changing
+ > anything.
+ 
+@@ -87,7 +87,7 @@
+ > become a rule in DESIGN.md §8.
+ 
+ Gate 3: device tests pass; no `#ifdef` forks, atomics or warp intrinsics in `src/adjoint/`
+-(R9: adjoint code must stay platform-agnostic — shared leaves go through `aad::shared`, uniform
++(adjoint code must stay platform-agnostic — shared leaves go through `aad::shared`, uniform
+ parameters are reduced by the kernel wrapper; if nvcc forced anything else, that is a library problem).
+ 
+ ---
+@@ -99,7 +99,7 @@
+ 
+ > Here is a forward function ported from <origin>: <paste or path>. Register it and run
+ > /derive-adjoint, then adjoint-reviewer. This one has a fixed-count loop with loop-carried state
+-> and an in-place update, so I expect R5 and R6 to be exercised. Show me the TBR block the writer
++> and an in-place update, so I expect the loop and in-place forms to be exercised. Show me the TBR block the writer
+ > produced before you show me the code.
+ 
+ Then the meta-prompt that turns experience into skill:
+@@ -132,6 +132,6 @@
+ > everything stale.
+ 
+ Periodic audit:
+-> Run /verify-adjoint all and check_stale.py. For each verified entry, spot-check that the adjoint
+-> file still satisfies R3 by mechanically mirroring its forward sweep and diffing against its
++> Run /verify-adjoint all and check_stale.py. For each verified entry, spot-check the adjoint
++> file by mechanically mirroring its forward sweep and diffing against its
+ > reverse sweep. Report any drift.
+diff -ru full/README.md no-rules/README.md
+--- full/README.md
++++ no-rules/README.md
+@@ -13,7 +13,7 @@
+ 
+ Contents
+ - `DESIGN.md` — the normative semantics. Read it once yourself, carefully: everything the agents
+-  do is derived from §3 (assignment semantics), §4 (function contract), §5 (rules R1–R7) and §9
++  do is derived from §3 (assignment semantics), §4 (function contract) and §9
+   (verification). If you disagree with a decision, change it here before Session 0.
+ - `CLAUDE.md` — project facts and build commands; stays short on purpose.
+ - `.claude/agents/adjoint-writer.md`, `adjoint-reviewer.md` — the two adjoint subagents. The reviewer is
+@@ -41,7 +41,7 @@
+ - The mode lives on the assignment proxy (`adj(y) = e`), not on the storage type. This keeps one
+   `ad<T>` for kernels and makes reverse sweeps textual mirrors of forward sweeps, which is what
+   makes the writer/reviewer split work. If you prefer `ad<T, Mode>` on storage, change §2 and §3
+-  and the R3 wording together.
++  together.
+ - Reverse assignment does not touch `y.v`. It could (the value is identical under SSA), but not
+   touching it makes aliasing bugs fail loudly rather than silently.
+ - Loops are fixed-count in v0.x. Variable trip counts need a stored count and are a v0.2 rule.

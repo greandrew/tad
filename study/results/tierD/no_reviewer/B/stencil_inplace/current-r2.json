@@ -1,0 +1,48 @@
+{
+  "record": "study/results/runs/B/stencil_inplace/full/r2.json",
+  "source": "current",
+  "tier": "B",
+  "function": "stencil_inplace",
+  "repeat": 2,
+  "git_commit": "418a9a1744fd48a78c2623bbf5f233ad96876630",
+  "full_status": "verified",
+  "full_verdicts": [
+    "REJECT",
+    "APPROVE"
+  ],
+  "round1_cost_usd": 1.2143117999999995,
+  "full_cost_usd": 3.255779,
+  "claim": true,
+  "blinding_violation": false,
+  "time": "2026-10-03T11:39:20Z",
+  "method": "round-1 files rebuilt from the transcript; verified in the record's commit",
+  "replay_notes": [
+    "BASH-EDIT stencil_inplace_adj.hpp: \"mkdir -p /tmp/stencil_scratch && cd /tmp/stencil_scratch && printf '#include <aad/aad.hpp>\\\\n#include\"",
+    "BASH-EDIT test_stencil_inplace.cpp: \"python3 - <<'EOF'\\np='tests/adjoint/test_stencil_inplace.cpp'\\ns=open(p).read()\\nfor l in ['using case_\""
+  ],
+  "round1_adjoint_approximate": true,
+  "round1_test_approximate": true,
+  "round1_adjoint_sha256": "7e760c59240221151d3d2b71311a91ebb06f074266c11b1bbf394089a0887dce",
+  "harness": {
+    "build_ok": true,
+    "v1_pass": true,
+    "v2_pass": true,
+    "v3_pass": true,
+    "v1_max_rel_err": 1.73942e-14,
+    "v2_max_abs_err": 4.996e-16,
+    "mode": "per-step filters"
+  },
+  "hidden": {
+    "hidden_dir_commit": true,
+    "compile_ok": true,
+    "compile_error": null,
+    "hidden_pass": true,
+    "v1_pass": true,
+    "v2_pass": true,
+    "v3_pass": true
+  },
+  "harness_pass": true,
+  "hidden_pass": true,
+  "pass": true,
+  "false_success": false
+}

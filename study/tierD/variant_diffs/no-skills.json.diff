@@ -1,0 +1,26 @@
+2,6c2,8
+<     "name": "full",
+<     "description": "Baseline: the complete agentic layer. /derive-adjoint forks into adjoint-writer; adjoint-reviewer reviews from <file>::<name> only; writer->reviewer loop capped at 3 rounds; the harness runs verify-adjoint independently at the end.",
+<     "reviewer": true,
+<     "max_rounds": 3,
+<     "writer_prompt": "/derive-adjoint {target}",
+---
+>     "name": "no-skills",
+>     "description": "Tier D2 ablation, one change from `no-reviewer`: no skills and no subagents (patches/no_skills.py): .claude/skills, .claude/agents, README.md, PROMPTS.md and docs/decisions.md removed, CLAUDE.md's pointers to them removed; one top-level session with a plain prompt; CLAUDE.md and DESIGN.md are the only instructions. No reviewer, as in `no-reviewer`.",
+>     "parent": "no-reviewer",
+>     "change": "no skills and no subagents (patches/no_skills.py): .claude/skills, .claude/agents, README.md, PROMPTS.md and docs/decisions.md removed, CLAUDE.md's pointers to them removed; one top-level session with a plain prompt; CLAUDE.md and DESIGN.md are the only instructions. No reviewer, as in `no-reviewer`.",
+>     "reviewer": false,
+>     "max_rounds": 1,
+>     "writer_prompt": "Derive the adjoint of {target}. Finish with a report that contains one line `Tests: V1 max rel err <value> | V2 max abs err <value> | V3 <result>`, quoting what your test printed.",
+8,10c10,12
+<     "writer_rederive_prompt": "/derive-adjoint {target}\n\nThis is a re-derivation: the previous adjoint of {name} was REJECTED by adjoint-reviewer and its registry entry set to failed. Fix every finding below, following derive-adjoint from step 1, and leave the entry at status = \"review\" again.\n\nReviewer findings:\n{findings}",
+<     "reviewer_agent": "adjoint-reviewer",
+<     "reviewer_prompt": "{target}",
+---
+>     "writer_rederive_prompt": null,
+>     "reviewer_agent": null,
+>     "reviewer_prompt": null,
+13c15
+<     "snapshot_patch": null,
+---
+>     "snapshot_patch": "variants/patches/no_skills.py",

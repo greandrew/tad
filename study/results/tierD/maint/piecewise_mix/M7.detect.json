@@ -1,0 +1,58 @@
+{
+  "function": "piecewise_mix",
+  "class": "M7",
+  "intent": "the last term is weighted by ba_weight(0.5 z)",
+  "tier_of_function": "B",
+  "mutation_commit": "b4d979156d522dbb305d2121a86ddda069876b90",
+  "base_commit": "20335e9fd3298c1cce3cff2cfce7eaaeef5e29fe",
+  "time": "2026-10-03T10:43:52Z",
+  "hook": {
+    "exit": 2,
+    "message": "[adjoint-registry] forward source changed for: piecewise_mix. Its adjoint is now stale \u2014 run /derive-adjoint before continuing.",
+    "flags_target": true
+  },
+  "check_stale": {
+    "exit": 1,
+    "stale": [
+      "piecewise_mix"
+    ],
+    "stale_transitive": [],
+    "output": "STALE: piecewise_mix (forward changed since derivation)"
+  },
+  "expected": {
+    "stale": [
+      "piecewise_mix"
+    ],
+    "stale_transitive": []
+  },
+  "detection_as_expected": true,
+  "old_test_build_ok": true,
+  "old_adjoint_own_test": {
+    "v1": {
+      "pass": false,
+      "v1_max_rel_err": 2.05857,
+      "v2_max_abs_err": null,
+      "v3": null
+    },
+    "v2": {
+      "pass": false,
+      "v1_max_rel_err": null,
+      "v2_max_abs_err": 1.12118,
+      "v3": null
+    },
+    "v3": {
+      "pass": false,
+      "v1_max_rel_err": null,
+      "v2_max_abs_err": null,
+      "v3": "fail"
+    }
+  },
+  "old_adjoint_fails_v1_or_v2": true,
+  "old_adjoint_hidden_test": {
+    "compile_ok": true,
+    "v1_pass": false,
+    "v2_pass": false,
+    "v3_pass": false,
+    "hidden_pass": false
+  }
+}

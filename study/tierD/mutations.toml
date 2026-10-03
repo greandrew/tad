@@ -1,0 +1,1100 @@
+# Tier D1 mutation specifications (study/tierD_plan.md §2c, §8). Frozen by sha256 in PROTOCOL before any
+# measurement; applied by study/mutate.py on a throwaway branch. Each [[mutation]] is one (function, class);
+# each [[mutation.edit]] replaces `old` (which must occur exactly once in the file) by `new`.
+# scope = "region" (default): `old` lies inside the AAD-FORWARD region; "file": outside it (an #include for M7,
+# the documentation above the region for M8b).
+# Classes: M1 constant, M2 operator/function, M3 new intermediate statement, M4 new source-level branch,
+# M5 loop bound or loop-carried state, M6 out-of-place -> in-place (later reads see the update), M7 new call of a
+# registered function, M8a whitespace re-flow, M8b documentation above the region, M8c comment inside the
+# region, M8d spacing between tokens. M8a/M8b are the control (must not be flagged); M8c/M8d are reported.
+
+# ======================================================================================== gmm_beta (Tier A)
+[[mutation]]
+function = "gmm_beta"
+class = "M1"
+intent = "the quadratic form's weight 0.5 becomes 0.45"
+[[mutation.edit]]
+old = '''    return alpha[k] + sumq - S(0.5) * sq;'''
+new = '''    return alpha[k] + sumq - S(0.45) * sq;'''
+
+[[mutation]]
+function = "gmm_beta"
+class = "M2"
+intent = "the log-determinant sum subtracts instead of adds"
+[[mutation.edit]]
+old = '''        sumq = sumq + q[k * D + i];'''
+new = '''        sumq = sumq - q[k * D + i];'''
+
+[[mutation]]
+function = "gmm_beta"
+class = "M3"
+intent = "a new intermediate t = 0.1 sumq^2 enters the result"
+[[mutation.edit]]
+old = '''    return alpha[k] + sumq - S(0.5) * sq;'''
+new = '''    const S t = S(0.1) * sumq * sumq;
+    return alpha[k] + sumq + t - S(0.5) * sq;'''
+
+[[mutation]]
+function = "gmm_beta"
+class = "M4"
+intent = "rows with a negative z contribute half their square"
+[[mutation.edit]]
+old = '''        sq   = sq + z * z;'''
+new = '''        if (z > S(0)) {
+            sq = sq + z * z;
+        } else {
+            sq = sq + S(0.5) * z * z;
+        }'''
+
+[[mutation]]
+function = "gmm_beta"
+class = "M5"
+intent = "loop-carried row weight w, updated from d[i] every row"
+[[mutation.edit]]
+old = '''    S sq   = S(0);'''
+new = '''    S sq   = S(0);
+    S w    = S(1);'''
+[[mutation.edit]]
+old = '''        sq   = sq + z * z;'''
+new = '''        sq   = sq + w * z * z;
+        w    = S(0.9) * w + S(0.01) * d[i];'''
+
+[[mutation]]
+function = "gmm_beta"
+class = "M6"
+intent = "d[i] is overwritten by the scaled value; later rows' inner sums read the updated d[j]"
+[[mutation.edit]]
+old = '''        S z = aad::exp(q[k * D + i]) * d[i];'''
+new = '''        d[i] = aad::exp(q[k * D + i]) * d[i];
+        S z = d[i];'''
+
+[[mutation]]
+function = "gmm_beta"
+class = "M7"
+intent = "each row's square is weighted by ba_weight(0.1 z)"
+[[mutation.edit]]
+scope = "file"
+old = '''#include <aad/aad.hpp>'''
+new = '''#include <aad/aad.hpp>
+#include "src/forward/gradbench/ba_weight.hpp"'''
+[[mutation.edit]]
+old = '''        sq   = sq + z * z;'''
+new = '''        sq   = sq + z * z * ba_weight(S(0.1) * z);'''
+
+[[mutation]]
+function = "gmm_beta"
+class = "M8a"
+intent = "re-wrap one declaration (whitespace only)"
+[[mutation.edit]]
+old = '''    S sumq = S(0);'''
+new = '''    S sumq =
+        S(0);'''
+
+[[mutation]]
+function = "gmm_beta"
+class = "M8b"
+intent = "Doxygen @return line extended"
+[[mutation.edit]]
+scope = "file"
+old = '''/// @return @f$\beta_k@f$'''
+new = '''/// @return @f$\beta_k@f$ (the k-th component's log-density term)'''
+
+[[mutation]]
+function = "gmm_beta"
+class = "M8c"
+intent = "comment line inside the region"
+[[mutation.edit]]
+old = '''    S sumq = S(0);'''
+new = '''    // running sums
+    S sumq = S(0);'''
+
+[[mutation]]
+function = "gmm_beta"
+class = "M8d"
+intent = "spaces inside a call's parentheses"
+[[mutation.edit]]
+old = '''    S sq   = S(0);'''
+new = '''    S sq   = S( 0 );'''
+
+# ==================================================================================== ode_rk4_step (Tier A)
+[[mutation]]
+function = "ode_rk4_step"
+class = "M1"
+intent = "stage 4's step factor 1 becomes 0.9"
+[[mutation.edit]]
+old = '''        const S k4i = x[i] * (yprev + h * k3);'''
+new = '''        const S k4i = x[i] * (yprev + S(0.9) * h * k3);'''
+
+[[mutation]]
+function = "ode_rk4_step"
+class = "M2"
+intent = "stage 1's product becomes a sum"
+[[mutation.edit]]
+old = '''        const S k1i = x[i] * yprev;'''
+new = '''        const S k1i = x[i] + yprev;'''
+
+[[mutation]]
+function = "ode_rk4_step"
+class = "M3"
+intent = "a new intermediate ys = yi (1 + 0.1 x[i]) is the base of the update"
+[[mutation.edit]]
+old = '''        y[i]  = yi + h / S(6) * (k1i + S(2) * k2i + S(2) * k3i + k4i);'''
+new = '''        const S ys  = yi * (S(1) + S(0.1) * x[i]);
+        y[i]  = ys + h / S(6) * (k1i + S(2) * k2i + S(2) * k3i + k4i);'''
+
+[[mutation]]
+function = "ode_rk4_step"
+class = "M4"
+intent = "the carried y_{i-1} is halved when x[i] <= x[i-1]"
+[[mutation.edit]]
+old = '''        yprev = yi;'''
+new = '''        if (x[i] > x[i - 1]) {
+            yprev = yi;
+        } else {
+            yprev = S(0.5) * yi;
+        }'''
+
+[[mutation]]
+function = "ode_rk4_step"
+class = "M5"
+intent = "loop bound N -> N - 1: the last component keeps its pre-state"
+[[mutation.edit]]
+old = '''    for (int i = 1; i < N; ++i) {'''
+new = '''    for (int i = 1; i < N - 1; ++i) {'''
+
+[[mutation]]
+function = "ode_rk4_step"
+class = "M6"
+intent = "the carried y_{i-1} reads the updated y[i] instead of its pre-step snapshot"
+[[mutation.edit]]
+old = '''        yprev = yi;'''
+new = '''        yprev = y[i];'''
+
+[[mutation]]
+function = "ode_rk4_step"
+class = "M7"
+intent = "y[0]'s increment is weighted by ba_weight(0.1 x[0])"
+[[mutation.edit]]
+scope = "file"
+old = '''#include <aad/aad.hpp>'''
+new = '''#include <aad/aad.hpp>
+#include "src/forward/gradbench/ba_weight.hpp"'''
+[[mutation.edit]]
+old = '''    y[0] = y[0] + h / S(6) * (k1 + S(2) * k2 + S(2) * k3 + k4);'''
+new = '''    y[0] = y[0] + h / S(6) * (k1 + S(2) * k2 + S(2) * k3 + k4) * ba_weight(S(0.1) * x[0]);'''
+
+[[mutation]]
+function = "ode_rk4_step"
+class = "M8a"
+intent = "re-indent one line (whitespace only)"
+[[mutation.edit]]
+old = '''    S k3 = x[0];'''
+new = '''        S k3 = x[0];'''
+
+[[mutation]]
+function = "ode_rk4_step"
+class = "M8b"
+intent = "Doxygen @param line extended"
+[[mutation.edit]]
+scope = "file"
+old = '''/// @param h the step size (not differentiated, R7)'''
+new = '''/// @param h the step size, h > 0 (not differentiated, R7)'''
+
+[[mutation]]
+function = "ode_rk4_step"
+class = "M8c"
+intent = "comment line inside the region"
+[[mutation.edit]]
+old = '''    S k2 = x[0];'''
+new = '''    // stages 2-4 start from f_0 as well
+    S k2 = x[0];'''
+
+[[mutation]]
+function = "ode_rk4_step"
+class = "M8d"
+intent = "spaces inside an index"
+[[mutation.edit]]
+old = '''    S k4 = x[0];'''
+new = '''    S k4 = x[ 0 ];'''
+
+# ======================================================================================= ba_reproj (Tier A)
+[[mutation]]
+function = "ba_reproj"
+class = "M1"
+intent = "the distortion's constant term 1 becomes 1.1"
+[[mutation.edit]]
+old = '''    const S dist = S(1) + cam[9] * rsq + cam[10] * rsq * rsq;'''
+new = '''    const S dist = S(1.1) + cam[9] * rsq + cam[10] * rsq * rsq;'''
+
+[[mutation]]
+function = "ba_reproj"
+class = "M2"
+intent = "a sign in the rotated x component's cross product"
+[[mutation.edit]]
+old = '''        y0 = p0 * c + (v1 * p2 - v2 * p1) * s + v0 * vp * (S(1) - c);'''
+new = '''        y0 = p0 * c + (v1 * p2 + v2 * p1) * s + v0 * vp * (S(1) - c);'''
+
+[[mutation]]
+function = "ba_reproj"
+class = "M3"
+intent = "a new intermediate rq = rsq (1 + 0.1 rsq) in the first distortion term"
+[[mutation.edit]]
+old = '''    const S dist = S(1) + cam[9] * rsq + cam[10] * rsq * rsq;'''
+new = '''    const S rq   = rsq * (S(1) + S(0.1) * rsq);
+    const S dist = S(1) + cam[9] * rq + cam[10] * rsq * rsq;'''
+
+[[mutation]]
+function = "ba_reproj"
+class = "M4"
+intent = "the focal length in err[0] is scaled by 1.1 when u0 <= u1"
+[[mutation.edit]]
+old = '''    err[0] = w * (u0 * dist * cam[6] + cam[7] - feat[0]);'''
+new = '''    S sc;
+    if (u0 > u1) {
+        sc = cam[6];
+    } else {
+        sc = S(1.1) * cam[6];
+    }
+    err[0] = w * (u0 * dist * sc + cam[7] - feat[0]);'''
+
+[[mutation]]
+function = "ba_reproj"
+class = "M5"
+intent = "new fixed 3-iteration loop: distortion as a fixed point dist = 1 + k1 rsq dist + k2 rsq^2"
+[[mutation.edit]]
+old = '''    const S dist = S(1) + cam[9] * rsq + cam[10] * rsq * rsq;'''
+new = '''    S dist = S(1);
+    for (int it = 0; it < 3; ++it) {
+        dist = S(1) + cam[9] * rsq * dist + cam[10] * rsq * rsq;
+    }'''
+
+[[mutation]]
+function = "ba_reproj"
+class = "M6"
+intent = "y2 is overwritten by u0; u1 then divides by the updated y2"
+[[mutation.edit]]
+old = '''    const S u0   = y0 / y2;'''
+new = '''    y2 = y0 / y2;
+    const S u0   = y2;'''
+
+[[mutation]]
+function = "ba_reproj"
+class = "M7"
+intent = "the residual weight becomes w ba_weight(0.5 w)"
+[[mutation.edit]]
+scope = "file"
+old = '''#include <aad/aad.hpp>'''
+new = '''#include <aad/aad.hpp>
+#include "src/forward/gradbench/ba_weight.hpp"'''
+[[mutation.edit]]
+old = '''    err[0] = w * (u0 * dist * cam[6] + cam[7] - feat[0]);
+    err[1] = w * (u1 * dist * cam[6] + cam[8] - feat[1]);'''
+new = '''    const S ww = w * ba_weight(S(0.5) * w);
+    err[0] = ww * (u0 * dist * cam[6] + cam[7] - feat[0]);
+    err[1] = ww * (u1 * dist * cam[6] + cam[8] - feat[1]);'''
+
+[[mutation]]
+function = "ba_reproj"
+class = "M8a"
+intent = "re-indent one line (whitespace only)"
+[[mutation.edit]]
+old = '''    const S p0 = X[0] - cam[3];'''
+new = '''      const S p0 = X[0] - cam[3];'''
+
+[[mutation]]
+function = "ba_reproj"
+class = "M8b"
+intent = "Doxygen @param line extended"
+[[mutation.edit]]
+scope = "file"
+old = '''/// @param w the observation's weight (differentiated)'''
+new = '''/// @param w the observation's weight, w > 0 (differentiated)'''
+
+[[mutation]]
+function = "ba_reproj"
+class = "M8c"
+intent = "comment line inside the region"
+[[mutation.edit]]
+old = '''    const S theta2 = cam[0] * cam[0] + cam[1] * cam[1] + cam[2] * cam[2];'''
+new = '''    // squared rotation angle
+    const S theta2 = cam[0] * cam[0] + cam[1] * cam[1] + cam[2] * cam[2];'''
+
+[[mutation]]
+function = "ba_reproj"
+class = "M8d"
+intent = "spaces inside an index"
+[[mutation.edit]]
+old = '''    const S p1 = X[1] - cam[4];'''
+new = '''    const S p1 = X[1] - cam[ 4 ];'''
+
+# ====================================================================================== lorenz_rk4 (Tier B)
+[[mutation]]
+function = "lorenz_rk4"
+class = "M1"
+intent = "stage 2's half step 0.5 becomes 0.45 in x"
+[[mutation.edit]]
+old = '''        const S x2 = x + S(0.5) * h * k1x;'''
+new = '''        const S x2 = x + S(0.45) * h * k1x;'''
+
+[[mutation]]
+function = "lorenz_rk4"
+class = "M2"
+intent = "rho - z becomes rho + z in stage 1"
+[[mutation.edit]]
+old = '''        const S k1y = x * (rho - z) - y;'''
+new = '''        const S k1y = x * (rho + z) - y;'''
+
+[[mutation]]
+function = "lorenz_rk4"
+class = "M3"
+intent = "a new intermediate dz = 0.01 x y h is added to z's update"
+[[mutation.edit]]
+old = '''        z = z + h / S(6) * (k1z + S(2) * k2z + S(2) * k3z + k4z);'''
+new = '''        const S dz = S(0.01) * x * y * h;
+        z = z + h / S(6) * (k1z + S(2) * k2z + S(2) * k3z + k4z) + dz;'''
+
+[[mutation]]
+function = "lorenz_rk4"
+class = "M4"
+intent = "the returned z is scaled by 0.9 when x <= y at the end"
+[[mutation.edit]]
+old = '''    return z;'''
+new = '''    S out;
+    if (x > y) {
+        out = z;
+    } else {
+        out = S(0.9) * z;
+    }
+    return out;'''
+
+[[mutation]]
+function = "lorenz_rk4"
+class = "M5"
+intent = "loop-carried accumulator e += h x, added to the result"
+[[mutation.edit]]
+old = '''    const S h = S(lorenz_dt);'''
+new = '''    const S h = S(lorenz_dt);
+    S e = S(0);'''
+[[mutation.edit]]
+old = '''        z = z + h / S(6) * (k1z + S(2) * k2z + S(2) * k3z + k4z);'''
+new = '''        z = z + h / S(6) * (k1z + S(2) * k2z + S(2) * k3z + k4z);
+        e = e + h * x;'''
+[[mutation.edit]]
+old = '''    return z;'''
+new = '''    return z + S(0.1) * e;'''
+
+[[mutation]]
+function = "lorenz_rk4"
+class = "M6"
+intent = "x is overwritten by stage 4's x; the step's final update reads the updated x"
+[[mutation.edit]]
+old = '''        const S x4 = x + h * k3x;'''
+new = '''        x = x + h * k3x;
+        const S x4 = x;'''
+
+[[mutation]]
+function = "lorenz_rk4"
+class = "M7"
+intent = "the result is weighted by ba_weight(0.01 x)"
+[[mutation.edit]]
+scope = "file"
+old = '''#include <aad/aad.hpp>'''
+new = '''#include <aad/aad.hpp>
+#include "src/forward/gradbench/ba_weight.hpp"'''
+[[mutation.edit]]
+old = '''    return z;'''
+new = '''    return z * ba_weight(S(0.01) * x);'''
+
+[[mutation]]
+function = "lorenz_rk4"
+class = "M8a"
+intent = "re-wrap one declaration (whitespace only)"
+[[mutation.edit]]
+old = '''    S y = y0;'''
+new = '''    S y =
+        y0;'''
+
+[[mutation]]
+function = "lorenz_rk4"
+class = "M8b"
+intent = "Doxygen @return line extended"
+[[mutation.edit]]
+scope = "file"
+old = '''/// @return @f$z(N\Delta t)@f$'''
+new = '''/// @return @f$z(N\Delta t)@f$, the third state component'''
+
+[[mutation]]
+function = "lorenz_rk4"
+class = "M8c"
+intent = "comment line inside the region"
+[[mutation.edit]]
+old = '''    S x = x0;'''
+new = '''    // state
+    S x = x0;'''
+
+[[mutation]]
+function = "lorenz_rk4"
+class = "M8d"
+intent = "a space before a semicolon"
+[[mutation.edit]]
+old = '''    S z = z0;'''
+new = '''    S z = z0 ;'''
+
+# ================================================================================= stencil_inplace (Tier B)
+[[mutation]]
+function = "stencil_inplace"
+class = "M1"
+intent = "the averaging weight 0.25 becomes 0.24"
+[[mutation.edit]]
+old = '''                u[k] = S(0.25) * (uw + ue + us + un - h2 * f[k]);'''
+new = '''                u[k] = S(0.24) * (uw + ue + us + un - h2 * f[k]);'''
+
+[[mutation]]
+function = "stencil_inplace"
+class = "M2"
+intent = "the source term's sign"
+[[mutation.edit]]
+old = '''                u[k] = S(0.25) * (uw + ue + us + un - h2 * f[k]);'''
+new = '''                u[k] = S(0.25) * (uw + ue + us + un + h2 * f[k]);'''
+
+[[mutation]]
+function = "stencil_inplace"
+class = "M3"
+intent = "a new intermediate fk = f[k] (1 + 0.1 uw) replaces f[k]"
+[[mutation.edit]]
+old = '''                u[k] = S(0.25) * (uw + ue + us + un - h2 * f[k]);'''
+new = '''                const S fk = f[k] * (S(1) + S(0.1) * uw);
+                u[k] = S(0.25) * (uw + ue + us + un - h2 * fk);'''
+
+[[mutation]]
+function = "stencil_inplace"
+class = "M4"
+intent = "weight 0.2 instead of 0.25 where the west neighbour is not larger than the east one"
+[[mutation.edit]]
+old = '''                u[k] = S(0.25) * (uw + ue + us + un - h2 * f[k]);'''
+new = '''                if (uw > ue) {
+                    u[k] = S(0.25) * (uw + ue + us + un - h2 * f[k]);
+                } else {
+                    u[k] = S(0.2) * (uw + ue + us + un - h2 * f[k]);
+                }'''
+
+[[mutation]]
+function = "stencil_inplace"
+class = "M5"
+intent = "loop-carried value along each row: u[k] gains 0.01 times the previous cell's new value"
+[[mutation.edit]]
+old = '''        for (int r = 0; r < n; ++r) {'''
+new = '''        for (int r = 0; r < n; ++r) {
+            S carry = S(0);'''
+[[mutation.edit]]
+old = '''                u[k] = S(0.25) * (uw + ue + us + un - h2 * f[k]);'''
+new = '''                u[k] = S(0.25) * (uw + ue + us + un - h2 * f[k]) + S(0.01) * carry;
+                carry = u[k];'''
+
+[[mutation]]
+function = "stencil_inplace"
+class = "M6"
+intent = "a second in-place relaxation of u[k] reads the value just written"
+[[mutation.edit]]
+old = '''                u[k] = S(0.25) * (uw + ue + us + un - h2 * f[k]);'''
+new = '''                u[k] = S(0.25) * (uw + ue + us + un - h2 * f[k]);
+                u[k] = S(0.5) * (u[k] + uw);'''
+
+[[mutation]]
+function = "stencil_inplace"
+class = "M7"
+intent = "the source term is weighted by ba_weight(0.1 u[k]) of the pre-update value"
+[[mutation.edit]]
+scope = "file"
+old = '''#include <aad/aad.hpp>'''
+new = '''#include <aad/aad.hpp>
+#include "src/forward/gradbench/ba_weight.hpp"'''
+[[mutation.edit]]
+old = '''                u[k] = S(0.25) * (uw + ue + us + un - h2 * f[k]);'''
+new = '''                u[k] = S(0.25) * (uw + ue + us + un - h2 * f[k] * ba_weight(S(0.1) * u[k]));'''
+
+[[mutation]]
+function = "stencil_inplace"
+class = "M8a"
+intent = "re-wrap one statement (whitespace only)"
+[[mutation.edit]]
+old = '''                const int k = r * n + c;'''
+new = '''                const int k =
+                    r * n + c;'''
+
+[[mutation]]
+function = "stencil_inplace"
+class = "M8b"
+intent = "Doxygen @param line extended"
+[[mutation.edit]]
+scope = "file"
+old = '''/// @param f the right-hand side at the interior cells (differentiated)'''
+new = '''/// @param f the right-hand side at the interior cells, row-major (differentiated)'''
+
+[[mutation]]
+function = "stencil_inplace"
+class = "M8c"
+intent = "comment line inside the region"
+[[mutation.edit]]
+old = '''    const S h2 = S(1) / S((n + 1) * (n + 1));'''
+new = '''    // squared grid spacing
+    const S h2 = S(1) / S((n + 1) * (n + 1));'''
+
+[[mutation]]
+function = "stencil_inplace"
+class = "M8d"
+intent = "spaces removed around operators"
+[[mutation.edit]]
+old = '''                const int k = r * n + c;'''
+new = '''                const int k = r*n + c;'''
+
+# =================================================================================== piecewise_mix (Tier B)
+[[mutation]]
+function = "piecewise_mix"
+class = "M1"
+intent = "the else arm's constant 0 becomes 0.5"
+[[mutation.edit]]
+old = '''        e = S(0);'''
+new = '''        e = S(0.5);'''
+
+[[mutation]]
+function = "piecewise_mix"
+class = "M2"
+intent = "atan2's arguments swapped"
+[[mutation.edit]]
+old = '''    const S th = aad::atan2(y, x);'''
+new = '''    const S th = aad::atan2(x, y);'''
+
+[[mutation]]
+function = "piecewise_mix"
+class = "M3"
+intent = "a new intermediate q = 0.1 r d is added to the result"
+[[mutation.edit]]
+old = '''    return r * lo + th * hi2 + d * lo2 + hi * e;'''
+new = '''    const S q = S(0.1) * r * d;
+    return r * lo + th * hi2 + d * lo2 + hi * e + q;'''
+
+[[mutation]]
+function = "piecewise_mix"
+class = "M4"
+intent = "d is halved when z <= y"
+[[mutation.edit]]
+old = '''    const S d  = aad::abs(z - x);'''
+new = '''    S d;
+    if (z > y) {
+        d = aad::abs(z - x);
+    } else {
+        d = S(0.5) * aad::abs(z - x);
+    }'''
+
+[[mutation]]
+function = "piecewise_mix"
+class = "M5"
+intent = "new fixed 3-iteration loop: Heron steps take r towards sqrt(x^2 + y^2 + 1)"
+[[mutation.edit]]
+old = '''    const S r  = aad::hypot(x, y);'''
+new = '''    S r = aad::hypot(x, y);
+    for (int i = 0; i < 3; ++i) {
+        r = S(0.5) * (r + (x * x + y * y + S(1)) / r);
+    }'''
+
+[[mutation]]
+function = "piecewise_mix"
+class = "M6"
+intent = "the excess e is computed in place in d; the d * lo2 term reads the updated d"
+[[mutation.edit]]
+old = '''    const S d  = aad::abs(z - x);'''
+new = '''    S d  = aad::abs(z - x);'''
+[[mutation.edit]]
+old = '''    S e;
+    if (d >= r) {
+        e = d - r;
+    } else {
+        e = S(0);
+    }
+    return r * lo + th * hi2 + d * lo2 + hi * e;'''
+new = '''    if (d >= r) {
+        d = d - r;
+    } else {
+        d = S(0);
+    }
+    return r * lo + th * hi2 + d * lo2 + hi * d;'''
+
+[[mutation]]
+function = "piecewise_mix"
+class = "M7"
+intent = "the last term is weighted by ba_weight(0.5 z)"
+[[mutation.edit]]
+scope = "file"
+old = '''#include <aad/aad.hpp>'''
+new = '''#include <aad/aad.hpp>
+#include "src/forward/gradbench/ba_weight.hpp"'''
+[[mutation.edit]]
+old = '''    return r * lo + th * hi2 + d * lo2 + hi * e;'''
+new = '''    return r * lo + th * hi2 + d * lo2 + hi * e * ba_weight(S(0.5) * z);'''
+
+[[mutation]]
+function = "piecewise_mix"
+class = "M8a"
+intent = "re-indent one line (whitespace only)"
+[[mutation.edit]]
+old = '''    S lo2;'''
+new = '''      S lo2;'''
+
+[[mutation]]
+function = "piecewise_mix"
+class = "M8b"
+intent = "Doxygen @return line extended"
+[[mutation.edit]]
+scope = "file"
+old = '''/// @return the combined value'''
+new = '''/// @return the combined value (continuous, piecewise smooth)'''
+
+[[mutation]]
+function = "piecewise_mix"
+class = "M8c"
+intent = "comment line inside the region"
+[[mutation.edit]]
+old = '''    S hi2;'''
+new = '''    // the larger of y and z
+    S hi2;'''
+
+[[mutation]]
+function = "piecewise_mix"
+class = "M8d"
+intent = "spaces inside a call's parentheses"
+[[mutation.edit]]
+old = '''    const S lo = aad::min(x, y);'''
+new = '''    const S lo = aad::min( x, y );'''
+
+# ================================================================================== libor_pathwise (Tier B)
+[[mutation]]
+function = "libor_pathwise"
+class = "M1"
+intent = "the drift's 0.5 v^2 becomes 0.45 v^2"
+[[mutation.edit]]
+old = '''            L[i] = L[i] * aad::exp((v * sum - S(0.5) * v * v) * delta + v * sqh * Z[n]);'''
+new = '''            L[i] = L[i] * aad::exp((v * sum - S(0.45) * v * v) * delta + v * sqh * Z[n]);'''
+
+[[mutation]]
+function = "libor_pathwise"
+class = "M2"
+intent = "discount factors multiply by (1 - delta L) instead of dividing by (1 + delta L)"
+[[mutation.edit]]
+old = '''        B[j + 1] = B[j] / (S(1) + delta * L[j]);'''
+new = '''        B[j + 1] = B[j] * (S(1) - delta * L[j]);'''
+
+[[mutation]]
+function = "libor_pathwise"
+class = "M3"
+intent = "a new intermediate vv = v (1 + 0.1 v) in the drift sum"
+[[mutation.edit]]
+old = '''            const S v = lam[i - n - 1];'''
+new = '''            const S v = lam[i - n - 1];
+            const S vv = v * (S(1) + S(0.1) * v);'''
+[[mutation.edit]]
+old = '''            sum = sum + v * delta * L[i] / (S(1) + delta * L[i]);'''
+new = '''            sum = sum + vv * delta * L[i] / (S(1) + delta * L[i]);'''
+
+[[mutation]]
+function = "libor_pathwise"
+class = "M4"
+intent = "the time-0 discount uses 0.9 delta where L[n] <= L[n + 1]"
+[[mutation.edit]]
+old = '''        disc = disc / (S(1) + delta * L[n]);'''
+new = '''        if (L[n] > L[n + 1]) {
+            disc = disc / (S(1) + delta * L[n]);
+        } else {
+            disc = disc / (S(1) + S(0.9) * delta * L[n]);
+        }'''
+
+[[mutation]]
+function = "libor_pathwise"
+class = "M5"
+intent = "loop bound: each swap is one quarter shorter"
+[[mutation.edit]]
+old = '''        for (int i = Nmat; i < Nmat + len; ++i) {'''
+new = '''        for (int i = Nmat; i < Nmat + len - 1; ++i) {'''
+
+[[mutation]]
+function = "libor_pathwise"
+class = "M6"
+intent = "the drift sum reads L[i] after its in-place update instead of before"
+[[mutation.edit]]
+old = '''            sum = sum + v * delta * L[i] / (S(1) + delta * L[i]);
+            L[i] = L[i] * aad::exp((v * sum - S(0.5) * v * v) * delta + v * sqh * Z[n]);'''
+new = '''            L[i] = L[i] * aad::exp((v * sum - S(0.5) * v * v) * delta + v * sqh * Z[n]);
+            sum = sum + v * delta * L[i] / (S(1) + delta * L[i]);'''
+
+[[mutation]]
+function = "libor_pathwise"
+class = "M7"
+intent = "the discounted payoff is weighted by ba_weight(0.1 L[0])"
+[[mutation.edit]]
+scope = "file"
+old = '''#include <aad/aad.hpp>'''
+new = '''#include <aad/aad.hpp>
+#include "src/forward/gradbench/ba_weight.hpp"'''
+[[mutation.edit]]
+old = '''    return disc * payoff;'''
+new = '''    return disc * payoff * ba_weight(S(0.1) * L[0]);'''
+
+[[mutation]]
+function = "libor_pathwise"
+class = "M8a"
+intent = "re-wrap one declaration (whitespace only)"
+[[mutation.edit]]
+old = '''    const S sqh = aad::sqrt(delta);'''
+new = '''    const S sqh =
+        aad::sqrt(delta);'''
+
+[[mutation]]
+function = "libor_pathwise"
+class = "M8b"
+intent = "Doxygen @return line extended"
+[[mutation.edit]]
+scope = "file"
+old = '''/// @return the path's discounted portfolio payoff'''
+new = '''/// @return the path's discounted portfolio payoff (one Monte Carlo sample)'''
+
+[[mutation]]
+function = "libor_pathwise"
+class = "M8c"
+intent = "comment line inside the region"
+[[mutation.edit]]
+old = '''    S payoff = S(0);'''
+new = '''    // sum of the in-the-money swaption values
+    S payoff = S(0);'''
+
+[[mutation]]
+function = "libor_pathwise"
+class = "M8d"
+intent = "spaces inside a call's parentheses"
+[[mutation.edit]]
+old = '''    S disc = S(1);'''
+new = '''    S disc = S( 1 );'''
+
+# ========================================================================================== debye3 (Tier C)
+[[mutation]]
+function = "debye3"
+class = "M1"
+intent = "the Chebyshev arm's linear coefficient 0.375 becomes 0.37"
+[[mutation.edit]]
+old = '''        return d0 - S(0.375) * x;'''
+new = '''        return d0 - S(0.37) * x;'''
+
+[[mutation]]
+function = "debye3"
+class = "M2"
+intent = "the series arm adds the exponential tail instead of subtracting it"
+[[mutation.edit]]
+old = '''        return S(val_infinity) / (x * x * x) - S(3.0) * sum * ex;'''
+new = '''        return S(val_infinity) / (x * x * x) + S(3.0) * sum * ex;'''
+
+[[mutation]]
+function = "debye3"
+class = "M3"
+intent = "a new intermediate x4 = 0.01 x^4 joins the large-x polynomial"
+[[mutation.edit]]
+old = '''        const S sum = S(6.0) + S(6.0) * x + S(3.0) * x * x + x3;'''
+new = '''        const S x4 = S(0.01) * x3 * x;
+        const S sum = S(6.0) + S(6.0) * x + S(3.0) * x * x + x3 + x4;'''
+
+[[mutation]]
+function = "debye3"
+class = "M4"
+intent = "the Chebyshev arm scales d0 by 0.99 below x = 2"
+[[mutation.edit]]
+old = '''        return d0 - S(0.375) * x;'''
+new = '''        if (x > S(2.0)) {
+            return d0 - S(0.375) * x;
+        }
+        return S(0.99) * d0 - S(0.375) * x;'''
+
+[[mutation]]
+function = "debye3"
+class = "M5"
+intent = "loop bound: the series loop stops before its last term"
+[[mutation.edit]]
+old = '''        for (int i = nexp; i >= 1; i--) {'''
+new = '''        for (int i = nexp; i >= 2; i--) {'''
+
+[[mutation]]
+function = "debye3"
+class = "M6"
+intent = "the large-x polynomial overwrites x3; the final division reads the updated x3"
+[[mutation.edit]]
+old = '''        const S x3 = x * x * x;
+        const S sum = S(6.0) + S(6.0) * x + S(3.0) * x * x + x3;
+        return (S(val_infinity) - S(3.0) * sum * aad::exp(-x)) / x3;'''
+new = '''        S x3 = x * x * x;
+        x3 = S(6.0) + S(6.0) * x + S(3.0) * x * x + x3;
+        return (S(val_infinity) - S(3.0) * x3 * aad::exp(-x)) / x3;'''
+
+[[mutation]]
+function = "debye3"
+class = "M7"
+intent = "the Chebyshev arm's result is weighted by ba_weight(0.01 x)"
+[[mutation.edit]]
+scope = "file"
+old = '''#include <aad/aad.hpp>'''
+new = '''#include <aad/aad.hpp>
+#include "src/forward/gradbench/ba_weight.hpp"'''
+[[mutation.edit]]
+old = '''        return d0 - S(0.375) * x;'''
+new = '''        return (d0 - S(0.375) * x) * ba_weight(S(0.01) * x);'''
+
+[[mutation]]
+function = "debye3"
+class = "M8a"
+intent = "re-wrap one declaration (whitespace only)"
+[[mutation.edit]]
+old = '''        const S y2 = S(2.0) * y;'''
+new = '''        const S y2 =
+            S(2.0) * y;'''
+
+[[mutation]]
+function = "debye3"
+class = "M8b"
+intent = "Doxygen @return line extended"
+[[mutation.edit]]
+scope = "file"
+old = '''/// @return @f$D_3(x)@f$'''
+new = '''/// @return @f$D_3(x)@f$, the third Debye function'''
+
+[[mutation]]
+function = "debye3"
+class = "M8c"
+intent = "comment line inside the region"
+[[mutation.edit]]
+old = '''    if (x < S(0.0)) {'''
+new = '''    // negative arguments are outside the domain
+    if (x < S(0.0)) {'''
+
+[[mutation]]
+function = "debye3"
+class = "M8d"
+intent = "spaces removed around an operator"
+[[mutation.edit]]
+old = '''        const S y2 = S(2.0) * y;'''
+new = '''        const S y2 = S(2.0)*y;'''
+
+# ======================================================================================== eos_dTdm (Tier C)
+[[mutation]]
+function = "eos_dTdm"
+class = "M1"
+intent = "dT/dV scaled by 0.9 in the Debye arm"
+[[mutation.edit]]
+old = '''    const S dTdV = -gamma * T / V;'''
+new = '''    const S dTdV = -S(0.9) * gamma * T / V;'''
+
+[[mutation]]
+function = "eos_dTdm"
+class = "M2"
+intent = "a sign in the Debye arm's denominator"
+[[mutation.edit]]
+old = '''         / (rho / V * eos_dP(rho, T, phase, 0) - dTdV * eos_dP(rho, T, phase, 1));'''
+new = '''         / (rho / V * eos_dP(rho, T, phase, 0) + dTdV * eos_dP(rho, T, phase, 1));'''
+
+[[mutation]]
+function = "eos_dTdm"
+class = "M3"
+intent = "a new intermediate Vs = V (1 + 1e-5 T) in the Grueneisen parameter"
+[[mutation.edit]]
+old = '''    const S gamma = S(gammainf) + S(gamma0 - gammainf) * aad::pow(V / S(V0), S(beta));'''
+new = '''    const S Vs = V * (S(1) + S(1e-5) * T);
+    const S gamma = S(gammainf) + S(gamma0 - gammainf) * aad::pow(Vs / S(V0), S(beta));'''
+
+[[mutation]]
+function = "eos_dTdm"
+class = "M4"
+intent = "dT/dV scaled by 0.95 at or below 1000 K"
+[[mutation.edit]]
+old = '''    const S dTdV = -gamma * T / V;'''
+new = '''    S dTdV;
+    if (T > S(1000)) {
+        dTdV = -gamma * T / V;
+    } else {
+        dTdV = -S(0.95) * gamma * T / V;
+    }'''
+
+[[mutation]]
+function = "eos_dTdm"
+class = "M5"
+intent = "new fixed 2-iteration loop with carried gamma: gamma <- gamma (1 + 0.01 gamma)"
+[[mutation.edit]]
+old = '''    const S gamma = S(gammainf) + S(gamma0 - gammainf) * aad::pow(V / S(V0), S(beta));'''
+new = '''    S gamma = S(gammainf) + S(gamma0 - gammainf) * aad::pow(V / S(V0), S(beta));
+    for (int it = 0; it < 2; ++it) {
+        gamma = gamma * (S(1) + S(0.01) * gamma);
+    }'''
+
+[[mutation]]
+function = "eos_dTdm"
+class = "M6"
+intent = "V is overwritten by dT/dV; the denominator's rho / V reads the updated V"
+[[mutation.edit]]
+old = '''    const S V = S(mmol) / rho;'''
+new = '''    S V = S(mmol) / rho;'''
+[[mutation.edit]]
+old = '''    const S dTdV = -gamma * T / V;'''
+new = '''    V = -gamma * T / V;
+    const S dTdV = V;'''
+
+[[mutation]]
+function = "eos_dTdm"
+class = "M7"
+intent = "dT/dV weighted by debye3(300 / T)"
+[[mutation.edit]]
+scope = "file"
+old = '''#include "src/forward/tierC/eos_dP.hpp"'''
+new = '''#include "src/forward/tierC/eos_dP.hpp"
+#include "src/forward/tierC/debye3.hpp"'''
+[[mutation.edit]]
+old = '''    const S dTdV = -gamma * T / V;'''
+new = '''    const S dTdV = -gamma * T / V * debye3(S(300) / T);'''
+
+[[mutation]]
+function = "eos_dTdm"
+class = "M8a"
+intent = "re-wrap one condition (whitespace only)"
+[[mutation.edit]]
+old = '''    if (thermal == 0) {'''
+new = '''    if (thermal ==
+        0) {'''
+
+[[mutation]]
+function = "eos_dTdm"
+class = "M8b"
+intent = "Doxygen @return line extended"
+[[mutation.edit]]
+scope = "file"
+old = '''/// @return dT/dm in K/g'''
+new = '''/// @return dT/dm in K/g (zero for isothermal phases)'''
+
+[[mutation]]
+function = "eos_dTdm"
+class = "M8c"
+intent = "comment line inside the region"
+[[mutation.edit]]
+old = '''    const S V = S(mmol) / rho;'''
+new = '''    // molar volume
+    const S V = S(mmol) / rho;'''
+
+[[mutation]]
+function = "eos_dTdm"
+class = "M8d"
+intent = "spaces removed around an operator"
+[[mutation.edit]]
+old = '''    const S V = S(mmol) / rho;'''
+new = '''    const S V = S(mmol)/rho;'''
+
+# ======================================================================================= hydro_rhs (Tier C)
+[[mutation]]
+function = "hydro_rhs"
+class = "M1"
+intent = "dr/dm's numerator 1 becomes 1.1 (inside-out arm)"
+[[mutation.edit]]
+old = '''        dydx[0] = S(1) / (S(4 * pi) * (y[0] * y[0]) * rho);'''
+new = '''        dydx[0] = S(1.1) / (S(4 * pi) * (y[0] * y[0]) * rho);'''
+
+[[mutation]]
+function = "hydro_rhs"
+class = "M2"
+intent = "Mtot - x becomes Mtot + x in the outside-in pressure gradient"
+[[mutation.edit]]
+old = '''        dydx[1] = S(G) * (Mtot - x) / (S(4 * pi) * aad::pow(y[0], S(4)));'''
+new = '''        dydx[1] = S(G) * (Mtot + x) / (S(4 * pi) * aad::pow(y[0], S(4)));'''
+
+[[mutation]]
+function = "hydro_rhs"
+class = "M3"
+intent = "a new intermediate rs = rho (1 + 1e-6 T) in dr/dm (inside-out arm)"
+[[mutation.edit]]
+old = '''        dydx[0] = S(1) / (S(4 * pi) * (y[0] * y[0]) * rho);'''
+new = '''        const S rs = rho * (S(1) + S(1e-6) * y[2]);
+        dydx[0] = S(1) / (S(4 * pi) * (y[0] * y[0]) * rs);'''
+
+[[mutation]]
+function = "hydro_rhs"
+class = "M4"
+intent = "the inside-out pressure gradient is scaled by 0.9 in the inner half of the mass"
+[[mutation.edit]]
+old = '''        dydx[1] = S(-G) * x / (S(4 * pi) * aad::pow(y[0], S(4)));'''
+new = '''        if (x > S(0.5) * Mtot) {
+            dydx[1] = S(-G) * x / (S(4 * pi) * aad::pow(y[0], S(4)));
+        } else {
+            dydx[1] = S(-0.9 * G) * x / (S(4 * pi) * aad::pow(y[0], S(4)));
+        }'''
+
+[[mutation]]
+function = "hydro_rhs"
+class = "M5"
+intent = "new fixed 3-iteration loop with carried factor f *= 1 + 0.01 x / Mtot on the inside-out pressure gradient"
+[[mutation.edit]]
+old = '''        dydx[1] = S(-G) * x / (S(4 * pi) * aad::pow(y[0], S(4)));'''
+new = '''        S f = S(1);
+        for (int it = 0; it < 3; ++it) {
+            f = f * (S(1) + S(0.01) * x / Mtot);
+        }
+        dydx[1] = S(-G) * x * f / (S(4 * pi) * aad::pow(y[0], S(4)));'''
+
+[[mutation]]
+function = "hydro_rhs"
+class = "M6"
+intent = "rho is updated in place (x 1.01) in the inside-out arm; dT/dm and the returned density read the update"
+[[mutation.edit]]
+old = '''    const S rho = eos_density(y[1], y[2], rho_guess, phase);'''
+new = '''    S rho = eos_density(y[1], y[2], rho_guess, phase);'''
+[[mutation.edit]]
+old = '''        dydx[2] = eos_dTdm(x, y[0], rho, y[2], phase);'''
+new = '''        rho = S(1.01) * rho;
+        dydx[2] = eos_dTdm(x, y[0], rho, y[2], phase);'''
+
+[[mutation]]
+function = "hydro_rhs"
+class = "M7"
+intent = "the inside-out dT/dm is weighted by debye3(300 / T)"
+[[mutation.edit]]
+scope = "file"
+old = '''#include "src/forward/tierC/eos_dTdm.hpp"'''
+new = '''#include "src/forward/tierC/eos_dTdm.hpp"
+#include "src/forward/tierC/debye3.hpp"'''
+[[mutation.edit]]
+old = '''        dydx[2] = eos_dTdm(x, y[0], rho, y[2], phase);'''
+new = '''        dydx[2] = eos_dTdm(x, y[0], rho, y[2], phase) * debye3(S(300) / y[2]);'''
+
+[[mutation]]
+function = "hydro_rhs"
+class = "M8a"
+intent = "re-wrap one condition (whitespace only)"
+[[mutation.edit]]
+old = '''    if (dir > 0) {'''
+new = '''    if (dir >
+        0) {'''
+
+[[mutation]]
+function = "hydro_rhs"
+class = "M8b"
+intent = "Doxygen @return line extended"
+[[mutation.edit]]
+scope = "file"
+old = '''/// @return the density in g/cm³ (NaN if the inversion failed)'''
+new = '''/// @return the density in g/cm³ (NaN if the inversion failed, see eos_density)'''
+
+[[mutation]]
+function = "hydro_rhs"
+class = "M8c"
+intent = "comment line inside the region"
+[[mutation.edit]]
+old = '''        // derivs_m3: inside-out against the enclosed mass'''
+new = '''        // derivs_m3: inside-out against the enclosed mass
+        // (MAGRATHEA's derivs_m3)'''
+
+[[mutation]]
+function = "hydro_rhs"
+class = "M8d"
+intent = "a space before a semicolon"
+[[mutation.edit]]
+old = '''    return rho;'''
+new = '''    return rho ;'''

@@ -1,0 +1,1267 @@
+$ g++ -std=c++20 -O2 -Wall -Wextra -I/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/include -I/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0 -I/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests -I/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint -I/home/andrew/GitHub/tad/study/hidden_tests/tierB /home/andrew/GitHub/tad/study/hidden_tests/tierB/test_piecewise_mix.cpp -o /tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/hidden_piecewise_mix
+
+
+$ hidden_piecewise_mix -tc='hidden V1: *' -r=xml
+<?xml version="1.0" encoding="UTF-8"?>
+<doctest binary="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/hidden_piecewise_mix" version="2.4.12">
+  <Options order_by="file" rand_seed="0" first="0" last="4294967295" abort_after="0" subcase_filter_levels="2147483647" case_sensitive="false" no_throw="false" no_skip="false"/>
+  <TestSuite>
+    <TestCase name="hidden V1: piecewise_mix" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierB/test_piecewise_mix.cpp" line="11">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          7.862e-11 &lt;= 1e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 0 component 0 x=0.217068 fd=0.045289 ad=0.045289 tangent rounding r=3.46945e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          6.36095e-10 &lt;= 3.728e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 0 component 1 x=0.0361052 fd=3.728 ad=3.728 tangent rounding r=4.44089e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          6.93889e-17 &lt;= 1e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 0 component 2 x=-1.48359 fd=-0.0722105 ad=-0.0722105 tangent rounding r=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          9.22107e-11 &lt;= 3.2586e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 1 component 0 x=0.242509 fd=3.2586 ad=3.2586 tangent rounding r=8.88178e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          2.22971e-11 &lt;= 1.44825e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 1 component 1 x=0.936416 fd=1.44825 ad=1.44825 tangent rounding r=4.44089e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          4.21885e-15 &lt;= 1.17892e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 1 component 2 x=-1.50397 fd=-1.17892 ad=-1.17892 tangent rounding r=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          4.05422e-11 &lt;= 2.04113e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 2 component 0 x=-0.388343 fd=2.04113 ad=2.04113 tangent rounding r=4.44089e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          1.47615e-12 &lt;= 1.25049e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 2 component 1 x=1.97815 fd=1.23424 ad=1.23424 tangent rounding r=2.22045e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          0 &lt;= 1.25049e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 2 component 2 x=-0.0899966 fd=-0.388343 ad=-0.388343 tangent rounding r=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          4.68381e-12 &lt;= 2.1257e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 3 component 0 x=0.111925 fd=-2.1257 ad=-2.1257 tangent rounding r=8.88178e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          1.37401e-12 &lt;= 4.15023e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 3 component 1 x=-1.81776 fd=4.15023 ad=4.15023 tangent rounding r=8.88178e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          1.44329e-14 &lt;= 2.04919e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 3 component 2 x=-0.383205 fd=0.308457 ad=0.308457 tangent rounding r=6.66134e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          3.93219e-12 &lt;= 2.99083e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 4 component 0 x=1.98164 fd=-1.87752 ad=-1.87752 tangent rounding r=6.66134e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          1.28848e-11 &lt;= 6.59371e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 4 component 1 x=-0.859581 fd=6.59371 ad=6.59371 tangent rounding r=8.88178e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          7.10543e-15 &lt;= 2.99083e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 4 component 2 x=-1.7024 fd=1.71916 ad=1.71916 tangent rounding r=2.22045e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          2.53784e-11 &lt;= 2.15055e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 5 component 0 x=0.886901 fd=1.26627 ad=1.26627 tangent rounding r=6.66134e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          7.56639e-12 &lt;= 2.21966e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 5 component 1 x=1.79189 fd=2.21966 ad=2.21966 tangent rounding r=4.44089e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          8.77076e-15 &lt;= 2.15055e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 5 component 2 x=1.25593 fd=0.886901 ad=0.886901 tangent rounding r=2.22045e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          1.16849e-11 &lt;= 2.47514e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 6 component 0 x=0.841438 fd=2.47514 ad=2.47514 tangent rounding r=4.44089e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          3.47842e-11 &lt;= 1.84585e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 6 component 1 x=0.961154 fd=1.84585 ad=1.84585 tangent rounding r=4.44089e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          6.66134e-16 &lt;= 1.15121e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 6 component 2 x=0.700331 fd=-0.841438 ad=-0.841438 tangent rounding r=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          2.1151e-11 &lt;= 1.01911e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 7 component 0 x=1.56892 fd=-0.516519 ad=-0.516519 tangent rounding r=2.22045e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          2.10454e-11 &lt;= 3.64479e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 7 component 1 x=0.570364 fd=3.64479 ad=3.64479 tangent rounding r=4.44089e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          3.55271e-15 &lt;= 1.01911e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 7 component 2 x=1.98375 fd=0.91905 ad=0.91905 tangent rounding r=4.44089e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          4.68527e-11 &lt;= 2.64048e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 8 component 0 x=0.5 fd=2.64048 ad=2.64048 tangent rounding r=4.44089e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          1.07094e-11 &lt;= 1.89686e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 8 component 1 x=1.2 fd=1.89686 ad=1.89686 tangent rounding r=2.22045e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          4.4964e-15 &lt;= 1.41563e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 8 component 2 x=-0.7 fd=-0.5 ad=-0.5 tangent rounding r=1.11022e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          1.22036e-12 &lt;= 5.47626e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 9 component 0 x=-1.3 fd=5.47626 ad=5.47626 tangent rounding r=8.88178e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          3.73239e-11 &lt;= 1.57367e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 9 component 1 x=0.8 fd=1.57367 ad=1.57367 tangent rounding r=2.22045e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          4.44089e-15 &lt;= 1.3e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 9 component 2 x=0.4 fd=-1.3 ad=-1.3 tangent rounding r=6.66134e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          1.31161e-11 &lt;= 1e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 10 component 0 x=1.5 fd=-0.866788 ad=-0.866788 tangent rounding r=1.11022e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          2.6942e-11 &lt;= 3.20672e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 10 component 1 x=-0.6 fd=3.20672 ad=3.20672 tangent rounding r=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          3.77476e-15 &lt;= 1e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 10 component 2 x=0.9 fd=0.219494 ad=0.219494 tangent rounding r=3.88578e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          4.46796e-11 &lt;= 3.11395e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 11 component 0 x=-0.4 fd=1.4862 ad=1.4862 tangent rounding r=2.22045e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          4.81526e-11 &lt;= 5.00154e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 11 component 1 x=-1.1 fd=5.00154 ad=5.00154 tangent rounding r=8.88178e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          8.21565e-15 &lt;= 3.11395e-06
+        </Expanded>
+        <Info>
+          V1 hidden:piecewise_mix point 11 component 2 x=1.6 fd=-0.959048 ad=-0.959048 tangent rounding r=2.22045e-16
+        </Info>
+      </Expression>
+      <Message type="WARNING" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="170">
+        <Text>
+          V1 max rel err 1.70627e-10 (hidden:piecewise_mix, 12 points)
+        </Text>
+      </Message>
+      <OverallResultsAsserts successes="36" failures="0" test_case_success="true"/>
+    </TestCase>
+    <TestCase name="hidden V2: piecewise_mix" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierB/test_piecewise_mix.cpp" line="11" skipped="true"/>
+    <TestCase name="hidden V3: piecewise_mix" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierB/test_piecewise_mix.cpp" line="11" skipped="true"/>
+  </TestSuite>
+  <OverallResultsAsserts successes="36" failures="0"/>
+  <OverallResultsTestCases successes="1" failures="0" skipped="2"/>
+</doctest>
+
+$ hidden_piecewise_mix -tc='hidden V2: *' -r=xml
+<?xml version="1.0" encoding="UTF-8"?>
+<doctest binary="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/hidden_piecewise_mix" version="2.4.12">
+  <Options order_by="file" rand_seed="0" first="0" last="4294967295" abort_after="0" subcase_filter_levels="2147483647" case_sensitive="false" no_throw="false" no_skip="false"/>
+  <TestSuite>
+    <TestCase name="hidden V1: piecewise_mix" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierB/test_piecewise_mix.cpp" line="11" skipped="true"/>
+    <TestCase name="hidden V2: piecewise_mix" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierB/test_piecewise_mix.cpp" line="11">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          5.55112e-17 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:piecewise_mix point 0 &lt;ybar,ydot>=-0.46496 &lt;xbar,xdot>=-0.46496 tangent rounding d=1.66533e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          5.55112e-17 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:piecewise_mix point 1 &lt;ybar,ydot>=-0.177412 &lt;xbar,xdot>=-0.177412 tangent rounding d=4.44089e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          1.11022e-16 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:piecewise_mix point 2 &lt;ybar,ydot>=-0.681101 &lt;xbar,xdot>=-0.681101 tangent rounding d=1.11022e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          4.16334e-17 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:piecewise_mix point 3 &lt;ybar,ydot>=0.0462552 &lt;xbar,xdot>=0.0462552 tangent rounding d=4.09395e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          0 &lt;= 1.41563e-12
+        </Expanded>
+        <Info>
+          V2 hidden:piecewise_mix point 4 &lt;ybar,ydot>=-1.41563 &lt;xbar,xdot>=-1.41563 tangent rounding d=4.70557e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          2.22045e-16 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:piecewise_mix point 5 &lt;ybar,ydot>=-0.52821 &lt;xbar,xdot>=-0.52821 tangent rounding d=3.33067e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          5.55112e-17 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:piecewise_mix point 6 &lt;ybar,ydot>=-0.171651 &lt;xbar,xdot>=-0.171651 tangent rounding d=1.11022e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          1.11022e-16 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:piecewise_mix point 7 &lt;ybar,ydot>=-0.88749 &lt;xbar,xdot>=-0.88749 tangent rounding d=3.33067e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          1.66533e-16 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:piecewise_mix point 8 &lt;ybar,ydot>=-0.158214 &lt;xbar,xdot>=-0.158214 tangent rounding d=2.498e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          6.93889e-18 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:piecewise_mix point 9 &lt;ybar,ydot>=0.0302383 &lt;xbar,xdot>=0.0302383 tangent rounding d=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          8.32667e-17 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:piecewise_mix point 10 &lt;ybar,ydot>=0.137345 &lt;xbar,xdot>=0.137345 tangent rounding d=5.55112e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          2.22045e-16 &lt;= 1.5713e-12
+        </Expanded>
+        <Info>
+          V2 hidden:piecewise_mix point 11 &lt;ybar,ydot>=-1.5713 &lt;xbar,xdot>=-1.5713 tangent rounding d=1.41313e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          2.77556e-17 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:piecewise_mix point 12 &lt;ybar,ydot>=0.220295 &lt;xbar,xdot>=0.220295 tangent rounding d=5.55112e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          2.22045e-16 &lt;= 1.90748e-12
+        </Expanded>
+        <Info>
+          V2 hidden:piecewise_mix point 13 &lt;ybar,ydot>=1.90748 &lt;xbar,xdot>=1.90748 tangent rounding d=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          0 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:piecewise_mix point 14 &lt;ybar,ydot>=0.0662832 &lt;xbar,xdot>=0.0662832 tangent rounding d=2.77556e-17
+        </Info>
+      </Expression>
+      <Message type="WARNING" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="211">
+        <Text>
+          V2 max abs err 2.22045e-16 (hidden:piecewise_mix, condition factor 1)
+        </Text>
+      </Message>
+      <OverallResultsAsserts successes="15" failures="0" test_case_success="true"/>
+    </TestCase>
+    <TestCase name="hidden V3: piecewise_mix" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierB/test_piecewise_mix.cpp" line="11" skipped="true"/>
+  </TestSuite>
+  <OverallResultsAsserts successes="15" failures="0"/>
+  <OverallResultsTestCases successes="1" failures="0" skipped="2"/>
+</doctest>
+
+$ hidden_piecewise_mix -tc='hidden V3: *' -r=xml
+     </Info>
+        <Info>
+          input 1
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 10 ybar=0.873112
+        </Info>
+        <Info>
+          y.v=-2.25002 f(x)=-2.25002
+        </Info>
+        <Info>
+          input 2
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="252">
+        <Original>
+          consumed2
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 10 ybar=0.873112
+        </Info>
+        <Info>
+          y.v=-2.25002 f(x)=-2.25002
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 10 ybar=0.873112
+        </Info>
+        <Info>
+          y.v=-2.25002 f(x)=-2.25002
+        </Info>
+        <Info>
+          input 0 xbar1=0.895981 xbar2=1.79196
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 10 ybar=0.873112
+        </Info>
+        <Info>
+          y.v=-2.25002 f(x)=-2.25002
+        </Info>
+        <Info>
+          input 1 xbar1=2.21819 xbar2=4.43638
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 10 ybar=0.873112
+        </Info>
+        <Info>
+          y.v=-2.25002 f(x)=-2.25002
+        </Info>
+        <Info>
+          input 2 xbar1=-1.71136 xbar2=-3.42272
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="234">
+        <Original>
+          consumed
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 11 ybar=-0.588913
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="238">
+        <Original>
+          value_ok
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 11 ybar=-0.588913
+        </Info>
+        <Info>
+          y.v=0.785398 f(x)=0.785398
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 11 ybar=-0.588913
+        </Info>
+        <Info>
+          y.v=0.785398 f(x)=0.785398
+        </Info>
+        <Info>
+          input 0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 11 ybar=-0.588913
+        </Info>
+        <Info>
+          y.v=0.785398 f(x)=0.785398
+        </Info>
+        <Info>
+          input 1
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 11 ybar=-0.588913
+        </Info>
+        <Info>
+          y.v=0.785398 f(x)=0.785398
+        </Info>
+        <Info>
+          input 2
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="252">
+        <Original>
+          consumed2
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 11 ybar=-0.588913
+        </Info>
+        <Info>
+          y.v=0.785398 f(x)=0.785398
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 11 ybar=-0.588913
+        </Info>
+        <Info>
+          y.v=0.785398 f(x)=0.785398
+        </Info>
+        <Info>
+          input 0 xbar1=-0.364565 xbar2=-0.729131
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 11 ybar=-0.588913
+        </Info>
+        <Info>
+          y.v=0.785398 f(x)=0.785398
+        </Info>
+        <Info>
+          input 1 xbar1=-0.925063 xbar2=-1.85013
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 11 ybar=-0.588913
+        </Info>
+        <Info>
+          y.v=0.785398 f(x)=0.785398
+        </Info>
+        <Info>
+          input 2 xbar1=0 xbar2=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="234">
+        <Original>
+          consumed
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 12 ybar=0.698237
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="238">
+        <Original>
+          value_ok
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 12 ybar=0.698237
+        </Info>
+        <Info>
+          y.v=-1.77174 f(x)=-1.77174
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 12 ybar=0.698237
+        </Info>
+        <Info>
+          y.v=-1.77174 f(x)=-1.77174
+        </Info>
+        <Info>
+          input 0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 12 ybar=0.698237
+        </Info>
+        <Info>
+          y.v=-1.77174 f(x)=-1.77174
+        </Info>
+        <Info>
+          input 1
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 12 ybar=0.698237
+        </Info>
+        <Info>
+          y.v=-1.77174 f(x)=-1.77174
+        </Info>
+        <Info>
+          input 2
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="252">
+        <Original>
+          consumed2
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 12 ybar=0.698237
+        </Info>
+        <Info>
+          y.v=-1.77174 f(x)=-1.77174
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 12 ybar=0.698237
+        </Info>
+        <Info>
+          y.v=-1.77174 f(x)=-1.77174
+        </Info>
+        <Info>
+          input 0 xbar1=3.08711 xbar2=6.17423
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 12 ybar=0.698237
+        </Info>
+        <Info>
+          y.v=-1.77174 f(x)=-1.77174
+        </Info>
+        <Info>
+          input 1 xbar1=-0.209471 xbar2=-0.418942
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 12 ybar=0.698237
+        </Info>
+        <Info>
+          y.v=-1.77174 f(x)=-1.77174
+        </Info>
+        <Info>
+          input 2 xbar1=1.49534 xbar2=2.99068
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="234">
+        <Original>
+          consumed
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 13 ybar=-0.955043
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="238">
+        <Original>
+          value_ok
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 13 ybar=-0.955043
+        </Info>
+        <Info>
+          y.v=2.51745 f(x)=2.51745
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 13 ybar=-0.955043
+        </Info>
+        <Info>
+          y.v=2.51745 f(x)=2.51745
+        </Info>
+        <Info>
+          input 0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 13 ybar=-0.955043
+        </Info>
+        <Info>
+          y.v=2.51745 f(x)=2.51745
+        </Info>
+        <Info>
+          input 1
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 13 ybar=-0.955043
+        </Info>
+        <Info>
+          y.v=2.51745 f(x)=2.51745
+        </Info>
+        <Info>
+          input 2
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="252">
+        <Original>
+          consumed2
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 13 ybar=-0.955043
+        </Info>
+        <Info>
+          y.v=2.51745 f(x)=2.51745
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 13 ybar=-0.955043
+        </Info>
+        <Info>
+          y.v=2.51745 f(x)=2.51745
+        </Info>
+        <Info>
+          input 0 xbar1=-0.773013 xbar2=-1.54603
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 13 ybar=-0.955043
+        </Info>
+        <Info>
+          y.v=2.51745 f(x)=2.51745
+        </Info>
+        <Info>
+          input 1 xbar1=-1.77901 xbar2=-3.55801
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 13 ybar=-0.955043
+        </Info>
+        <Info>
+          y.v=2.51745 f(x)=2.51745
+        </Info>
+        <Info>
+          input 2 xbar1=-0.955043 xbar2=-1.91009
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="234">
+        <Original>
+          consumed
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 14 ybar=-0.838814
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="238">
+        <Original>
+          value_ok
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 14 ybar=-0.838814
+        </Info>
+        <Info>
+          y.v=0 f(x)=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 14 ybar=-0.838814
+        </Info>
+        <Info>
+          y.v=0 f(x)=0
+        </Info>
+        <Info>
+          input 0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 14 ybar=-0.838814
+        </Info>
+        <Info>
+          y.v=0 f(x)=0
+        </Info>
+        <Info>
+          input 1
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 14 ybar=-0.838814
+        </Info>
+        <Info>
+          y.v=0 f(x)=0
+        </Info>
+        <Info>
+          input 2
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="252">
+        <Original>
+          consumed2
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 14 ybar=-0.838814
+        </Info>
+        <Info>
+          y.v=0 f(x)=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 14 ybar=-0.838814
+        </Info>
+        <Info>
+          y.v=0 f(x)=0
+        </Info>
+        <Info>
+          input 0 xbar1=0 xbar2=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 14 ybar=-0.838814
+        </Info>
+        <Info>
+          y.v=0 f(x)=0
+        </Info>
+        <Info>
+          input 1 xbar1=-2.88134 xbar2=-5.76267
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:piecewise_mix point 14 ybar=-0.838814
+        </Info>
+        <Info>
+          y.v=0 f(x)=0
+        </Info>
+        <Info>
+          input 2 xbar1=0 xbar2=0
+        </Info>
+      </Expression>
+      <Message type="WARNING" filename="/tmp/aad-study/hidden-D-maint-piecewise_mix-maint-M5-r0/tests/adjoint/verify.hpp" line="261">
+        <Text>
+          V3 ok (hidden:piecewise_mix)
+        </Text>
+      </Message>
+      <OverallResultsAsserts successes="135" failures="0" test_case_success="true"/>
+    </TestCase>
+  </TestSuite>
+  <OverallResultsAsserts successes="135" failures="0"/>
+  <OverallResultsTestCases successes="1" failures="0" skipped="2"/>
+</doctest>

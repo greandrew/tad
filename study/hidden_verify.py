@@ -144,7 +144,22 @@ def main(argv: list[str]) -> None:
     else:
         recs = [Path(a).resolve() for a in argv]
         tier = json.loads(recs[0].read_text())["tier"]
-    hdir, sums_sha = check_frozen(tier)
+    if tier == "D-maint":
+        # Tier D1 maintenance records: the hidden test of the function's own tier (B or C), run against the
+        # mutated forward of the record's commit; Tier A functions have no hidden test.
+        by_tier: dict[str, list[Path]] = {}
+        for rp in recs:
+            ff = json.loads(rp.read_text())["forward_file"]
+            t = {"tierB": "B", "tierC": "C"}.get(Path(ff).parent.name)
+            if t:
+                by_tier.setdefault(t, []).append(rp)
+        for t, rs in by_tier.items():
+            run_records(rs, *check_frozen(t))
+        return
+    run_records(recs, *check_frozen(tier))
+
+
+def run_records(recs: list[Path], hdir: Path, sums_sha: str) -> None:
     for rp in recs:
         res = hidden_verify(rp, hdir, sums_sha)
         dst = rp.with_name(rp.stem + ".hidden.json")

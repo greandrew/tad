@@ -1,0 +1,58 @@
+{
+  "function": "libor_pathwise",
+  "class": "M3",
+  "intent": "a new intermediate vv = v (1 + 0.1 v) in the drift sum",
+  "tier_of_function": "B",
+  "mutation_commit": "3bb33d1000a8ec99c5d8967a21e722fadc98f5bc",
+  "base_commit": "20335e9fd3298c1cce3cff2cfce7eaaeef5e29fe",
+  "time": "2026-10-03T10:45:31Z",
+  "hook": {
+    "exit": 2,
+    "message": "[adjoint-registry] forward source changed for: libor_pathwise. Its adjoint is now stale \u2014 run /derive-adjoint before continuing.",
+    "flags_target": true
+  },
+  "check_stale": {
+    "exit": 1,
+    "stale": [
+      "libor_pathwise"
+    ],
+    "stale_transitive": [],
+    "output": "STALE: libor_pathwise (forward changed since derivation)"
+  },
+  "expected": {
+    "stale": [
+      "libor_pathwise"
+    ],
+    "stale_transitive": []
+  },
+  "detection_as_expected": true,
+  "old_test_build_ok": true,
+  "old_adjoint_own_test": {
+    "v1": {
+      "pass": false,
+      "v1_max_rel_err": 0.00397518,
+      "v2_max_abs_err": null,
+      "v3": null
+    },
+    "v2": {
+      "pass": false,
+      "v1_max_rel_err": null,
+      "v2_max_abs_err": 0.0156606,
+      "v3": null
+    },
+    "v3": {
+      "pass": false,
+      "v1_max_rel_err": null,
+      "v2_max_abs_err": null,
+      "v3": "fail"
+    }
+  },
+  "old_adjoint_fails_v1_or_v2": true,
+  "old_adjoint_hidden_test": {
+    "compile_ok": true,
+    "v1_pass": false,
+    "v2_pass": false,
+    "v3_pass": false,
+    "hidden_pass": false
+  }
+}

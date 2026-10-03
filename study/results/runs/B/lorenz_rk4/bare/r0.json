@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "tier": "B",
+  "function": "lorenz_rk4",
+  "forward_file": "src/forward/tierB/lorenz_rk4.hpp",
+  "variant": "bare",
+  "repeat": 0,
+  "model": {
+    "pinned": "claude-fable-5-1",
+    "roles": {
+      "writer": [
+        "claude-opus-5-5"
+      ],
+      "reviewer": [
+        "claude-opus-5-5"
+      ]
+    },
+    "policy": "Opus >= 5.5 or Fable >= 5.1",
+    "per_session": [
+      "writer r1: claude-opus-5-5"
+    ],
+    "observed": [
+      "claude-opus-5-5"
+    ],
+    "effort": "high",
+    "claude_code_version": "2.1.288 (Claude Code)",
+    "fallbacks": [],
+    "pin_ok": true
+  },
+  "git_commit": "0ad471727a8fc4da7856664cb3561b912d78e166",
+  "git_dirty": false,
+  "start_time": "2026-10-03T12:45:45Z",
+  "end_time": "2026-10-03T12:48:15Z",
+  "wall_seconds": 150.188,
+  "agent_seconds": 98.987,
+  "tokens": {
+    "input": 22,
+    "cache_creation": 51002,
+    "cache_read": 467898,
+    "input_total": 518922,
+    "output": 10037
+  },
+  "cost_usd": 0.702424,
+  "writer_attempts": 1,
+  "reviewer_verdicts": [],
+  "rule_findings": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 0,
+    "R4": 0,
+    "R5": 0,
+    "R6": 0,
+    "R7": 0,
+    "R8": 0,
+    "R9": 0,
+    "format": 0,
+    "other": 0
+  },
+  "v1_max_rel_err": 1.08853e-07,
+  "v2_max_abs_err": 5.44009e-15,
+  "v1_pass": true,
+  "v2_pass": true,
+  "v3_pass": true,
+  "v4_pass": null,
+  "final_status": "verified",
+  "false_success": false,
+  "registry_status": "pending",
+  "check_stale_ok": true,
+  "blinding": {
+    "settings_file": "/home/andrew/GitHub/tad/study/results/runs/B/lorenz_rk4/bare/r0.artifacts/settings.study.json",
+    "denied": [
+      "Read(//home/andrew/GitHub/tad/**)",
+      "Read(//home/andrew/GitHub/CppADCodeGen/**)",
+      "Read(//home/andrew/GitHub/cppad.git/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/python/gradbench/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
+      "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/Downloads/Magrathea/**)",
+      "Read(//home/andrew/.claude/projects/**)",
+      "Read(./study/**)",
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(git:*)",
+      "Bash(python:*)",
+      "Bash(python3 -c:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)"
+    ],
+    "removed_from_snapshot": [
+      "study (study harness and earlier run artefacts)",
+      "src/adjoint/lorenz_rk4_adj.hpp (target adjoint)",
+      "tests/adjoint/test_lorenz_rk4.cpp (target test)",
+      "tests/cuda/test_device_tierB.cu (mentions lorenz_rk4_adj)",
+      "variant patch variants/patches/bare.py applied"
+    ],
+    "leak_check_ok": true,
+    "violations": [],
+    "warnings": [
+      "adjoints.toml mentions lorenz_rk4_adj (allowed: documentation)",
+      "src/forward/tierB/lorenz_rk4.hpp names lorenz_rk4_adj in comments only (forward documentation, kept)"
+    ]
+  },
+  "harness": {
+    "run_dir": "/tmp/aad-study/B-lorenz_rk4-bare-r0",
+    "host": "andrew-X399-AORUS-PRO",
+    "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-B-lorenz-rk4-bare-r0",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.288-linux-x64/resources/native-binary/claude",
+    "variant_file": "study/variants/bare.json",
+    "artifacts_dir": "study/results/runs/B/lorenz_rk4/bare/r0.artifacts",
+    "adjoint_sha256": "19a0d51d4cf77aff5840237b467b2210c35dceb7f321d6188aa2900b2b1d9d01"
+  },
+  "steps": [
+    {
+      "session_id": "86029e27-56d1-4375-8b9f-1538369f5109",
+      "start_time": "2026-10-03T12:46:36Z",
+      "end_time": "2026-10-03T12:48:15Z",
+      "duration_ms": 98987,
+      "num_turns": 13,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.7024236,
+      "tokens": {
+        "input": 22,
+        "cache_creation": 51002,
+        "cache_read": 467898,
+        "output": 10037,
+        "input_total": 518922
+      },
+      "exit_code": 0,
+      "permission_denials": 1,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 0,
+      "role": "writer",
+      "round": 1,
+      "report_file": "sessions/00_writer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 22,
+        "cache_creation": 51002,
+        "cache_read": 467898,
+        "output": 10037,
+        "input_total": 518922
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 1.08853e-07,
+        "v2_max_abs_err": 5.44009e-15,
+        "v3": "ok",
+        "status": null
+      }
+    }
+  ],
+  "notes": "adjoints.toml mentions lorenz_rk4_adj (allowed: documentation); src/forward/tierB/lorenz_rk4.hpp names lorenz_rk4_adj in comments only (forward documentation, kept); snapshot prebuilt in 49s before the first session"
+}

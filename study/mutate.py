@@ -147,15 +147,22 @@ def cmd_apply(name: str, cls: str) -> None:
     base_branch = git("rev-parse", "--abbrev-ref", "HEAD")
     base = git("rev-parse", "HEAD")
     branch = f"tierD/mut/{name}-{cls}"
-    if git("rev-parse", "--verify", "--quiet", branch, check=False):
-        sys.exit(f"mutate: branch {branch} exists (delete it, or it was applied on another base)")
     path = S.REPO / entry(name)["forward"]
-    path.write_text(transform(path.read_text(), sp))
-    git("switch", "-c", branch)
-    git("add", str(path.relative_to(S.REPO)))
-    date = git("log", "-1", "--format=%cI", base)
-    env = dict(os.environ, GIT_AUTHOR_DATE=date, GIT_COMMITTER_DATE=date)
-    git("commit", "-q", "-m", f"study(D1): mutation {cls} of {name}\n\n{sp['intent']}", env=env)
+    if git("rev-parse", "--verify", "--quiet", branch, check=False):
+        # applied before (detection, then the agent run): reuse it if it is this spec on this base
+        if git("rev-parse", f"{branch}^") != base:
+            sys.exit(f"mutate: branch {branch} exists on another base; delete it first")
+        want = transform(path.read_text(), sp)
+        if git("show", f"{branch}:{path.relative_to(S.REPO).as_posix()}") != want.rstrip("\n"):
+            sys.exit(f"mutate: branch {branch} does not carry this spec; delete it first")
+        git("switch", branch)
+    else:
+        path.write_text(transform(path.read_text(), sp))
+        git("switch", "-c", branch)
+        git("add", str(path.relative_to(S.REPO)))
+        date = git("log", "-1", "--format=%cI", base)
+        env = dict(os.environ, GIT_AUTHOR_DATE=date, GIT_COMMITTER_DATE=date)
+        git("commit", "-q", "-m", f"study(D1): mutation {cls} of {name}\n\n{sp['intent']}", env=env)
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps({"function": name, "class": cls, "branch": branch, "base_branch": base_branch,
                                  "base_commit": base, "commit": git("rev-parse", "HEAD")}) + "\n")

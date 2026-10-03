@@ -132,15 +132,17 @@ def d1() -> str:
     if vs:
         n, k = len(vs), sum(v["pass"] for _, v in vs)
         k23 = sum(v["pass_v23"] for _, v in vs)
-        L += ["", f"Pass (strict): {k}/{n} {cp(k, n)}; pass (hidden V2/V3): {k23}/{n} {cp(k23, n)}; first-round APPROVE {sum(v['rec']['reviewer_verdicts'][:1] == ['APPROVE'] for _, v in vs)}/{n}; "
+        L += ["", f"**Pass: {k23}/{n} {cp(k23, n)}** (harness V1–V3 and hidden V2/V3; the experimenter's headline, J7); "
+              f"strict, with hidden V1 on the mutated forwards: {k}/{n} {cp(k, n)}; first-round APPROVE {sum(v['rec']['reviewer_verdicts'][:1] == ['APPROVE'] for _, v in vs)}/{n}; "
               f"false successes {sum(v['false_success'] for _, v in vs)} strict, {sum(v['claim'] and not v['pass_v23'] for _, v in vs)} on hidden V2/V3; cost {sum(v['cost'] for _, v in vs):.2f} $ "
               f"(mean {st.mean(v['cost'] for _, v in vs):.2f}).", ""]
         by = defaultdict(list)
         for _, v in vs:
             by[v["rec"]["variant"].removeprefix("maint-")].append(v)
-        L += ["| class | runs | pass | mean cost $ |", "|---|---|---|---|"]
+        L += ["| class | runs | pass (headline) | pass (strict) | mean cost $ |", "|---|---|---|---|---|"]
         for c, xs in sorted(by.items()):
-            L.append(f"| {c} | {len(xs)} | {sum(x['pass'] for x in xs)}/{len(xs)} | {st.mean(x['cost'] for x in xs):.2f} |")
+            L.append(f"| {c} | {len(xs)} | {sum(x['pass_v23'] for x in xs)}/{len(xs)} | {sum(x['pass'] for x in xs)}/{len(xs)} | "
+                     f"{st.mean(x['cost'] for x in xs):.2f} |")
     deps = sorted((R / "tierD" / "maint").glob("*/*.dependents.json"))
     if deps:
         L += ["", "## Transitive dependents against the re-derived callee (signature-rule evidence)", "",

@@ -421,7 +421,7 @@ the Tier C perf job has finished, so its timings are not disturbed), then the 20
 Builds and agent runs first waited for the Tier C Stage B perf job; the experimenter then said Tier D does not wait for it
 (the remaining Tier C job runs on the DL580), and D2 started at once, pinned to cores 4–23 off the perf job's core.
 
-### Judgement calls of Part 2 (J1–J3 approved by the experimenter, 2026-10-03)
+### Judgement calls of Part 2 (J1–J3 approved by the experimenter, 2026-10-03; J4–J6 accepted, J7 decided: the D1 headline is the hidden-V2/V3 verdict, 20/20, with the strict 17/20 reported beside it — 2026-10-03)
 
 - **J1 — shell edits in the `no-reviewer` replay are flagged, not replayed.** Executing the writers' recorded `sed -i`,
   `cat >>`, `cp` commands on a scratch copy was tried and reproduced fewer final files (231/239) than replaying only
@@ -457,4 +457,4 @@ Builds and agent runs first waited for the Tier C Stage B perf job; the experime
   `lorenz_rk4` M4 (at the origin a ±h nudge flips the new `x > y` test: fd −8.5, adjoint 0 on the branch taken),
   `lorenz_rk4` M5 (the added chaotic accumulator at the unstable fixed point: fd 46.4788 vs tangent 46.4811, an FD
   reference error). The report gives both verdicts — strict 17/20, hidden V2/V3 20/20 — and recommends the second for
-  maintenance runs; the experimenter decides.
+  maintenance runs. **Experimenter's decision (2026-10-03): headline 20/20 (hidden V2/V3); strict 17/20 reported.**

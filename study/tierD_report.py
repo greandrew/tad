@@ -146,23 +146,39 @@ def d1() -> str:
     deps = sorted((R / "tierD" / "maint").glob("*/*.dependents.json"))
     if deps:
         L += ["", "## Transitive dependents against the re-derived callee (signature-rule evidence)", "",
-              "| callee | class | signature changed | dependents | old adjoints pass own test | pass hidden test |",
-              "|---|---|---|---|---|---|"]
-        tot = own = hid = nh = 0
-        for p in deps:
-            d = load(p)
+              "Each verified re-derivation of a callee with dependents, with every dependent's *installed* (old) adjoint "
+              "and test left as they were (`study/tierD/dependents_check.py`). Strict = V1–V3; V2/V3 = the adjoint "
+              "against the exact tangent and the contract (J7: the dependents' V1 points were chosen for the unmutated "
+              "callee). Control: the direct dependents' own tests with the *stale* callee adjoint, which should fail.", "",
+              "| callee | class | signature changed | dependents | own test strict | own test V2/V3 | hidden strict | "
+              "hidden V2/V3 | control: stale callee fails |", "|---|---|---|---|---|---|---|---|---|"]
+        T = defaultdict(int)
+        for p_ in deps:
+            d = load(p_)
             if d.get("skipped"):
                 continue
-            ds = d["dependents"].values()
+            ds = list(d["dependents"].values())
             o = sum(x["own_test"].get("pass", False) for x in ds)
-            hs = [x["hidden_test"].get("pass", False) for x in ds if "hidden_test" in x]
-            tot += len(ds); own += o; hid += sum(hs); nh += len(hs)
-            L.append(f"| `{d['function']}` | {d['class']} | {d['signature_changed']} | {len(ds)} | {o}/{len(ds)} | "
-                     f"{sum(hs)}/{len(hs)} |")
-        L += ["", f"Overall: {own}/{tot} dependents' old adjoints pass their own tests, {hid}/{nh} their hidden tests, "
-              "against a callee re-derived after a change of its own forward text. `check_stale.py` marks every one of "
-              "them stale; the production policy's signature rule would re-derive none whose callee's signature is "
-              "unchanged.", ""]
+            o23 = sum(bool(x["own_test"].get("v2") and x["own_test"].get("v3")) for x in ds)
+            hs = [x["hidden_test"] for x in ds if "hidden_test" in x]
+            h = sum(bool(x.get("pass")) for x in hs)
+            h23 = sum(bool(x.get("v2_pass") and x.get("v3_pass")) for x in hs)
+            ctl = d.get("control_stale_callee", {})
+            cf = sum(v.get("pass") is False for v in ctl.values())
+            for k_, v_ in (("n", len(ds)), ("o", o), ("o23", o23), ("nh", len(hs)), ("h", h), ("h23", h23), ("nc", len(ctl)), ("cf", cf)):
+                T[k_] += v_
+            L.append(f"| `{d['function']}` | {d['class']} | {d['signature_changed']} | {len(ds)} | {o}/{len(ds)} | {o23}/{len(ds)} | "
+                     f"{h}/{len(hs)} | {h23}/{len(hs)} | {cf}/{len(ctl)} |")
+        L += ["", f"Overall: the dependents' old adjoints pass their own tests {T['o23']}/{T['n']} on V2/V3 ({T['o']}/{T['n']} "
+              f"strict) and their hidden tests {T['h23']}/{T['nh']} on V2/V3 ({T['h']}/{T['nh']} strict); with the stale "
+              f"callee, {T['cf']}/{T['nc']} direct dependents' tests fail. `check_stale.py` marks every one of these "
+              "dependents stale; the production policy's signature rule would re-derive none of them (no callee "
+              "signature changed).", "",
+              "The one hidden V2/V3 failure (`debye3` M5 → `shot_residual`, three-layer point 7) is a point where the "
+              "*mutated forward* returns NaN (dropping the series' last term breaks the planet model there): the "
+              "outputs and the exact tangent are NaN, so V2 and V3 have no reference (judgement call J8). Every other "
+              "point of that test passes V2 to ≈ 1e-18. The two controls that pass with the stale callee are `debye3` "
+              "M3, whose change is below double resolution (J4).", ""]
     return "\n".join(L) + "\n"
 
 

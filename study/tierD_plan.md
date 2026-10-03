@@ -447,10 +447,10 @@ Builds and agent runs first waited for the Tier C Stage B perf job; the experime
   ok in any form with no V3 failure. It is used by `no_reviewer.py` and by the report for the writer-only variants;
   run records are not rewritten. The six remaining non-claims are the five blocked `eos_dP_fd` writers and the
   `rkf45_step` Stage A r2 writer that wrote nothing.
-- **J6 — `ode_rk4_step` M3 reads `git_dirty = true`.** An edit of `study/tierD/dependents_check.py` sat uncommitted in
-  the main tree from ≈ 14:14 to 14:17:34 while the D1 batch snapshotted that run (14:16:47); it was stashed at once and
-  committed after the batch (`3ffaab0`). `study/` is stripped from every snapshot, so the run saw exactly its commit
-  `74a8a3b`; not re-run (as for the 2026-09-27 Tier C records).
+- **J6 — withdrawn.** I reported that `ode_rk4_step` M3 would read `git_dirty = true` because an edit of
+  `study/tierD/dependents_check.py` sat uncommitted in the main tree for about three minutes during the D1 batch. The
+  record reads `git_dirty = false`: the edit came after that run's snapshot. The edit was stashed at once and committed
+  after the batch (`3ffaab0`). No record is affected; the experimenter's acceptance of J6 is moot.
 - **J7 — hidden V1 on mutated forwards.** The hidden tests are frozen for the unmutated functions; their V1 points keep
   10h from the original kinks only. Three D1 records fail one hidden V1 point each while hidden V2 (adjoint = exact
   tangent) and V3 pass: `debye3` M4 (the point x = 2 is the new branch's threshold: fd 32.6 across the jump),
@@ -458,3 +458,20 @@ Builds and agent runs first waited for the Tier C Stage B perf job; the experime
   `lorenz_rk4` M5 (the added chaotic accumulator at the unstable fixed point: fd 46.4788 vs tangent 46.4811, an FD
   reference error). The report gives both verdicts — strict 17/20, hidden V2/V3 20/20 — and recommends the second for
   maintenance runs. **Experimenter's decision (2026-10-03): headline 20/20 (hidden V2/V3); strict 17/20 reported.**
+- **J8 — a dependent's hidden point where the mutated forward is undefined.** In the dependents check, `debye3` M5
+  (the Debye series loses its last term) → `shot_residual`'s hidden test fails V1–V3 at one point (three-layer pack,
+  point 7): the mutated forward returns NaN there, the expected outputs and the exact tangent are NaN, so V2/V3 have
+  no reference; every other point passes V2 to ≈ 1e-18 (diagnosed by re-running the hidden test with full output).
+  Reported as 35/36 with this explanation, not counted as a staleness failure.
+
+## 10. Gate D (design (e)), item by item
+
+| item | holds? | evidence |
+|---|---|---|
+| 1. M8 control: M8a, M8b produce no stale report (`check_stale.py`, hook) for all 10 functions; M8c/d reported | **yes** | 0/20 control mutations flagged by either; M8c/d flagged 20/20 (the hash keeps comments and token spacing); `study/results/tierD/maint/*/M8*.detect.json` |
+| 2. complete cells: 24 D2 and 20 D1 records; `no-reviewer` for all 239 `full` records | **yes** | 44 records, all on the model pin, no blinding violation, none aborted or superseded, all `git_dirty = false`; `no-reviewer` derived for 239 (1 excluded: the writer cut by the spend limit; 2 blinding-violation runs reported apart) |
+| 3. false success for every variant (rates with intervals for `no-reviewer`, counts for the rest); hidden test on every Tier B/C record, part of the verdict | **yes** | `no-reviewer` 1/236 [0, 2] %; `no-tbr`, `no-rules`, `no-skills`, `bare` 0/6 each; D1 0/20 (headline, J7; 3 strict); hidden results for all 24 D2 and 12 Tier B/C D1 records |
+| 4. D1 measurements complete: hook and `check_stale.py` with transitive dependents and the old adjoint's tests for every mutation; dependents against every verified `debye3`/`gmm_beta` re-derivation | **yes** | 110/110 detect files, all as predicted; old adjoint fails own V1/V2 69/70, hidden 48/49 (J4); dependents: 40 pairs, own tests 40/40 and hidden 35/36 on V2/V3 (J7, J8), stale-callee control fails 10/12 (the 2 passes are J4) |
+| 5. judgement calls reviewed by the experimenter | J1–J7 **yes** (J6 withdrawn); **J8 pending** | §9 |
+
+Cost of Tier D: D2 $36.45, D1 $25.32, blinding self-tests $0.38 — **$62.15** (budget ≈ $70).

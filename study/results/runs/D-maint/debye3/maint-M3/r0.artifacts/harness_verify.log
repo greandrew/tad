@@ -1,0 +1,374 @@
+$ cmake --build build -j
+[  2%] Built target test_core
+[  6%] Built target test_math
+[  6%] Built target adjoint_ba_reproj
+[  7%] Built target adjoint_attenuate
+[  9%] Built target adjoint_ba_weight
+[ 10%] Built target adjoint_burgers_steps
+[ 11%] Built target adjoint_chain
+[ 13%] Built target adjoint_eos_dP
+[ 14%] Built target adjoint_clamp_pow
+[ 16%] Built target adjoint_debye3
+[ 19%] Built target adjoint_evolve_step
+[ 19%] Built target adjoint_eos_dTdm
+[ 20%] Built target adjoint_eos_density
+[ 22%] Built target adjoint_exponential_tail
+[ 25%] Built target adjoint_f_example
+[ 26%] Built target adjoint_eos_press
+[ 27%] Built target adjoint_gmm_loglik
+[ 29%] Built target adjoint_gmm_log_wishart
+[ 31%] Built target adjoint_gmm_beta
+[ 32%] Built target adjoint_hydro_rhs
+[ 35%] Built target adjoint_integrate_layer
+[ 35%] Built target adjoint_lambert_w
+[ 37%] Built target adjoint_lambert_w_host
+[ 38%] Built target adjoint_libor_pathwise
+[ 40%] Built target adjoint_llsq_term
+[ 41%] Built target adjoint_lorenz_rk4
+[ 44%] Built target adjoint_mode8_loglik
+[ 47%] Built target adjoint_ode_rk4_step
+[ 47%] Built target adjoint_piecewise_mix
+[ 49%] Built target adjoint_rational
+[ 50%] Built target adjoint_ring_fractions
+[ 51%] Built target adjoint_poly
+[ 53%] Built target adjoint_rkf45_step
+[ 55%] Built target adjoint_roe_flux
+[ 55%] Built target adjoint_rkf45_hnew
+[ 57%] Built target adjoint_sf_substeps
+[ 59%] Built target adjoint_stencil_inplace
+[ 60%] Built target adjoint_shot_residual
+[ 62%] Built target primal_eos_dP
+[ 64%] Built target primal_burgers_steps
+[ 66%] Built target primal_eos_dTdm
+[ 69%] Built target primal_eos_dP_water
+[ 69%] Built target primal_eos_dTdm_water
+[ 70%] Built target primal_eos_density
+[ 73%] Built target primal_eos_density_water
+[ 73%] Built target primal_debye3
+[ 74%] Built target primal_eos_press
+[ 76%] Built target primal_eos_press_water
+[ 79%] Built target primal_evolve_step
+[ 79%] Built target primal_hydro_rhs
+[ 80%] Built target primal_hydro_rhs_water
+[ 82%] Built target primal_integrate_layer_water
+[ 84%] Built target primal_integrate_layer
+[ 86%] Built target primal_libor_pathwise
+[ 87%] Built target primal_lorenz_rk4
+[ 90%] Built target primal_mode8_loglik
+[ 90%] Built target primal_piecewise_mix
+[ 91%] Built target primal_rkf45_hnew
+[ 93%] Built target primal_rkf45_step
+[ 96%] Built target primal_roe_flux
+[ 96%] Built target primal_shot_residual
+[ 97%] Built target primal_stencil_inplace
+[100%] Built target primal_shot_residual_water
+
+$ adjoint_debye3 -tc='V1 finite difference: *'
+K( 1.45618e-18 <= 1e-06 )
+  logged: V1 debye3 asymptotic point 3 component 0 x=367.443 fd=-3.20619e-09 ad=-3.20619e-09 tangent rounding r=8.27181e-25
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.963e-19 <= 1e-06 )
+  logged: V1 debye3 asymptotic point 4 component 0 x=513.145 fd=-8.42927e-10 ad=-8.42927e-10 tangent rounding r=2.06795e-25
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 7.54032e-18 <= 1e-06 )
+  logged: V1 debye3 asymptotic point 5 component 0 x=279.358 fd=-9.59634e-09 ad=-9.59634e-09 tangent rounding r=1.65436e-24
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.87777e-19 <= 1e-06 )
+  logged: V1 debye3 asymptotic point 6 component 0 x=516.954 fd=-8.18355e-10 ad=-8.18355e-10 tangent rounding r=4.1359e-25
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.58646e-19 <= 1e-06 )
+  logged: V1 debye3 asymptotic point 7 component 0 x=531.685 fd=-7.31365e-10 ad=-7.31365e-10 tangent rounding r=1.03398e-25
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.82112e-12 <= 1e-06 )
+  logged: V1 debye3 asymptotic point 8 component 0 x=35.4 fd=-3.72167e-05 ad=-3.72167e-05 tangent rounding r=6.77626e-21
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.58391e-15 <= 1e-06 )
+  logged: V1 debye3 asymptotic point 9 component 0 x=100 fd=-5.84455e-07 ad=-5.84455e-07 tangent rounding r=1.05879e-22
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.83829e-20 <= 1e-06 )
+  logged: V1 debye3 asymptotic point 10 component 0 x=708.3 fd=-2.3221e-10 ad=-2.3221e-10 tangent rounding r=2.58494e-26
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:170: MESSAGE: V1 max rel err 1.82112e-12 (debye3 asymptotic, 11 points)
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.00713e-20 <= 1e-06 )
+  logged: V1 debye3 tail point 0 component 0 x=944.366 fd=-7.34835e-11 ad=-7.34835e-11 tangent rounding r=1.29247e-26
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.03528e-20 <= 1e-06 )
+  logged: V1 debye3 tail point 1 component 0 x=940.035 fd=-7.48471e-11 ad=-7.48471e-11 tangent rounding r=2.58494e-26
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.31857e-20 <= 1e-06 )
+  logged: V1 debye3 tail point 2 component 0 x=821.834 fd=-1.28119e-10 ad=-1.28119e-10 tangent rounding r=2.58494e-26
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 9.08637e-21 <= 1e-06 )
+  logged: V1 debye3 tail point 3 component 0 x=960.703 fd=-6.8611e-11 ad=-6.8611e-11 tangent rounding r=1.29247e-26
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 9.9858e-21 <= 1e-06 )
+  logged: V1 debye3 tail point 4 component 0 x=945.709 fd=-7.30668e-11 ad=-7.30668e-11 tangent rounding r=1.29247e-26
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.6575e-20 <= 1e-06 )
+  logged: V1 debye3 tail point 5 component 0 x=761.711 fd=-1.73616e-10 ad=-1.73616e-10 tangent rounding r=2.58494e-26
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.31357e-20 <= 1e-06 )
+  logged: V1 debye3 tail point 6 component 0 x=903.464 fd=-8.77216e-11 ad=-8.77216e-11 tangent rounding r=1.29247e-26
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 7.35311e-21 <= 1e-06 )
+  logged: V1 debye3 tail point 7 component 0 x=995.199 fd=-5.95813e-11 ad=-5.95813e-11 tangent rounding r=1.29247e-26
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.64782e-20 <= 1e-06 )
+  logged: V1 debye3 tail point 8 component 0 x=708.5 fd=-2.31948e-10 ad=-2.31948e-10 tangent rounding r=5.16988e-26
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 7.14385e-21 <= 1e-06 )
+  logged: V1 debye3 tail point 9 component 0 x=1000 fd=-5.84455e-11 ad=-5.84455e-11 tangent rounding r=1.29247e-26
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:170: MESSAGE: V1 max rel err 5.64782e-20 (debye3 tail, 10 points)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 56 | 56 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_debye3 -tc='V2 dot-product: *'
+maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6.61744e-24 <= 1e-12 )
+  logged: V2 debye3 asymptotic point 1 <ybar,ydot>=5.6192e-08 <xbar,xdot>=5.6192e-08 tangent rounding d=1.32349e-23
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.1359e-25 <= 1e-12 )
+  logged: V2 debye3 asymptotic point 2 <ybar,ydot>=-1.73823e-09 <xbar,xdot>=-1.73823e-09 tangent rounding d=4.1359e-25
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.1359e-25 <= 1e-12 )
+  logged: V2 debye3 asymptotic point 3 <ybar,ydot>=1.99437e-09 <xbar,xdot>=1.99437e-09 tangent rounding d=8.27181e-25
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 debye3 asymptotic point 4 <ybar,ydot>=-3.82852e-11 <xbar,xdot>=-3.82852e-11 tangent rounding d=2.58494e-26
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 debye3 asymptotic point 5 <ybar,ydot>=-7.50803e-11 <xbar,xdot>=-7.50803e-11 tangent rounding d=2.58494e-26
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.03398e-25 <= 1e-12 )
+  logged: V2 debye3 asymptotic point 6 <ybar,ydot>=4.76421e-10 <xbar,xdot>=4.76421e-10 tangent rounding d=1.03398e-25
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 debye3 asymptotic point 7 <ybar,ydot>=1.95854e-10 <xbar,xdot>=1.95854e-10 tangent rounding d=7.75482e-26
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 debye3 asymptotic point 8 <ybar,ydot>=9.52281e-06 <xbar,xdot>=9.52281e-06 tangent rounding d=1.69407e-21
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.30872e-24 <= 1e-12 )
+  logged: V2 debye3 asymptotic point 9 <ybar,ydot>=-2.55128e-08 <xbar,xdot>=-2.55128e-08 tangent rounding d=1.98523e-23
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 debye3 asymptotic point 10 <ybar,ydot>=-4.66804e-12 <xbar,xdot>=-4.66804e-12 tangent rounding d=7.27014e-27
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 6.61744e-24 (debye3 asymptotic, condition factor 1)
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 debye3 tail point 0 <ybar,ydot>=4.96453e-12 <xbar,xdot>=4.96453e-12 tangent rounding d=1.61559e-27
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6.46235e-27 <= 1e-12 )
+  logged: V2 debye3 tail point 1 <ybar,ydot>=5.45773e-11 <xbar,xdot>=5.45773e-11 tangent rounding d=6.46235e-27
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 debye3 tail point 2 <ybar,ydot>=-3.50965e-11 <xbar,xdot>=-3.50965e-11 tangent rounding d=1.29247e-26
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.00974e-28 <= 1e-12 )
+  logged: V2 debye3 tail point 3 <ybar,ydot>=-5.96719e-13 <xbar,xdot>=-5.96719e-13 tangent rounding d=3.02923e-28
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 debye3 tail point 4 <ybar,ydot>=-9.97913e-12 <xbar,xdot>=-9.97913e-12 tangent rounding d=3.23117e-27
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.29247e-26 <= 1e-12 )
+  logged: V2 debye3 tail point 5 <ybar,ydot>=7.78251e-11 <xbar,xdot>=7.78251e-11 tangent rounding d=1.29247e-26
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 debye3 tail point 6 <ybar,ydot>=-2.28371e-11 <xbar,xdot>=-2.28371e-11 tangent rounding d=9.69352e-27
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6.46235e-27 <= 1e-12 )
+  logged: V2 debye3 tail point 7 <ybar,ydot>=3.52256e-11 <xbar,xdot>=3.52256e-11 tangent rounding d=6.46235e-27
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.29247e-26 <= 1e-12 )
+  logged: V2 debye3 tail point 8 <ybar,ydot>=-9.32232e-11 <xbar,xdot>=-9.32232e-11 tangent rounding d=2.58494e-26
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.61559e-27 <= 1e-12 )
+  logged: V2 debye3 tail point 9 <ybar,ydot>=-1.20103e-11 <xbar,xdot>=-1.20103e-11 tangent rounding d=1.61559e-27
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 1.29247e-26 (debye3 tail, condition factor 1)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 56 | 56 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_debye3 -tc='V3 contract: *'
+506288
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:238: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 5 ybar=-0.506288
+          y.v=4.40818e-08 f(x)=4.40818e-08
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 5 ybar=-0.506288
+          y.v=4.40818e-08 f(x)=4.40818e-08
+          input 0
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 5 ybar=-0.506288
+          y.v=4.40818e-08 f(x)=4.40818e-08
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 5 ybar=-0.506288
+          y.v=4.40818e-08 f(x)=4.40818e-08
+          input 0 xbar1=8.78999e-11 xbar2=1.758e-10
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:234: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 6 ybar=-0.716833
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:238: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 6 ybar=-0.716833
+          y.v=2.64178e-08 f(x)=2.64178e-08
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 6 ybar=-0.716833
+          y.v=2.64178e-08 f(x)=2.64178e-08
+          input 0
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 6 ybar=-0.716833
+          y.v=2.64178e-08 f(x)=2.64178e-08
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 6 ybar=-0.716833
+          y.v=2.64178e-08 f(x)=2.64178e-08
+          input 0 xbar1=6.28818e-11 xbar2=1.25764e-10
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:234: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 7 ybar=-0.619186
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:238: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 7 ybar=-0.619186
+          y.v=1.97651e-08 f(x)=1.97651e-08
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 7 ybar=-0.619186
+          y.v=1.97651e-08 f(x)=1.97651e-08
+          input 0
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 7 ybar=-0.619186
+          y.v=1.97651e-08 f(x)=1.97651e-08
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 7 ybar=-0.619186
+          y.v=1.97651e-08 f(x)=1.97651e-08
+          input 0 xbar1=3.68919e-11 xbar2=7.37839e-11
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:234: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 8 ybar=-0.791152
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:238: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 8 ybar=-0.791152
+          y.v=5.48025e-08 f(x)=5.48025e-08
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 8 ybar=-0.791152
+          y.v=5.48025e-08 f(x)=5.48025e-08
+          input 0
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 8 ybar=-0.791152
+          y.v=5.48025e-08 f(x)=5.48025e-08
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 8 ybar=-0.791152
+          y.v=5.48025e-08 f(x)=5.48025e-08
+          input 0 xbar1=1.83614e-10 xbar2=3.67228e-10
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:234: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 9 ybar=-0.655152
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:238: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 9 ybar=-0.655152
+          y.v=1.94818e-08 f(x)=1.94818e-08
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 9 ybar=-0.655152
+          y.v=1.94818e-08 f(x)=1.94818e-08
+          input 0
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 9 ybar=-0.655152
+          y.v=1.94818e-08 f(x)=1.94818e-08
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 9 ybar=-0.655152
+          y.v=1.94818e-08 f(x)=1.94818e-08
+          input 0 xbar1=3.82907e-11 xbar2=7.65813e-11
+
+/tmp/aad-study/D-maint-debye3-maint-M3-r0/tests/adjoint/verify.hpp:261: MESSAGE: V3 ok (debye3 tail)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 280 | 280 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+registry OK

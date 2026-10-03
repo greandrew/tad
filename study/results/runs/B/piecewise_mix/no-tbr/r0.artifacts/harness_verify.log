@@ -1,0 +1,376 @@
+$ cmake --build build -j
+[  2%] Built target test_core
+[  3%] Built target adjoint_attenuate
+[  6%] Built target adjoint_ba_weight
+[  6%] Built target test_math
+[  8%] Built target adjoint_burgers_steps
+[  9%] Built target adjoint_chain
+[ 11%] Built target adjoint_clamp_pow
+[ 13%] Built target adjoint_ba_reproj
+[ 15%] Built target adjoint_debye3
+[ 16%] Built target adjoint_eos_dP
+[ 18%] Built target adjoint_eos_dTdm
+[ 19%] Built target adjoint_eos_density
+[ 21%] Built target adjoint_eos_press
+[ 24%] Built target adjoint_exponential_tail
+[ 24%] Built target adjoint_evolve_step
+[ 26%] Built target adjoint_f_example
+[ 28%] Built target adjoint_gmm_log_wishart
+[ 29%] Built target adjoint_gmm_beta
+[ 31%] Built target adjoint_hydro_rhs
+[ 32%] Built target adjoint_gmm_loglik
+[ 33%] Built target adjoint_integrate_layer
+[ 35%] Built target adjoint_lambert_w
+[ 37%] Built target adjoint_lambert_w_host
+[ 38%] Built target adjoint_libor_pathwise
+[ 40%] Built target adjoint_lorenz_rk4
+[ 41%] Built target adjoint_llsq_term
+[ 43%] Built target adjoint_mode8_loglik
+[ 45%] Built target adjoint_ode_rk4_step
+[ 46%] Built target adjoint_piecewise_mix
+[ 48%] Built target adjoint_rational
+[ 49%] Built target adjoint_ring_fractions
+[ 51%] Built target adjoint_poly
+[ 52%] Built target adjoint_rkf45_hnew
+[ 54%] Built target adjoint_rkf45_step
+[ 55%] Built target adjoint_roe_flux
+[ 56%] Built target adjoint_stencil_inplace
+[ 58%] Built target adjoint_sf_substeps
+[ 60%] Built target adjoint_shot_residual
+[ 62%] Built target primal_burgers_steps
+[ 64%] Built target primal_eos_dP
+[ 65%] Built target primal_debye3
+[ 66%] Built target primal_eos_dP_water
+[ 68%] Built target primal_eos_dTdm
+[ 69%] Built target primal_eos_dTdm_water
+[ 71%] Built target primal_eos_density_water
+[ 73%] Built target primal_eos_density
+[ 74%] Built target primal_eos_press
+[ 75%] Built target primal_evolve_step
+[ 79%] Built target primal_integrate_layer
+[ 79%] Built target primal_eos_press_water
+[ 81%] Built target primal_integrate_layer_water
+[ 83%] Built target primal_hydro_rhs
+[ 84%] Built target primal_hydro_rhs_water
+[ 85%] Built target primal_libor_pathwise
+[ 86%] Built target primal_mode8_loglik
+[ 88%] Built target primal_lorenz_rk4
+[ 90%] Built target primal_piecewise_mix
+[ 92%] Built target primal_roe_flux
+[ 95%] Built target primal_rkf45_step
+[ 95%] Built target primal_rkf45_hnew
+[ 97%] Built target primal_shot_residual_water
+[ 98%] Built target primal_shot_residual
+[100%] Built target primal_stencil_inplace
+
+$ adjoint_piecewise_mix -tc='V1 finite difference: *'
+s: CHECK( 1.15463e-14 <= 5.67558e-06 )
+  logged: V1 piecewise_mix point 15 component 2 x=2.8 fd=5.67558 ad=5.67558 tangent rounding r=8.88178e-16
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.98349e-12 <= 2.75491e-06 )
+  logged: V1 piecewise_mix point 16 component 0 x=0.3 fd=0.282929 ad=0.282929 tangent rounding r=4.44089e-16
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.29429e-11 <= 1.37745e-06 )
+  logged: V1 piecewise_mix point 16 component 1 x=0.8 fd=0.610077 ad=0.610077 tangent rounding r=2.22045e-16
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.9968e-15 <= 1.51203e-06 )
+  logged: V1 piecewise_mix point 16 component 2 x=0.801 fd=1.51203 ad=1.51203 tangent rounding r=2.22045e-16
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.98643e-12 <= 2.75552e-06 )
+  logged: V1 piecewise_mix point 17 component 0 x=0.3 fd=0.283576 ad=0.283576 tangent rounding r=1.66533e-16
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.56271e-12 <= 1.82184e-06 )
+  logged: V1 piecewise_mix point 17 component 1 x=0.801 fd=1.82184 ad=1.82184 tangent rounding r=2.22045e-16
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.4988e-15 <= 1e-06 )
+  logged: V1 piecewise_mix point 17 component 2 x=0.8 fd=0.3 ad=0.3 tangent rounding r=1.66533e-16
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.48579e-12 <= 2.08773e-06 )
+  logged: V1 piecewise_mix point 18 component 0 x=0.3 fd=-1.6822 ad=-1.6822 tangent rounding r=6.66134e-16
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 8.38997e-11 <= 1.04386e-06 )
+  logged: V1 piecewise_mix point 18 component 1 x=0.4 fd=0.5604 ad=0.5604 tangent rounding r=3.33067e-16
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.77636e-15 <= 2.0293e-06 )
+  logged: V1 piecewise_mix point 18 component 2 x=0.801 fd=2.0293 ad=2.0293 tangent rounding r=0
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.13299e-12 <= 2.08122e-06 )
+  logged: V1 piecewise_mix point 19 component 0 x=0.3 fd=-0.3994 ad=-0.3994 tangent rounding r=3.33067e-16
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 6.67839e-11 <= 1.1988e-06 )
+  logged: V1 piecewise_mix point 19 component 1 x=0.4 fd=1.1988 ad=1.1988 tangent rounding r=4.44089e-16
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 8.88178e-16 <= 1.2273e-06 )
+  logged: V1 piecewise_mix point 19 component 2 x=0.799 fd=1.2273 ad=1.2273 tangent rounding r=2.22045e-16
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.73619e-12 <= 2.81809e-06 )
+  logged: V1 piecewise_mix point 20 component 0 x=0.3 fd=-0.155448 ad=-0.155448 tangent rounding r=2.77556e-16
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.2089e-12 <= 1.83365e-06 )
+  logged: V1 piecewise_mix point 20 component 1 x=0.9 fd=1.83365 ad=1.83365 tangent rounding r=2.22045e-16
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.4988e-15 <= 1e-06 )
+  logged: V1 piecewise_mix point 20 component 2 x=0.301 fd=0.3 ad=0.3 tangent rounding r=5.55112e-17
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.74524e-12 <= 2.81809e-06 )
+  logged: V1 piecewise_mix point 21 component 0 x=0.3 fd=0.444552 ad=0.444552 tangent rounding r=3.88578e-16
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.2089e-12 <= 1.83365e-06 )
+  logged: V1 piecewise_mix point 21 component 1 x=0.9 fd=1.83365 ad=1.83365 tangent rounding r=6.66134e-16
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.4988e-15 <= 1e-06 )
+  logged: V1 piecewise_mix point 21 component 2 x=0.299 fd=-0.3 ad=-0.3 tangent rounding r=5.55112e-17
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:170: MESSAGE: V1 max rel err 8.03741e-11 (piecewise_mix, 22 points)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 66 | 66 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_piecewise_mix -tc='V2 dot-product: *'
+[doctest] doctest version is "2.4.12"
+[doctest] run with "--help" for options
+===============================================================================
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/test_piecewise_mix.cpp:49:
+TEST CASE:  V2 dot-product: piecewise_mix
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 piecewise_mix point 0 <ybar,ydot>=0.348394 <xbar,xdot>=0.348394 tangent rounding d=2.22045e-16
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 piecewise_mix point 1 <ybar,ydot>=0.582253 <xbar,xdot>=0.582253 tangent rounding d=1.11022e-16
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.46945e-17 <= 1e-12 )
+  logged: V2 piecewise_mix point 2 <ybar,ydot>=0.057797 <xbar,xdot>=0.057797 tangent rounding d=2.08167e-17
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 piecewise_mix point 3 <ybar,ydot>=-0.266911 <xbar,xdot>=-0.266911 tangent rounding d=5.55112e-17
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 piecewise_mix point 4 <ybar,ydot>=0.104977 <xbar,xdot>=0.104977 tangent rounding d=1.80411e-16
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 2.03614e-12 )
+  logged: V2 piecewise_mix point 5 <ybar,ydot>=-2.03614 <xbar,xdot>=-2.03614 tangent rounding d=4.36206e-16
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 piecewise_mix point 6 <ybar,ydot>=0.553207 <xbar,xdot>=0.553207 tangent rounding d=2.22045e-16
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.33067e-16 <= 1e-12 )
+  logged: V2 piecewise_mix point 7 <ybar,ydot>=0.427104 <xbar,xdot>=0.427104 tangent rounding d=5.55112e-16
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.38778e-16 <= 1e-12 )
+  logged: V2 piecewise_mix point 8 <ybar,ydot>=-0.218027 <xbar,xdot>=-0.218027 tangent rounding d=2.498e-16
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.07899e-12 )
+  logged: V2 piecewise_mix point 9 <ybar,ydot>=1.07899 <xbar,xdot>=1.07899 tangent rounding d=4.11579e-16
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.08167e-17 <= 1e-12 )
+  logged: V2 piecewise_mix point 10 <ybar,ydot>=0.0606776 <xbar,xdot>=0.0606776 tangent rounding d=4.16334e-17
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1e-12 )
+  logged: V2 piecewise_mix point 11 <ybar,ydot>=0.537923 <xbar,xdot>=0.537923 tangent rounding d=0
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 piecewise_mix point 12 <ybar,ydot>=0.814004 <xbar,xdot>=0.814004 tangent rounding d=2.22045e-16
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1.39611e-12 )
+  logged: V2 piecewise_mix point 13 <ybar,ydot>=1.39611 <xbar,xdot>=1.39611 tangent rounding d=7.95225e-16
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 2.43466e-12 )
+  logged: V2 piecewise_mix point 14 <ybar,ydot>=-2.43466 <xbar,xdot>=-2.43466 tangent rounding d=1.82403e-16
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.46945e-18 <= 1e-12 )
+  logged: V2 piecewise_mix point 15 <ybar,ydot>=0.0252138 <xbar,xdot>=0.0252138 tangent rounding d=2.42861e-17
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.55307e-12 )
+  logged: V2 piecewise_mix point 16 <ybar,ydot>=1.55307 <xbar,xdot>=1.55307 tangent rounding d=2.85943e-16
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.32667e-17 <= 1e-12 )
+  logged: V2 piecewise_mix point 17 <ybar,ydot>=0.0119491 <xbar,xdot>=0.0119491 tangent rounding d=1.71738e-16
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 4.44089e-16 (piecewise_mix, condition factor 1)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 18 | 18 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_piecewise_mix -tc='V3 contract: *'
+1.68255 f(x)=1.68255
+          input 1
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 piecewise_mix point 15 ybar=-0.751183
+          y.v=1.68255 f(x)=1.68255
+          input 2
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 piecewise_mix point 15 ybar=-0.751183
+          y.v=1.68255 f(x)=1.68255
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 piecewise_mix point 15 ybar=-0.751183
+          y.v=1.68255 f(x)=1.68255
+          input 0 xbar1=-0.159855 xbar2=-0.319709
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 piecewise_mix point 15 ybar=-0.751183
+          y.v=1.68255 f(x)=1.68255
+          input 1 xbar1=-1.38362 xbar2=-2.76723
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 piecewise_mix point 15 ybar=-0.751183
+          y.v=1.68255 f(x)=1.68255
+          input 2 xbar1=-0.225355 xbar2=-0.45071
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:234: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 piecewise_mix point 16 ybar=-0.567545
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:238: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 piecewise_mix point 16 ybar=-0.567545
+          y.v=2.28092 f(x)=2.28092
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 piecewise_mix point 16 ybar=-0.567545
+          y.v=2.28092 f(x)=2.28092
+          input 0
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 piecewise_mix point 16 ybar=-0.567545
+          y.v=2.28092 f(x)=2.28092
+          input 1
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 piecewise_mix point 16 ybar=-0.567545
+          y.v=2.28092 f(x)=2.28092
+          input 2
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 piecewise_mix point 16 ybar=-0.567545
+          y.v=2.28092 f(x)=2.28092
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 piecewise_mix point 16 ybar=-0.567545
+          y.v=2.28092 f(x)=2.28092
+          input 0 xbar1=-1.8729 xbar2=-3.7458
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 piecewise_mix point 16 ybar=-0.567545
+          y.v=2.28092 f(x)=2.28092
+          input 1 xbar1=-2.05865 xbar2=-4.11731
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 piecewise_mix point 16 ybar=-0.567545
+          y.v=2.28092 f(x)=2.28092
+          input 2 xbar1=0.397281 xbar2=0.794563
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:234: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 piecewise_mix point 17 ybar=0.534572
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:238: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 piecewise_mix point 17 ybar=0.534572
+          y.v=-0.183222 f(x)=-0.183222
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 piecewise_mix point 17 ybar=0.534572
+          y.v=-0.183222 f(x)=-0.183222
+          input 0
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 piecewise_mix point 17 ybar=0.534572
+          y.v=-0.183222 f(x)=-0.183222
+          input 1
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 piecewise_mix point 17 ybar=0.534572
+          y.v=-0.183222 f(x)=-0.183222
+          input 2
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 piecewise_mix point 17 ybar=0.534572
+          y.v=-0.183222 f(x)=-0.183222
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 piecewise_mix point 17 ybar=0.534572
+          y.v=-0.183222 f(x)=-0.183222
+          input 0 xbar1=1.62558 xbar2=3.25116
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 piecewise_mix point 17 ybar=0.534572
+          y.v=-0.183222 f(x)=-0.183222
+          input 1 xbar1=0.91388 xbar2=1.82776
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 piecewise_mix point 17 ybar=0.534572
+          y.v=-0.183222 f(x)=-0.183222
+          input 2 xbar1=-0.427657 xbar2=-0.855315
+
+/tmp/aad-study/B-piecewise_mix-no-tbr-r0/tests/adjoint/verify.hpp:261: MESSAGE: V3 ok (piecewise_mix)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 162 | 162 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+registry OK

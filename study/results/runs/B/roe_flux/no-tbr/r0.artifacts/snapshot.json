@@ -1,0 +1,15 @@
+{
+  "removed": [
+    "study (study harness and earlier run artefacts)",
+    "src/adjoint/roe_flux_adj.hpp (target adjoint)",
+    "tests/adjoint/test_roe_flux.cpp (target test)",
+    "tests/cuda/test_device_tierB.cu (mentions roe_flux_adj)",
+    "variant patch variants/patches/no_tbr.py applied"
+  ],
+  "warnings": [
+    "adjoints.toml mentions roe_flux_adj (allowed: documentation)",
+    "src/forward/tierB/roe_flux.hpp names roe_flux_adj in comments only (forward documentation, kept)"
+  ],
+  "leak_check_ok": true,
+  "leaks": []
+}

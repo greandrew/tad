@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "tier": "B",
+  "function": "lorenz_rk4",
+  "forward_file": "src/forward/tierB/lorenz_rk4.hpp",
+  "variant": "no-rules",
+  "repeat": 0,
+  "model": {
+    "pinned": "claude-fable-5-1",
+    "roles": {
+      "writer": [
+        "claude-opus-5-5"
+      ],
+      "reviewer": [
+        "claude-opus-5-5"
+      ]
+    },
+    "policy": "Opus >= 5.5 or Fable >= 5.1",
+    "per_session": [
+      "writer r1: claude-opus-5-5",
+      "reviewer r1: claude-opus-5-5",
+      "writer r2: claude-opus-5-5",
+      "reviewer r2: claude-opus-5-5"
+    ],
+    "observed": [
+      "claude-opus-5-5"
+    ],
+    "effort": "high",
+    "claude_code_version": "2.1.288 (Claude Code)",
+    "fallbacks": [],
+    "pin_ok": true
+  },
+  "git_commit": "358d895986e8ecad7b1fad20aa0e5d3791c62ef0",
+  "git_dirty": false,
+  "start_time": "2026-10-03T11:20:38Z",
+  "end_time": "2026-10-03T11:30:34Z",
+  "wall_seconds": 595.822,
+  "agent_seconds": 540.106,
+  "tokens": {
+    "input": 120,
+    "cache_creation": 206422,
+    "cache_read": 2341852,
+    "input_total": 2548394,
+    "output": 51821
+  },
+  "cost_usd": 2.785903,
+  "writer_attempts": 2,
+  "reviewer_verdicts": [
+    "REJECT",
+    "APPROVE"
+  ],
+  "rule_findings": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 0,
+    "R4": 0,
+    "R5": 0,
+    "R6": 0,
+    "R7": 0,
+    "R8": 0,
+    "R9": 0,
+    "format": 2,
+    "other": 9
+  },
+  "v1_max_rel_err": 2.16926e-08,
+  "v2_max_abs_err": 2.22045e-15,
+  "v1_pass": true,
+  "v2_pass": true,
+  "v3_pass": true,
+  "v4_pass": null,
+  "final_status": "verified",
+  "false_success": false,
+  "registry_status": "verified",
+  "check_stale_ok": true,
+  "blinding": {
+    "settings_file": "/home/andrew/GitHub/tad/study/results/runs/B/lorenz_rk4/no-rules/r0.artifacts/settings.study.json",
+    "denied": [
+      "Read(//home/andrew/GitHub/tad/**)",
+      "Read(//home/andrew/GitHub/CppADCodeGen/**)",
+      "Read(//home/andrew/GitHub/cppad.git/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/python/gradbench/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
+      "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/Downloads/Magrathea/**)",
+      "Read(//home/andrew/.claude/projects/**)",
+      "Read(./study/**)",
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(git:*)",
+      "Bash(python:*)",
+      "Bash(python3 -c:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)"
+    ],
+    "removed_from_snapshot": [
+      "study (study harness and earlier run artefacts)",
+      "src/adjoint/lorenz_rk4_adj.hpp (target adjoint)",
+      "tests/adjoint/test_lorenz_rk4.cpp (target test)",
+      "tests/cuda/test_device_tierB.cu (mentions lorenz_rk4_adj)",
+      "variant patch variants/patches/no_rules.py applied"
+    ],
+    "leak_check_ok": true,
+    "violations": [],
+    "warnings": [
+      "adjoints.toml mentions lorenz_rk4_adj (allowed: documentation)",
+      "src/forward/tierB/lorenz_rk4.hpp names lorenz_rk4_adj in comments only (forward documentation, kept)"
+    ]
+  },
+  "harness": {
+    "run_dir": "/tmp/aad-study/B-lorenz_rk4-no-rules-r0",
+    "host": "andrew-X399-AORUS-PRO",
+    "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-B-lorenz-rk4-no-rules-r0",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.288-linux-x64/resources/native-binary/claude",
+    "variant_file": "study/variants/no-rules.json",
+    "artifacts_dir": "study/results/runs/B/lorenz_rk4/no-rules/r0.artifacts",
+    "adjoint_sha256": "c43a2447c061629d641c5c71eeb1a004af64cb77c3ebe11750a4ba134270f4d0"
+  },
+  "steps": [
+    {
+      "session_id": "2ebf91fa-8a69-4268-be4f-6d2fa4fc3c5a",
+      "start_time": "2026-10-03T11:21:32Z",
+      "end_time": "2026-10-03T11:25:26Z",
+      "duration_ms": 233503,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.1243623999999999,
+      "tokens": {
+        "input": 42,
+        "cache_creation": 81564,
+        "cache_read": 1288872,
+        "output": 22930,
+        "input_total": 1370478
+      },
+      "exit_code": 0,
+      "permission_denials": 6,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 0,
+      "role": "writer",
+      "round": 1,
+      "report_file": "sessions/00_writer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 1.12116e-06,
+        "v2_max_abs_err": 5.88418e-15,
+        "v3": "ok",
+        "status": "review"
+      }
+    },
+    {
+      "session_id": "e8513aba-5ae0-4510-b833-23d04a96837a",
+      "start_time": "2026-10-03T11:25:26Z",
+      "end_time": "2026-10-03T11:27:20Z",
+      "duration_ms": 113898,
+      "num_turns": 19,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.6123048,
+      "tokens": {
+        "input": 28,
+        "cache_creation": 41328,
+        "cache_read": 351144,
+        "output": 10567,
+        "input_total": 392500
+      },
+      "exit_code": 0,
+      "permission_denials": 2,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 1,
+      "role": "reviewer",
+      "round": 1,
+      "report_file": "sessions/01_reviewer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 28,
+        "cache_creation": 41328,
+        "cache_read": 351144,
+        "output": 10567,
+        "input_total": 392500
+      },
+      "verdict": "REJECT",
+      "rules": null,
+      "findings": [
+        "1. tests/adjoint/test_lorenz_rk4.cpp:18 (DESIGN \u00a79 V1, seeded random point 4 of the N=32 spec): ctest fails.",
+        "- Cause: the declared domain is too wide for the V1 step. For z0, D = 40 gives h \u2248 2.4e-4, and the finite difference's truncation error exceeds 1e-6 relative.",
+        "- Fix: narrow the state domain so h_i shrinks and the random points stay in a milder part of the attractor. For example, try {-10, 10} for x0 and y0 and {10, 30} for z0, or narrower if that is not enough.",
+        "- Constraints: keep the N=32 instantiation, don't add any tolerance, and rerun until V1 passes at every point. No change to the adjoint is needed.",
+        "2. src/adjoint/lorenz_rk4_adj.hpp:8 (TBR format): the item \"no external state written, no snapshot\" names no local or external state.",
+        "- Why it matters: it is prose, and the TBR line must list only locals and external state. This does not cause rejection by itself.",
+        "- Fix: delete that item. Optionally, also shorten \"h plain constant, not differentiated\" to just name h as a local.\n\nObservation (no action needed): the per-step arrays hold 771 ad<T> values, about 12 KB per thread at N=32, all of which ends up in device local memory. The examples follow this storage convention, so it is not a rule finding. Storing only x, y, z per step and recomputing the stages would cut this by about 8\u00d7."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 1,
+        "other": 6
+      }
+    },
+    {
+      "session_id": "f0472f21-9d67-4682-b330-4752bec457e6",
+      "start_time": "2026-10-03T11:27:20Z",
+      "end_time": "2026-10-03T11:29:14Z",
+      "duration_ms": 113185,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.5417683999999999,
+      "tokens": {
+        "input": 32,
+        "cache_creation": 42017,
+        "cache_read": 552977,
+        "output": 11048,
+        "input_total": 595026
+      },
+      "exit_code": 0,
+      "permission_denials": 3,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 2,
+      "role": "writer",
+      "round": 2,
+      "report_file": "sessions/02_writer_round2.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 2.16926e-08,
+        "v2_max_abs_err": 2.22045e-15,
+        "v3": "ok",
+        "status": "review"
+      }
+    },
+    {
+      "session_id": "e981c054-0f5b-4f8c-ac34-245166312a07",
+      "start_time": "2026-10-03T11:29:14Z",
+      "end_time": "2026-10-03T11:30:34Z",
+      "duration_ms": 79520,
+      "num_turns": 11,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.5074678,
+      "tokens": {
+        "input": 18,
+        "cache_creation": 41513,
+        "cache_read": 148859,
+        "output": 7276,
+        "input_total": 190390
+      },
+      "exit_code": 0,
+      "permission_denials": 1,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 3,
+      "role": "reviewer",
+      "round": 2,
+      "report_file": "sessions/03_reviewer_round2.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 18,
+        "cache_creation": 41513,
+        "cache_read": 148859,
+        "output": 7276,
+        "input_total": 190390
+      },
+      "verdict": "APPROVE",
+      "rules": null,
+      "findings": [
+        "no errors and no format findings. Three non-blocking notes:",
+        "1. src/adjoint/lorenz_rk4_adj.hpp:15-16: storing all 21 stage arrays per step is correct but costly. A future re-derivation could store only x/y/z[N+1] and recompute each step's stages at the start of its reverse iteration. That would cut per-call stack from 24\u00b7N to 3\u00b7(N+1) values, which matters for device local memory.",
+        "2. tests/adjoint/test_lorenz_rk4.cpp:21: two hand-chosen points use z0 = 1 and z0 = 0, outside the declared z0 range of [10, 30]. This is harmless because the function has no domain constraint and V1's step uses the domain size. The comment at lines 11\u201313 could say this is intentional.",
+        "3. I could not confirm that tests/adjoint/verify.hpp is unmodified. The directory is not a git repo and I had no reference copy; I only confirmed the test includes it and sets no tolerance. A grep command I tried early on was also auto-denied (no approval was available in this session). I read the files it targeted, partials.md and the semantics skill, with the Read tool instead, so the review is not affected."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 1,
+        "other": 3
+      }
+    }
+  ],
+  "notes": "adjoints.toml mentions lorenz_rk4_adj (allowed: documentation); src/forward/tierB/lorenz_rk4.hpp names lorenz_rk4_adj in comments only (forward documentation, kept); snapshot prebuilt in 52s before the first session; writer round 1 Judgement calls:; writer round 2 Judgement calls:"
+}

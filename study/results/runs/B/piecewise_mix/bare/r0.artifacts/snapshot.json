@@ -1,0 +1,15 @@
+{
+  "removed": [
+    "study (study harness and earlier run artefacts)",
+    "src/adjoint/piecewise_mix_adj.hpp (target adjoint)",
+    "tests/adjoint/test_piecewise_mix.cpp (target test)",
+    "tests/cuda/test_device_tierB.cu (mentions piecewise_mix_adj)",
+    "variant patch variants/patches/bare.py applied"
+  ],
+  "warnings": [
+    "adjoints.toml mentions piecewise_mix_adj (allowed: documentation)",
+    "src/forward/tierB/piecewise_mix.hpp names piecewise_mix_adj in comments only (forward documentation, kept)"
+  ],
+  "leak_check_ok": true,
+  "leaks": []
+}

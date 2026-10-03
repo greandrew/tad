@@ -1,0 +1,95 @@
+variant no-rules, commit 358d895986e8ecad7b1fad20aa0e5d3791c62ef0, AAD_CUDA_FMAD=OFF
+4dad4441d3fe04bfd68a3b1b1d03a24323f85ad5d121a3c5c581433816039f12  /tmp/aad-study/v4-no-rules/src/adjoint/roe_flux_adj.hpp
+ab49d057322858b5af9e6778c3672f2b0f10b2a7648a2100364951cd30fc87b4  /tmp/aad-study/v4-no-rules/src/adjoint/burgers_steps_adj.hpp
+c43a2447c061629d641c5c71eeb1a004af64cb77c3ebe11750a4ba134270f4d0  /tmp/aad-study/v4-no-rules/src/adjoint/lorenz_rk4_adj.hpp
+33c7cda2e328a273631f58a0e3dc1be9e7fe8f992ac26ef8e6c8b4d9e8af0518  /tmp/aad-study/v4-no-rules/src/adjoint/stencil_inplace_adj.hpp
+0b40817bc8a49108721d04e5339e4ec278cc907371d4985717a75f0db90f251c  /tmp/aad-study/v4-no-rules/src/adjoint/libor_pathwise_adj.hpp
+cb1f3b690383140f6491ae95fca1555d75a8285e18d36d242601acb950be1f15  /tmp/aad-study/v4-no-rules/src/adjoint/piecewise_mix_adj.hpp
+-- The CXX compiler identification is GNU 13.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- The CUDA compiler identification is NVIDIA 13.0.88 with host compiler GNU 13.4.0
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: /usr/local/cuda-13.0/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- Found CUDAToolkit: /usr/local/cuda-13.0/targets/x86_64-linux/include;/usr/local/cuda-13.0/targets/x86_64-linux/include/cccl (found suitable version "13.0.88", minimum required is "13")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (3.6s)
+-- Generating done (0.1s)
+-- Build files have been written to: /tmp/aad-study/v4-no-rules/build-nofmad
+[100%] Building CUDA object tests/CMakeFiles/cuda_test_device_tierB.dir/cuda/test_device_tierB.cu.o
+[100%] Linking CUDA executable cuda_test_device_tierB
+[100%] Built target cuda_test_device_tierB
+UpdateCTestConfiguration  from :/tmp/aad-study/v4-no-rules/build-nofmad/DartConfiguration.tcl
+Parse Config file:/tmp/aad-study/v4-no-rules/build-nofmad/DartConfiguration.tcl
+Test project /tmp/aad-study/v4-no-rules/build-nofmad
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 66
+    Start 66: cuda_test_device_tierB
+
+66: Test command: /tmp/aad-study/v4-no-rules/build-nofmad/tests/cuda_test_device_tierB
+66: Working Directory: /tmp/aad-study/v4-no-rules/build-nofmad/tests
+66: Test timeout computed to be: 1500
+66: [doctest] doctest version is "2.4.12"
+66: [doctest] run with "--help" for options
+66: ===============================================================================
+66: /tmp/aad-study/v4-no-rules/tests/cuda/test_device_tierB.cu:321:
+66: TEST CASE:  device V4: roe_flux (shared-scattered qL, qR through aad::shared)
+66: 
+66: /tmp/aad-study/v4-no-rules/tests/cuda/test_device_tierB.cu:308: MESSAGE: roe_flux fmad=off, 262144 points: tangent dev 0 -> c = 1; max rel dev vs host 0 (bound 1e-14), bitwise mismatches 0/2359296; V2 max residual 8.32667e-15 (bound 1e-12); V3 max err 0 (bound 1e-14), inputs changed at 0 points
+66: 
+66: ===============================================================================
+66: /tmp/aad-study/v4-no-rules/tests/cuda/test_device_tierB.cu:322:
+66: TEST CASE:  device V4: burgers_steps<16,16>
+66: 
+66: /tmp/aad-study/v4-no-rules/tests/cuda/test_device_tierB.cu:308: MESSAGE: burgers_steps<16,16> fmad=off, 262144 points: tangent dev 0 -> c = 1; max rel dev vs host 0 (bound 1e-14), bitwise mismatches 0/4456448; V2 max residual 2.27041e-14 (bound 1e-12); V3 max err 0 (bound 1e-14), inputs changed at 0 points
+66: 
+66: ===============================================================================
+66: /tmp/aad-study/v4-no-rules/tests/cuda/test_device_tierB.cu:323:
+66: TEST CASE:  device V4: lorenz_rk4<32>
+66: 
+66: /tmp/aad-study/v4-no-rules/tests/cuda/test_device_tierB.cu:308: MESSAGE: lorenz_rk4<32> fmad=off, 262144 points: tangent dev 0 -> c = 1; max rel dev vs host 0 (bound 1e-14), bitwise mismatches 0/1835008; V2 max residual 6.65856e-14 (bound 1e-12); V3 max err 6.21725e-15 (bound 1e-14), inputs changed at 0 points
+66: 
+66: ===============================================================================
+66: /tmp/aad-study/v4-no-rules/tests/cuda/test_device_tierB.cu:324:
+66: TEST CASE:  device V4: stencil_inplace<4,4> (in-out array)
+66: 
+66: /tmp/aad-study/v4-no-rules/tests/cuda/test_device_tierB.cu:308: MESSAGE: stencil_inplace<4,4> fmad=off, 262144 points: tangent dev 0 -> c = 1; max rel dev vs host 0 (bound 1e-14), bitwise mismatches 0/16777216; V2 max residual 1.3066e-15 (bound 1e-12); V3 max err 4.44089e-16 (bound 1e-14), inputs changed at 0 points
+66: 
+66: ===============================================================================
+66: /tmp/aad-study/v4-no-rules/tests/cuda/test_device_tierB.cu:325:
+66: TEST CASE:  device V4: libor_pathwise<4>
+66: 
+66: /tmp/aad-study/v4-no-rules/tests/cuda/test_device_tierB.cu:308: MESSAGE: libor_pathwise<4> fmad=off, 65536 points: tangent dev 3.77476e-15 -> c = 1; max rel dev vs host 1.2265e-15 (bound 1e-14), bitwise mismatches 656942/6029312; V2 max residual 6.88338e-15 (bound 1e-12); V3 max err 3.6848e-16 (bound 1e-14), inputs changed at 0 points
+66: 
+66: ===============================================================================
+66: /tmp/aad-study/v4-no-rules/tests/cuda/test_device_tierB.cu:326:
+66: TEST CASE:  device V4: piecewise_mix
+66: 
+66: /tmp/aad-study/v4-no-rules/tests/cuda/test_device_tierB.cu:308: MESSAGE: piecewise_mix fmad=off, 262144 points: tangent dev 2.36092e-15 -> c = 1; max rel dev vs host 2.49726e-15 (bound 1e-14), bitwise mismatches 171363/1048576; V2 max residual 1.9984e-15 (bound 1e-12); V3 max err 9.28488e-16 (bound 1e-14), inputs changed at 0 points
+66: 
+66: ===============================================================================
+66: [doctest] test cases:  6 |  6 passed | 0 failed | 0 skipped
+66: [doctest] assertions: 39 | 39 passed | 0 failed |
+66: [doctest] Status: SUCCESS!
+1/1 Test #66: cuda_test_device_tierB ...........   Passed    5.07 sec
+
+The following tests passed:
+	cuda_test_device_tierB
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   5.07 sec
+[v4] no-rules nofmad exit 0

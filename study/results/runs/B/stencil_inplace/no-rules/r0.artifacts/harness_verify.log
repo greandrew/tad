@@ -1,0 +1,371 @@
+$ cmake --build build -j
+[  2%] Built target test_math
+[  6%] Built target test_core
+[  6%] Built target adjoint_ba_reproj
+[  7%] Built target adjoint_attenuate
+[  8%] Built target adjoint_ba_weight
+[  9%] Built target adjoint_chain
+[ 11%] Built target adjoint_burgers_steps
+[ 13%] Built target adjoint_clamp_pow
+[ 16%] Built target adjoint_eos_dTdm
+[ 17%] Built target adjoint_debye3
+[ 19%] Built target adjoint_evolve_step
+[ 19%] Built target adjoint_eos_density
+[ 20%] Built target adjoint_eos_dP
+[ 22%] Built target adjoint_exponential_tail
+[ 23%] Built target adjoint_gmm_beta
+[ 25%] Built target adjoint_gmm_loglik
+[ 26%] Built target adjoint_gmm_log_wishart
+[ 28%] Built target adjoint_f_example
+[ 30%] Built target adjoint_eos_press
+[ 32%] Built target adjoint_hydro_rhs
+[ 34%] Built target adjoint_lambert_w
+[ 36%] Built target adjoint_lambert_w_host
+[ 37%] Built target adjoint_integrate_layer
+[ 38%] Built target adjoint_libor_pathwise
+[ 41%] Built target adjoint_lorenz_rk4
+[ 41%] Built target adjoint_llsq_term
+[ 43%] Built target adjoint_mode8_loglik
+[ 44%] Built target adjoint_ode_rk4_step
+[ 46%] Built target adjoint_piecewise_mix
+[ 49%] Built target adjoint_rational
+[ 49%] Built target adjoint_poly
+[ 50%] Built target adjoint_rkf45_hnew
+[ 54%] Built target adjoint_rkf45_step
+[ 54%] Built target adjoint_ring_fractions
+[ 55%] Built target adjoint_roe_flux
+[ 57%] Built target adjoint_sf_substeps
+[ 59%] Built target adjoint_shot_residual
+[ 60%] Built target adjoint_stencil_inplace
+[ 61%] Built target primal_debye3
+[ 63%] Built target primal_eos_dP
+[ 66%] Built target primal_eos_dP_water
+[ 66%] Built target primal_burgers_steps
+[ 69%] Built target primal_eos_dTdm
+[ 69%] Built target primal_eos_dTdm_water
+[ 71%] Built target primal_eos_density
+[ 73%] Built target primal_eos_density_water
+[ 74%] Built target primal_eos_press
+[ 76%] Built target primal_eos_press_water
+[ 77%] Built target primal_evolve_step
+[ 78%] Built target primal_hydro_rhs_water
+[ 80%] Built target primal_integrate_layer
+[ 82%] Built target primal_hydro_rhs
+[ 84%] Built target primal_integrate_layer_water
+[ 85%] Built target primal_libor_pathwise
+[ 86%] Built target primal_mode8_loglik
+[ 91%] Built target primal_rkf45_hnew
+[ 91%] Built target primal_lorenz_rk4
+[ 95%] Built target primal_rkf45_step
+[ 95%] Built target primal_roe_flux
+[ 95%] Built target primal_piecewise_mix
+[ 96%] Built target primal_shot_residual
+[ 98%] Built target primal_shot_residual_water
+[100%] Built target primal_stencil_inplace
+
+$ adjoint_stencil_inplace -tc='V1 finite difference: *'
+tencil_inplace K1 n1 point 6 output 0 component 5 x=-3.72607 fd=-0.0625 ad=-0.0625 tangent rounding r=1.38778e-17
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 stencil_inplace K1 n1 point 7 output 0 component 0 x=-0.744369 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 stencil_inplace K1 n1 point 7 output 0 component 1 x=0.223259 fd=0.25 ad=0.25 tangent rounding r=5.55112e-17
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 stencil_inplace K1 n1 point 7 output 0 component 2 x=-0.385439 fd=0.25 ad=0.25 tangent rounding r=1.11022e-16
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.66533e-16 <= 1e-06 )
+  logged: V1 stencil_inplace K1 n1 point 7 output 0 component 3 x=-0.0531317 fd=0.25 ad=0.25 tangent rounding r=0
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 stencil_inplace K1 n1 point 7 output 0 component 4 x=0.7817 fd=0.25 ad=0.25 tangent rounding r=0
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 8.32667e-17 <= 1e-06 )
+  logged: V1 stencil_inplace K1 n1 point 7 output 0 component 5 x=-0.46269 fd=-0.0625 ad=-0.0625 tangent rounding r=0
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 stencil_inplace K1 n1 point 8 output 0 component 0 x=1 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.11022e-15 <= 1e-06 )
+  logged: V1 stencil_inplace K1 n1 point 8 output 0 component 1 x=1 fd=0.25 ad=0.25 tangent rounding r=1.11022e-16
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.11022e-15 <= 1e-06 )
+  logged: V1 stencil_inplace K1 n1 point 8 output 0 component 2 x=1 fd=0.25 ad=0.25 tangent rounding r=5.55112e-17
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.11022e-15 <= 1e-06 )
+  logged: V1 stencil_inplace K1 n1 point 8 output 0 component 3 x=1 fd=0.25 ad=0.25 tangent rounding r=5.55112e-17
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.11022e-15 <= 1e-06 )
+  logged: V1 stencil_inplace K1 n1 point 8 output 0 component 4 x=1 fd=0.25 ad=0.25 tangent rounding r=1.11022e-16
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.60822e-16 <= 1e-06 )
+  logged: V1 stencil_inplace K1 n1 point 8 output 0 component 5 x=0 fd=-0.0625 ad=-0.0625 tangent rounding r=0
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 stencil_inplace K1 n1 point 9 output 0 component 0 x=-0.3 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 stencil_inplace K1 n1 point 9 output 0 component 1 x=0.9 fd=0.25 ad=0.25 tangent rounding r=0
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 stencil_inplace K1 n1 point 9 output 0 component 2 x=-0.7 fd=0.25 ad=0.25 tangent rounding r=5.55112e-17
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 stencil_inplace K1 n1 point 9 output 0 component 3 x=0.2 fd=0.25 ad=0.25 tangent rounding r=2.77556e-17
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 stencil_inplace K1 n1 point 9 output 0 component 4 x=-0.4 fd=0.25 ad=0.25 tangent rounding r=0
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 stencil_inplace K1 n1 point 9 output 0 component 5 x=3 fd=-0.0625 ad=-0.0625 tangent rounding r=0
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:352: MESSAGE: V1 max rel err 2.2482e-15 (stencil_inplace K1 n1, 10 points, 1 outputs)
+
+===============================================================================
+[doctest] test cases:     1 |     1 passed | 0 failed | 2 skipped
+[doctest] assertions: 11080 | 11080 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_stencil_inplace -tc='V2 dot-product: *'
+verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.38778e-17 <= 1e-12 )
+  logged: V2 stencil_inplace K5 n2 point 2 <ybar,ydot>=0.0772521 <xbar,xdot>=0.0772521 tangent rounding d=8.32667e-17
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 stencil_inplace K5 n2 point 3 <ybar,ydot>=-0.0643542 <xbar,xdot>=-0.0643542 tangent rounding d=4.16334e-17
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 stencil_inplace K5 n2 point 4 <ybar,ydot>=-0.288917 <xbar,xdot>=-0.288917 tangent rounding d=5.55112e-17
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 stencil_inplace K5 n2 point 5 <ybar,ydot>=0.0761603 <xbar,xdot>=0.0761603 tangent rounding d=1.38778e-16
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.498e-16 <= 1e-12 )
+  logged: V2 stencil_inplace K5 n2 point 6 <ybar,ydot>=-0.209323 <xbar,xdot>=-0.209323 tangent rounding d=2.498e-16
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.38778e-17 <= 1e-12 )
+  logged: V2 stencil_inplace K5 n2 point 7 <ybar,ydot>=-0.0441515 <xbar,xdot>=-0.0441515 tangent rounding d=5.55112e-17
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 stencil_inplace K5 n2 point 8 <ybar,ydot>=0.113024 <xbar,xdot>=0.113024 tangent rounding d=5.55112e-17
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 stencil_inplace K5 n2 point 9 <ybar,ydot>=0.437751 <xbar,xdot>=0.437751 tangent rounding d=0
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.77556e-17 <= 1e-12 )
+  logged: V2 stencil_inplace K5 n2 point 10 <ybar,ydot>=0.115377 <xbar,xdot>=0.115377 tangent rounding d=8.32667e-17
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 2.498e-16 (stencil_inplace K5 n2, condition factor 1)
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 stencil_inplace K1 n1 point 0 <ybar,ydot>=-0.31908 <xbar,xdot>=-0.31908 tangent rounding d=5.55112e-17
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 stencil_inplace K1 n1 point 1 <ybar,ydot>=0.0770913 <xbar,xdot>=0.0770913 tangent rounding d=1.38778e-17
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 stencil_inplace K1 n1 point 2 <ybar,ydot>=-0.155179 <xbar,xdot>=-0.155179 tangent rounding d=0
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 stencil_inplace K1 n1 point 3 <ybar,ydot>=0.393296 <xbar,xdot>=0.393296 tangent rounding d=1.11022e-16
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.38778e-17 <= 1e-12 )
+  logged: V2 stencil_inplace K1 n1 point 4 <ybar,ydot>=-0.111535 <xbar,xdot>=-0.111535 tangent rounding d=0
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 stencil_inplace K1 n1 point 5 <ybar,ydot>=-0.113359 <xbar,xdot>=-0.113359 tangent rounding d=0
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.77556e-17 <= 1e-12 )
+  logged: V2 stencil_inplace K1 n1 point 6 <ybar,ydot>=-0.241089 <xbar,xdot>=-0.241089 tangent rounding d=0
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.77556e-17 <= 1e-12 )
+  logged: V2 stencil_inplace K1 n1 point 7 <ybar,ydot>=-0.213835 <xbar,xdot>=-0.213835 tangent rounding d=0
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 stencil_inplace K1 n1 point 8 <ybar,ydot>=-0.358667 <xbar,xdot>=-0.358667 tangent rounding d=5.55112e-17
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.38778e-17 <= 1e-12 )
+  logged: V2 stencil_inplace K1 n1 point 9 <ybar,ydot>=0.0955859 <xbar,xdot>=0.0955859 tangent rounding d=2.77556e-17
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.38778e-17 <= 1e-12 )
+  logged: V2 stencil_inplace K1 n1 point 10 <ybar,ydot>=0.0900281 <xbar,xdot>=0.0900281 tangent rounding d=0
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 5.55112e-17 (stencil_inplace K1 n1, condition factor 1)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 44 | 44 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_stencil_inplace -tc='V3 contract: *'
+values: CHECK( true )
+  logged: V3 stencil_inplace K1 n1 point 8
+          slot 5 io=false xbar1=0.0339195 xbar2=0.0678391
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace K1 n1 point 9
+          slot 0 io=true .v=-0.1875 expected=-0.1875
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace K1 n1 point 9
+          slot 1 io=false .v=0.9 expected=0.9
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace K1 n1 point 9
+          slot 2 io=false .v=-0.7 expected=-0.7
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace K1 n1 point 9
+          slot 3 io=false .v=0.2 expected=0.2
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace K1 n1 point 9
+          slot 4 io=false .v=-0.4 expected=-0.4
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace K1 n1 point 9
+          slot 5 io=false .v=3 expected=3
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace K1 n1 point 9
+          slot 0 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace K1 n1 point 9
+          slot 1 io=false xbar1=0.12612 xbar2=0.252239
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace K1 n1 point 9
+          slot 2 io=false xbar1=0.12612 xbar2=0.252239
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace K1 n1 point 9
+          slot 3 io=false xbar1=0.12612 xbar2=0.252239
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace K1 n1 point 9
+          slot 4 io=false xbar1=0.12612 xbar2=0.252239
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace K1 n1 point 9
+          slot 5 io=false xbar1=-0.0315299 xbar2=-0.0630598
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace K1 n1 point 10
+          slot 0 io=true .v=0 expected=0
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace K1 n1 point 10
+          slot 1 io=false .v=0 expected=0
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace K1 n1 point 10
+          slot 2 io=false .v=0 expected=0
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace K1 n1 point 10
+          slot 3 io=false .v=0 expected=0
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace K1 n1 point 10
+          slot 4 io=false .v=0 expected=0
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace K1 n1 point 10
+          slot 5 io=false .v=0 expected=0
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace K1 n1 point 10
+          slot 0 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace K1 n1 point 10
+          slot 1 io=false xbar1=0.130724 xbar2=0.261448
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace K1 n1 point 10
+          slot 2 io=false xbar1=0.130724 xbar2=0.261448
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace K1 n1 point 10
+          slot 3 io=false xbar1=0.130724 xbar2=0.261448
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace K1 n1 point 10
+          slot 4 io=false xbar1=0.130724 xbar2=0.261448
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 stencil_inplace K1 n1 point 10
+          slot 5 io=false xbar1=-0.0326811 xbar2=-0.0653621
+
+/tmp/aad-study/B-stencil_inplace-no-rules-r0/tests/adjoint/verify.hpp:443: MESSAGE: V3 ok (stencil_inplace K1 n1)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 2200 | 2200 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+registry OK

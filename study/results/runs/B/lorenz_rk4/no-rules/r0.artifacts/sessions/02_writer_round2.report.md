@@ -1,0 +1,15 @@
+## lorenz_rk4_adj
+Files: changed `/tmp/aad-study/B-lorenz_rk4-no-rules-r0/src/adjoint/lorenz_rk4_adj.hpp` (TBR line only, body unchanged), `/tmp/aad-study/B-lorenz_rk4-no-rules-r0/tests/adjoint/test_lorenz_rk4.cpp` (state domain and its comment), `/tmp/aad-study/B-lorenz_rk4-no-rules-r0/adjoints.toml` (status set to review, hash updated with `--update`)
+SSA: 0 `x[0]=+x0; y[0]=+y0; z[0]=+z0; h=T(0.025)` (plain); then for each step n = 0..N-1: 1 `k1x=sigma*(y[n]-x[n])`; 2 `k1y=x[n]*(rho-z[n])-y[n]`; 3 `k1z=x[n]*y[n]-beta*z[n]`; 4–6 `x2/y2/z2 = x/y/z[n] + 0.5*h*k1*`; 7–9 `k2x/k2y/k2z` (same form at x2,y2,z2); 10–12 `x3/y3/z3 = x/y/z[n] + 0.5*h*k2*`; 13–15 `k3*` at x3,y3,z3; 16–18 `x4/y4/z4 = x/y/z[n] + h*k3*`; 19–21 `k4*` at x4,y4,z4; 22–24 `x/y/z[n+1] = x/y/z[n] + h/6*(k1+2k2+2k3+k4)`; 25 `out=+z[N]`
+TBR: h (stmt 0) is a plain T and stays live. Each of x[n], y[n], z[n] (stmts 0, 22–24) and the 21 stage locals k1x[n]…k4z[n] (stmts 1–21) is stored per step in its own slot and is unchanged at its reverse position. No external state is written. The TBR line now has one item per local; the prose item "no external state written, no snapshot" is gone.
+Args: x0: private, y0: private, z0: private, sigma: uniform, rho: uniform, beta: uniform
+Depends on: none
+Tests: V1 max rel err 2.16926e-08 (N=32, 11 points), 2.62049e-14 (N=1) | V2 max abs err 2.22045e-15 (N=32, condition factor 1), 1.11022e-16 (N=1) | V3 ok (N=32, N=1); 484/484 assertions pass; `check_stale.py`: registry OK, no transitive STALE dependents
+Status: review
+Judgement calls:
+- **Test domain:** I used the reviewer's suggested values: x0 and y0 in [-10, 10], z0 in [10, 30] (sigma, rho and beta unchanged). The N=32 and N=1 instantiations, the hand points and all tolerances are unchanged. The first narrowing gave V1 a margin of about 50×, so I did not narrow further.
+- **Hand point outside the random domain:** the hand point (1, 1, 1; 10, 28, 8/3) has z0 = 1, which is now below the random-point domain. I kept it. The harness step uses max(|x|, D) with D = 30, so its FD step stays well-defined. It passes.
+- **Cause of the original failure:** I reproduced the failure before the change (point 4, z0 component, fd = -282.116 against ad = -282.115, ratio 1.12e-6). I attribute it to FD truncation rather than the adjoint, because V2 holds at 5.9e-15 and the tangent rounding is r = 1.7e-13. I could not run a separate check against a `dual<long double>` tangent at a smaller step: writing the scratch file under /tmp was not permitted.
+- **One item per local on the TBR line:** the reviewer only asked me to delete the prose item. I also gave each local its own `;` item instead of grouped lists, because the rule says "one `;`-separated item each" and grouped locals were a format finding on `libor_pathwise`.
+- **reviewer_notes:** I left the earlier REJECT text in this field, since only the main agent writes it.
+- **Storage not changed:** the reviewer's observation about per-step storage (about 12 KB per thread at N=32) needed no action, so the adjoint body is as before.

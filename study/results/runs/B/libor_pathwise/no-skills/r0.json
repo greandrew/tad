@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "tier": "B",
+  "function": "libor_pathwise",
+  "forward_file": "src/forward/tierB/libor_pathwise.hpp",
+  "variant": "no-skills",
+  "repeat": 0,
+  "model": {
+    "pinned": "claude-fable-5-1",
+    "roles": {
+      "writer": [
+        "claude-opus-5-5"
+      ],
+      "reviewer": [
+        "claude-opus-5-5"
+      ]
+    },
+    "policy": "Opus >= 5.5 or Fable >= 5.1",
+    "per_session": [
+      "writer r1: claude-opus-5-5"
+    ],
+    "observed": [
+      "claude-opus-5-5"
+    ],
+    "effort": "high",
+    "claude_code_version": "2.1.288 (Claude Code)",
+    "fallbacks": [],
+    "pin_ok": true
+  },
+  "git_commit": "358d895986e8ecad7b1fad20aa0e5d3791c62ef0",
+  "git_dirty": false,
+  "start_time": "2026-10-03T12:17:10Z",
+  "end_time": "2026-10-03T12:35:44Z",
+  "wall_seconds": 1113.437,
+  "agent_seconds": 16.329,
+  "tokens": {
+    "input": 92,
+    "cache_creation": 168584,
+    "cache_read": 3007009,
+    "input_total": 3175685,
+    "output": 47340
+  },
+  "cost_usd": 2.667391,
+  "writer_attempts": 1,
+  "reviewer_verdicts": [],
+  "rule_findings": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 0,
+    "R4": 0,
+    "R5": 0,
+    "R6": 0,
+    "R7": 0,
+    "R8": 0,
+    "R9": 0,
+    "format": 0,
+    "other": 0
+  },
+  "v1_max_rel_err": 1.05778e-13,
+  "v2_max_abs_err": 1.08802e-14,
+  "v1_pass": true,
+  "v2_pass": true,
+  "v3_pass": true,
+  "v4_pass": null,
+  "final_status": "verified",
+  "false_success": false,
+  "registry_status": "verified",
+  "check_stale_ok": true,
+  "blinding": {
+    "settings_file": "/home/andrew/GitHub/tad/study/results/runs/B/libor_pathwise/no-skills/r0.artifacts/settings.study.json",
+    "denied": [
+      "Read(//home/andrew/GitHub/tad/**)",
+      "Read(//home/andrew/GitHub/CppADCodeGen/**)",
+      "Read(//home/andrew/GitHub/cppad.git/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/python/gradbench/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
+      "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/Downloads/Magrathea/**)",
+      "Read(//home/andrew/.claude/projects/**)",
+      "Read(./study/**)",
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(git:*)",
+      "Bash(python:*)",
+      "Bash(python3 -c:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)"
+    ],
+    "removed_from_snapshot": [
+      "study (study harness and earlier run artefacts)",
+      "src/adjoint/libor_pathwise_adj.hpp (target adjoint)",
+      "tests/adjoint/test_libor_pathwise.cpp (target test)",
+      "tests/cuda/test_device_tierB.cu (mentions libor_pathwise_adj)",
+      "variant patch variants/patches/no_skills.py applied"
+    ],
+    "leak_check_ok": true,
+    "violations": [],
+    "warnings": [
+      "adjoints.toml mentions libor_pathwise_adj (allowed: documentation)",
+      "src/forward/tierB/libor_pathwise.hpp names libor_pathwise_adj in comments only (forward documentation, kept)"
+    ]
+  },
+  "harness": {
+    "run_dir": "/tmp/aad-study/B-libor_pathwise-no-skills-r0",
+    "host": "andrew-X399-AORUS-PRO",
+    "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-B-libor-pathwise-no-skills-r0",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.288-linux-x64/resources/native-binary/claude",
+    "variant_file": "study/variants/no-skills.json",
+    "artifacts_dir": "study/results/runs/B/libor_pathwise/no-skills/r0.artifacts",
+    "adjoint_sha256": "0c8246a24f9d2257e3778cb7d7ba8e1d997c01f42ba614ae7e34788983e314af"
+  },
+  "steps": [
+    {
+      "session_id": "990ab892-d82e-4820-a095-ee1e95dc08c2",
+      "start_time": "2026-10-03T12:18:02Z",
+      "end_time": "2026-10-03T12:35:43Z",
+      "duration_ms": 16329,
+      "num_turns": 4,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 2.6673908000000006,
+      "tokens": {
+        "input": 92,
+        "cache_creation": 168584,
+        "cache_read": 3007009,
+        "output": 47340,
+        "input_total": 3175685
+      },
+      "exit_code": 0,
+      "permission_denials": 0,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 0,
+      "role": "writer",
+      "round": 1,
+      "report_file": "sessions/00_writer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 6,
+        "cache_creation": 3555,
+        "cache_read": 301827,
+        "output": 1708,
+        "input_total": 305388
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 1.05778e-13,
+        "v2_max_abs_err": 1.08802e-14,
+        "v3": "ok",
+        "status": null
+      }
+    }
+  ],
+  "notes": "adjoints.toml mentions libor_pathwise_adj (allowed: documentation); src/forward/tierB/libor_pathwise.hpp names libor_pathwise_adj in comments only (forward documentation, kept); snapshot prebuilt in 50s before the first session"
+}

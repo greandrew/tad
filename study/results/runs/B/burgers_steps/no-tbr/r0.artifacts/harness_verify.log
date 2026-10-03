@@ -1,0 +1,381 @@
+$ cmake --build build -j
+[  2%] Built target test_core
+[  4%] Built target test_math
+[  5%] Built target adjoint_attenuate
+[  7%] Built target adjoint_ba_reproj
+[ 12%] Built target adjoint_chain
+[ 12%] Built target adjoint_eos_dP
+[ 15%] Built target adjoint_clamp_pow
+[ 15%] Built target adjoint_debye3
+[ 15%] Built target adjoint_burgers_steps
+[ 16%] Built target adjoint_eos_density
+[ 18%] Built target adjoint_eos_dTdm
+[ 19%] Built target adjoint_ba_weight
+[ 20%] Built target adjoint_evolve_step
+[ 23%] Built target adjoint_eos_press
+[ 24%] Built target adjoint_f_example
+[ 25%] Built target adjoint_gmm_beta
+[ 26%] Built target adjoint_gmm_loglik
+[ 29%] Built target adjoint_gmm_log_wishart
+[ 30%] Built target adjoint_exponential_tail
+[ 32%] Built target adjoint_integrate_layer
+[ 34%] Built target adjoint_lambert_w
+[ 36%] Built target adjoint_llsq_term
+[ 39%] Built target adjoint_lambert_w_host
+[ 39%] Built target adjoint_hydro_rhs
+[ 41%] Built target adjoint_mode8_loglik
+[ 43%] Built target adjoint_libor_pathwise
+[ 43%] Built target adjoint_lorenz_rk4
+[ 44%] Built target adjoint_ode_rk4_step
+[ 46%] Built target adjoint_piecewise_mix
+[ 48%] Built target adjoint_poly
+[ 51%] Built target adjoint_rational
+[ 52%] Built target adjoint_roe_flux
+[ 53%] Built target adjoint_rkf45_step
+[ 54%] Built target adjoint_ring_fractions
+[ 56%] Built target adjoint_sf_substeps
+[ 57%] Built target adjoint_rkf45_hnew
+[ 59%] Built target adjoint_shot_residual
+[ 61%] Built target adjoint_stencil_inplace
+[ 64%] Built target primal_eos_dP
+[ 64%] Built target primal_debye3
+[ 64%] Built target primal_eos_dP_water
+[ 66%] Built target primal_burgers_steps
+[ 68%] Built target primal_eos_dTdm
+[ 72%] Built target primal_eos_dTdm_water
+[ 72%] Built target primal_eos_density
+[ 74%] Built target primal_eos_density_water
+[ 74%] Built target primal_eos_press
+[ 77%] Built target primal_eos_press_water
+[ 78%] Built target primal_hydro_rhs
+[ 79%] Built target primal_evolve_step
+[ 80%] Built target primal_hydro_rhs_water
+[ 82%] Built target primal_integrate_layer
+[ 84%] Built target primal_integrate_layer_water
+[ 85%] Built target primal_libor_pathwise
+[ 87%] Built target primal_lorenz_rk4
+[ 88%] Built target primal_mode8_loglik
+[ 90%] Built target primal_piecewise_mix
+[ 92%] Built target primal_rkf45_step
+[ 93%] Built target primal_rkf45_hnew
+[ 94%] Built target primal_shot_residual
+[100%] Built target primal_shot_residual_water
+[100%] Built target primal_stencil_inplace
+[100%] Built target primal_roe_flux
+
+$ adjoint_burgers_steps -tc='V1 finite difference: *'
+-16
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.5099e-14 <= 1.38142e-06 )
+  logged: V1 burgers_steps<3,2> point 1 component 0 x=0.751139 fd=1.38142 ad=1.38142 tangent rounding r=2.22045e-16
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.04725e-13 <= 1.38121e-06 )
+  logged: V1 burgers_steps<3,2> point 1 component 1 x=0.630238 fd=1.38121 ad=1.38121 tangent rounding r=2.22045e-16
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 4.82903e-12 <= 1e-06 )
+  logged: V1 burgers_steps<3,2> point 2 component 0 x=0.296782 fd=0.866017 ad=0.866017 tangent rounding r=1.11022e-16
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.26454e-13 <= 1e-06 )
+  logged: V1 burgers_steps<3,2> point 2 component 1 x=0.584847 fd=0.883631 ad=0.883631 tangent rounding r=4.44089e-16
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.50671e-13 <= 1.04623e-06 )
+  logged: V1 burgers_steps<3,2> point 3 component 0 x=0.560285 fd=1.04623 ad=1.04623 tangent rounding r=2.22045e-16
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.22835e-12 <= 1.04445e-06 )
+  logged: V1 burgers_steps<3,2> point 3 component 1 x=0.485263 fd=1.04445 ad=1.04445 tangent rounding r=0
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.88658e-13 <= 1.15413e-06 )
+  logged: V1 burgers_steps<3,2> point 4 component 0 x=0.771012 fd=1.15413 ad=1.15413 tangent rounding r=2.22045e-16
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.8916e-12 <= 1.14973e-06 )
+  logged: V1 burgers_steps<3,2> point 4 component 1 x=0.383946 fd=1.14973 ad=1.14973 tangent rounding r=2.22045e-16
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.75637e-13 <= 1.1663e-06 )
+  logged: V1 burgers_steps<3,2> point 5 component 0 x=0.737384 fd=1.1663 ad=1.1663 tangent rounding r=2.22045e-16
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.46461e-12 <= 1.16307e-06 )
+  logged: V1 burgers_steps<3,2> point 5 component 1 x=0.429096 fd=1.16307 ad=1.16307 tangent rounding r=2.22045e-16
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 6.95699e-12 <= 1e-06 )
+  logged: V1 burgers_steps<3,2> point 6 component 0 x=0.258068 fd=0.719322 ad=0.719322 tangent rounding r=2.22045e-16
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 7.43627e-13 <= 1e-06 )
+  logged: V1 burgers_steps<3,2> point 6 component 1 x=0.482738 fd=0.747309 ad=0.747309 tangent rounding r=1.11022e-16
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 8.44436e-13 <= 1e-06 )
+  logged: V1 burgers_steps<3,2> point 7 component 0 x=0.515329 fd=0.92212 ad=0.92212 tangent rounding r=2.22045e-16
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.49445e-12 <= 1e-06 )
+  logged: V1 burgers_steps<3,2> point 7 component 1 x=0.404896 fd=0.916651 ad=0.916651 tangent rounding r=2.22045e-16
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 7.69157e-12 <= 1e-06 )
+  logged: V1 burgers_steps<3,2> point 8 component 0 x=0.6 fd=0.295142 ad=0.295142 tangent rounding r=1.11022e-16
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 4.99852e-11 <= 1e-06 )
+  logged: V1 burgers_steps<3,2> point 8 component 1 x=-0.2 fd=-0.124288 ad=-0.124288 tangent rounding r=2.77556e-17
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 9.4916e-12 <= 1e-06 )
+  logged: V1 burgers_steps<3,2> point 9 component 0 x=-0.7 fd=-0.170624 ad=-0.170624 tangent rounding r=5.55112e-17
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 6.25991e-11 <= 1e-06 )
+  logged: V1 burgers_steps<3,2> point 9 component 1 x=0.3 fd=0.353664 ad=0.353664 tangent rounding r=1.11022e-16
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:170: MESSAGE: V1 max rel err 6.25991e-11 (burgers_steps<3,2>, 10 points)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 449 | 449 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_burgers_steps -tc='V2 dot-product: *'
+e-16 <= 1e-12 )
+  logged: V2 burgers_steps<1,1> point 0 <ybar,ydot>=-0.56453 <xbar,xdot>=-0.56453 tangent rounding d=0
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 burgers_steps<1,1> point 1 <ybar,ydot>=0.0141715 <xbar,xdot>=0.0141715 tangent rounding d=3.46945e-18
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 burgers_steps<1,1> point 2 <ybar,ydot>=0.323998 <xbar,xdot>=0.323998 tangent rounding d=5.55112e-17
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 burgers_steps<1,1> point 3 <ybar,ydot>=0.589124 <xbar,xdot>=0.589124 tangent rounding d=1.11022e-16
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 burgers_steps<1,1> point 4 <ybar,ydot>=-0.42229 <xbar,xdot>=-0.42229 tangent rounding d=5.55112e-17
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.77556e-17 <= 1e-12 )
+  logged: V2 burgers_steps<1,1> point 5 <ybar,ydot>=0.231075 <xbar,xdot>=0.231075 tangent rounding d=5.55112e-17
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 burgers_steps<1,1> point 6 <ybar,ydot>=0.251405 <xbar,xdot>=0.251405 tangent rounding d=5.55112e-17
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 burgers_steps<1,1> point 7 <ybar,ydot>=0.00951341 <xbar,xdot>=0.00951341 tangent rounding d=1.04083e-17
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 burgers_steps<1,1> point 8 <ybar,ydot>=-0 <xbar,xdot>=0 tangent rounding d=0
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 burgers_steps<1,1> point 9 <ybar,ydot>=-0.12472 <xbar,xdot>=-0.12472 tangent rounding d=0
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 1.11022e-16 (burgers_steps<1,1>, condition factor 1)
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.81639e-17 <= 1e-12 )
+  logged: V2 burgers_steps<3,2> point 0 <ybar,ydot>=0.0264775 <xbar,xdot>=0.0264775 tangent rounding d=2.08167e-16
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.996e-16 <= 1e-12 )
+  logged: V2 burgers_steps<3,2> point 1 <ybar,ydot>=0.464161 <xbar,xdot>=0.464161 tangent rounding d=3.33067e-16
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 burgers_steps<3,2> point 2 <ybar,ydot>=-0.173223 <xbar,xdot>=-0.173223 tangent rounding d=8.32667e-17
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6.93889e-18 <= 1e-12 )
+  logged: V2 burgers_steps<3,2> point 3 <ybar,ydot>=-0.0462461 <xbar,xdot>=-0.0462461 tangent rounding d=0
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 burgers_steps<3,2> point 4 <ybar,ydot>=0.240175 <xbar,xdot>=0.240175 tangent rounding d=1.38778e-16
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 burgers_steps<3,2> point 5 <ybar,ydot>=-0.650852 <xbar,xdot>=-0.650852 tangent rounding d=1.11022e-16
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 burgers_steps<3,2> point 6 <ybar,ydot>=0.390554 <xbar,xdot>=0.390554 tangent rounding d=1.66533e-16
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.73472e-18 <= 1e-12 )
+  logged: V2 burgers_steps<3,2> point 7 <ybar,ydot>=0.0101858 <xbar,xdot>=0.0101858 tangent rounding d=1.56125e-17
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6.93889e-18 <= 1e-12 )
+  logged: V2 burgers_steps<3,2> point 8 <ybar,ydot>=0.0437325 <xbar,xdot>=0.0437325 tangent rounding d=1.73472e-16
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 burgers_steps<3,2> point 9 <ybar,ydot>=-0 <xbar,xdot>=0 tangent rounding d=0
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 burgers_steps<3,2> point 10 <ybar,ydot>=-0.0529047 <xbar,xdot>=-0.0529047 tangent rounding d=2.08167e-17
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 4.996e-16 (burgers_steps<3,2>, condition factor 1)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 61 | 61 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_burgers_steps -tc='V3 contract: *'
+s_steps-no-tbr-r0/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 burgers_steps<3,2> point 7 ybar=-0.980219
+          y.v=0.423558 f(x)=0.423558
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 burgers_steps<3,2> point 7 ybar=-0.980219
+          y.v=0.423558 f(x)=0.423558
+          input 0 xbar1=-0.90388 xbar2=-1.80776
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 burgers_steps<3,2> point 7 ybar=-0.980219
+          y.v=0.423558 f(x)=0.423558
+          input 1 xbar1=-0.898518 xbar2=-1.79704
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:234: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 burgers_steps<3,2> point 8 ybar=-0.733492
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:238: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 burgers_steps<3,2> point 8 ybar=-0.733492
+          y.v=0.5 f(x)=0.5
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 burgers_steps<3,2> point 8 ybar=-0.733492
+          y.v=0.5 f(x)=0.5
+          input 0
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 burgers_steps<3,2> point 8 ybar=-0.733492
+          y.v=0.5 f(x)=0.5
+          input 1
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 burgers_steps<3,2> point 8 ybar=-0.733492
+          y.v=0.5 f(x)=0.5
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 burgers_steps<3,2> point 8 ybar=-0.733492
+          y.v=0.5 f(x)=0.5
+          input 0 xbar1=0.366746 xbar2=0.733492
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 burgers_steps<3,2> point 8 ybar=-0.733492
+          y.v=0.5 f(x)=0.5
+          input 1 xbar1=1.83373 xbar2=3.66746
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:234: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 burgers_steps<3,2> point 9 ybar=0.960426
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:238: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 burgers_steps<3,2> point 9 ybar=0.960426
+          y.v=0 f(x)=0
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 burgers_steps<3,2> point 9 ybar=0.960426
+          y.v=0 f(x)=0
+          input 0
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 burgers_steps<3,2> point 9 ybar=0.960426
+          y.v=0 f(x)=0
+          input 1
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 burgers_steps<3,2> point 9 ybar=0.960426
+          y.v=0 f(x)=0
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 burgers_steps<3,2> point 9 ybar=0.960426
+          y.v=0 f(x)=0
+          input 0 xbar1=0 xbar2=0
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 burgers_steps<3,2> point 9 ybar=0.960426
+          y.v=0 f(x)=0
+          input 1 xbar1=0 xbar2=0
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:234: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 burgers_steps<3,2> point 10 ybar=0.754946
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:238: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 burgers_steps<3,2> point 10 ybar=0.754946
+          y.v=0.163886 f(x)=0.163886
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 burgers_steps<3,2> point 10 ybar=0.754946
+          y.v=0.163886 f(x)=0.163886
+          input 0
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 burgers_steps<3,2> point 10 ybar=0.754946
+          y.v=0.163886 f(x)=0.163886
+          input 1
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 burgers_steps<3,2> point 10 ybar=0.754946
+          y.v=0.163886 f(x)=0.163886
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 burgers_steps<3,2> point 10 ybar=0.754946
+          y.v=0.163886 f(x)=0.163886
+          input 0 xbar1=0.222817 xbar2=0.445633
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 burgers_steps<3,2> point 10 ybar=0.754946
+          y.v=0.163886 f(x)=0.163886
+          input 1 xbar1=-0.0938308 xbar2=-0.187662
+
+/tmp/aad-study/B-burgers_steps-no-tbr-r0/tests/adjoint/verify.hpp:261: MESSAGE: V3 ok (burgers_steps<3,2>)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 1127 | 1127 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+registry OK

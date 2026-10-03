@@ -415,7 +415,7 @@ the Tier C perf job has finished, so its timings are not disturbed), then the 20
 
 Builds and agent runs waited for the Tier C Stage B perf job (pinned timings) to finish.
 
-### Judgement calls of Part 2 (for the experimenter's review)
+### Judgement calls of Part 2 (J1–J3 approved by the experimenter, 2026-10-03)
 
 - **J1 — shell edits in the `no-reviewer` replay are flagged, not replayed.** Executing the writers' recorded `sed -i`,
   `cat >>`, `cp` commands on a scratch copy was tried and reproduced fewer final files (231/239) than replaying only

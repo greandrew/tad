@@ -2,114 +2,84 @@ $ g++ -std=c++20 -O2 -Wall -Wextra -I/tmp/aad-study/hidden-B-burgers_steps-full-
 
 
 $ hidden_burgers_steps -tc='hidden V1: *' -r=xml
- &lt;= 1e-06
-        </Expanded>
-        <Info>
-          V1 hidden:burgers_steps&lt;16,16> point 10 component 6 x=0.426592 fd=0.274519 ad=0.274519
-        </Info>
-      </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
-        <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+       err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          6.66739e-12 &lt;= 1e-06
+          2.35834e-12 &lt;= 2.14443e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;16,16> point 10 component 7 x=0.164796 fd=0.258628 ad=0.258628
+          V1 hidden:burgers_steps&lt;16,16> point 10 component 9 x=-0.347032 fd=0.235191 ad=0.235191 tangent rounding r=1.94289e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          6.58393e-12 &lt;= 1e-06
+          7.44807e-12 &lt;= 2.14443e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;16,16> point 10 component 8 x=-0.106864 fd=0.249987 ad=0.249987
+          V1 hidden:burgers_steps&lt;16,16> point 10 component 10 x=-0.519142 fd=0.184719 ad=0.184719 tangent rounding r=6.38378e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          4.85467e-12 &lt;= 1e-06
+          1.52056e-11 &lt;= 2.14443e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;16,16> point 10 component 9 x=-0.347032 fd=0.235191 ad=0.235191
+          V1 hidden:burgers_steps&lt;16,16> point 10 component 11 x=-0.596995 fd=0.0555249 ad=0.0555249 tangent rounding r=2.22045e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          1.14738e-11 &lt;= 1e-06
+          1.46183e-11 &lt;= 2.14443e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;16,16> point 10 component 10 x=-0.519142 fd=0.184719 ad=0.184719
+          V1 hidden:burgers_steps&lt;16,16> point 10 component 12 x=-0.568736 fd=-0.183663 ad=-0.183663 tangent rounding r=2.22045e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          1.40988e-11 &lt;= 1e-06
+          1.39305e-12 &lt;= 2.14443e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;16,16> point 10 component 11 x=-0.596995 fd=0.0555249 ad=0.0555249
+          V1 hidden:burgers_steps&lt;16,16> point 10 component 13 x=-0.438668 fd=-0.434212 ad=-0.434212 tangent rounding r=6.66134e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          6.96831e-13 &lt;= 1e-06
+          2.14319e-11 &lt;= 2.14443e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;16,16> point 10 component 12 x=-0.568736 fd=-0.183663 ad=-0.183663
+          V1 hidden:burgers_steps&lt;16,16> point 10 component 14 x=-0.226592 fd=-0.444862 ad=-0.444862 tangent rounding r=2.22045e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          1.72052e-11 &lt;= 1e-06
+          8.38464e-11 &lt;= 2.14443e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;16,16> point 10 component 13 x=-0.438668 fd=-0.434212 ad=-0.434212
+          V1 hidden:burgers_steps&lt;16,16> point 10 component 15 x=0.0352035 fd=0.279866 ad=0.279866 tangent rounding r=2.22045e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
-        <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
-        </Original>
-        <Expanded>
-          3.28226e-11 &lt;= 1e-06
-        </Expanded>
-        <Info>
-          V1 hidden:burgers_steps&lt;16,16> point 10 component 14 x=-0.226592 fd=-0.444862 ad=-0.444862
-        </Info>
-      </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
-        <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
-        </Original>
-        <Expanded>
-          9.32456e-11 &lt;= 1e-06
-        </Expanded>
-        <Info>
-          V1 hidden:burgers_steps&lt;16,16> point 10 component 15 x=0.0352035 fd=0.279866 ad=0.279866
-        </Info>
-      </Expression>
-      <Message type="WARNING" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="118">
+      <Message type="WARNING" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="170">
         <Text>
-          V1 max rel err 1.05273e-08 (hidden:burgers_steps&lt;16,16>, 11 points)
+          V1 max rel err 4.83117e-09 (hidden:burgers_steps&lt;16,16>, 11 points)
         </Text>
       </Message>
       <OverallResultsAsserts successes="176" failures="0" test_case_success="true"/>
@@ -117,339 +87,339 @@ $ hidden_burgers_steps -tc='hidden V1: *' -r=xml
     <TestCase name="hidden V2: burgers_steps&lt;16,16>" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierB/test_burgers_steps.cpp" line="12" skipped="true"/>
     <TestCase name="hidden V3: burgers_steps&lt;16,16>" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierB/test_burgers_steps.cpp" line="12" skipped="true"/>
     <TestCase name="hidden V1: burgers_steps&lt;1,3>" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierB/test_burgers_steps.cpp" line="13">
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          1.0859e-11 &lt;= 1e-06
+          7.01605e-12 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 0 component 0 x=-0.617377 fd=-0.865794 ad=-0.865794
+          V1 hidden:burgers_steps&lt;1,3> point 0 component 0 x=-0.617377 fd=-0.865794 ad=-0.865794 tangent rounding r=1.11022e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          2.66043e-12 &lt;= 1e-06
+          3.29559e-12 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 0 component 1 x=0.179824 fd=0.416316 ad=0.416316
+          V1 hidden:burgers_steps&lt;1,3> point 0 component 1 x=0.179824 fd=0.416316 ad=0.416316 tangent rounding r=2.22045e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          2.4809e-12 &lt;= 1e-06
+          7.77156e-16 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 0 component 2 x=-0.127843 fd=-0.430095 ad=-0.430095
+          V1 hidden:burgers_steps&lt;1,3> point 0 component 2 x=-0.127843 fd=-0.430095 ad=-0.430095 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          1.14916e-11 &lt;= 1e-06
+          7.16294e-12 &lt;= 1.23563e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 1 component 0 x=-0.60915 fd=-0.549796 ad=-0.549796
+          V1 hidden:burgers_steps&lt;1,3> point 1 component 0 x=-0.60915 fd=-0.549796 ad=-0.549796 tangent rounding r=2.22045e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          2.28726e-11 &lt;= 1.34656e-06
+          4.87899e-12 &lt;= 1.34656e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 1 component 1 x=-0.733881 fd=-1.34656 ad=-1.34656
+          V1 hidden:burgers_steps&lt;1,3> point 1 component 1 x=-0.733881 fd=-1.34656 ad=-1.34656 tangent rounding r=4.44089e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          1.42897e-11 &lt;= 1.91683e-06
+          2.9146e-11 &lt;= 1.91683e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 1 component 2 x=0.589729 fd=1.91683 ad=1.91683
+          V1 hidden:burgers_steps&lt;1,3> point 1 component 2 x=0.589729 fd=1.91683 ad=1.91683 tangent rounding r=4.44089e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          8.71525e-13 &lt;= 1.32848e-06
+          9.95182e-12 &lt;= 1.32848e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 2 component 0 x=0.542996 fd=1.32848 ad=1.32848
+          V1 hidden:burgers_steps&lt;1,3> point 2 component 0 x=0.542996 fd=1.32848 ad=1.32848 tangent rounding r=2.22045e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          5.08149e-13 &lt;= 1e-06
+          6.66134e-16 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 2 component 1 x=-0.189096 fd=-0.589175 ad=-0.589175
+          V1 hidden:burgers_steps&lt;1,3> point 2 component 1 x=-0.189096 fd=-0.589175 ad=-0.589175 tangent rounding r=1.11022e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          9.26259e-12 &lt;= 1.10423e-06
+          2.81908e-12 &lt;= 1.10423e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 2 component 2 x=-0.846647 fd=-1.10423 ad=-1.10423
+          V1 hidden:burgers_steps&lt;1,3> point 2 component 2 x=-0.846647 fd=-1.10423 ad=-1.10423 tangent rounding r=4.44089e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          1.51573e-11 &lt;= 1e-06
+          1.57915e-11 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 3 component 0 x=-0.138692 fd=-0.273777 ad=-0.273777
+          V1 hidden:burgers_steps&lt;1,3> point 3 component 0 x=-0.138692 fd=-0.273777 ad=-0.273777 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          1.60031e-11 &lt;= 1e-06
+          1.67206e-11 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 3 component 1 x=-0.0880199 fd=-0.187618 ad=-0.187618
+          V1 hidden:burgers_steps&lt;1,3> point 3 component 1 x=-0.0880199 fd=-0.187618 ad=-0.187618 tangent rounding r=2.77556e-17
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          1.53795e-11 &lt;= 1e-06
+          1.55435e-11 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 3 component 2 x=-0.15221 fd=-0.293419 ad=-0.293419
+          V1 hidden:burgers_steps&lt;1,3> point 3 component 2 x=-0.15221 fd=-0.293419 ad=-0.293419 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          9.83408e-13 &lt;= 1e-06
+          1.66533e-16 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 4 component 0 x=-0.0643453 fd=-0.184977 ad=-0.184977
+          V1 hidden:burgers_steps&lt;1,3> point 4 component 0 x=-0.0643453 fd=-0.184977 ad=-0.184977 tangent rounding r=5.55112e-17
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          1.26311e-11 &lt;= 1e-06
+          1.12669e-11 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 4 component 1 x=-0.385427 fd=-0.612508 ad=-0.612508
+          V1 hidden:burgers_steps&lt;1,3> point 4 component 1 x=-0.385427 fd=-0.612508 ad=-0.612508 tangent rounding r=1.11022e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          1.06581e-14 &lt;= 1e-06
+          3.47855e-12 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 4 component 2 x=0.189689 fd=0.429608 ad=0.429608
+          V1 hidden:burgers_steps&lt;1,3> point 4 component 2 x=0.189689 fd=0.429608 ad=0.429608 tangent rounding r=1.11022e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          5.44975e-12 &lt;= 1e-06
+          5.28e-12 &lt;= 1.18703e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 5 component 0 x=0.711248 fd=0.859264 ad=0.859264
+          V1 hidden:burgers_steps&lt;1,3> point 5 component 0 x=0.711248 fd=0.859264 ad=0.859264 tangent rounding r=6.66134e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          2.13723e-11 &lt;= 1e-06
+          2.41718e-11 &lt;= 1.18703e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 5 component 1 x=-0.318259 fd=-0.733089 ad=-0.733089
+          V1 hidden:burgers_steps&lt;1,3> point 5 component 1 x=-0.318259 fd=-0.733089 ad=-0.733089 tangent rounding r=1.11022e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          2.72227e-12 &lt;= 1.50194e-06
+          1.86451e-12 &lt;= 1.50194e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 5 component 2 x=0.898407 fd=1.50194 ad=1.50194
+          V1 hidden:burgers_steps&lt;1,3> point 5 component 2 x=0.898407 fd=1.50194 ad=1.50194 tangent rounding r=2.22045e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          1.5986e-11 &lt;= 1e-06
+          1.59767e-11 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 6 component 0 x=-0.128588 fd=-0.240418 ad=-0.240418
+          V1 hidden:burgers_steps&lt;1,3> point 6 component 0 x=-0.128588 fd=-0.240418 ad=-0.240418 tangent rounding r=5.55112e-17
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          1.74322e-11 &lt;= 1e-06
+          1.73234e-11 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 6 component 1 x=-0.0551267 fd=-0.113568 ad=-0.113568
+          V1 hidden:burgers_steps&lt;1,3> point 6 component 1 x=-0.0551267 fd=-0.113568 ad=-0.113568 tangent rounding r=2.77556e-17
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          1.75005e-11 &lt;= 1e-06
+          1.7533e-11 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 6 component 2 x=-0.0437022 fd=-0.0950441 ad=-0.0950441
+          V1 hidden:burgers_steps&lt;1,3> point 6 component 2 x=-0.0437022 fd=-0.0950441 ad=-0.0950441 tangent rounding r=1.38778e-17
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          8.2111e-12 &lt;= 1e-06
+          1.02626e-11 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 7 component 0 x=0.440285 fd=0.941379 ad=0.941379
+          V1 hidden:burgers_steps&lt;1,3> point 7 component 0 x=0.440285 fd=0.941379 ad=0.941379 tangent rounding r=2.22045e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          1.12743e-11 &lt;= 1e-06
+          1.36364e-11 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 7 component 1 x=0.256154 fd=0.658388 ad=0.658388
+          V1 hidden:burgers_steps&lt;1,3> point 7 component 1 x=0.256154 fd=0.658388 ad=0.658388 tangent rounding r=1.11022e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          1.0973e-11 &lt;= 1.15427e-06
+          5.09193e-12 &lt;= 1.15427e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 7 component 2 x=0.722156 fd=1.15427 ad=1.15427
+          V1 hidden:burgers_steps&lt;1,3> point 7 component 2 x=0.722156 fd=1.15427 ad=1.15427 tangent rounding r=2.22045e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          6.60716e-12 &lt;= 1e-06
+          1.28406e-11 &lt;= 1.13411e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 8 component 0 x=0.3 fd=0.97575 ad=0.97575
+          V1 hidden:burgers_steps&lt;1,3> point 8 component 0 x=0.3 fd=0.97575 ad=0.97575 tangent rounding r=2.22045e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          2.89679e-12 &lt;= 1.218e-06
+          7.33635e-12 &lt;= 1.218e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 8 component 1 x=0.6 fd=1.218 ad=1.218
+          V1 hidden:burgers_steps&lt;1,3> point 8 component 1 x=0.6 fd=1.218 ad=1.218 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          2.82796e-12 &lt;= 1.29825e-06
+          1.8372e-12 &lt;= 1.29825e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 8 component 2 x=0.9 fd=1.29825 ad=1.29825
+          V1 hidden:burgers_steps&lt;1,3> point 8 component 2 x=0.9 fd=1.29825 ad=1.29825 tangent rounding r=4.44089e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          2.27872e-11 &lt;= 1e-06
+          1.28213e-11 &lt;= 1.16111e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 9 component 0 x=-0.3 fd=-0.84075 ad=-0.84075
+          V1 hidden:burgers_steps&lt;1,3> point 9 component 0 x=-0.3 fd=-0.84075 ad=-0.84075 tangent rounding r=3.33067e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          2.89702e-12 &lt;= 1.218e-06
+          7.33658e-12 &lt;= 1.218e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 9 component 1 x=-0.6 fd=-1.218 ad=-1.218
+          V1 hidden:burgers_steps&lt;1,3> point 9 component 1 x=-0.6 fd=-1.218 ad=-1.218 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="115">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="167">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          5.63993e-13 &lt;= 1.43325e-06
+          1.83875e-12 &lt;= 1.43325e-06
         </Expanded>
         <Info>
-          V1 hidden:burgers_steps&lt;1,3> point 9 component 2 x=-0.9 fd=-1.43325 ad=-1.43325
+          V1 hidden:burgers_steps&lt;1,3> point 9 component 2 x=-0.9 fd=-1.43325 ad=-1.43325 tangent rounding r=8.88178e-16
         </Info>
       </Expression>
-      <Message type="WARNING" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="118">
+      <Message type="WARNING" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="170">
         <Text>
-          V1 max rel err 2.27872e-11 (hidden:burgers_steps&lt;1,3>, 10 points)
+          V1 max rel err 2.03633e-11 (hidden:burgers_steps&lt;1,3>, 10 points)
         </Text>
       </Message>
       <OverallResultsAsserts successes="30" failures="0" test_case_success="true"/>
@@ -468,152 +438,152 @@ $ hidden_burgers_steps -tc='hidden V2: *' -r=xml
   <TestSuite>
     <TestCase name="hidden V1: burgers_steps&lt;16,16>" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierB/test_burgers_steps.cpp" line="12" skipped="true"/>
     <TestCase name="hidden V2: burgers_steps&lt;16,16>" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierB/test_burgers_steps.cpp" line="12">
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="143">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="209">
         <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
         </Original>
         <Expanded>
           1.77636e-15 &lt;= 7.17259e-12
         </Expanded>
         <Info>
-          V2 hidden:burgers_steps&lt;16,16> point 0 &lt;ybar,ydot>=7.17259 &lt;xbar,xdot>=7.17259
+          V2 hidden:burgers_steps&lt;16,16> point 0 &lt;ybar,ydot>=7.17259 &lt;xbar,xdot>=7.17259 tangent rounding d=2.47659e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="143">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="209">
         <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
         </Original>
         <Expanded>
-          8.88178e-16 &lt;= 1.2802e-12
+          3.33067e-16 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:burgers_steps&lt;16,16> point 1 &lt;ybar,ydot>=1.2802 &lt;xbar,xdot>=1.2802
+          V2 hidden:burgers_steps&lt;16,16> point 1 &lt;ybar,ydot>=-0.419114 &lt;xbar,xdot>=-0.419114 tangent rounding d=4.44089e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="143">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="209">
         <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
         </Original>
         <Expanded>
-          1.77636e-15 &lt;= 7.99679e-12
+          1.11022e-16 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:burgers_steps&lt;16,16> point 2 &lt;ybar,ydot>=-7.99679 &lt;xbar,xdot>=-7.99679
+          V2 hidden:burgers_steps&lt;16,16> point 2 &lt;ybar,ydot>=0.551825 &lt;xbar,xdot>=0.551825 tangent rounding d=2.22045e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="143">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="209">
         <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
         </Original>
         <Expanded>
-          0 &lt;= 2.01778e-12
+          1.77636e-15 &lt;= 4.27042e-12
         </Expanded>
         <Info>
-          V2 hidden:burgers_steps&lt;16,16> point 3 &lt;ybar,ydot>=2.01778 &lt;xbar,xdot>=2.01778
+          V2 hidden:burgers_steps&lt;16,16> point 3 &lt;ybar,ydot>=4.27042 &lt;xbar,xdot>=4.27042 tangent rounding d=6.23952e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="143">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="209">
         <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          1.02002e-15 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:burgers_steps&lt;16,16> point 4 &lt;ybar,ydot>=-0.044769 &lt;xbar,xdot>=-0.044769 tangent rounding d=6.245e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          1.77636e-15 &lt;= 4.04459e-12
+        </Expanded>
+        <Info>
+          V2 hidden:burgers_steps&lt;16,16> point 5 &lt;ybar,ydot>=4.04459 &lt;xbar,xdot>=4.04459 tangent rounding d=2.19597e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          3.33067e-16 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:burgers_steps&lt;16,16> point 6 &lt;ybar,ydot>=0.568757 &lt;xbar,xdot>=0.568757 tangent rounding d=1.11022e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          3.55271e-15 &lt;= 8.48317e-12
+        </Expanded>
+        <Info>
+          V2 hidden:burgers_steps&lt;16,16> point 7 &lt;ybar,ydot>=8.48317 &lt;xbar,xdot>=8.48317 tangent rounding d=6.28193e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
         </Original>
         <Expanded>
           0 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:burgers_steps&lt;16,16> point 4 &lt;ybar,ydot>=-0.938562 &lt;xbar,xdot>=-0.938562
+          V2 hidden:burgers_steps&lt;16,16> point 8 &lt;ybar,ydot>=-0 &lt;xbar,xdot>=0 tangent rounding d=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="143">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="209">
         <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
         </Original>
         <Expanded>
-          4.44089e-16 &lt;= 1.33397e-12
+          0 &lt;= 8.01631e-12
         </Expanded>
         <Info>
-          V2 hidden:burgers_steps&lt;16,16> point 5 &lt;ybar,ydot>=1.33397 &lt;xbar,xdot>=1.33397
+          V2 hidden:burgers_steps&lt;16,16> point 9 &lt;ybar,ydot>=-8.01631 &lt;xbar,xdot>=-8.01631 tangent rounding d=1.55115e-15
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="143">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="209">
         <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
         </Original>
         <Expanded>
-          2.66454e-15 &lt;= 6.57702e-12
+          1.11022e-16 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:burgers_steps&lt;16,16> point 6 &lt;ybar,ydot>=-6.57702 &lt;xbar,xdot>=-6.57702
+          V2 hidden:burgers_steps&lt;16,16> point 10 &lt;ybar,ydot>=0.44461 &lt;xbar,xdot>=0.44461 tangent rounding d=1.66533e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="143">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="209">
         <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
         </Original>
         <Expanded>
-          2.66454e-15 &lt;= 5.86884e-12
+          1.11022e-16 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:burgers_steps&lt;16,16> point 7 &lt;ybar,ydot>=5.86884 &lt;xbar,xdot>=5.86884
+          V2 hidden:burgers_steps&lt;16,16> point 11 &lt;ybar,ydot>=-0.222989 &lt;xbar,xdot>=-0.222989 tangent rounding d=1.11022e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="143">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="209">
         <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
         </Original>
         <Expanded>
-          0 &lt;= 1e-12
+          7.10543e-15 &lt;= 1.35352e-11
         </Expanded>
         <Info>
-          V2 hidden:burgers_steps&lt;16,16> point 8 &lt;ybar,ydot>=0 &lt;xbar,xdot>=0
+          V2 hidden:burgers_steps&lt;16,16> point 12 &lt;ybar,ydot>=-13.5352 &lt;xbar,xdot>=-13.5352 tangent rounding d=7.87438e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="143">
-        <Original>
-          err &lt;= tol::v2_abs * scale
-        </Original>
-        <Expanded>
-          2.66454e-15 &lt;= 1.72843e-12
-        </Expanded>
-        <Info>
-          V2 hidden:burgers_steps&lt;16,16> point 9 &lt;ybar,ydot>=1.72843 &lt;xbar,xdot>=1.72843
-        </Info>
-      </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="143">
-        <Original>
-          err &lt;= tol::v2_abs * scale
-        </Original>
-        <Expanded>
-          9.71445e-17 &lt;= 1e-12
-        </Expanded>
-        <Info>
-          V2 hidden:burgers_steps&lt;16,16> point 10 &lt;ybar,ydot>=-0.0907736 &lt;xbar,xdot>=-0.0907736
-        </Info>
-      </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="143">
-        <Original>
-          err &lt;= tol::v2_abs * scale
-        </Original>
-        <Expanded>
-          1.38778e-17 &lt;= 1e-12
-        </Expanded>
-        <Info>
-          V2 hidden:burgers_steps&lt;16,16> point 11 &lt;ybar,ydot>=0.103656 &lt;xbar,xdot>=0.103656
-        </Info>
-      </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="143">
-        <Original>
-          err &lt;= tol::v2_abs * scale
-        </Original>
-        <Expanded>
-          1.24345e-14 &lt;= 8.43408e-12
-        </Expanded>
-        <Info>
-          V2 hidden:burgers_steps&lt;16,16> point 12 &lt;ybar,ydot>=8.43408 &lt;xbar,xdot>=8.43408
-        </Info>
-      </Expression>
-      <Message type="WARNING" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="145">
+      <Message type="WARNING" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="211">
         <Text>
-          V2 max abs err 1.24345e-14 (hidden:burgers_steps&lt;16,16>)
+          V2 max abs err 7.10543e-15 (hidden:burgers_steps&lt;16,16>, condition factor 1)
         </Text>
       </Message>
       <OverallResultsAsserts successes="13" failures="0" test_case_success="true"/>
@@ -621,130 +591,130 @@ $ hidden_burgers_steps -tc='hidden V2: *' -r=xml
     <TestCase name="hidden V3: burgers_steps&lt;16,16>" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierB/test_burgers_steps.cpp" line="12" skipped="true"/>
     <TestCase name="hidden V1: burgers_steps&lt;1,3>" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierB/test_burgers_steps.cpp" line="13" skipped="true"/>
     <TestCase name="hidden V2: burgers_steps&lt;1,3>" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierB/test_burgers_steps.cpp" line="13">
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="143">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="209">
         <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
         </Original>
         <Expanded>
           2.77556e-17 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:burgers_steps&lt;1,3> point 0 &lt;ybar,ydot>=0.178258 &lt;xbar,xdot>=0.178258
+          V2 hidden:burgers_steps&lt;1,3> point 0 &lt;ybar,ydot>=0.178258 &lt;xbar,xdot>=0.178258 tangent rounding d=8.32667e-17
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="143">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="209">
         <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          8.88178e-16 &lt;= 2.79468e-12
+        </Expanded>
+        <Info>
+          V2 hidden:burgers_steps&lt;1,3> point 1 &lt;ybar,ydot>=-2.79468 &lt;xbar,xdot>=-2.79468 tangent rounding d=3.17811e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          0 &lt;= 2.05996e-12
+        </Expanded>
+        <Info>
+          V2 hidden:burgers_steps&lt;1,3> point 2 &lt;ybar,ydot>=-2.05996 &lt;xbar,xdot>=-2.05996 tangent rounding d=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          0 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:burgers_steps&lt;1,3> point 3 &lt;ybar,ydot>=-0.16395 &lt;xbar,xdot>=-0.16395 tangent rounding d=5.55112e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          6.93889e-18 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:burgers_steps&lt;1,3> point 4 &lt;ybar,ydot>=-0.0178546 &lt;xbar,xdot>=-0.0178546 tangent rounding d=6.93889e-18
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          2.22045e-16 &lt;= 1.33825e-12
+        </Expanded>
+        <Info>
+          V2 hidden:burgers_steps&lt;1,3> point 5 &lt;ybar,ydot>=1.33825 &lt;xbar,xdot>=1.33825 tangent rounding d=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          8.67362e-19 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:burgers_steps&lt;1,3> point 6 &lt;ybar,ydot>=-0.00117635 &lt;xbar,xdot>=-0.00117635 tangent rounding d=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
         </Original>
         <Expanded>
           1.11022e-16 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:burgers_steps&lt;1,3> point 1 &lt;ybar,ydot>=0.323061 &lt;xbar,xdot>=0.323061
+          V2 hidden:burgers_steps&lt;1,3> point 7 &lt;ybar,ydot>=0.792632 &lt;xbar,xdot>=0.792632 tangent rounding d=2.22045e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="143">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="209">
         <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
         </Original>
         <Expanded>
-          2.22045e-16 &lt;= 1e-12
+          0 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:burgers_steps&lt;1,3> point 2 &lt;ybar,ydot>=0.348372 &lt;xbar,xdot>=0.348372
+          V2 hidden:burgers_steps&lt;1,3> point 8 &lt;ybar,ydot>=0 &lt;xbar,xdot>=0 tangent rounding d=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="143">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="209">
         <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
         </Original>
         <Expanded>
           2.77556e-17 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:burgers_steps&lt;1,3> point 3 &lt;ybar,ydot>=0.142394 &lt;xbar,xdot>=0.142394
+          V2 hidden:burgers_steps&lt;1,3> point 9 &lt;ybar,ydot>=0.181052 &lt;xbar,xdot>=0.181052 tangent rounding d=1.11022e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="143">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="209">
         <Original>
-          err &lt;= tol::v2_abs * scale
-        </Original>
-        <Expanded>
-          1.21431e-17 &lt;= 1e-12
-        </Expanded>
-        <Info>
-          V2 hidden:burgers_steps&lt;1,3> point 4 &lt;ybar,ydot>=0.00800692 &lt;xbar,xdot>=0.00800692
-        </Info>
-      </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="143">
-        <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
         </Original>
         <Expanded>
           0 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:burgers_steps&lt;1,3> point 5 &lt;ybar,ydot>=0.251249 &lt;xbar,xdot>=0.251249
+          V2 hidden:burgers_steps&lt;1,3> point 10 &lt;ybar,ydot>=-0.134206 &lt;xbar,xdot>=-0.134206 tangent rounding d=2.77556e-17
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="143">
-        <Original>
-          err &lt;= tol::v2_abs * scale
-        </Original>
-        <Expanded>
-          3.46945e-18 &lt;= 1e-12
-        </Expanded>
-        <Info>
-          V2 hidden:burgers_steps&lt;1,3> point 6 &lt;ybar,ydot>=-0.0238443 &lt;xbar,xdot>=-0.0238443
-        </Info>
-      </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="143">
-        <Original>
-          err &lt;= tol::v2_abs * scale
-        </Original>
-        <Expanded>
-          0 &lt;= 1.53185e-12
-        </Expanded>
-        <Info>
-          V2 hidden:burgers_steps&lt;1,3> point 7 &lt;ybar,ydot>=-1.53185 &lt;xbar,xdot>=-1.53185
-        </Info>
-      </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="143">
-        <Original>
-          err &lt;= tol::v2_abs * scale
-        </Original>
-        <Expanded>
-          0 &lt;= 1e-12
-        </Expanded>
-        <Info>
-          V2 hidden:burgers_steps&lt;1,3> point 8 &lt;ybar,ydot>=-0 &lt;xbar,xdot>=0
-        </Info>
-      </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="143">
-        <Original>
-          err &lt;= tol::v2_abs * scale
-        </Original>
-        <Expanded>
-          0 &lt;= 1e-12
-        </Expanded>
-        <Info>
-          V2 hidden:burgers_steps&lt;1,3> point 9 &lt;ybar,ydot>=0.646165 &lt;xbar,xdot>=0.646165
-        </Info>
-      </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="143">
-        <Original>
-          err &lt;= tol::v2_abs * scale
-        </Original>
-        <Expanded>
-          5.55112e-17 &lt;= 1e-12
-        </Expanded>
-        <Info>
-          V2 hidden:burgers_steps&lt;1,3> point 10 &lt;ybar,ydot>=0.349423 &lt;xbar,xdot>=0.349423
-        </Info>
-      </Expression>
-      <Message type="WARNING" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="145">
+      <Message type="WARNING" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="211">
         <Text>
-          V2 max abs err 2.22045e-16 (hidden:burgers_steps&lt;1,3>)
+          V2 max abs err 8.88178e-16 (hidden:burgers_steps&lt;1,3>, condition factor 1)
         </Text>
       </Message>
       <OverallResultsAsserts successes="11" failures="0" test_case_success="true"/>
@@ -768,7 +738,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           input 1
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="178">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="244">
         <Original>
           input_unchanged
         </Original>
@@ -785,7 +755,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           input 2
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="186">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="252">
         <Original>
           consumed2
         </Original>
@@ -799,7 +769,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           y.v=0.0209294 f(x)=0.0209294
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="191">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="257">
         <Original>
           doubled
         </Original>
@@ -816,7 +786,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           input 0 xbar1=-0.129235 xbar2=-0.25847
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="191">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="257">
         <Original>
           doubled
         </Original>
@@ -833,7 +803,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           input 1 xbar1=-0.0610479 xbar2=-0.122096
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="191">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="257">
         <Original>
           doubled
         </Original>
@@ -850,7 +820,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           input 2 xbar1=-0.0510904 xbar2=-0.102181
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="168">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="234">
         <Original>
           consumed
         </Original>
@@ -861,7 +831,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           V3 hidden:burgers_steps&lt;1,3> point 7 ybar=0.797054
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="172">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="238">
         <Original>
           value_ok
         </Original>
@@ -875,7 +845,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           y.v=0.725646 f(x)=0.725646
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="178">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="244">
         <Original>
           input_unchanged
         </Original>
@@ -892,7 +862,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           input 0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="178">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="244">
         <Original>
           input_unchanged
         </Original>
@@ -909,7 +879,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           input 1
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="178">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="244">
         <Original>
           input_unchanged
         </Original>
@@ -926,7 +896,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           input 2
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="186">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="252">
         <Original>
           consumed2
         </Original>
@@ -940,7 +910,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           y.v=0.725646 f(x)=0.725646
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="191">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="257">
         <Original>
           doubled
         </Original>
@@ -957,7 +927,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           input 0 xbar1=0.75033 xbar2=1.50066
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="191">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="257">
         <Original>
           doubled
         </Original>
@@ -974,7 +944,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           input 1 xbar1=0.52477 xbar2=1.04954
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="191">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="257">
         <Original>
           doubled
         </Original>
@@ -991,7 +961,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           input 2 xbar1=0.920017 xbar2=1.84003
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="168">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="234">
         <Original>
           consumed
         </Original>
@@ -1002,7 +972,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           V3 hidden:burgers_steps&lt;1,3> point 8 ybar=-0.767424
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="172">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="238">
         <Original>
           value_ok
         </Original>
@@ -1016,7 +986,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           y.v=0 f(x)=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="178">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="244">
         <Original>
           input_unchanged
         </Original>
@@ -1033,7 +1003,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           input 0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="178">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="244">
         <Original>
           input_unchanged
         </Original>
@@ -1050,7 +1020,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           input 1
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="178">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="244">
         <Original>
           input_unchanged
         </Original>
@@ -1067,7 +1037,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           input 2
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="186">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="252">
         <Original>
           consumed2
         </Original>
@@ -1081,7 +1051,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           y.v=0 f(x)=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="191">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="257">
         <Original>
           doubled
         </Original>
@@ -1098,7 +1068,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           input 0 xbar1=0 xbar2=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="191">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="257">
         <Original>
           doubled
         </Original>
@@ -1115,7 +1085,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           input 1 xbar1=0 xbar2=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="191">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="257">
         <Original>
           doubled
         </Original>
@@ -1132,7 +1102,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           input 2 xbar1=0 xbar2=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="168">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="234">
         <Original>
           consumed
         </Original>
@@ -1143,7 +1113,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           V3 hidden:burgers_steps&lt;1,3> point 9 ybar=0.500699
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="172">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="238">
         <Original>
           value_ok
         </Original>
@@ -1157,7 +1127,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           y.v=0.440512 f(x)=0.440512
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="178">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="244">
         <Original>
           input_unchanged
         </Original>
@@ -1174,7 +1144,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           input 0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="178">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="244">
         <Original>
           input_unchanged
         </Original>
@@ -1191,7 +1161,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           input 1
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="178">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="244">
         <Original>
           input_unchanged
         </Original>
@@ -1208,7 +1178,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           input 2
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="186">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="252">
         <Original>
           consumed2
         </Original>
@@ -1222,7 +1192,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           y.v=0.440512 f(x)=0.440512
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="191">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="257">
         <Original>
           doubled
         </Original>
@@ -1239,7 +1209,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           input 0 xbar1=0.224063 xbar2=0.448126
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="191">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="257">
         <Original>
           doubled
         </Original>
@@ -1256,7 +1226,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           input 1 xbar1=-0.448126 xbar2=-0.896252
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="191">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="257">
         <Original>
           doubled
         </Original>
@@ -1273,7 +1243,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           input 2 xbar1=0.289905 xbar2=0.57981
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="168">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="234">
         <Original>
           consumed
         </Original>
@@ -1284,7 +1254,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           V3 hidden:burgers_steps&lt;1,3> point 10 ybar=0.795347
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="172">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="238">
         <Original>
           value_ok
         </Original>
@@ -1298,7 +1268,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           y.v=0.48 f(x)=0.48
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="178">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="244">
         <Original>
           input_unchanged
         </Original>
@@ -1315,7 +1285,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           input 0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="178">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="244">
         <Original>
           input_unchanged
         </Original>
@@ -1332,7 +1302,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           input 1
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="178">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="244">
         <Original>
           input_unchanged
         </Original>
@@ -1349,7 +1319,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           input 2
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="186">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="252">
         <Original>
           consumed2
         </Original>
@@ -1363,7 +1333,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           y.v=0.48 f(x)=0.48
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="191">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="257">
         <Original>
           doubled
         </Original>
@@ -1380,7 +1350,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           input 0 xbar1=0.636277 xbar2=1.27255
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="191">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="257">
         <Original>
           doubled
         </Original>
@@ -1397,7 +1367,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           input 1 xbar1=0.636277 xbar2=1.27255
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="191">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="257">
         <Original>
           doubled
         </Original>
@@ -1414,7 +1384,7 @@ $ hidden_burgers_steps -tc='hidden V3: *' -r=xml
           input 2 xbar1=0.636277 xbar2=1.27255
         </Info>
       </Expression>
-      <Message type="WARNING" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="195">
+      <Message type="WARNING" filename="/tmp/aad-study/hidden-B-burgers_steps-full-r3/tests/adjoint/verify.hpp" line="261">
         <Text>
           V3 ok (hidden:burgers_steps&lt;1,3>)
         </Text>

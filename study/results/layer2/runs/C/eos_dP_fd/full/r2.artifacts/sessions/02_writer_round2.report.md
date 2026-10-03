@@ -1,0 +1,23 @@
+## eos_dP_fd_adj
+Files: rewrote `/tmp/aad-study/C-eos_dP_fd-full-r2/src/adjoint/eos_dP_fd_adj.hpp` and `/tmp/aad-study/C-eos_dP_fd-full-r2/tests/adjoint/test_eos_dP_fd.cpp`; changed the `eos_dP_fd` entry in `/tmp/aad-study/C-eos_dP_fd-full-r2/adjoints.toml` (status, depends_on, hash).
+SSA: 0 `b0 = (wrt == 0)` recorded · 1–2 `b0 ? { x = +rho; y = +Temp; } : { x = +Temp; y = +rho; }` · 3 `Pc = +P` · 4 `h = b0 ? T(h_rho) : T(h_T)` (plain T, R7) · 5–16 the four first-pass evaluations, each as three statements `z = x ∓ h[/2]; p = eos_press(z.v, y.v) | eos_press(y.v, z.v); f = p − Pc` (zm1 pm1 fm1, zp1 pp1 fp1, zmh pmh fmh, zph pph fph), arms chosen by b0 · 17 r3 · 18 r5 · 19 e3 · 20 e5 · 21 dy · 22 r_0 · 23 trunc · 24 round · 25 error (plain T) · 26 `b1` recorded from round.v, trunc.v · inside b1: 27 h_opt · 28–39 the same twelve statements at h_opt (gm1 gp1 gmh gph) · 40 q3 · 41 q5 · 42–44 f3, f5, dy_opt (plain T) · 45 r_opt · 46–48 trunc_opt, round_opt, error_opt (plain T) · 49 `b2` recorded · 50 `out = +r_opt` (b1 && b2) or `+r_0` (otherwise). The reverse sweep is the exact mirror: each `eos_press` becomes `eos_press_adj`, and it ends with `adj(Pc) = +P;` and the b0 block `adj(y)`, `adj(x)`.
+TBR: all ad<T> locals are live (R1/R2), one item each on the TBR line. b0, b1, b2 are recorded once (R4). error, f3, f5, dy_opt, trunc_opt, round_opt, error_opt are plain T, used in the forward sweep only. No external state, no loops, no snapshots. Constants and prose are gone from the line (finding 4).
+Args: rho: private, Temp: private, P: private
+Depends on: eos_press
+Tests: V1 max rel err: wrt=T ≤ 1.1e-7 (all 7 pass); wrt=rho 1.7e-6 to 8.3e-6 (all 7 fail). | V2 max abs err: wrt=T 3.4e-13 to 1.74e-12, with 5 of 14 specs failing (Wds physical 1.05e-12, Brg stable/physical 1.22e-12/1.21e-12, PPv stable/physical 1.02e-12/1.74e-12); wrt=rho 7.0e-11 to 1.9e-9 (all 14 fail). | V3 ok on all 28 specs. ctest overall: 1 of 3 test cases passed, 166 of 2823 assertions failed.
+Status: review
+Judgement calls:
+1. **Finding 1 (V3):** fixed as the reviewer prescribed. `y` (value copy of the non-x input) and `Pc = +P` are zero-initialised SSA locals, so the cancelling `eos_press` and subtraction terms sum on a zero `.a`, and each input gets exactly one accumulation. V3 went from fail to ok on all 28 specs. For V1 and V2 (fresh zero adjoints) the results are bitwise the same as before.
+2. **Finding 2 (V1/V2 on wrt=rho): needs escalation, not fixable by the writer.**
+   - The failure is the 1/h conditioning of differentiating a central difference. The expected noise is eps·|∂P/∂ρ|·O(1)/h_rho ≈ 2e-9, which matches the observed 1e-10 to 1.9e-9 in V2.
+   - In V1, component P has fd ≈ 1e-6 to 1e-5 against an adjoint of about 1e-11; the exact derivative there is about 0, so the fd is noise.
+   - The same effect, scaled by h_T = 1e-2, pushes 5 wrt=T V2 specs just over 1e-12 at scale 1. So the previous review's "wrt=T passes V2" does not hold on every spec.
+   - I could not do a higher-precision check, because `long double` is excluded by `device_float` in `math.hpp`.
+   - A §9 conditioning allowance, or a decision on how to test this function, is the main agent's call.
+3. **Finding 3 (coverage):**
+   - The `v1=false` skip is removed, so V1 now runs on Fe hcp wrt rho. No subdomain keeps its random points arm-stable (about 40% at best, among the boxes I tried), so those random points break §9's "≥ 10h from a kink" rule. Three stable arm-A hand points are added.
+   - A search of about 2,800 arm-C points across all 14 cases found none that keeps its arm at x ± 10h. The C comparison is at rounding level, so **arm C cannot get a valid V1 point** and stays V2/V3-only. The same holds for arm B wrt=T in Fe hcp, Fe liquid and PPv.
+   - Stable hand points were added for arm A (Fe liquid and Brg wrt rho) and arm B (Fo, Wds, Rwd, Brg wrt T; PPv wrt rho, now inside the physical domain instead of the old ρ = 4.3 points).
+   - Every case now has a V2/V3 point exactly on the abs kink: P is set to `eos_press` at x − h, so `fm1 == 0`.
+4. **Finding 5 (b2):** kept `bool b2 = false;` and set it inside the b1 arm. A `const bool` declared inside the arm would not be visible to the reverse sweep's separate b1 block; the reviewer rated the current form acceptable.
+5. **Registry:** I left `reviewer_notes` holding the old REJECT text, since recording verdicts is the main agent's job. `check_stale.py` reports "registry OK" with no STALE (transitive) dependents. Nothing was committed.

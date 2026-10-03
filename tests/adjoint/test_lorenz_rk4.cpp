@@ -59,12 +59,11 @@ TEST_CASE("V3 contract: lorenz_rk4") {
 
 
 // ================================================================================================
-// Session B2 (study/PROTOCOL.md §12): the experimenter's Tier B points, added after this adjoint was
+// Session B2: the experimenter's Tier B points, added after this adjoint was
 // installed verbatim from study run B/lorenz_rk4/full/r0. They are the frozen hidden test of that session
-// (study/hidden_tests/tierB/lorenz_rk4_points.hpp and test_lorenz_rk4.cpp, sha256 in study/hidden_tests/tierB/
-// SHA256SUMS), inlined so the test stays self-contained: points on the kinks and ties (V2/V3), clear of
+// (kept outside this repository's snapshots), inlined so the test stays self-contained: points on the kinks and ties (V2/V3), clear of
 // them (V1), and the smallest instantiation (one iteration of every loop). Every repeat's adjoint passed
-// them (study/results/runs/B/lorenz_rk4/full/r<k>.hidden.json).
+// them.
 #include <array>
 #include <cmath>
 #include <cstdint>

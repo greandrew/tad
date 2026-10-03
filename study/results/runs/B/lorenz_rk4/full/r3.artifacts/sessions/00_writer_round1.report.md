@@ -1,15 +1,28 @@
 ## lorenz_rk4_adj
-Files: written `/tmp/aad-study/B-lorenz_rk4-full-r3/src/adjoint/lorenz_rk4_adj.hpp`, `/tmp/aad-study/B-lorenz_rk4-full-r3/tests/adjoint/test_lorenz_rk4.cpp`; changed `/tmp/aad-study/B-lorenz_rk4-full-r3/adjoints.toml` (lorenz_rk4 entry: status `review`, hash recorded with `--update`)
-SSA: 1 `x[0] = +x0`; 2 `y[0] = +y0`; 3 `z[0] = +z0`; 4 `h = T(lorenz_dt)` (plain T); then the loop `n = 0..N-1`: 5 `k1x[n] = sigma*(y[n]-x[n])`; 6 `k1y[n] = x[n]*(rho-z[n]) - y[n]`; 7 `k1z[n] = x[n]*y[n] - beta*z[n]`; 8–10 `x2/y2/z2[n] = x/y/z[n] + T(0.5)*h*k1·[n]`; 11–13 `k2x/k2y/k2z[n]` (stage-2 form on x2,y2,z2); 14–16 `x3/y3/z3[n] = ·[n] + T(0.5)*h*k2·[n]`; 17–19 `k3x/k3y/k3z[n]` (on x3,y3,z3); 20–22 `x4/y4/z4[n] = ·[n] + h*k3·[n]`; 23–25 `k4x/k4y/k4z[n]` (on x4,y4,z4); 26–28 `x/y/z[n+1] = ·[n] + h/T(6)*(k1·[n] + T(2)*k2·[n] + T(2)*k3·[n] + k4·[n])`; after the loop, 29 `out = +z[N]`. The reverse sweep is statements 29 → 1, with the loop run `n = N-1 … 0` and each body reversed.
-TBR: x[n], y[n], z[n] (stmts 1–3, 26–28) are stored per iteration (R5). All 21 per-iteration stage locals (k1x…k4z, x2…z4) are stored per iteration (R5), one item each on the TBR line. `h` is plain T (R7) and live. No external state, no snapshots, no branches.
-Args: x0: private, y0: private, z0: private, sigma: uniform, rho: uniform, beta: uniform (`shared = []`)
-Depends on: none
-Tests: V1 max rel err 6.39965e-09 (N=32), 8.91999e-11 (N=1) | V2 max abs err 1.42109e-14 (N=32), 1.11022e-16 (N=1) | V3 ok (N=32), ok (N=1)
+Files: written `/tmp/aad-study/B-lorenz_rk4-full-r3/src/adjoint/lorenz_rk4_adj.hpp` and `/tmp/aad-study/B-lorenz_rk4-full-r3/tests/adjoint/test_lorenz_rk4.cpp`; changed `/tmp/aad-study/B-lorenz_rk4-full-r3/adjoints.toml` (entry set from `pending` to `review`, hash stored with `--update`).
+SSA: Signature is `template <int N, class T> lorenz_rk4_adj(x0, y0, z0, sigma, rho, beta, out)`. `constexpr double lorenz_dt = 0.025;` and `const T h = T(lorenz_dt);` are R7 constants with no mirror.
+ 1. `x[0] = +x0;` 2. `y[0] = +y0;` 3. `z[0] = +z0;`
+ For n = 0…N-1:
+ 4. `k1x[n] = sigma*(y[n]-x[n])`
+ 5. `k1y[n] = x[n]*(rho-z[n]) - y[n]`
+ 6. `k1z[n] = x[n]*y[n] - beta*z[n]`
+ 7–9. `x2/y2/z2[n] = x/y/z[n] + T(0.5)*h*k1x/k1y/k1z[n]`
+ 10–12. `k2x/k2y/k2z[n]`: the right-hand side at (x2, y2, z2)
+ 13–15. `x3/y3/z3[n] = x/y/z[n] + T(0.5)*h*k2x/k2y/k2z[n]`
+ 16–18. `k3x/k3y/k3z[n]`: the right-hand side at (x3, y3, z3)
+ 19–21. `x4/y4/z4[n] = x/y/z[n] + h*k3x/k3y/k3z[n]`
+ 22–24. `k4x/k4y/k4z[n]`: the right-hand side at (x4, y4, z4)
+ 25–27. `x/y/z[n+1] = x/y/z[n] + h/T(6)*(k1 + T(2)*k2 + T(2)*k3 + k4)` for each component
+ 28. `out = +z[N];`
+ The reverse sweep is: `adj(out)`, then the loop from n = N-1 down to 0 running statements 27…4, then `adj(z[0])`, `adj(y[0])`, `adj(x[0])`. Each reverse statement has the same text as its forward statement.
+TBR: `lorenz_dt` and `h` are R7 constants. `x[n]`, `y[n]`, `z[n]` and all 21 stage locals per step are stored per step (fixed loop, R5); each array element is its own SSA local, so every value is still live when the reverse sweep reads it. No external state is written, so no snapshots are needed. No branches and no composite calls.
+Args: x0: private, y0: private, z0: private, sigma: uniform, rho: uniform, beta: uniform
+Depends on: none (`shared = []`)
+Tests (ran N = 32 and N = 1; each has 8 random points plus 2 hand points: (1,1,1,10,28,8/3) and the fixed point at the origin):
+ V1 max rel err 8.5053e-10 (N32), 3.73089e-14 (N1) | V2 max abs err 1.11022e-15 (N32), 2.22045e-16 (N1), condition factor 1 | V3 ok (N32), ok (N1)
+ 440/440 assertions passed. `check_stale.py` reports "registry OK" and no stale transitive dependents.
 Status: review
 Judgement calls:
-1. **Test domain narrowed after a V1 failure.** On the first run, with x0 ∈ [-15,15], y0 ∈ [-20,20], z0 ∈ [5,40], V1 failed for N=32 at one random point (max rel err 3.49e-06). V2 passed at 3.6e-15 and V3 was ok. I halved the FD step three times at that point and the error dropped about 4x each time (x0: 2.2e-6, 5.4e-7, 1.3e-7, 3.4e-8), converging to the AD value at O(h²). So the adjoint is correct and the failure is FD truncation on a hard-swinging trajectory (|dz/dx0| ≈ 200). Following the verify table ("move test points"), I narrowed the initial-state box to x0,y0 ∈ [-10,10], z0 ∈ [10,30]; the parameter domains are unchanged. That point is still tested, but only in V2/V3. The harness and tolerances are untouched, and the test comment records all of this. The reviewer may reasonably object that the new domain was chosen after seeing a failure.
-2. **sigma/rho/beta classed as uniform**, because they are system constants like a calibration parameter. If a kernel instead sweeps parameters per thread they would be private. The body is the same either way; only the ARGS line changes.
-3. **Test structure.** N is a template parameter, so `AAD_VERIFY_ADJOINT` cannot name the function. The test writes the three TEST_CASEs with lambdas (as in the llsq_term precedent) and covers N=32 (the documented default) and N=1.
-4. **Constants and return.** The forward's `constexpr double lorenz_dt` and `const T h = T(lorenz_dt)` are kept word for word as non-differentiated constants, with no mirror statement. The return value is written as `out = +z[N]`, mirrored by `adj(out) = +z[N]`.
-
-Registry: `check_stale.py` reports "registry OK" with no STALE (transitive) dependents. All 17 `adjoint_` tests pass. Nothing committed.
+- **sigma, rho and beta are classed as uniform, not private.** I assumed they are one set of physical constants that every trajectory in a batch shares. The forward's signature doesn't say this. The adjoint body is the same either way (no `aad::shared`, `shared = []`); the choice only changes what the kernel wrapper would sum up. If a caller gives each thread its own parameters, these three should be private.
+- **The test calls the drivers directly instead of `AAD_VERIFY_ADJOINT`.** The trip count `N` is a template parameter with no default, so the one-line macro can't instantiate it. The test calls `aad::verify::v1/v2/v3` with lambdas for `lorenz_rk4<32>` / `lorenz_rk4<1>`, as `test_burgers_steps.cpp` does. N = 32 is the value the forward's docs describe; N = 1 is the smallest case.
+- **The step size `lorenz_dt` is declared inside the forward sweep.** It stays a local `constexpr double` wrapped as `T(lorenz_dt)`, the same way `burgers_steps_adj` handles its constant, so the expression text matches the forward's `S(lorenz_dt)`.

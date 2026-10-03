@@ -1,0 +1,348 @@
+$ cmake --build build -j
+[  2%] Built target test_core
+[  3%] Built target adjoint_attenuate
+[  6%] Built target adjoint_ba_weight
+[ 10%] Built target adjoint_clamp_pow
+[ 10%] Built target adjoint_ba_reproj
+[ 11%] Built target adjoint_burgers_steps
+[ 13%] Built target adjoint_debye3
+[ 14%] Built target test_math
+[ 19%] Built target adjoint_eos_density
+[ 21%] Built target adjoint_eos_dTdm
+[ 21%] Built target adjoint_eos_dP
+[ 22%] Built target adjoint_chain
+[ 24%] Built target adjoint_evolve_step
+[ 25%] Built target adjoint_eos_press
+[ 27%] Built target adjoint_exponential_tail
+[ 29%] Built target adjoint_f_example
+[ 31%] Built target adjoint_gmm_beta
+[ 34%] Built target adjoint_gmm_log_wishart
+[ 34%] Built target adjoint_hydro_rhs
+[ 36%] Built target adjoint_integrate_layer
+[ 40%] Built target adjoint_lambert_w
+[ 40%] Built target adjoint_gmm_loglik
+[ 41%] Built target adjoint_lambert_w_host
+[ 43%] Built target adjoint_libor_pathwise
+[ 47%] Built target adjoint_llsq_term
+[ 47%] Built target adjoint_lorenz_rk4
+[ 50%] Built target adjoint_mode8_loglik
+[ 52%] Built target adjoint_piecewise_mix
+[ 52%] Built target adjoint_ode_rk4_step
+[ 54%] Built target adjoint_rational
+[ 58%] Built target adjoint_poly
+[ 58%] Built target adjoint_ring_fractions
+[ 62%] Built target adjoint_rkf45_hnew
+[ 63%] Built target adjoint_rkf45_step
+[ 63%] Built target adjoint_roe_flux
+[ 65%] Built target adjoint_sf_substeps
+[ 67%] Built target primal_burgers_steps
+[ 69%] Built target adjoint_stencil_inplace
+[ 73%] Built target primal_eos_dP
+[ 73%] Built target primal_debye3
+[ 77%] Built target primal_eos_press
+[ 77%] Built target primal_eos_dTdm
+[ 78%] Built target primal_eos_density
+[ 81%] Built target primal_evolve_step
+[ 83%] Built target primal_libor_pathwise
+[ 86%] Built target primal_integrate_layer
+[ 86%] Built target primal_mode8_loglik
+[ 88%] Built target primal_lorenz_rk4
+[ 91%] Built target primal_piecewise_mix
+[ 91%] Built target primal_hydro_rhs
+[ 92%] Built target primal_rkf45_step
+[ 94%] Built target primal_roe_flux
+[ 96%] Built target primal_rkf45_hnew
+[ 98%] Built target primal_stencil_inplace
+[100%] Built target primal_shot_residual
+
+$ adjoint_integrate_layer -tc='V1 finite difference: *'
+2.11575 ad=2.11575 tangent rounding r=4.44089e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.77401e-08 <= 1.57865e-06 )
+  logged: V1 integrate_layer mantle Ol->Wds out point 7 output 10 component 7 x=1.19279 fd=0.483767 ad=0.483767 tangent rounding r=2.33147e-15
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.9766e-06 )
+  logged: V1 integrate_layer mantle Ol->Wds out point 7 output 10 component 8 x=0.217003 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.9766e-06 )
+  logged: V1 integrate_layer mantle Ol->Wds out point 7 output 10 component 9 x=0.339421 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.9766e-06 )
+  logged: V1 integrate_layer mantle Ol->Wds out point 7 output 10 component 10 x=0.335459 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.9766e-06 )
+  logged: V1 integrate_layer mantle Ol->Wds out point 7 output 10 component 11 x=0.838854 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.22208e-08 <= 1e-06 )
+  logged: V1 integrate_layer mantle Ol->Wds out point 7 output 11 component 0 x=0.961355 fd=-0.03142 ad=-0.03142 tangent rounding r=1.45717e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 8.97652e-09 <= 1e-06 )
+  logged: V1 integrate_layer mantle Ol->Wds out point 7 output 11 component 1 x=1.12169 fd=-0.0570188 ad=-0.0570188 tangent rounding r=2.84495e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 4.46002e-09 <= 1e-06 )
+  logged: V1 integrate_layer mantle Ol->Wds out point 7 output 11 component 2 x=1.43593 fd=-0.00551955 ad=-0.00551956 tangent rounding r=3.95517e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.87418e-09 <= 1.01997e-06 )
+  logged: V1 integrate_layer mantle Ol->Wds out point 7 output 11 component 3 x=0.885437 fd=1.01997 ad=1.01997 tangent rounding r=4.44089e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.37499e-09 <= 1e-06 )
+  logged: V1 integrate_layer mantle Ol->Wds out point 7 output 11 component 4 x=2.07417 fd=5.39158e-09 ad=1.6596e-11 tangent rounding r=3.16429e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 9.94697e-15 <= 1.00211e-06 )
+  logged: V1 integrate_layer mantle Ol->Wds out point 7 output 11 component 5 x=0.841658 fd=-9.94697e-15 ad=1.62604e-25 tangent rounding r=1.62599e-25
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.14218e-13 <= 1.21358e-06 )
+  logged: V1 integrate_layer mantle Ol->Wds out point 7 output 11 component 6 x=0.740797 fd=0.0610939 ad=0.0610939 tangent rounding r=1.38778e-17
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.02651e-08 <= 1e-06 )
+  logged: V1 integrate_layer mantle Ol->Wds out point 7 output 11 component 7 x=1.19279 fd=0.0139692 ad=0.0139692 tangent rounding r=8.08381e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 integrate_layer mantle Ol->Wds out point 7 output 11 component 8 x=0.217003 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 integrate_layer mantle Ol->Wds out point 7 output 11 component 9 x=0.339421 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 integrate_layer mantle Ol->Wds out point 7 output 11 component 10 x=0.335459 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 integrate_layer mantle Ol->Wds out point 7 output 11 component 11 x=0.838854 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:352: MESSAGE: V1 max rel err 1.60031e-08 (integrate_layer mantle Ol->Wds out, 8 points, 4 outputs)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 2736 | 2736 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_integrate_layer -tc='V2 dot-product: *'
+study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 6.12719e-12 )
+  logged: V2 integrate_layer mantle Brg->Rwd in point 6 <ybar,ydot>=-6.12719 <xbar,xdot>=-6.12719 tangent rounding d=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 3.14124e-12 )
+  logged: V2 integrate_layer mantle Brg->Rwd in point 7 <ybar,ydot>=-3.14124 <xbar,xdot>=-3.14124 tangent rounding d=4.24122e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 5.32907e-15 (integrate_layer mantle Brg->Rwd in, condition factor 1)
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.38778e-17 <= 1e-12 )
+  logged: V2 integrate_layer mantle Wds->Rwd out point 0 <ybar,ydot>=-0.0365488 <xbar,xdot>=-0.0365488 tangent rounding d=2.498e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 1.14013e-12 )
+  logged: V2 integrate_layer mantle Wds->Rwd out point 1 <ybar,ydot>=1.14013 <xbar,xdot>=1.14013 tangent rounding d=1.36328e-15
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle Wds->Rwd out point 2 <ybar,ydot>=0.879144 <xbar,xdot>=0.879144 tangent rounding d=7.77156e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle Wds->Rwd out point 3 <ybar,ydot>=-0.260399 <xbar,xdot>=-0.260399 tangent rounding d=2.77556e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle Wds->Rwd out point 4 <ybar,ydot>=-0.951018 <xbar,xdot>=-0.951018 tangent rounding d=3.33067e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.33227e-15 <= 1.03014e-12 )
+  logged: V2 integrate_layer mantle Wds->Rwd out point 5 <ybar,ydot>=1.03014 <xbar,xdot>=1.03014 tangent rounding d=6.46646e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.66533e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle Wds->Rwd out point 6 <ybar,ydot>=0.47238 <xbar,xdot>=0.47238 tangent rounding d=6.66134e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 9.57567e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle Wds->Rwd out point 7 <ybar,ydot>=-0.0847043 <xbar,xdot>=-0.0847043 tangent rounding d=3.33067e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 1.33227e-15 (integrate_layer mantle Wds->Rwd out, condition factor 1)
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle Ol->Wds out point 0 <ybar,ydot>=0.549692 <xbar,xdot>=0.549692 tangent rounding d=1.77636e-15
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 1.5929e-12 )
+  logged: V2 integrate_layer mantle Ol->Wds out point 1 <ybar,ydot>=-1.5929 <xbar,xdot>=-1.5929 tangent rounding d=5.57585e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.33227e-15 <= 1e-12 )
+  logged: V2 integrate_layer mantle Ol->Wds out point 2 <ybar,ydot>=0.631068 <xbar,xdot>=0.631068 tangent rounding d=1.66533e-15
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.71845e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle Ol->Wds out point 3 <ybar,ydot>=-0.0231859 <xbar,xdot>=-0.0231859 tangent rounding d=1.4988e-15
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 7.77156e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle Ol->Wds out point 4 <ybar,ydot>=0.0845643 <xbar,xdot>=0.0845643 tangent rounding d=1.77636e-15
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6.66134e-16 <= 1.12982e-12 )
+  logged: V2 integrate_layer mantle Ol->Wds out point 5 <ybar,ydot>=1.12982 <xbar,xdot>=1.12982 tangent rounding d=1.37571e-15
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 integrate_layer mantle Ol->Wds out point 6 <ybar,ydot>=0.492808 <xbar,xdot>=0.492808 tangent rounding d=7.77156e-16
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle Ol->Wds out point 7 <ybar,ydot>=-0.556087 <xbar,xdot>=-0.556087 tangent rounding d=1.33227e-15
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 1.33227e-15 (integrate_layer mantle Ol->Wds out, condition factor 1)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 59 | 59 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_integrate_layer -tc='V3 contract: *'
+int 7
+          slot 0 io=false .v=0.961355 expected=0.961355
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Ol->Wds out point 7
+          slot 1 io=false .v=1.12169 expected=1.12169
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Ol->Wds out point 7
+          slot 2 io=false .v=1.43593 expected=1.43593
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Ol->Wds out point 7
+          slot 3 io=false .v=0.885437 expected=0.885437
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Ol->Wds out point 7
+          slot 4 io=false .v=2.07417 expected=2.07417
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Ol->Wds out point 7
+          slot 5 io=false .v=0.841658 expected=0.841658
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Ol->Wds out point 7
+          slot 6 io=false .v=0.740797 expected=0.740797
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Ol->Wds out point 7
+          slot 7 io=false .v=1.19279 expected=1.19279
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Ol->Wds out point 7
+          slot 8 io=true .v=0.740797 expected=0.740797
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Ol->Wds out point 7
+          slot 9 io=true .v=1.10347 expected=1.10347
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Ol->Wds out point 7
+          slot 10 io=true .v=1.9766 expected=1.9766
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Ol->Wds out point 7
+          slot 11 io=true .v=0.9019 expected=0.9019
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Ol->Wds out point 7
+          slot 0 io=false xbar1=-0.561614 xbar2=-1.12323
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Ol->Wds out point 7
+          slot 1 io=false xbar1=-0.251613 xbar2=-0.503226
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Ol->Wds out point 7
+          slot 2 io=false xbar1=0.512594 xbar2=1.02519
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Ol->Wds out point 7
+          slot 3 io=false xbar1=0.860167 xbar2=1.72033
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Ol->Wds out point 7
+          slot 4 io=false xbar1=1.3637e-11 xbar2=2.7274e-11
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Ol->Wds out point 7
+          slot 5 io=false xbar1=1.42655e-25 xbar2=2.85311e-25
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Ol->Wds out point 7
+          slot 6 io=false xbar1=1.61615 xbar2=3.2323
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Ol->Wds out point 7
+          slot 7 io=false xbar1=0.262238 xbar2=0.524475
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Ol->Wds out point 7
+          slot 8 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Ol->Wds out point 7
+          slot 9 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Ol->Wds out point 7
+          slot 10 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle Ol->Wds out point 7
+          slot 11 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r0/tests/adjoint/verify.hpp:443: MESSAGE: V3 ok (integrate_layer mantle Ol->Wds out)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 1416 | 1416 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: shot_residual (adjoint not derived yet)
+registry OK

@@ -24,24 +24,24 @@
       "claude-opus-5-5"
     ],
     "effort": "high",
-    "claude_code_version": "2.1.282 (Claude Code)",
+    "claude_code_version": "2.1.283 (Claude Code)",
     "fallbacks": [],
     "pin_ok": true
   },
-  "git_commit": "751fc6e7c6605f753b6da3a7144b156d3c4c44cc",
+  "git_commit": "418a9a1744fd48a78c2623bbf5f233ad96876630",
   "git_dirty": false,
-  "start_time": "2026-09-25T22:34:16Z",
-  "end_time": "2026-09-25T22:40:29Z",
-  "wall_seconds": 372.978,
-  "agent_seconds": 351.639,
+  "start_time": "2026-09-28T11:48:44Z",
+  "end_time": "2026-09-28T11:52:44Z",
+  "wall_seconds": 240.33,
+  "agent_seconds": 200.0,
   "tokens": {
-    "input": 60,
-    "cache_creation": 126485,
-    "cache_read": 1439893,
-    "input_total": 1566438,
-    "output": 36086
+    "input": 50,
+    "cache_creation": 99620,
+    "cache_read": 811090,
+    "input_total": 910760,
+    "output": 20301
   },
-  "cost_usd": 1.7543,
+  "cost_usd": 1.191287,
   "writer_attempts": 1,
   "reviewer_verdicts": [
     "APPROVE"
@@ -59,8 +59,8 @@
     "format": 0,
     "other": 0
   },
-  "v1_max_rel_err": 1.13556e-08,
-  "v2_max_abs_err": 8.88178e-15,
+  "v1_max_rel_err": 9.78081e-10,
+  "v2_max_abs_err": 1.11022e-15,
   "v1_pass": true,
   "v2_pass": true,
   "v3_pass": true,
@@ -73,8 +73,6 @@
     "settings_file": "/home/andrew/GitHub/tad/study/results/runs/B/lorenz_rk4/full/r2.artifacts/settings.study.json",
     "denied": [
       "Read(//home/andrew/GitHub/tad/**)",
-      "Read(//home/andrew/GitHub/L-Galaxies-AD/**)",
-      "Read(//home/andrew/GitHub/LGalaxies2020_PublicRepository/**)",
       "Read(//home/andrew/GitHub/CppADCodeGen/**)",
       "Read(//home/andrew/GitHub/cppad.git/**)",
       "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
@@ -82,6 +80,7 @@
       "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
       "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
       "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/Downloads/Magrathea/**)",
       "Read(//home/andrew/.claude/projects/**)",
       "Read(./study/**)",
       "WebFetch",
@@ -95,7 +94,10 @@
       "Bash(scp:*)"
     ],
     "removed_from_snapshot": [
-      "study (study harness and earlier run artefacts)"
+      "study (study harness and earlier run artefacts)",
+      "src/adjoint/lorenz_rk4_adj.hpp (target adjoint)",
+      "tests/adjoint/test_lorenz_rk4.cpp (target test)",
+      "tests/cuda/test_device_tierB.cu (mentions lorenz_rk4_adj)"
     ],
     "leak_check_ok": true,
     "violations": [],
@@ -108,30 +110,30 @@
     "run_dir": "/tmp/aad-study/B-lorenz_rk4-full-r2",
     "host": "andrew-X399-AORUS-PRO",
     "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-B-lorenz-rk4-full-r2",
-    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.282-linux-x64/resources/native-binary/claude",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.283-linux-x64/resources/native-binary/claude",
     "variant_file": "study/variants/full.json",
     "artifacts_dir": "study/results/runs/B/lorenz_rk4/full/r2.artifacts",
-    "adjoint_sha256": "1a52a36264bec9056d0c324d6449eb83af7db172af51cd8a30d8c78fcbe6a395"
+    "adjoint_sha256": "0044ca26132dec497651b6cdbf11316967fbbe8fa9efca1425b66f0ac98e4eff"
   },
   "steps": [
     {
-      "session_id": "9557989d-38df-4127-a30d-616a543d9183",
-      "start_time": "2026-09-25T22:34:36Z",
-      "end_time": "2026-09-25T22:38:39Z",
-      "duration_ms": 242112,
+      "session_id": "8f3ee408-0df8-45cb-b91d-99065fcb3b55",
+      "start_time": "2026-09-28T11:49:23Z",
+      "end_time": "2026-09-28T11:51:26Z",
+      "duration_ms": 122181,
       "num_turns": 0,
       "is_error": false,
       "subtype": "success",
-      "cost_usd": 1.1801371999999997,
+      "cost_usd": 0.632533,
       "tokens": {
-        "input": 36,
-        "cache_creation": 89173,
-        "cache_read": 1168441,
-        "output": 25022,
-        "input_total": 1257650
+        "input": 24,
+        "cache_creation": 58037,
+        "cache_read": 448460,
+        "output": 12628,
+        "input_total": 506521
       },
       "exit_code": 0,
-      "permission_denials": 6,
+      "permission_denials": 1,
       "subagents": 1,
       "model": "claude-opus-5-5",
       "models_refused": [],
@@ -151,30 +153,30 @@
         "input_total": 0
       },
       "writer_claimed": {
-        "v1_max_rel_err": 1.13556e-08,
-        "v2_max_abs_err": 8.88178e-15,
-        "v3": "ok",
+        "v1_max_rel_err": 9.78e-10,
+        "v2_max_abs_err": 1.11e-15,
+        "v3": null,
         "status": "review"
       }
     },
     {
-      "session_id": "d1f2c728-7da0-4529-ad46-bb7a5231f4bb",
-      "start_time": "2026-09-25T22:38:39Z",
-      "end_time": "2026-09-25T22:40:29Z",
-      "duration_ms": 109527,
+      "session_id": "d9884a3c-6237-4357-a9e1-c3d0ba9500c8",
+      "start_time": "2026-09-28T11:51:26Z",
+      "end_time": "2026-09-28T11:52:44Z",
+      "duration_ms": 77819,
       "num_turns": 15,
       "is_error": false,
       "subtype": "success",
-      "cost_usd": 0.5741624000000002,
+      "cost_usd": 0.558754,
       "tokens": {
-        "input": 24,
-        "cache_creation": 37312,
-        "cache_read": 271452,
-        "output": 11064,
-        "input_total": 308788
+        "input": 26,
+        "cache_creation": 41583,
+        "cache_read": 362630,
+        "output": 7673,
+        "input_total": 404239
       },
       "exit_code": 0,
-      "permission_denials": 1,
+      "permission_denials": 2,
       "subagents": 0,
       "model": "claude-opus-5-5",
       "models_refused": [],
@@ -187,11 +189,11 @@
       ],
       "pin_ok": true,
       "tokens_result_json": {
-        "input": 24,
-        "cache_creation": 37312,
-        "cache_read": 271452,
-        "output": 11064,
-        "input_total": 308788
+        "input": 26,
+        "cache_creation": 41583,
+        "cache_read": 362630,
+        "output": 7673,
+        "input_total": 404239
       },
       "verdict": "APPROVE",
       "rules": {
@@ -221,5 +223,5 @@
       }
     }
   ],
-  "notes": "adjoints.toml mentions lorenz_rk4_adj (allowed: documentation); src/forward/tierB/lorenz_rk4.hpp names lorenz_rk4_adj in comments only (forward documentation, kept); snapshot prebuilt in 20s before the first session; writer round 1 Judgement calls:"
+  "notes": "adjoints.toml mentions lorenz_rk4_adj (allowed: documentation); src/forward/tierB/lorenz_rk4.hpp names lorenz_rk4_adj in comments only (forward documentation, kept); snapshot prebuilt in 39s before the first session; writer round 1 Judgement calls:"
 }

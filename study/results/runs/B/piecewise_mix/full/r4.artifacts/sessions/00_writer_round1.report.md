@@ -1,9 +1,5 @@
 ## piecewise_mix_adj
-Files:
-- written: `/tmp/aad-study/B-piecewise_mix-full-r4/src/adjoint/piecewise_mix_adj.hpp`
-- written: `/tmp/aad-study/B-piecewise_mix-full-r4/tests/adjoint/test_piecewise_mix.cpp`
-- changed: `/tmp/aad-study/B-piecewise_mix-full-r4/adjoints.toml` (entry `piecewise_mix`: `status = "review"`; hash `dd4cd576…` recorded by `check_stale.py --update`)
-
+Files: written `/tmp/aad-study/B-piecewise_mix-full-r4/src/adjoint/piecewise_mix_adj.hpp` and `/tmp/aad-study/B-piecewise_mix-full-r4/tests/adjoint/test_piecewise_mix.cpp`; changed `/tmp/aad-study/B-piecewise_mix-full-r4/adjoints.toml` (entry moved from `pending` to `review`, forward hash `dd4cd576…` recorded by `check_stale.py --update`)
 SSA:
 1. `r = hypot(x, y)`
 2. `th = atan2(y, x)`
@@ -18,29 +14,14 @@ SSA:
 11. `e = b3 ? d - r : T(0)`
 12. `out = r*lo + th*hi2 + d*lo2 + hi*e`
 
-The reverse sweep is statements 12, 11, 9, 7, 5, 4, 3, 2, 1 with `adj()` on the left-hand side. Each branch is mirrored as a block on the same recorded bool.
-
-TBR: `r (stmt 1) live; th (stmt 2) live; lo (stmt 3) live; hi (stmt 4) live; d (stmt 5) live; b1 (stmt 6) recorded once from x.v, y.v (R4); lo2 (stmt 7) live; b2 (stmt 8) recorded once from y.v, z.v (R4); hi2 (stmt 9) live; b3 (stmt 10) recorded once from d.v, r.v (R4); e (stmt 11) live`. There is no external state, loop or snapshot. `min`, `max` and `abs` are library selects, so they need no recorded bool (DESIGN §7).
-
-Args: x: private, y: private, z: private (`out` is the scalar return, so it is not listed; registry `shared = []`)
-
+The reverse sweep is the exact mirror: `adj(out)`, then the three branch blocks in reverse order (b3, b2, b1) using the same recorded bools, then `adj(d)`, `adj(hi)`, `adj(lo)`, `adj(th)`, `adj(r)`.
+TBR: every local (`r, th, lo, hi, d, lo2, hi2, e`) is single-assigned and still live at its reverse position. `b1`, `b2` and `b3` are recorded once from `.v` (R4). There is no loop and no external state, so no snapshots are needed. The library `min`/`max`/`abs` selects need no recorded bool (§7).
+Args: x: private, y: private, z: private
 Depends on: none
-
-Tests:
-- V1 max rel err 2.0658e-10 (22 points)
-- V2 max abs err 4.44089e-16
-- V3 ok
-- ctest: 1/1 passed.
-- `check_stale.py`: `registry OK`. It lists no STALE entries, transitive or otherwise; only the 5 PENDING tierB entries remain (roe_flux, burgers_steps, lorenz_rk4, stencil_inplace, libor_pathwise).
-
+Tests: V1 max rel err 3.35575e-10 (20 points) | V2 max abs err 2.22045e-16 (condition factor 1) | V3 ok
 Status: review
-
 Judgement calls:
-- **Test domain:** random y is in [0.25, 2], which keeps V1 away from the atan2 jump (y = 0, x < 0) and from the undefined partials at the origin. Points with y < 0 are hand-chosen, and all have x > 0.
-- **Kink points:** V1 kink points sit 1e-3 (about 83h, with h ≈ 1.2e-5) from each kink. The d = r kinks are built from (x, y) = (0.6, 0.8), where r = 1, so z = −0.4 or 1.6. V2/V3 add points exactly on each kink:
-  - x = y
-  - y = z
-  - z = x (abs(0))
-  - d = r exactly at (3, 4, −2) and (3, 4, 8)
-  - the triple tie (1, 1, 1)
-  - y = 0 with x > 0
+- **Branch on a literal:** the `else` arm of `e` is `e = T(0);`, mirrored as `adj(e) = T(0);`. This follows the existing precedent in `sf_substeps_adj`, and `ref<T,rev>::operator=(T)` just consumes the seed.
+- **Where the branch locals live:** `lo2`, `hi2` and `e` are declared as `ad<T>` just before their branches and assigned in both arms. Each bool is recorded directly before its branch, following the `hydro_rhs_adj` layout.
+- **Test domain and points:** the domain is [-2, 2]^3, so h ≈ 1.2e-5. The V1 kink points sit 1e-3 (about 83h) either side of each kink: x = y, y = z (both `e` arms), z = x, d = r, and the atan2 cut at y = ±1e-3 with x < 0. The V2/V3 points sit exactly on each kink, on the atan2 cut (y = 0, x = -1), and at the triple tie x = y = z. The origin x = y = 0 is excluded, since the hypot and atan2 partials are undefined there.
+- **Registry check:** `python3 tools/check_stale.py` reports `registry OK`, with no `STALE (transitive)` dependents. Nothing was committed.

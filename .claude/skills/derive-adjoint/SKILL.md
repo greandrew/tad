@@ -16,8 +16,8 @@ Do not start writing code until step 3 is written down.
 
 ## 1. Read the forward function
 Read the whole file, not just the marked region. Note every call to another registered function
-(it becomes a `g_adj` call and a `depends_on` entry), every branch, every loop, every in-place
-update, and every quantity that is not differentiated (R7). Classify every argument for device
+(it becomes a `g_adj` call and a `depends_on` entry), every branch, every loop (and whether its
+trip count is fixed, bounded or uncapped, R5), every in-place update, and every quantity that is not differentiated (R7). Classify every argument for device
 accumulation (DESIGN §8): *private*, *shared-scattered* (goes in the registry `shared` list and
 is wrapped `aad::shared(...)` at every use) or *uniform* (accumulated thread-privately).
 
@@ -26,10 +26,15 @@ Rewrite the body as a numbered list of single-assignment statements `v_k = e_k(v
 canonical forms:
 - rename overwritten locals (`x = 2*x` → `x1 = 2*x0`); each array element is its own local;
 - branches: `const bool b_k = (….v …);` recorded once, arms mirrored as blocks (R4);
-- loops: `constexpr`/template trip count, `int` index, per-iteration storage `s[N+1]` (R5);
+- loops (R5): fixed (`constexpr`/template trip count, storage `s[N+1]`); bounded (run-time exit
+  under the forward's cap `NMAX`, storage `s[NMAX+1]`, executed count recorded once in `int n`
+  from `.v`); host-only (forward marked `AAD_HOST`: no cap, `std::deque<ad<T>>` storage, `n`
+  recorded). The reverse loop runs `n-1 … 0` with no exit test;
 - in-place external updates: snapshot statement `ad<T> g0 = +grid[j];` before the write (R6);
 - any value copy is `+x`, never a bare `ad<T>` RHS (R8); literals are `T(2)` (R7);
-- differentiated locals are `ad<T>`; non-differentiated locals keep their plain type (R7);
+- differentiated locals are `ad<T>`; non-differentiated locals keep their plain type (R7); a
+  non-differentiated output (`scalar_t<S>&` in the forward) is a plain `T&` computed from `.v`, with no
+  reverse statement;
 - an in-out parameter (`S&` in the forward) is external state: snapshot it into the loop/SSA
   locals first (`c[0] = +cold;`), compute on locals, and write it back exactly once at the end
   (`cold = +c[N];`) — see the "In-out slot" canonical form; a branch inside a loop records one
@@ -84,7 +89,7 @@ If V1 fails and V2 passes, the forward function is not what you think it is — 
 
 ## 7. Register
 Add or update the `[[function]]` entry in `adjoints.toml` with `status = "review"`, `depends_on`,
-`shared`; then run `python3 tools/check_stale.py --update <name>` to record the forward text this
+`shared`, and `profile = "host"` when the forward is `AAD_HOST` (omit it otherwise); then run `python3 tools/check_stale.py --update <name>` to record the forward text this
 adjoint mirrors. Do not set `verified` or `verified_at` — only the reviewer's APPROVE does that.
 Then run `python3 tools/check_stale.py` and *report* (do not fix) any `STALE (transitive)`
 dependents; they are re-derived leaves-first in separate runs. Do not commit.

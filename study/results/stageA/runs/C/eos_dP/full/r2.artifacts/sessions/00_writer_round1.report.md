@@ -1,0 +1,16 @@
+## eos_dP_adj
+Files: written `/tmp/aad-study/C-eos_dP-full-r2/src/adjoint/eos_dP_adj.hpp` and `/tmp/aad-study/C-eos_dP-full-r2/tests/adjoint/test_eos_dP.cpp`; changed the `eos_dP` entry in `/tmp/aad-study/C-eos_dP-full-r2/adjoints.toml` (`status = "review"`, `depends_on = ["debye3"]`, hash set with `--update` to 97422eab3be5…)
+SSA: 0 phase table as R7 constants (eqn, n, electronic, V0, K0, K0p, mmol, Theta0, gamma0, beta, gammainf, e0, g, T0; every switch arm including default assigns each one once); R7 constants c, a, Kinfp; recorded bools bw=(wrt==0), b0=(eqn==0), b1=(eqn==2), b2=electronic · 1 V · 2 x · 3 xb · 4 gamma · 5 Theta · 6 y · 7 Dy = debye3(y.v) · 8 Dpy · [bw] 9 eta · [b0] 10 e23, 11 dPc_deta | [b1] 12 u, 13 dPc_du, 14 dPc_deta | [else] 15 dPc_deta · 16 Eth · 17 y0 · 18 D0 = debye3(y0.v) · 19 Eth0 · 20 dE · 21 Dp0 · 22 dgamma_dx · 23 dTheta_dx · 24 ddE_dx · 25 dPth_dx0 · [b2] 26 C, 27 dPth_dx1 | [!b2] 28 dPth_dx1 = +dPth_dx0 · 29 out · [!bw] 30 res0 · [b2] 31 out = res0 + … | [!b2] 32 out = +res0. Reverse sweep: the same statements mirrored, with `debye3_adj(y0, D0)` and `debye3_adj(y, Dy)` at the mirrored positions.
+TBR: every local is single-assignment and live at its reverse position. Each R7 constant and each of bw, b0, b1, b2 appears as its own item on the TBR line. There is no external state, so no snapshots.
+Args: rho: private, Temp: private (phase and wrt are R7 control integers and receive no accumulation)
+Depends on: debye3
+Tests: V1 max rel err 8.55e-10 (worst: PPv wrt=0; wrt=1 cases ≤ 4.9e-12) | V2 max abs err 2.84e-14 (worst: Fo wrt=0; condition factor 1 in all cases) | V3 ok (all 14 cases: 7 phases × wrt 0/1; 1596/1596 assertions passed)
+Status: review
+Judgement calls:
+- **Registry dependency:** the registry had `depends_on = []`, but the forward calls `debye3` twice. I changed it to `["debye3"]`.
+- **Hoisted constants:** c (BM3 arm), a (Vinet arm) and Kinfp (Keane arm) are local constants inside their arms in the forward. I moved them ahead of the branches as R7 `const double` so both sweeps can see them. This follows the verified `eos_press_adj` precedent for Kinfp.
+- **Branch-local declarations:** the `ad<T>` locals used only inside a branch arm are declared ahead of the branch chain and assigned once in their arm, because the reverse sweep's blocks are separate scopes (as in the `debye3_adj` precedent).
+- **In-place updates:** the forward's conditional update of `dPth_dx` becomes `dPth_dx0`, then `dPth_dx1` assigned on both `b2` arms, with the value copy `+dPth_dx0` on the non-electronic arm (R8). `result` becomes `res0`, then `out` assigned on both `b2` arms (`+res0` on the non-electronic arm).
+- **Temperature rename:** the forward's parameter `T` is renamed `Temp` because `T` is the adjoint's template parameter (same as `eos_press_adj`).
+- **Test points:** the test reuses `eos_press`'s per-phase domains and hand points. The only value-dependent switches are debye3's regions at Θ/T = 4 and Θ/T₀ = 4, the same as in that test. The random-point seed names include `wrt`.
+- **Registry check:** `check_stale.py` reports `registry OK` and no STALE (transitive) dependents. Nothing was committed.

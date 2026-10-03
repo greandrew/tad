@@ -6,30 +6,32 @@
 #include "src/forward/tierB/piecewise_mix.hpp"
 #include "src/adjoint/piecewise_mix_adj.hpp"
 
-// piecewise_mix(x, y, z): kinks at x == y (min, branch b1), y == z (max, branch b2), z == x (abs),
-// d == r (branch b3); atan2 jumps at y == 0, x < 0; hypot/atan2 partials undefined at x = y = 0.
-// Random domain keeps x in [0.5, 2] (away from the origin and the atan2 cut); y, z straddle x so
-// every kink has both sides in range. V1 step is domain-scaled: h_i = eps^(1/3) * max(|x_i|, D_i)
-// with D = 2, 2, 2.5, so h <= 1.6e-5 and 10h <= 1.6e-4; the V1 kink points sit 1e-3 (>= 60h) from
-// the kink on both sides and far from every other kink. One V1 point is on the x < 0 side of the
-// atan2 cut (y = 1e-3 > 0). V2/V3 points sit exactly on each kink (first-argument / sign(0) = +1
-// arms, matching f<dual>), on the triple tie x = y = z, and on the atan2 cut y = 0, x < 0.
+// Kinks: x == y (min, b1), y == z (max, b2), z == x (abs, sign(0) = +1), d == r (b3). atan2 jumps at
+// y = 0, x < 0 and hypot/atan2 partials are undefined at x = y = 0: the domain keeps y in [0.25, 2],
+// so neither is reached; x and z span [-2, 2] so every branch takes both arms and atan2 sees both
+// half-planes. V1 step is domain-scaled: h_i = eps^(1/3) * max(|x_i|, 2) ~ 1.2e-5, so 10h ~ 1.2e-4;
+// V1 kink points sit 1e-3 (~83h) from each kink on both sides. V2/V3 points sit exactly on each kink
+// (ties take the first argument / the >=, <= arm, matching f<dual>), incl. a triple tie x = y = z and
+// d == r exactly (hypot(0.75, 1) = 1.25, |z - x| = 1.25 for z = -0.5 and z = 2).
 static const aad::verify::spec<3> piecewise_mix_spec{
     "piecewise_mix",
-    {{0.5, 2.0}, {-2.0, 2.0}, {-2.5, 2.5}},
+    {{-2.0, 2.0}, {0.25, 2.0}, {-2.0, 2.0}},
     {
-        {1.0, 1.001, -1.0}, {1.0, 0.999, -1.0},      // x == y (b1, min)
-        {1.5, 0.5, 0.501},  {1.5, 0.5, 0.499},       // y == z (b2, max)
-        {1.0, -0.5, 1.001}, {1.0, -0.5, 0.999},      // z == x (abs)
-        {0.75, 1.0, -0.501}, {0.75, 1.0, -0.499},    // d == r (b3): r = 1.25
-        {-1.0, 1e-3, 0.5},                           // x < 0 just above the atan2 cut
-    },
+        {0.7, 0.701, -1.0}, {0.701, 0.7, -1.0},      // x vs y (b1, min)
+        {-1.0, 1.2, 1.201}, {-1.0, 1.2, 1.199},      // y vs z (b2, max)
+        {0.5, 1.5, 0.501}, {0.5, 1.5, 0.499},        // z vs x (abs)
+        {0.75, 1.0, -0.501}, {0.75, 1.0, -0.499},    // d vs r (b3)
+        {0.75, 1.0, 2.001}, {0.75, 1.0, 1.999},      // d vs r (b3), z > x side
+        {-1.5, 0.3, 0.5},                            // x < 0 half-plane of atan2
+    },   // V1 extra points, >= 10h from every kink
     {
-        {1.0, 1.0, -1.0}, {1.5, 0.5, 0.5}, {1.0, -0.5, 1.0}, {0.75, 1.0, -0.5},   // on each kink
-        {1.0, 1.0, 1.0},                                                           // triple tie
-        {-1.0, 0.0, 0.5},                                                          // on the atan2 cut
-        {1.0, 1.001, -1.0}, {0.75, 1.0, -0.501}, {0.75, 1.0, -0.499},              // near kinks
-    },
+        {0.7, 0.7, -1.0},                            // x == y
+        {-1.0, 1.2, 1.2},                            // y == z
+        {0.5, 1.5, 0.5},                             // z == x (abs at 0)
+        {0.75, 1.0, -0.5}, {0.75, 1.0, 2.0},         // d == r
+        {1.0, 1.0, 1.0},                             // x == y == z
+        {0.7, 0.701, -1.0}, {-1.5, 0.3, 0.5},
+    },   // V2/V3 extra points, incl. on every kink
 };
 
 AAD_VERIFY_ADJOINT(piecewise_mix, piecewise_mix_spec)

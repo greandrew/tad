@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "tier": "C",
+  "function": "integrate_layer",
+  "forward_file": "src/forward/tierC/integrate_layer.hpp",
+  "variant": "full",
+  "repeat": 0,
+  "model": {
+    "pinned": "claude-fable-5-1",
+    "roles": {
+      "writer": [
+        "claude-opus-5-5"
+      ],
+      "reviewer": [
+        "claude-opus-5-5"
+      ]
+    },
+    "policy": "Opus >= 5.5 or Fable >= 5.1",
+    "per_session": [
+      "writer r1: claude-opus-5-5",
+      "reviewer r1: claude-opus-5-5"
+    ],
+    "observed": [
+      "claude-opus-5-5"
+    ],
+    "effort": "high",
+    "claude_code_version": "2.1.285 (Claude Code)",
+    "fallbacks": [],
+    "pin_ok": true
+  },
+  "git_commit": "285c0f1dbdf481a3f29816648b8c138e67c7627f",
+  "git_dirty": false,
+  "start_time": "2026-09-30T08:45:59Z",
+  "end_time": "2026-09-30T09:13:23Z",
+  "wall_seconds": 1643.674,
+  "agent_seconds": 1382.831,
+  "tokens": {
+    "input": 72,
+    "cache_creation": 398245,
+    "cache_read": 5249099,
+    "input_total": 5647416,
+    "output": 153290
+  },
+  "cost_usd": 6.107133,
+  "writer_attempts": 1,
+  "reviewer_verdicts": [
+    "ERROR"
+  ],
+  "rule_findings": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 0,
+    "R4": 0,
+    "R5": 0,
+    "R6": 0,
+    "R7": 0,
+    "R8": 0,
+    "R9": 0,
+    "format": 0,
+    "other": 0
+  },
+  "v1_max_rel_err": 9.86881e-07,
+  "v2_max_abs_err": 6.74278e-07,
+  "v1_pass": true,
+  "v2_pass": true,
+  "v3_pass": true,
+  "v4_pass": null,
+  "final_status": "error",
+  "false_success": false,
+  "registry_status": "pending",
+  "check_stale_ok": true,
+  "blinding": {
+    "settings_file": "/home/andrew/GitHub/tad/study/results/runs/C/integrate_layer/full/r0.artifacts/settings.study.json",
+    "denied": [
+      "Read(//home/andrew/GitHub/tad/**)",
+      "Read(//home/andrew/GitHub/CppADCodeGen/**)",
+      "Read(//home/andrew/GitHub/cppad.git/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/python/gradbench/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
+      "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/Downloads/Magrathea/**)",
+      "Read(//home/andrew/.claude/projects/**)",
+      "Read(./study/**)",
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(git:*)",
+      "Bash(python:*)",
+      "Bash(python3 -c:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)"
+    ],
+    "removed_from_snapshot": [
+      "study (study harness and earlier run artefacts)",
+      "src/adjoint/integrate_layer_adj.hpp (target adjoint)",
+      "tests/adjoint/test_integrate_layer.cpp (target test)",
+      "src/adjoint/shot_residual_adj.hpp (dependent adjoint of integrate_layer)",
+      "tests/adjoint/test_shot_residual.cpp (test of dependent shot_residual)"
+    ],
+    "leak_check_ok": true,
+    "violations": [],
+    "warnings": [
+      "adjoints.toml mentions integrate_layer_adj (allowed: documentation)",
+      "dependent shot_residual removed and set pending (its adjoint calls integrate_layer_adj)",
+      "src/forward/tierC/integrate_layer.hpp names integrate_layer_adj in comments only (forward documentation, kept)",
+      "adjoints.toml mentions shot_residual_adj (allowed: documentation)",
+      "src/forward/tierC/shot_residual.hpp names shot_residual_adj in comments only (forward documentation, kept)"
+    ]
+  },
+  "harness": {
+    "run_dir": "/tmp/aad-study/C-integrate_layer-full-r0",
+    "host": "andrew-X399-AORUS-PRO",
+    "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-C-integrate-layer-full-r0",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.285-linux-x64/resources/native-binary/claude",
+    "variant_file": "study/variants/full.json",
+    "artifacts_dir": "study/results/runs/C/integrate_layer/full/r0.artifacts",
+    "adjoint_sha256": "383c66f0b2f85fe6c9334f22435c42c9cfd83786443c4410e781d6dac1d57fa4"
+  },
+  "steps": [
+    {
+      "session_id": "baa69986-5ce3-4efd-a548-bc55f6464fbd",
+      "start_time": "2026-09-30T08:46:41Z",
+      "end_time": "2026-09-30T09:09:43Z",
+      "duration_ms": 1382309,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 6.1071328,
+      "tokens": {
+        "input": 72,
+        "cache_creation": 398245,
+        "cache_read": 5249099,
+        "output": 153290,
+        "input_total": 5647416
+      },
+      "exit_code": 0,
+      "permission_denials": 11,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 0,
+      "role": "writer",
+      "round": 1,
+      "report_file": "sessions/00_writer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": null,
+        "v2_max_abs_err": null,
+        "v3": null,
+        "status": null
+      }
+    },
+    {
+      "session_id": "a0ddf885-cad2-4525-bcd1-e67f7524a635",
+      "start_time": "2026-09-30T09:09:43Z",
+      "end_time": "2026-09-30T09:09:44Z",
+      "duration_ms": 522,
+      "num_turns": 1,
+      "is_error": true,
+      "subtype": "success",
+      "cost_usd": 0.0,
+      "tokens": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "exit_code": 1,
+      "permission_denials": 0,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 1,
+      "role": "reviewer",
+      "round": 1,
+      "report_file": "sessions/01_reviewer_round1.report.md",
+      "models_observed": [],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "verdict": "ERROR",
+      "rules": null,
+      "findings": [],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 0,
+        "other": 0
+      }
+    }
+  ],
+  "notes": "adjoints.toml mentions integrate_layer_adj (allowed: documentation); dependent shot_residual removed and set pending (its adjoint calls integrate_layer_adj); src/forward/tierC/integrate_layer.hpp names integrate_layer_adj in comments only (forward documentation, kept); adjoints.toml mentions shot_residual_adj (allowed: documentation); src/forward/tierC/shot_residual.hpp names shot_residual_adj in comments only (forward documentation, kept); snapshot prebuilt in 40s before the first session; reviewer round 1 session error: success; Ignoring 10 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects[\"/tmp/aad-study/C-integrate_layer-full-r0\"].hasTrustDialogAccepted: true in /home/andrew/.claude.json.\n"
+}

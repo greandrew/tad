@@ -1,16 +1,18 @@
 // src/adjoint/lorenz_rk4_adj.hpp — adjoint of src/forward/tierB/lorenz_rk4.hpp::lorenz_rk4 (derived via derive-adjoint).
-// Scalar-return function: six differentiated inputs, the final z as the trailing output. The loop-carried x, y, z of the
-// forward are x[n], y[n], z[n] (R5); every RK4 stage quantity of step n is its own stored element; h is an R7 constant.
+// Fixed loop (template trip count N, R5): the loop-carried state x, y, z is SSA-renamed per step as x[n], y[n], z[n]
+// (x[0] = +x0 etc., R8); every RK stage value of step n is its own local k1x[n] ... z4[n]. The step h is a plain-T
+// R7 constant; the return value z is the trailing output out = +z[N].
 #pragma once
 #include <aad/aad.hpp>
 
 template <int N, class T>
 AAD_HD void lorenz_rk4_adj(aad::ad<T>& x0, aad::ad<T>& y0, aad::ad<T>& z0, aad::ad<T>& sigma, aad::ad<T>& rho,
                            aad::ad<T>& beta, aad::ad<T>& out) {
-    // TBR: lorenz_dt constexpr scalar (R7); h (stmt 4) plain T, live (R7); x[n] stored per iteration (R5); y[n] stored per iteration (R5); z[n] stored per iteration (R5); k1x[n] stored per iteration (R5); k1y[n] stored per iteration (R5); k1z[n] stored per iteration (R5); x2[n] stored per iteration (R5); y2[n] stored per iteration (R5); z2[n] stored per iteration (R5); k2x[n] stored per iteration (R5); k2y[n] stored per iteration (R5); k2z[n] stored per iteration (R5); x3[n] stored per iteration (R5); y3[n] stored per iteration (R5); z3[n] stored per iteration (R5); k3x[n] stored per iteration (R5); k3y[n] stored per iteration (R5); k3z[n] stored per iteration (R5); x4[n] stored per iteration (R5); y4[n] stored per iteration (R5); z4[n] stored per iteration (R5); k4x[n] stored per iteration (R5); k4y[n] stored per iteration (R5); k4z[n] stored per iteration (R5)
+    // TBR: h plain-T R7 constant (stmt 0), never reassigned; x[n], y[n], z[n] stored per step (R5); k1x[n], k1y[n], k1z[n], x2[n], y2[n], z2[n], k2x[n], k2y[n], k2z[n], x3[n], y3[n], z3[n], k3x[n], k3y[n], k3z[n], x4[n], y4[n], z4[n], k4x[n], k4y[n], k4z[n] stored per step (R5)
     // ARGS: x0 private; y0 private; z0 private; sigma uniform; rho uniform; beta uniform
     // ---- forward sweep ----
     constexpr double lorenz_dt = 0.025;
+    const T h = T(lorenz_dt);
     aad::ad<T> x[N + 1];
     aad::ad<T> y[N + 1];
     aad::ad<T> z[N + 1];
@@ -38,7 +40,6 @@ AAD_HD void lorenz_rk4_adj(aad::ad<T>& x0, aad::ad<T>& y0, aad::ad<T>& z0, aad::
     x[0] = +x0;
     y[0] = +y0;
     z[0] = +z0;
-    const T h = T(lorenz_dt);
     for (int n = 0; n < N; ++n) {
         k1x[n] = sigma * (y[n] - x[n]);
         k1y[n] = x[n] * (rho - z[n]) - y[n];

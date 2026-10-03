@@ -1,15 +1,15 @@
 // src/adjoint/roe_flux_adj.hpp — adjoint of src/forward/tierB/roe_flux.hpp::roe_flux (derived via derive-adjoint).
 // Array parameters (DESIGN §4): qL[3], qR[3] are differentiated inputs; F[3] are pure output slots, each written
-// once and never read. qL and qR are the neighbour cell states of an interface (several interfaces read the same
-// cell), so they are shared-scattered and every use is aad::shared(...) (R9).
-// roe_gamma, roe_eps are the forward's function-local constexpr scalars, kept as plain R7 locals (§8).
-// s1, s3 are declared ahead of their branch as in the forward; each is assigned once in either arm (R1, R4).
+// once and never read. qL and qR are the states of the two cells adjacent to the interface; neighbouring interfaces
+// share a cell, so both are shared-scattered and every use is aad::shared(...) (§8, R9). The forward's value copies
+// rL ... pR and l2 are identity nodes (R8); roe_gamma, roe_eps are the forward's function-local constexpr scalars
+// (R7). The Harten fix branches are recorded in b1 (wave 1) and b2 (wave 3); s1, s3 are declared ahead of them.
 #pragma once
 #include <aad/aad.hpp>
 
 template <class T>
 AAD_HD void roe_flux_adj(aad::ad<T> (&qL)[3], aad::ad<T> (&qR)[3], aad::ad<T> (&F)[3]) {
-    // TBR: roe_gamma, roe_eps (stmts 1-2) R7 constexpr constants; rL, uL, pL, rR, uR, pR (stmts 3-8) live; EL, ER, HL, HR (stmts 9-12) live; wL, wR, ut, Ht, ct, rt (stmts 13-18) live; l1, l2, l3 (stmts 19-21) live; dr, du, dp (stmts 22-24) live; a1, a2, a3 (stmts 25-27) live; delta (stmt 28) live; b1 (stmt 29) recorded once from l1.v, delta.v, live (R4); s1 (stmt 30, either arm) live; s2 (stmt 31) live; b2 (stmt 32) recorded once from l3.v, delta.v, live (R4); s3 (stmt 33, either arm) live; w1, w2, w3 (stmts 34-36) live; F[0], F[1], F[2] pure output slots written once and never read (§4 array parameters), no snapshot
+    // TBR: roe_gamma, roe_eps R7 constants; rL, uL, pL, rR, uR, pR (stmts 1-6) live; EL, ER (stmts 7-8) live; HL, HR (stmts 9-10) live; wL, wR (stmts 11-12) live; ut (stmt 13) live; Ht (stmt 14) live; ct (stmt 15) live; rt (stmt 16) live; l1, l2, l3 (stmts 17-19) live; dr, du, dp (stmts 20-22) live; a1, a2, a3 (stmts 23-25) live; delta (stmt 26) live; b1 (stmt 27) recorded once from l1.v, delta.v, live (R4); s1 (stmt 28) live; s2 (stmt 29) live; b2 (stmt 30) recorded once from l3.v, delta.v, live (R4); s3 (stmt 31) live; w1, w2, w3 (stmts 32-34) live; F[0], F[1], F[2] pure output slots written once and never read (§4 array parameters), no snapshot
     // ARGS: qL shared-scattered; qR shared-scattered; F private
     // ---- forward sweep ----
     constexpr double roe_gamma = 1.4;
@@ -42,47 +42,27 @@ AAD_HD void roe_flux_adj(aad::ad<T> (&qL)[3], aad::ad<T> (&qR)[3], aad::ad<T> (&
     aad::ad<T> delta = T(roe_eps) * ct;
     aad::ad<T> s1;
     const bool b1 = (aad::abs(l1.v) >= delta.v);
-    if (b1) {
-        s1 = aad::abs(l1);
-    } else {
-        s1 = (l1 * l1 + delta * delta) / (T(2) * delta);
-    }
+    if (b1) { s1 = aad::abs(l1); } else { s1 = (l1 * l1 + delta * delta) / (T(2) * delta); }
     aad::ad<T> s2 = aad::abs(l2);
     aad::ad<T> s3;
     const bool b2 = (aad::abs(l3.v) >= delta.v);
-    if (b2) {
-        s3 = aad::abs(l3);
-    } else {
-        s3 = (l3 * l3 + delta * delta) / (T(2) * delta);
-    }
+    if (b2) { s3 = aad::abs(l3); } else { s3 = (l3 * l3 + delta * delta) / (T(2) * delta); }
     aad::ad<T> w1 = s1 * a1;
     aad::ad<T> w2 = s2 * a2;
     aad::ad<T> w3 = s3 * a3;
     F[0] = T(0.5) * (rL * uL + rR * uR) - T(0.5) * (w1 + w2 + w3);
-    F[1] = T(0.5) * (rL * uL * uL + pL + rR * uR * uR + pR)
-         - T(0.5) * (w1 * l1 + w2 * l2 + w3 * l3);
-    F[2] = T(0.5) * (uL * (EL + pL) + uR * (ER + pR))
-         - T(0.5) * (w1 * (Ht - ut * ct) + w2 * T(0.5) * ut * ut + w3 * (Ht + ut * ct));
+    F[1] = T(0.5) * (rL * uL * uL + pL + rR * uR * uR + pR) - T(0.5) * (w1 * l1 + w2 * l2 + w3 * l3);
+    F[2] = T(0.5) * (uL * (EL + pL) + uR * (ER + pR)) - T(0.5) * (w1 * (Ht - ut * ct) + w2 * T(0.5) * ut * ut + w3 * (Ht + ut * ct));
     // ---- reverse sweep ----
-    adj(F[2]) = T(0.5) * (uL * (EL + pL) + uR * (ER + pR))
-              - T(0.5) * (w1 * (Ht - ut * ct) + w2 * T(0.5) * ut * ut + w3 * (Ht + ut * ct));
-    adj(F[1]) = T(0.5) * (rL * uL * uL + pL + rR * uR * uR + pR)
-              - T(0.5) * (w1 * l1 + w2 * l2 + w3 * l3);
+    adj(F[2]) = T(0.5) * (uL * (EL + pL) + uR * (ER + pR)) - T(0.5) * (w1 * (Ht - ut * ct) + w2 * T(0.5) * ut * ut + w3 * (Ht + ut * ct));
+    adj(F[1]) = T(0.5) * (rL * uL * uL + pL + rR * uR * uR + pR) - T(0.5) * (w1 * l1 + w2 * l2 + w3 * l3);
     adj(F[0]) = T(0.5) * (rL * uL + rR * uR) - T(0.5) * (w1 + w2 + w3);
     adj(w3) = s3 * a3;
     adj(w2) = s2 * a2;
     adj(w1) = s1 * a1;
-    if (b2) {
-        adj(s3) = aad::abs(l3);
-    } else {
-        adj(s3) = (l3 * l3 + delta * delta) / (T(2) * delta);
-    }
+    if (b2) { adj(s3) = aad::abs(l3); } else { adj(s3) = (l3 * l3 + delta * delta) / (T(2) * delta); }
     adj(s2) = aad::abs(l2);
-    if (b1) {
-        adj(s1) = aad::abs(l1);
-    } else {
-        adj(s1) = (l1 * l1 + delta * delta) / (T(2) * delta);
-    }
+    if (b1) { adj(s1) = aad::abs(l1); } else { adj(s1) = (l1 * l1 + delta * delta) / (T(2) * delta); }
     adj(delta) = T(roe_eps) * ct;
     adj(a3) = (dp + rt * ct * du) / (T(2) * ct * ct);
     adj(a2) = dr - dp / (ct * ct);

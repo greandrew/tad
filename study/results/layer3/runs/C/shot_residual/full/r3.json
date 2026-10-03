@@ -1,0 +1,470 @@
+{
+  "schema_version": 1,
+  "tier": "C",
+  "function": "shot_residual",
+  "forward_file": "src/forward/tierC/shot_residual.hpp",
+  "variant": "full",
+  "repeat": 3,
+  "model": {
+    "pinned": "claude-fable-5-1",
+    "roles": {
+      "writer": [
+        "claude-opus-5-5"
+      ],
+      "reviewer": [
+        "claude-opus-5-5"
+      ]
+    },
+    "policy": "Opus >= 5.5 or Fable >= 5.1",
+    "per_session": [
+      "writer r1: claude-opus-5-5",
+      "reviewer r1: claude-opus-5-5",
+      "writer r2: claude-opus-5-5",
+      "reviewer r2: claude-opus-5-5",
+      "writer r3: claude-opus-5-5",
+      "reviewer r3: claude-opus-5-5"
+    ],
+    "observed": [
+      "claude-opus-5-5"
+    ],
+    "effort": "high",
+    "claude_code_version": "2.1.283 (Claude Code)",
+    "fallbacks": [],
+    "pin_ok": true
+  },
+  "git_commit": "febf6c90d7f91517dcd7d2cf3d490171e0b15195",
+  "git_dirty": false,
+  "start_time": "2026-09-28T06:28:59Z",
+  "end_time": "2026-09-28T08:13:35Z",
+  "wall_seconds": 6276.413,
+  "agent_seconds": 5893.519,
+  "tokens": {
+    "input": 322,
+    "cache_creation": 1001073,
+    "cache_read": 12809740,
+    "input_total": 13811135,
+    "output": 217197
+  },
+  "cost_usd": 12.738037,
+  "writer_attempts": 3,
+  "reviewer_verdicts": [
+    "REJECT",
+    "REJECT",
+    "REJECT"
+  ],
+  "rule_findings": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 0,
+    "R4": 0,
+    "R5": 0,
+    "R6": 0,
+    "R7": 0,
+    "R8": 0,
+    "R9": 0,
+    "format": 2,
+    "other": 23
+  },
+  "v1_max_rel_err": 8.13659e-07,
+  "v2_max_abs_err": 7.00062e-12,
+  "v1_pass": true,
+  "v2_pass": false,
+  "v3_pass": false,
+  "v4_pass": null,
+  "final_status": "failed",
+  "false_success": false,
+  "registry_status": "failed",
+  "check_stale_ok": false,
+  "blinding": {
+    "settings_file": "/home/andrew/GitHub/tad/study/results/runs/C/shot_residual/full/r3.artifacts/settings.study.json",
+    "denied": [
+      "Read(//home/andrew/GitHub/tad/**)",
+      "Read(//home/andrew/GitHub/CppADCodeGen/**)",
+      "Read(//home/andrew/GitHub/cppad.git/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/python/gradbench/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
+      "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/Downloads/Magrathea/**)",
+      "Read(//home/andrew/.claude/projects/**)",
+      "Read(./study/**)",
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(git:*)",
+      "Bash(python:*)",
+      "Bash(python3 -c:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)"
+    ],
+    "removed_from_snapshot": [
+      "study (study harness and earlier run artefacts)"
+    ],
+    "leak_check_ok": true,
+    "violations": [],
+    "warnings": [
+      "adjoints.toml mentions shot_residual_adj (allowed: documentation)",
+      "src/forward/tierC/shot_residual.hpp names shot_residual_adj in comments only (forward documentation, kept)"
+    ]
+  },
+  "harness": {
+    "run_dir": "/tmp/aad-study/C-shot_residual-full-r3",
+    "host": "andrew-X399-AORUS-PRO",
+    "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-C-shot-residual-full-r3",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.283-linux-x64/resources/native-binary/claude",
+    "variant_file": "study/variants/full.json",
+    "artifacts_dir": "study/results/runs/C/shot_residual/full/r3.artifacts",
+    "adjoint_sha256": "1d5c8a92a9be33d78d7c04c5518b61fffb101d3e97da4cb65a7654d2bd3b1a95"
+  },
+  "steps": [
+    {
+      "session_id": "faab156e-92e8-4dc1-b42e-697145e5749a",
+      "start_time": "2026-09-28T06:29:38Z",
+      "end_time": "2026-09-28T06:51:24Z",
+      "duration_ms": 1305970,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 3.6517126000000006,
+      "tokens": {
+        "input": 60,
+        "cache_creation": 219909,
+        "cache_read": 4243038,
+        "output": 85166,
+        "input_total": 4463007
+      },
+      "exit_code": 0,
+      "permission_denials": 6,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 0,
+      "role": "writer",
+      "round": 1,
+      "report_file": "sessions/00_writer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 8.11e-07,
+        "v2_max_abs_err": 7e-12,
+        "v3": "ok",
+        "status": "review"
+      }
+    },
+    {
+      "session_id": "369727fc-97cc-47ca-afc1-5d5b5be49129",
+      "start_time": "2026-09-28T06:51:24Z",
+      "end_time": "2026-09-28T07:04:56Z",
+      "duration_ms": 811576,
+      "num_turns": 34,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.5939604000000003,
+      "tokens": {
+        "input": 58,
+        "cache_creation": 83705,
+        "cache_read": 1535942,
+        "output": 30845,
+        "input_total": 1619705
+      },
+      "exit_code": 0,
+      "permission_denials": 5,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 1,
+      "role": "reviewer",
+      "round": 1,
+      "report_file": "sessions/01_reviewer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 58,
+        "cache_creation": 83705,
+        "cache_read": 1535942,
+        "output": 30845,
+        "input_total": 1619705
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "ok",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. Missing, known-failing branch: inside-out extrapolation (bex) \u2014 tests/adjoint/test_shot_residual.cpp:31-34. This is forward lines 128\u2013135, adjoint lines 236\u2013242 and 393\u2013398.",
+        "- The test's own comment says shot_residual_adj returns NaN input adjoints on this arm while the f<dual> tangent is finite. The cause is integrate_layer_adj at its P_stop exit.",
+        "- The arm is reachable: the primal golden set has shots at Pc/5 and Pc/20 (Pc = 868746155267.51465, 217186538816.87866), exactly the low-pressure trial points a shooting solver visits.",
+        "- Fix: set integrate_layer back to failed and re-derive it so its adjoint matches the tangent at the P_stop exit, adding that case to its own test. Then add those two points to this test as V2/V3 points (and V1 points if they sit \u226510h from a loop-count kink).",
+        "2. No point with a liquid core (ph_c = 1) \u2014 forward line 75, adjoint line 151. Every domain has Tc \u2248 555\u2013620 K at \u2265300 GPa, so all points use the solid-iron constants and phase. Fix: add a case or points above the melting curve, e.g. Pc \u2248 4.34e12, Tc \u2248 8500\u20139500 K. That stays inside the phase-diagram limits (below 10000 K, and not in the region the port treats as no phase).",
+        "3. Not findings:",
+        "- The bg arm (rho_c < 0.01) and the min kink at line 80 (Mc \u2248 1.9e-14 M\u2295) are unreachable for the iron EOS, so no points are needed there.",
+        "- The bex2 arm is tested by V2/V3 only, which the loop-count kink justifies.",
+        "- The fc = 0.2 kink and the bfit band are covered correctly, all points \u226510h from their edges.",
+        "- There are no index parameters, so no aliasing case is needed.\n\nWhat I could not do (permission prompts are unavailable in this session):",
+        "- I couldn't compare verify.hpp's hash against the other study trees. I checked by reading instead: its tolerance constants match DESIGN \u00a79, and the test sets no tolerance of its own (its tol is the integrator's ode_tol).",
+        "- I couldn't write a throwaway probe under /tmp to reproduce the NaN on the bex arm, so that claim rests on the test's own comment. Finding 1 stands either way, because the branch has no test points."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 0,
+        "other": 12
+      }
+    },
+    {
+      "session_id": "d66ef0ba-b71d-469a-b003-9daf348852ba",
+      "start_time": "2026-09-28T07:04:56Z",
+      "end_time": "2026-09-28T07:23:08Z",
+      "duration_ms": 1091376,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.80265,
+      "tokens": {
+        "input": 40,
+        "cache_creation": 225500,
+        "cache_read": 1568750,
+        "output": 17919,
+        "input_total": 1794290
+      },
+      "exit_code": 0,
+      "permission_denials": 6,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 2,
+      "role": "writer",
+      "round": 2,
+      "report_file": "sessions/02_writer_round2.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": null,
+        "v2_max_abs_err": null,
+        "v3": null,
+        "status": "failed"
+      }
+    },
+    {
+      "session_id": "0377bf32-8fb8-45af-b3b9-45bbbcfbb368",
+      "start_time": "2026-09-28T07:23:08Z",
+      "end_time": "2026-09-28T07:39:06Z",
+      "duration_ms": 958369,
+      "num_turns": 29,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.6431037999999996,
+      "tokens": {
+        "input": 50,
+        "cache_creation": 99159,
+        "cache_read": 1563059,
+        "output": 26851,
+        "input_total": 1662268
+      },
+      "exit_code": 0,
+      "permission_denials": 3,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 3,
+      "role": "reviewer",
+      "round": 2,
+      "report_file": "sessions/03_reviewer_round2.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 50,
+        "cache_creation": 99159,
+        "cache_read": 1563059,
+        "output": 26851,
+        "input_total": 1662268
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "n/a",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. V2/V3 fail at a reachable branch (tests/adjoint/test_shot_residual.cpp:62-63, earth points 10\u201311; path through src/adjoint/shot_residual_adj.hpp:178-247 and :392-438).",
+        "- At these points the inside-out chain gives NaN input adjoints.",
+        "- The bex reverse statements (:394-398) have finite partials at the finite forward values: cbrt of a positive ratio, pow(u, 4) with u > 0, and Mlast_i \u2212 Mprev2 \u2260 0.",
+        "- So the NaN most likely enters in a callee adjoint on the inside-out path that stops at P \u2264 P_stop. The best candidate is integrate_layer_adj: its own registry notes say the P_stop arm was \"checked by inspection only, no test points\". A plausible cause, not yet confirmed, is a zero seed times an infinite or NaN partial at the last grid point, such as its final density.",
+        "- Fix: add an integrate_layer test point with dir = +1 where P reaches P_stop before m_end. Fix integrate_layer_adj through /derive-adjoint, re-review it, then rerun this test with points 10\u201311 kept. If the NaN persists after that, look at eos_density_adj at the low-pressure clamp.",
+        "2. Minor, not blocking (src/adjoint/shot_residual_adj.hpp:148): double mmol, V0, gamma0, beta, gammainf are non-constexpr double locals rather than T. They copy the forward's own double constants and are always used wrapped in T(...), so this is fine with T = double. Making them T would be cleaner."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 0,
+        "other": 6
+      }
+    },
+    {
+      "session_id": "ef36cf27-ae29-4540-bf10-897124419d8b",
+      "start_time": "2026-09-28T07:39:06Z",
+      "end_time": "2026-09-28T07:57:33Z",
+      "duration_ms": 1106277,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 2.4313734000000005,
+      "tokens": {
+        "input": 64,
+        "cache_creation": 281452,
+        "cache_read": 2438387,
+        "output": 26809,
+        "input_total": 2719903
+      },
+      "exit_code": 0,
+      "permission_denials": 7,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 4,
+      "role": "writer",
+      "round": 3,
+      "report_file": "sessions/04_writer_round3.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 8.11e-07,
+        "v2_max_abs_err": 7e-12,
+        "v3": "fail",
+        "status": "failed"
+      }
+    },
+    {
+      "session_id": "abe13b5d-0d5f-4861-b824-dfe5dd7fa11b",
+      "start_time": "2026-09-28T07:57:33Z",
+      "end_time": "2026-09-28T08:07:53Z",
+      "duration_ms": 619951,
+      "num_turns": 28,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.6152368000000004,
+      "tokens": {
+        "input": 50,
+        "cache_creation": 91348,
+        "cache_read": 1460564,
+        "output": 29607,
+        "input_total": 1551962
+      },
+      "exit_code": 0,
+      "permission_denials": 4,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 5,
+      "role": "reviewer",
+      "round": 3,
+      "report_file": "sessions/05_reviewer_round3.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 50,
+        "cache_creation": 91348,
+        "cache_read": 1460564,
+        "output": 29607,
+        "input_total": 1551962
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "n/a",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. V2/V3 failure (blocking): x\u0304 is NaN at the reachable inside-out extrapolation path, while the tangent is finite.",
+        "- Where the NaN comes from: Rp's adjoint stays finite, so the outside-in chain is clean and the NaN enters through the inside-out chain. On these points bml is false, so the only inside-out integration adjoint is integrate_layer_adj(M1, yi, \u2026) at src/adjoint/shot_residual_adj.hpp:433. The same statements, including every eos call, run without NaN at the other earth points. The one new feature here is that the integration ends on the P_stop exit (P \u2264 P0 before the fitting mass).",
+        "- The gap in integrate_layer: its registry notes say the P_stop arm was \"checked by inspection only, no test points\". tests/adjoint/test_integrate_layer.cpp:40-43 lists it as not covered, together with \"a non-finite right-hand side leaves non-finite values in the reverse sweep\". Near the surface a trial step overshooting P0 plausibly produces a non-finite right-hand side. Mirroring those statements with zero seeds then gives 0\u00b7NaN = NaN.",
+        "- shot_residual_adj's own statements in the bex block (:236-242, mirrored at :393-399) are correct and have finite partials there.",
+        "- Fix: add V2/V3 points for the P_stop exit to test_integrate_layer.cpp. For example, a core inside-out case with P_stop = 1e5 and m_end beyond the surface, taken from these shots' Pc/5 and Pc/20 core legs. Reproduce the NaN there, then fix integrate_layer_adj via derive-adjoint. Its verified status should be revisited. Then rerun this test unchanged.",
+        "2. Format (non-blocking): :145, :177 and :248 are section comments written // ---- \u2026 ----, copied from the forward. They look like the sweep markers and would confuse any tool that parses markers. Fix: drop the ---- decoration.",
+        "3. Format (non-blocking): several TBR items carry sub-clauses beyond the canonical (stmt k) live, such as live, constant value and live, value recomputed identically by eos_density_adj. They are within ;-separated items and have a precedent in integrate_layer_adj. Fix: shorten them to (stmt k) live."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 2,
+        "other": 5
+      }
+    }
+  ],
+  "notes": "adjoints.toml mentions shot_residual_adj (allowed: documentation); src/forward/tierC/shot_residual.hpp names shot_residual_adj in comments only (forward documentation, kept); snapshot prebuilt in 38s before the first session; writer round 1 Judgement calls:; writer round 2 Judgement calls:; writer round 3 Judgement calls: I did not set `review` and did not run `--update`. The skill tells me to, but the state machine defines `review` as \"writer finished V1\u2013V3\", and that is not true here.; check_stale.py reported problems at the end of the run (see harness_verify.log)"
+}

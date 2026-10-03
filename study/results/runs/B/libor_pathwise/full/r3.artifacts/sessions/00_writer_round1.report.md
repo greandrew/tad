@@ -1,35 +1,43 @@
 ## libor_pathwise_adj
-Files: written `/tmp/aad-study/B-libor_pathwise-full-r3/src/adjoint/libor_pathwise_adj.hpp` and `/tmp/aad-study/B-libor_pathwise-full-r3/tests/adjoint/test_libor_pathwise.cpp`; changed `/tmp/aad-study/B-libor_pathwise-full-r3/adjoints.toml` (entry set to `review`, hash recorded with `--update`)
-SSA: (R7 plain values, not mirrored: `delta = T(0.25)`, `sqh = sqrt(delta)`, `len[k]`, `strike[k]`, `b[k]`)
-1. `L[0][i] = +L0[i]`, i = 0..N-1
-2. `sum[n][n] = T(0)`, n = 0..Nmat-1
-3. `v[n][i] = +lam[i-n-1]`, i = n+1..N-1
-4. `sum[n][i] = sum[n][i-1] + v[n][i]*delta*L[n][i]/(T(1)+delta*L[n][i])`
-5. `L[n+1][i] = L[n][i]*exp((v[n][i]*sum[n][i] - T(0.5)*v[n][i]*v[n][i])*delta + v[n][i]*sqh*Z[n])`
-6. `B[Nmat] = T(1)`
-7. `B[j+1] = B[j]/(T(1)+delta*L[Nmat][j])`, j = Nmat..N-1
-8. `payoff[0] = T(0)`
-9. `V[k][Nmat] = T(0)`, k = 0..14
-10. `V[k][i+1] = V[k][i] + delta*B[i+1]*(L[Nmat][i] - T(strike[k]))`, i = Nmat..Nmat+len[k]-1
-11. `b[k] = (V[k][Nmat+len[k]].v > T(0))`
-12. `if (b[k]) payoff[k+1] = payoff[k] + V[k][Nmat+len[k]]; else payoff[k+1] = +payoff[k]`
-13. `disc[0] = T(1)`
-14. `disc[n+1] = disc[n]/(T(1)+delta*L[n][n])`
-15. `out = disc[Nmat]*payoff[15]`
 
-Frozen rates are read at their last version: `L[n][n]` in the discount loop, `L[Nmat][i]` at expiry.
-TBR: every loop-carried local is stored per iteration (R5): `L[n][i]`, `v[n][i]`, `sum[n][i]`, `B[j]`, `payoff[k]`, `V[k][i]`, `disc[n]`. `len[k]` and `strike[k]` are stored as plain values (R7). `b[k]` is recorded once per iteration from `.v` (R4). `delta` and `sqh` are plain `T` and stay live. The function writes no external state, so nothing needs a snapshot (R6 n/a).
-Args: L0: uniform, lam: uniform (both are the curve and vol parameters every Monte Carlo path reads; Z is R7 data and receives nothing). `shared = []`
+`libor_pathwise_adj` is written and passes V1, V2 and V3 at Nmat = 40, 1 and 8. The registry entry is at `review` with the forward hash recorded, and `check_stale.py` reports "registry OK" with no stale dependents. Nothing is committed.
+
+Files: written `/tmp/aad-study/B-libor_pathwise-full-r3/src/adjoint/libor_pathwise_adj.hpp` and `/tmp/aad-study/B-libor_pathwise-full-r3/tests/adjoint/test_libor_pathwise.cpp`; changed `/tmp/aad-study/B-libor_pathwise-full-r3/adjoints.toml` (entry `pending` → `review`, `forward_sha256` set by `--update`).
+
+Signature: `template <int Nmat, class T> AAD_HD void libor_pathwise_adj(aad::ad<T> (&L0)[Nmat + 40], aad::ad<T> (&lam)[Nmat + 39], const T (&Z)[Nmat], aad::ad<T>& out)`
+
+SSA:
+0. (R7, no mirror) `delta = T(libor_delta)`, `sqh = aad::sqrt(delta)`
+1. `Ls[0][i] = +L0[i]`, i = 0..N-1
+2. step n = 0..Nmat-1: `sm[n][n+1] = T(0)`
+3. i = n+1..N-1: `sm[n][i+1] = sm[n][i] + lam[i-n-1]*delta*Ls[n][i]/(T(1)+delta*Ls[n][i])`
+4. i = n+1..N-1: `Ls[n+1][i] = Ls[n][i]*aad::exp((lam[i-n-1]*sm[n][i+1] - T(0.5)*lam[i-n-1]*lam[i-n-1])*delta + lam[i-n-1]*sqh*Z[n])`
+5. `B[Nmat] = T(1)`
+6. `B[j+1] = B[j]/(T(1)+delta*Ls[Nmat][j])`, j = Nmat..N-1
+7. `P[0] = T(0)`
+8. swaption k = 0..14: `len[k]` and `strike[k]` recorded as plain values (R7), then `Vs[k][0] = T(0)`
+9. `Vs[k][i-Nmat+1] = Vs[k][i-Nmat] + delta*B[i+1]*(Ls[Nmat][i] - T(strike[k]))`, i = Nmat..Nmat+len[k]-1
+10. `b[k] = (Vs[k][len[k]].v > T(0))`; if taken `P[k+1] = P[k] + Vs[k][len[k]]`, else `P[k+1] = +P[k]`
+11. `D[0] = T(1)`
+12. `D[n+1] = D[n]/(T(1)+delta*Ls[n][n])`, n = 0..Nmat-1 (the discount's frozen `L[n]` is `Ls[n][n]`)
+13. `out = D[Nmat]*P[libor_nopt]`
+
+The reverse sweep is this list mirrored: every loop runs backwards and the branch reuses `b[k]`.
+
+TBR: every loop-carried value is stored per iteration: `Ls[n][i]` and `sm[n][i]` per step, `B[j]`, `P[k]`, `Vs[k][m]` and `D[n]` per iteration (R5). `len[k]`, `strike[k]` and the branch flags `b[k]` are recorded in the forward sweep (R7, R4). `delta` and `sqh` are plain `T` constants. No external state is written, so there are no snapshots.
+
+Args: L0: uniform, lam: uniform. (`Z` is R7 and receives no accumulation.)
+
 Depends on: none
-Tests (cases Nmat = 1, 4, 40; 8 random points plus hand points each): V1 max rel err 7.0e-11 / 2.0e-10 / 7.7e-10 | V2 max abs err 2.2e-16 / 6.2e-15 / 1.8e-15 | V3 ok / ok / ok. All 17 `adjoint_` tests pass, and `check_stale.py` reports "registry OK" with no STALE (transitive) entries.
+
+Tests: V1 max rel err 1.72e-13 (Nmat=40), 6.17e-14 (Nmat=1), 5.74e-14 (Nmat=8) | V2 max abs err 2.22e-15 / 1.55e-15 / 7.11e-15, condition factor 1 | V3 ok (all three). 3 test cases, 11534 assertions passed. The full build is clean under `-Werror`.
+
 Status: review
+
 Judgement calls:
-1. **Constant starting values.** `sum`, `B`, `V`, `payoff` and `disc` start from `T(0)`/`T(1)` inside `ad<T>` arrays, and those statements are mirrored (`adj(x[0]) = T(0)`). This follows the verified gmm_beta/gmm_loglik adjoints. llsq_term went the other way: a reviewer rejected a constant held in an `ad<T>` under R7, and it was fixed by peeling the first iteration. I did not peel here because the else arm of the payoff branch still needs a zero start value, so peeling would not remove every constant. The reviewer may rule differently.
-2. **The `v` local.** The forward's `const S v = lam[...]` is kept as a stored copy `v[n][i] = +lam[...]` (R8). I did not substitute `lam` directly into the expressions. This costs Nmat×N extra `ad<T>` of storage.
-3. **The `if` with no else.** In SSA form its else arm is the value copy `payoff[k+1] = +payoff[k]`, mirrored in the reverse sweep.
-4. **Test points outside the random domain.** The kink points use lam = 0, outside the random lam domain [0.05, 0.3]. With lam = 0 every exp argument is exactly 0, so the rates stay at L0:
-   - At L0 = 0.05 flat, the five strike-0.05 swaptions give V_k exactly 0. This is a V2/V3 point, and the else arm is taken.
-   - At L0 = 0.05 ± 5e-4 flat, both arms are exercised in V1, well over 10h from the kink.
-   - The paper's case (L0 = 0.05, lam = 0.2 flat) is also a V2/V3 point.
-   
-   I could not run a diagnostic to confirm both arms are hit at the random points (a scratch program outside the repo was not permitted). The hand points cover both arms regardless.
+1. **The alias `v` is inlined.** The forward's `const S v = lam[i - n - 1]` is written as `lam[i - n - 1]` rather than a stored `ad<T> v[n][i] = +lam[...]`. It only renames an input element (like `burgers_steps`' inlined `ip`), and storing it would add Nmat×N `ad<T>` for no semantic effect. A reviewer who wants the literal `+lam` copy could flag this.
+2. **`Z` is a plain array.** `Z` is `const S (&)[Nmat]` in the forward but documented as not differentiated (R7), so the adjoint takes `const T (&Z)[Nmat]`, following `gmm_loglik`'s `const T (&x)[D]`.
+3. **`L0` and `lam` are classed uniform, not private.** They are the model's initial curve and volatilities, which every Monte Carlo path reads, so their pathwise sensitivities are reduced across threads.
+4. **The per-swaption values are stored as arrays.** `len` and `strike` become `int len[15]` / `double strike[15]`, filled in the forward sweep, so the reverse loop does not recompute them.
+5. **Test data choice.** My first path of normals left all 15 swaptions out of the money at every Nmat=40 point, so f = 0 and V1/V2 passed without testing anything. I switched to seed 1, which gives 2–15 swaptions in the money at every V1 point, and confirmed it with a temporary diagnostic that I have since removed. At the V1 points min |V_k| ≥ 3.4e-5, while one V1 step moves V_k by less than 1e-6. The V2/V3 kink points use λ = 0, which freezes the curve exactly, with flat L0 = 0.05 and 0.055: five swaptions sit exactly on V_k = 0 while others stay in the money. I dropped a flat 0.045 point because it made f identically 0.
+6. **Stack storage.** At Nmat = 40 the adjoint keeps about 7,300 `ad<double>` on the stack (~117 KB per call). That is fine on the host; device stack sizing (V4) was not tested.

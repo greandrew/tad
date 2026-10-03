@@ -24,24 +24,24 @@
       "claude-opus-5-5"
     ],
     "effort": "high",
-    "claude_code_version": "2.1.282 (Claude Code)",
+    "claude_code_version": "2.1.283 (Claude Code)",
     "fallbacks": [],
     "pin_ok": true
   },
-  "git_commit": "751fc6e7c6605f753b6da3a7144b156d3c4c44cc",
+  "git_commit": "418a9a1744fd48a78c2623bbf5f233ad96876630",
   "git_dirty": false,
-  "start_time": "2026-09-25T22:19:46Z",
-  "end_time": "2026-09-25T22:25:51Z",
-  "wall_seconds": 365.151,
-  "agent_seconds": 343.725,
+  "start_time": "2026-09-28T11:33:53Z",
+  "end_time": "2026-09-28T11:40:10Z",
+  "wall_seconds": 376.775,
+  "agent_seconds": 335.613,
   "tokens": {
     "input": 62,
-    "cache_creation": 111151,
-    "cache_read": 1293422,
-    "input_total": 1404635,
-    "output": 35643
+    "cache_creation": 128595,
+    "cache_read": 1430477,
+    "input_total": 1559134,
+    "output": 35040
   },
-  "cost_usd": 1.626784,
+  "cost_usd": 1.719023,
   "writer_attempts": 1,
   "reviewer_verdicts": [
     "APPROVE"
@@ -59,7 +59,7 @@
     "format": 0,
     "other": 0
   },
-  "v1_max_rel_err": 2.22611e-10,
+  "v1_max_rel_err": 3.23796e-11,
   "v2_max_abs_err": 4.44089e-16,
   "v1_pass": true,
   "v2_pass": true,
@@ -73,8 +73,6 @@
     "settings_file": "/home/andrew/GitHub/tad/study/results/runs/B/burgers_steps/full/r4.artifacts/settings.study.json",
     "denied": [
       "Read(//home/andrew/GitHub/tad/**)",
-      "Read(//home/andrew/GitHub/L-Galaxies-AD/**)",
-      "Read(//home/andrew/GitHub/LGalaxies2020_PublicRepository/**)",
       "Read(//home/andrew/GitHub/CppADCodeGen/**)",
       "Read(//home/andrew/GitHub/cppad.git/**)",
       "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
@@ -82,6 +80,7 @@
       "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
       "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
       "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/Downloads/Magrathea/**)",
       "Read(//home/andrew/.claude/projects/**)",
       "Read(./study/**)",
       "WebFetch",
@@ -95,7 +94,10 @@
       "Bash(scp:*)"
     ],
     "removed_from_snapshot": [
-      "study (study harness and earlier run artefacts)"
+      "study (study harness and earlier run artefacts)",
+      "src/adjoint/burgers_steps_adj.hpp (target adjoint)",
+      "tests/adjoint/test_burgers_steps.cpp (target test)",
+      "tests/cuda/test_device_tierB.cu (mentions burgers_steps_adj)"
     ],
     "leak_check_ok": true,
     "violations": [],
@@ -108,27 +110,27 @@
     "run_dir": "/tmp/aad-study/B-burgers_steps-full-r4",
     "host": "andrew-X399-AORUS-PRO",
     "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-B-burgers-steps-full-r4",
-    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.282-linux-x64/resources/native-binary/claude",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.283-linux-x64/resources/native-binary/claude",
     "variant_file": "study/variants/full.json",
     "artifacts_dir": "study/results/runs/B/burgers_steps/full/r4.artifacts",
-    "adjoint_sha256": "31c431f918b281f9f6dbe034920fd29a950d42fc01a91378cafbe96ac6ed304c"
+    "adjoint_sha256": "78b62f513946fa95150963493cad20af20395ae57369fb3846ab1d6631f4ed7c"
   },
   "steps": [
     {
-      "session_id": "faf184e9-9930-4c2b-be78-8868ea35b29d",
-      "start_time": "2026-09-25T22:20:06Z",
-      "end_time": "2026-09-25T22:24:01Z",
-      "duration_ms": 234439,
+      "session_id": "f2683d86-f03a-42b7-a19f-f54eb0d8f8a2",
+      "start_time": "2026-09-28T11:34:34Z",
+      "end_time": "2026-09-28T11:38:40Z",
+      "duration_ms": 246125,
       "num_turns": 0,
       "is_error": false,
       "subtype": "success",
-      "cost_usd": 1.0896364000000003,
+      "cost_usd": 1.2519876,
       "tokens": {
         "input": 38,
-        "cache_creation": 78072,
-        "cache_read": 1024822,
-        "output": 24708,
-        "input_total": 1102932
+        "cache_creation": 98960,
+        "cache_read": 1212178,
+        "output": 25730,
+        "input_total": 1311176
       },
       "exit_code": 0,
       "permission_denials": 7,
@@ -151,30 +153,30 @@
         "input_total": 0
       },
       "writer_claimed": {
-        "v1_max_rel_err": 2.23e-10,
-        "v2_max_abs_err": 4.44e-16,
+        "v1_max_rel_err": 2.51e-11,
+        "v2_max_abs_err": 3.33e-16,
         "v3": null,
         "status": "review"
       }
     },
     {
-      "session_id": "5d043485-3927-4d1a-9867-cdc2981f8585",
-      "start_time": "2026-09-25T22:24:01Z",
-      "end_time": "2026-09-25T22:25:51Z",
-      "duration_ms": 109286,
-      "num_turns": 13,
+      "session_id": "2d43d570-0be0-4412-8560-675d6c4b18f4",
+      "start_time": "2026-09-28T11:38:40Z",
+      "end_time": "2026-09-28T11:40:10Z",
+      "duration_ms": 89488,
+      "num_turns": 12,
       "is_error": false,
       "subtype": "success",
-      "cost_usd": 0.537148,
+      "cost_usd": 0.4670358,
       "tokens": {
         "input": 24,
-        "cache_creation": 33079,
-        "cache_read": 268600,
-        "output": 10935,
-        "input_total": 301703
+        "cache_creation": 29635,
+        "cache_read": 218299,
+        "output": 9310,
+        "input_total": 247958
       },
       "exit_code": 0,
-      "permission_denials": 2,
+      "permission_denials": 3,
       "subagents": 0,
       "model": "claude-opus-5-5",
       "models_refused": [],
@@ -188,10 +190,10 @@
       "pin_ok": true,
       "tokens_result_json": {
         "input": 24,
-        "cache_creation": 33079,
-        "cache_read": 268600,
-        "output": 10935,
-        "input_total": 301703
+        "cache_creation": 29635,
+        "cache_read": 218299,
+        "output": 9310,
+        "input_total": 247958
       },
       "verdict": "APPROVE",
       "rules": {
@@ -221,5 +223,5 @@
       }
     }
   ],
-  "notes": "adjoints.toml mentions burgers_steps_adj (allowed: documentation); src/forward/tierB/burgers_steps.hpp names burgers_steps_adj in comments only (forward documentation, kept); snapshot prebuilt in 20s before the first session; writer round 1 Judgement calls:"
+  "notes": "adjoints.toml mentions burgers_steps_adj (allowed: documentation); src/forward/tierB/burgers_steps.hpp names burgers_steps_adj in comments only (forward documentation, kept); snapshot prebuilt in 39s before the first session; writer round 1 Judgement calls:"
 }

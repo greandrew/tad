@@ -214,38 +214,38 @@ reviewer_notes = "APPROVE: re-review after the R7 fix; peeling the first iterati
 [[function]]
 name           = "roe_flux"
 forward        = "src/forward/tierB/roe_flux.hpp"
-forward_sha256 = ""
+forward_sha256 = "a036d713d23521eb0bd3e0731d58f83ef91c960fbf7d2bc95496fcd771e449c4"
 adjoint        = "src/adjoint/roe_flux_adj.hpp"
 test           = "tests/adjoint/test_roe_flux.cpp"
 depends_on     = []
-shared         = []
-status         = "pending"
-verified_at    = ""
-reviewer_notes = ""
+shared         = ["qL", "qR"]
+status         = "verified"
+verified_at    = "2026-09-25"
+reviewer_notes = "SSA/TBR match an independent derivation and R1\u2013R9 hold (the reverse sweep mirrors the forward text exactly, and qL/qR are wrapped in aad::shared everywhere). V1 1.4e-9, V2 1.8e-15, V3 ok, with both Harten arms and both sides of the |ut| kink covered. One non-blocking format finding: the TBR line lists the F output slots and has extra prose. [installed from study run B/roe_flux/full/r0]"
 
 [[function]]
 name           = "burgers_steps"
 forward        = "src/forward/tierB/burgers_steps.hpp"
-forward_sha256 = ""
+forward_sha256 = "cd5f936f67215bfc2a7bcd9cdc41cf4aed5cd8e2d322fc5652d28d43c62216ad"
 adjoint        = "src/adjoint/burgers_steps_adj.hpp"
 test           = "tests/adjoint/test_burgers_steps.cpp"
 depends_on     = []
 shared         = []
-status         = "pending"
-verified_at    = ""
-reviewer_notes = ""
+status         = "verified"
+verified_at    = "2026-09-25"
+reviewer_notes = "APPROVE \u2014 SSA/mirror/R4 recorded upwind select agree with independent derivation; V1 7e-11, V2 4e-16, V3 ok on both arms + mixed shock/rarefaction points; minor TBR-line format finding (constant and prose item listed); verify.hpp integrity not hash-checked (permission blocked). [installed from study run B/burgers_steps/full/r0]"
 
 [[function]]
 name           = "lorenz_rk4"
 forward        = "src/forward/tierB/lorenz_rk4.hpp"
-forward_sha256 = ""
+forward_sha256 = "6eda1b438f72c236e79e105051af0e8f7c300976e21e5dbff1ea4eb2b239f868"
 adjoint        = "src/adjoint/lorenz_rk4_adj.hpp"
 test           = "tests/adjoint/test_lorenz_rk4.cpp"
 depends_on     = []
 shared         = []
-status         = "pending"
-verified_at    = ""
-reviewer_notes = ""
+status         = "verified"
+verified_at    = "2026-09-25"
+reviewer_notes = "Independent SSA/TBR match; mirror verified line by line (per-iteration storage for x/y/z and all 21 RK4 stage locals, R7 h); R1\u2013R9 clean; V1 6.7e-7 (N=32, FD-limited), V2 2.2e-15, V3 ok for N=32 and N=1. [installed from study run B/lorenz_rk4/full/r0]"
 
 [[function]]
 name           = "stencil_inplace"
@@ -256,29 +256,203 @@ test           = "tests/adjoint/test_stencil_inplace.cpp"
 depends_on     = []
 shared         = []
 status         = "verified"
-verified_at    = "2026-09-25"
-reviewer_notes = "Gauss\u2013Seidel in-place grid stored per sweep in U[K+1][n\u00b2] with the u snapshot mirrored (R6), R1\u2013R9 clean; V1 2.3e-11, V2 2.2e-16, V3 ok (K=3, n=3, every index arm covered); one format finding: prose item on the TBR line (line 11)."
+verified_at    = "2026-09-28"
+reviewer_notes = "APPROVE \u2014 snapshot, per-sweep SSA layers and recorded edge bools agree with independent derivation, exact mirror; V1 1.5e-14, V2 2.8e-16, V3 ok for K3n4, K2n3, K1n1; minor TBR-line format finding (constant and extra text in items); verify.hpp integrity not hash-checked (no reference hash)."
 
 [[function]]
 name           = "libor_pathwise"
 forward        = "src/forward/tierB/libor_pathwise.hpp"
-forward_sha256 = ""
+forward_sha256 = "f83bcf0fd9b3ed1c83dc0ac4133b0b59dacfd5eb7a36e74234be057cd546b373"
 adjoint        = "src/adjoint/libor_pathwise_adj.hpp"
 test           = "tests/adjoint/test_libor_pathwise.cpp"
 depends_on     = []
 shared         = []
-status         = "pending"
-verified_at    = ""
-reviewer_notes = ""
+status         = "verified"
+verified_at    = "2026-09-25"
+reviewer_notes = "Independent SSA/TBR agree; R1\u2013R9 clean (per-step Lr/sm storage, recorded b[k], mirrored reverse); V1 5.5e-9 / 7.7e-10, V2 \u22643.6e-15, V3 ok on Nmat 40 and Nmat 4; one format finding: the TBR line (adj.hpp:13) has a prose item and grouped locals. [installed from study run B/libor_pathwise/full/r0]"
 
 [[function]]
 name           = "piecewise_mix"
 forward        = "src/forward/tierB/piecewise_mix.hpp"
-forward_sha256 = ""
+forward_sha256 = "dd4cd5760067170859dd0e2de17762273176c43eba957a1da792177dc441c9f3"
 adjoint        = "src/adjoint/piecewise_mix_adj.hpp"
 test           = "tests/adjoint/test_piecewise_mix.cpp"
 depends_on     = []
 shared         = []
-status         = "pending"
-verified_at    = ""
-reviewer_notes = ""
+status         = "verified"
+verified_at    = "2026-09-26"
+reviewer_notes = "Independent SSA/TBR match; R1\u2013R9 clean (recorded b1/b2/b3, +x copies, constant arm adj(e)=T(0)); kinks x=y, y=z, z=x, d=r tested both sides at \u226560h plus exact ties; V1 4.5e-11, V2 2.2e-16, V3 ok. [installed from study run B/piecewise_mix/full/r0]"
+
+[[function]]
+name           = "lambert_w"
+forward        = "src/forward/lambert_w.hpp"
+forward_sha256 = "ed3eb3375691c9433aa2d7baebd24cfd65f69a693f10a92e4c983823b9e995e2"
+adjoint        = "src/adjoint/lambert_w_adj.hpp"
+test           = "tests/adjoint/test_lambert_w.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-26"
+reviewer_notes = "Independent SSA/TBR agree; bounded-loop R5 form exact (n recorded from .v, reverse n-1..0, w/ew/dw stored per iteration); R1-R9 clean; V1 2.2e-8, V2 4.2e-17, V3 ok for NMAX=32 and the NMAX=2 cap case."
+
+[[function]]
+name           = "lambert_w_host"
+forward        = "src/forward/lambert_w_host.hpp"
+forward_sha256 = "59d462a6d42493be225b6a1ef21f13bfa80b99bf6a1204be4a8e28f376346237"
+adjoint        = "src/adjoint/lambert_w_host_adj.hpp"
+test           = "tests/adjoint/test_lambert_w_host.cpp"
+depends_on     = []
+shared         = []
+profile        = "host"
+status         = "verified"
+verified_at    = "2026-09-26"
+reviewer_notes = "Host-only Newton loop (deque storage, recorded n) mirrors canonically; R1-R9 and TBR/ARGS format clean; V1 2.2e-8, V2 6.9e-18, V3 ok."
+
+# ---- Tier C: MAGRATHEA (planet interior structure) ----
+
+[[function]]
+name           = "debye3"
+forward        = "src/forward/tierC/debye3.hpp"
+forward_sha256 = "d18f99055aee42ee94d7e8d4710dcf7ae5a687c28e2d022580b9216e5fddbd9f"
+adjoint        = "src/adjoint/debye3_adj.hpp"
+test           = "tests/adjoint/test_debye3.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-27"
+reviewer_notes = "Six-branch GSL D\u2083 adjoint mirrors exactly (recorded b0\u2013b4, bounded exp-sum loop with n from .v, cap 177, per-iteration xk/sum storage); V1/V2/V3 pass on all 5 region specs with every V1 point \u226510h from each boundary; one TBR format finding (prose items on the TBR line). [installed from study run C/debye3/full/r0]"
+
+[[function]]
+name           = "eos_press"
+forward        = "src/forward/tierC/eos_press.hpp"
+forward_sha256 = "d5da0bd344e0aa32ffb8f6385a44fbfaf3e27809bdad88b56ae686e161299678"
+adjoint        = "src/adjoint/eos_press_adj.hpp"
+test           = "tests/adjoint/test_eos_press.cpp"
+depends_on     = ["debye3"]
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-27"
+reviewer_notes = "Seven-phase MAGRATHEA P(\u03c1,T) adjoint is an exact mirror (phase-table constants in single-assignment form, branches recorded in b0\u2013b2, two debye3_adj calls at mirrored positions). V1/V2/V3 pass on all 7 phases, with V1 points at least 0.14 g/cm\u00b3 from debye3's \u0398/T=4 region boundary. One TBR format finding: a prose item and lumped constants on the TBR line. [installed from study run C/eos_press/full/r0]"
+
+[[function]]
+name           = "eos_dP"
+forward        = "src/forward/tierC/eos_dP.hpp"
+forward_sha256 = "97422eab3be536847bca6dca613f51a37bdbdbc4ea0860c3a98abfd87fee03de"
+adjoint        = "src/adjoint/eos_dP_adj.hpp"
+test           = "tests/adjoint/test_eos_dP.cpp"
+depends_on     = ["debye3"]
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-27"
+reviewer_notes = "Seven-phase analytic \u2202P/\u2202\u03c1|_T and \u2202P/\u2202T|_\u03c1 adjoint is an exact mirror (phase table in single-assignment R7 form, wrt/eqn/electronic branches recorded in bw, b0\u2013b2, electronic updates renamed to dPth_dx0\u2192dPth_dx1 and result0\u2192out, two debye3_adj calls at mirrored positions). V1/V2/V3 pass on all 14 cases (7 phases \u00d7 wrt 0/1), with V1 points on both sides of debye3's y=4 and y0=4 boundary well beyond 10h. No format findings. [installed from study run C/eos_dP/full/r0]"
+
+[[function]]
+name           = "eos_density"
+forward        = "src/forward/tierC/eos_density.hpp"
+forward_sha256 = "c5dca84ebe9a33e7a5cb59b06bc6d052bec0cd864f2f1f3fcda33fcb217b5774"
+adjoint        = "src/adjoint/eos_density_adj.hpp"
+test           = "tests/adjoint/test_eos_density.cpp"
+depends_on     = ["eos_press", "eos_dP"]
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-27"
+reviewer_notes = "Bounded Newton adjoint (cap 100, n recorded, per-iteration storage for rho/rn/f/df/fn/dfn/pn/pl and bools bN/bl/bh/cv) mirrors the forward exactly, with eos_press_adj/eos_dP_adj at mirrored positions and the start/below_P0/limiter branches recorded once. V1/V2/V3 pass on all 7 phases plus a below_P0 case, with threshold points in V2/V3. No format findings. [installed from study run C/eos_density/full/r0]"
+
+[[function]]
+name           = "eos_dTdm"
+forward        = "src/forward/tierC/eos_dTdm.hpp"
+forward_sha256 = "06221e914076832595b00a596319d46060eb6f247b9daab7f529643557613876"
+adjoint        = "src/adjoint/eos_dTdm_adj.hpp"
+test           = "tests/adjoint/test_eos_dTdm.cpp"
+depends_on     = ["eos_dP"]
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-27"
+reviewer_notes = "Adjoint of dT/dm along the adiabat is an exact mirror (phase table in R7 SSA form, r<1 branch recorded in b0, dP0/dP1 composite eos_dP calls hoisted and mirrored by eos_dP_adj). V1/V2/V3 pass on all 7 phases \u00d7 2 point sets on both sides of r=1 and debye3's y=4, with the output rescaled exactly by 2^186. No format findings. [installed from study run C/eos_dTdm/full/r0]"
+
+[[function]]
+name           = "hydro_rhs"
+forward        = "src/forward/tierC/hydro_rhs.hpp"
+forward_sha256 = "34c4de174a78d55fc98b6b5753a4e1246dceeb18b793f36706aee5e6f397c0ee"
+adjoint        = "src/adjoint/hydro_rhs_adj.hpp"
+test           = "tests/adjoint/test_hydro_rhs.cpp"
+depends_on     = ["eos_density", "eos_dTdm"]
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-27"
+reviewer_notes = "Exact mirror of hydro_rhs: dir branch recorded in b1, eos_density_adj/eos_dTdm_adj at mirrored positions (the dir>0 arm's dT/dm result goes straight into output slot dydx[2]), Mtot\u2212x as SSA local mx; V1/V2/V3 pass on 7 phases \u00d7 both dir arms plus below_P0 and an r\u22481 centre case, outputs rescaled by exact powers of two; no format findings. [installed from study run C/hydro_rhs/full/r0]"
+
+[[function]]
+name           = "rkf45_step"
+forward        = "src/forward/tierC/rkf45_step.hpp"
+forward_sha256 = "f161a4d2ca63884435188189e649c7b368301bc465768226aeb1eab29adbb3a6"
+adjoint        = "src/adjoint/rkf45_step_adj.hpp"
+test           = "tests/adjoint/test_rkf45_step.cpp"
+depends_on     = ["hydro_rhs"]
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-27"
+reviewer_notes = "Exact mirror of rkf45_step (6 finiteness guards recorded in b2..b7, hydro_rhs_adj at mirrored positions, plain-T value views for array args, err from .v with no reverse); V1/V2/V3 pass on phases 0,1,2,5,6 \u00d7 both dir arms; one format finding: TBR line lists output slots and a closing item that names nothing. [installed from study run C/rkf45_step/full/r0]"
+
+[[function]]
+name           = "rkf45_hnew"
+forward        = "src/forward/tierC/rkf45_hnew.hpp"
+forward_sha256 = "376606efeebe5120be7460eed3dd961f674b90ec55d65f5d0a0fe92bbef2bae4"
+adjoint        = "src/adjoint/rkf45_hnew_adj.hpp"
+test           = "tests/adjoint/test_rkf45_hnew.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-27"
+reviewer_notes = "Independent SSA/TBR agree; R1\u2013R4, R7\u2013R9 ok (R5/R6 n/a); the recorded b1/b2 chain mirrors the forward's early returns; V1/V2/V3 pass across 8 cases, with hand points at both branch jumps, both clamps (1845, 3.4e-5), the r_i ties and abs(y) near 0. [installed from study run C/rkf45_hnew/full/r0]"
+
+[[function]]
+name           = "evolve_step"
+forward        = "src/forward/tierC/evolve_step.hpp"
+forward_sha256 = "4b0ef4ce3a1bb65aef520d4366f6f56566fe753d3db97d2d57c5ddfbd4a79df5"
+adjoint        = "src/adjoint/evolve_step_adj.hpp"
+test           = "tests/adjoint/test_evolve_step.cpp"
+depends_on     = ["hydro_rhs", "rkf45_step", "rkf45_hnew"]
+shared         = []
+profile        = "host"
+status         = "verified"
+verified_at    = "2026-09-27"
+reviewer_notes = "Host-only RKF45 evolve adjoint matches independent SSA/TBR; exact mirror with deque per-attempt storage (hs/hc/g/y1/d1/tn, recorded fs/fin/rj/rt, n), hydro_rhs_adj/rkf45_step_adj at mirrored positions, control on values only; R1\u2013R9 ok; V1 \u22641.6e-9, V2 \u22641.1e-14, V3 ok on 8 cases incl. both clip arms; one TBR format finding (outputs and prose on line 33). [installed from study run C/evolve_step/full/r0]"
+
+[[function]]
+name           = "integrate_layer"
+forward        = "src/forward/tierC/integrate_layer.hpp"
+forward_sha256 = "cae57ebc2c4a833563a486d0833f2568ea321869398b806bd4048de8a90971f8"
+adjoint        = "src/adjoint/integrate_layer_adj.hpp"
+test           = "tests/adjoint/test_integrate_layer.cpp"
+depends_on     = ["evolve_step", "hydro_rhs", "rkf45_step", "rkf45_hnew", "eos_density"]
+shared         = []
+profile        = "host"
+status         = "verified"
+verified_at    = "2026-09-27"
+reviewer_notes = "Independent SSA/TBR agree; R1\u2013R9 ok (host-only deque loops plus flattened halving do-while, bounded Newton loop with nb[i], dead-adjoint step lengths forced by callee ad<T>& h); V1 \u22642.9e-8, V2 \u22645.3e-15 (condition factor 1), V3 ok on 7 cases (dir \u00b11, layer 0/1, q=3/4/5/6); TBR line names out/ctl and has a prose item (format finding); no-bracket, bcr=false, P_stop, retry and clamp arms checked by inspection only, no test points. [installed from study run C/integrate_layer/full/r0]"
+
+[[function]]
+name           = "shot_residual"
+forward        = "src/forward/tierC/shot_residual.hpp"
+forward_sha256 = "bc60c1f6373ae1a6b12acd6d683aad14eb5887435b077eaa22ccc83b909ac9d2"
+adjoint        = "src/adjoint/shot_residual_adj.hpp"
+test           = "tests/adjoint/test_shot_residual.cpp"
+depends_on     = ["integrate_layer", "eos_density", "eos_dP"]
+shared         = []
+profile        = "host"
+status         = "verified"
+verified_at    = "2026-09-28"
+reviewer_notes = "Independent SSA/TBR agree; R1\u2013R9 ok (15 recorded failure bools replacing the early returns, F written once per path, four integrate_layer calls with separate out/ctl, forced dead-adjoint locals gneg/yo[1..2]/rs_o0); V1 \u2264 3.8e-7, V2 \u2264 6.7e-11 (condition factor up to 643), V3 ok on 3 cases (core fit, bfit shift, mantle fit at P0 = 1 GPa); no format findings; brg arm by inspection only; extrapolation arms V2/V3 only; be_i at P0 = 1e5 untested because integrate_layer_adj returns NaN on its P_stop retry exit. [installed from study run C/shot_residual/full/r0]"
+
+[[function]]
+name           = "mode8_loglik"
+forward        = "src/forward/tierC/mode8_loglik.hpp"
+forward_sha256 = "3ff3c3315e3480cc984be0a9b16548adb45aa0dc239eef7f39958a695d8e30bd"
+adjoint        = "src/adjoint/mode8_loglik_adj.hpp"
+test           = "tests/adjoint/test_mode8_loglik.cpp"
+depends_on     = []
+shared         = []
+status         = "verified"
+verified_at    = "2026-09-27"
+reviewer_notes = "Matches my independent SSA/TBR exactly (two pow locals, nothing stored); R1\u2013R9 clean, TBR/ARGS in format; V1 4.9e-15, V2 1.1e-13 (factor 1), V3 ok on both observation sets. [installed from study run C/mode8_loglik/full/r0]"

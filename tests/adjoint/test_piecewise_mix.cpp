@@ -36,12 +36,11 @@ AAD_VERIFY_ADJOINT(piecewise_mix, piecewise_mix_spec)
 
 
 // ================================================================================================
-// Session B2 (study/PROTOCOL.md §12): the experimenter's Tier B points, added after this adjoint was
+// Session B2: the experimenter's Tier B points, added after this adjoint was
 // installed verbatim from study run B/piecewise_mix/full/r0. They are the frozen hidden test of that session
-// (study/hidden_tests/tierB/piecewise_mix_points.hpp and test_piecewise_mix.cpp, sha256 in study/hidden_tests/tierB/
-// SHA256SUMS), inlined so the test stays self-contained: points on the kinks and ties (V2/V3), clear of
+// (kept outside this repository's snapshots), inlined so the test stays self-contained: points on the kinks and ties (V2/V3), clear of
 // them (V1), and the smallest instantiation (one iteration of every loop). Every repeat's adjoint passed
-// them (study/results/runs/B/piecewise_mix/full/r<k>.hidden.json).
+// them.
 #include <array>
 #include <cmath>
 #include <cstdint>

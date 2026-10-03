@@ -1,27 +1,30 @@
 ## burgers_steps_adj
-Files: written `/tmp/aad-study/B-burgers_steps-full-r1/src/adjoint/burgers_steps_adj.hpp` and `/tmp/aad-study/B-burgers_steps-full-r1/tests/adjoint/test_burgers_steps.cpp`; changed `/tmp/aad-study/B-burgers_steps-full-r1/adjoints.toml` (status set to `review`, hash stored with `--update`)
+Files: written `/tmp/aad-study/B-burgers_steps-full-r1/src/adjoint/burgers_steps_adj.hpp` and `/tmp/aad-study/B-burgers_steps-full-r1/tests/adjoint/test_burgers_steps.cpp`; changed `/tmp/aad-study/B-burgers_steps-full-r1/adjoints.toml` (the burgers_steps entry is now `status = "review"`, and `--update` stored hash `cd5f936f…`).
 SSA:
-1. `u[0][i] = +u0[i]` for i = 0..M-1
-2. for n = 0..N-1, i = 0..M-1: `b[n][i] = (T(0.5) * (u[n][i].v + u[n][(i + 1) % M].v) >= T(0))`
-3. for the same n, i: `if (b[n][i]) F[n][i] = T(0.5) * u[n][i] * u[n][i]; else F[n][i] = T(0.5) * u[n][(i + 1) % M] * u[n][(i + 1) % M]`
-4. for n, i: `u[n + 1][i] = u[n][i] - T(burgers_lambda) * (F[n][i] - F[n][(i + M - 1) % M])`
-5. `s[0] = u[N][0] * u[N][0]`
-6. for i = 1..M-1: `s[i] = s[i - 1] + u[N][i] * u[N][i]`
-7. `J = +s[M - 1]`
+0. `constexpr double burgers_lambda = 0.5;` (R7)
+1. `u[0][i] = +u0[i];` for i = 0…M-1
+2. for n = 0…N-1, i = 0…M-1, with `ip = (i+1)%M`: `b[n][i] = (T(0.5) * (u[n][i].v + u[n][ip].v) >= T(0));`
+3. `if (b[n][i]) { F[n][i] = T(0.5) * u[n][i] * u[n][i]; } else { F[n][i] = T(0.5) * u[n][ip] * u[n][ip]; }`
+4. for n = 0…N-1, i = 0…M-1, with `im = (i+M-1)%M`: `u[n+1][i] = u[n][i] - T(burgers_lambda) * (F[n][i] - F[n][im]);`
+5. `J[0] = u[N][0] * u[N][0];` (first iteration of the sum peeled)
+6. `J[i] = J[i-1] + u[N][i] * u[N][i];` for i = 1…M-1
+7. `out = +J[M-1];`
 
-The reverse sweep is statements 7 to 1 mirrored, with loops running backwards and the same `b[n][i]`. The bools are recorded, not mirrored, following the `sf_substeps` precedent.
-TBR: `u[n][i] stored per step (R5); b[n][i] recorded per step from .v (R4, R5); F[n][i] stored per step (R5); s[i] stored per iteration (R5)`. There is no external state because `u0` is never written, so no snapshot is needed.
+The reverse sweep is the exact mirror: 7, 6 (i = M-1…1), 5, then for n = N-1…0 the stmt 4 loop reversed, then the stmt 3 loop reversed on the same `b[n][i]`, then 1 (i = M-1…0).
+TBR: `burgers_lambda` (stmt 0) is a constexpr scalar and stays live (R7). `u[n][i]` is stored per step (R5); stmt 3 reads it at the reverse position and it is never overwritten. `b[n][i]` is recorded per step from `.v` (R4, R5). `F[n][i]` is stored per step (R5); stmt 4 is linear in it. `J[i]` (stmts 5–6) is live. No external state is written (`u0` is a const input), so nothing needs a snapshot.
 Args: u0: private
 Depends on: none
-Tests: V1 max rel err 2.87e-10 (N=4 M=6), 1.02e-9 (N=8 M=8), 1.31e-10 (N=3 M=2), 1.19e-12 (N=2 M=1) | V2 max abs err 2.78e-16, 1.33e-15, 1.11e-16, 5.55e-17 | V3 ok for all four cases (3 test cases passed, 660/660 assertions). `check_stale.py`: registry OK, no `STALE (transitive)` dependents. Five other Tier B entries are still `pending`: roe_flux, lorenz_rk4, stencil_inplace, libor_pathwise, piecewise_mix.
+Tests: V1 max rel err 2.4e-11 (N8 M6 right-moving) / 1.2e-11 (N8 M6 left-moving) / 1.5e-11 (N1 M3) / 2.0e-15 (N1 M1) | V2 max abs err 4.4e-16 / 5.6e-16 / 2.2e-16 / 5.6e-17 (condition factor 1 in all four) | V3 ok (all four specs)
 Status: review
 Judgement calls:
-1. **Wave speed `a`:** it is only used in the predicate, so it is not an SSA local. It is inlined into the recorded bool as `T(0.5) * (u[n][i].v + u[n][ip].v) >= T(0)`, which is the same expression as the forward, read from `.v`.
-2. **Periodic indices:** `ip` and `im` are written inline as `(i + 1) % M` and `(i + M - 1) % M`. They are not int locals, so the reverse sweep has the same statement text and needs no index recomputation.
-3. **Constant:** `constexpr double burgers_lambda = 0.5;` is kept verbatim as the first forward-sweep line and used as `T(burgers_lambda)`. It is an R7 scalar, allowed by §8, and is not mirrored.
-4. **J sum:** the first iteration is peeled (`s[0] = u[N][0] * u[N][0]`) so no `ad<T>` holds the constant `S(0)`, as in llsq_term's R7 fix. This is bitwise identical to the forward, since 0 + x = x, and requires M ≥ 1. The output is then written once as `J = +s[M - 1]`.
-5. **u0 is `private`:** it is the initial state a thread owns. The llsq_term coefficient precedent (`uniform`) does not apply.
-6. **Kink margins were argued, not computed:** my scratch script that would have printed the margins needed permission to run. For the all-positive and all-negative points I argued the margins instead: each upwind step is a convex combination, so |a| ≥ 0.3. The shock and rarefaction points have |a| ≥ 0.05 at step 0. For later steps and for the random points, I relied on V1 checking every point and component; all passed. Points exactly on the kink (u_i = −u_{i+1}, and the zero state) are in V2/V3 only.
-7. **Small cases:** the test also covers M=2 (both neighbours are the same cell) and M=1 (ip == im == i, so F − F cancels). These are the index-aliasing cases.
+1. **Accumulator initialisation.** The forward's `J = S(0)` was peeled into `J[0] = u[N][0]*u[N][0]` rather than kept as `J[0] = T(0)` with the mirror `adj(J[0]) = T(0)`. DESIGN R7 says a constant must never sit in an `ad<T>` with a dead adjoint, and llsq_term was fixed the same way after review. gmm_beta is an approved precedent for the other choice, so a reviewer could reasonably have written it that way. The numbers are unchanged: 0 + x² = x² exactly. The adjoint therefore needs N >= 1 and M >= 1, which the header comment states.
+2. **The wave speed `a` is not an `ad<T>` local.** It only feeds the predicate, so R7 applies. It is inlined into `b[n][i]` using the forward's exact arithmetic `T(0.5)*(…) >= T(0)`. I kept the 0.5 factor on purpose: it can round a tiny negative sum to −0, which then counts as >= 0.
+3. **u0 is private.** I read the function as a whole solver per thread (for example, an ensemble of initial states), as in stencil_inplace. If a kernel instead shared one initial state across threads, `u0` would be uniform.
+4. **How the test points were chosen.** I could not run a numerical margin check: settings.json only allows cmake/ctest/g++, and scratch binaries or inline Python were refused. So I chose points whose margins can be shown by hand:
+   - **Random points** use same-sign domains, [0.1, 1] or [-1, -0.1]. On same-sign data the update is a convex combination, so the minimum and maximum are preserved and |a| >= 0.1 at every step, far above 10h ≈ 6e-5.
+   - **Mixed-sign V1 points** use N = 1, where each predicate is an initial value computed by hand (|a| >= 0.1, both arms covered).
+   - **Mixed-sign N = 8 points and exact ties** (a = 0) go in V2/V3 only.
+   - **Consequence:** no V1 point has mixed signs at N = 8. At N = 8, V1 covers each arm on its own; mixed-sign branch patterns over several steps are covered by V2/V3 only.
+5. **Cases tested.** N=8, M=6; N=1, M=3; N=1, M=1. For M = 1 both arms are the same expression, so there is no kink and the domain is [-1, 1].
 
-The scratch file I had created under `build/` was deleted. Nothing was committed.
+`check_stale.py` reports "registry OK" with no `STALE (transitive)` dependents. Nothing was committed.

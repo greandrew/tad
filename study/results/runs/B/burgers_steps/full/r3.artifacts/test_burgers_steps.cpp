@@ -10,99 +10,132 @@
 #include <cstddef>
 #include <tuple>
 
-// burgers_steps<Steps, Cells>(u0[Cells]) -> J: the differentiated argument is the initial state array, flattened.
-// Kink: the upwind select at every interface and step, a = (u_i + u_{i+1})/2 >= 0 (flux continuous, derivative not).
-// Random domain [0.1, 1]: the positive-data update u_i <- u_i (1 - u_i/4) + u_{i-1}^2/4 is increasing in both
-// arguments, so min u is preserved and a >= 0.1 at every step (>= 10h, h = eps^(1/3) ~ 6e-6). Hand-chosen points:
-//   all negative in [-0.9, -0.2]: mirrored map, a <= -0.2 at every step (other arm). V1 ok.
-//   period 2 / Cells = 2: every interface has a = mean(u), conserved by the scheme: {0.7, -0.4} a = +0.15,
-//                         {0.4, -0.7} a = -0.15 at every step, sign-changing data. V1 ok.
-//   mixed (Steps = 3, Cells = 6) {0.8, -0.3, 0.5, -0.9, 0.6, -0.2}: both arms in every step, min |a| over the three
-//                         steps 0.1, 0.079, 0.054 (computed by hand). V1 ok.
-//   exact kink (V2/V3 only): {0.5, -0.5} period 2 has a = 0 exactly at every step; {-0.5, 0.5, 0.3, -0.3, 0.7, -0.7}
-//                         has a = 0 exactly at interfaces 0, 2, 4 of step 0.
-// Cases: Steps = 3, Cells = 6 (mixed arms); Steps = 4, Cells = 2 (periodic neighbour ip == im); Steps = 8, Cells = 5.
+// burgers_steps<N, M>(u0[M]): N upwind steps of inviscid Burgers on M periodic cells, J = sum u_i^2. The M cells of
+// u0 are flattened into the drivers' argument list. N and M are template parameters, so the drivers are called
+// directly with packing lambdas (as in test_libor_pathwise.cpp).
+// Kinks: the N*M source-level branches a = (u_i + u_{i+1})/2 >= 0 (a kink in the flux derivative only).
+// V1 points keep every |a| >= 0.08 >> 10h (h <= eps^(1/3) * 1 ~ 6.1e-6):
+//  "positive" <8,8>, u0 in [0.2, 1]: the scheme is monotone (lambda * max|u| <= 0.5), u stays in [0.2, 1], a >= 0.2,
+//             every flux takes the a >= 0 arm; hand V1 point a steep positive profile.
+//  "negative" <8,8>, u0 in [-1, -0.2]: the mirror, a <= -0.2, every flux takes the else arm.
+//  "mixed"    <2,4>, u0 in [0.6,1] x [0.6,1] x [-0.3,-0.2] x [-0.3,-0.2]: both arms in each step; worked by hand over
+//             both steps, min |a| >= 0.08. Hand V1 points (0.8, 0.6, -0.3, -0.5) (min |a| = 0.10) and
+//             (-0.7, 0.2, 0.9, -0.1) (min |a| = 0.19), both arms in both steps.
+//             Near-kink V1 points either side of a = 0 at the interface between cells 3 and 0 (h0 = eps^(1/3) * 1
+//             ~ 6.1e-6, h3 = eps^(1/3) * 0.3 ~ 1.8e-6): (0.3, 0.6, -0.3, -0.2995) gives a = +2.5e-4 in step 0 and
+//             +2.1e-4 in step 1; (0.2995, 0.6, -0.3, -0.3) gives a = -2.5e-4 and -2.1e-4. da/du0 = da/du3 ~ 0.5 in
+//             step 0 and ~ 0.425 in step 1, so the flip is ~ 5e-4 away along u0 (~ 83 h0) and u3 (~ 275 h3); every
+//             other |a| >= 0.15. (0.3, 0.6, -0.3, -0.3) sits exactly on that tie (V2/V3 only).
+//  "two"      <1,2>, u0 in [0.5,1] x [-0.4,-0.1]: both interfaces join the same two cells (ip == im), a in
+//             [0.05, 0.45]; hand V1 point (-0.9, 0.3), a = -0.3 (else arm).
+//  "one"      <2,1>, u0 in [-1, 1]: one cell, ip == im == i; F - F cancels, J = u0^2 is smooth whatever the arm.
+// V2/V3 exactly on the kink: alternating +-0.5 (a == 0 at every interface in every step, the state is steady, b
+// records the >= arm), all zeros, and single-interface ties (a == 0 at one interface of step 0).
 
-template <int Steps, int Cells>
+namespace {
+
+template <int N, int M>
 struct burgers_case {
-    static constexpr std::size_t N = std::size_t(Cells);
-    using point = std::array<double, N>;
-
-    // Forward on double / dual<double>: pack the flat arguments into the array, call.
+    // Forward on double / dual<double> / long double: pack the flat arguments into the array, call.
     static constexpr auto f = [](auto... a) {
-        static_assert(sizeof...(a) == N);
+        static_assert(sizeof...(a) == M);
         using S = std::tuple_element_t<0, std::tuple<decltype(a)...>>;
-        const std::array<S, N> all{a...};
-        S u0[Cells];
-        for (int i = 0; i < Cells; ++i) u0[i] = all[std::size_t(i)];
-        return burgers_steps<Steps, Cells>(u0);
+        const S u0[M] = {a...};
+        return burgers_steps<N>(u0);
     };
 
     // Adjoint: the same packing on ad<double> (struct copies carry .v and .a both ways; test code only).
     static constexpr auto adj = [](auto&... a) {
-        static_assert(sizeof...(a) == N + 1);
+        static_assert(sizeof...(a) == M + 1);
         aad::ad<double>* p[] = {&a...};
-        aad::ad<double> u0[Cells];
-        for (int i = 0; i < Cells; ++i) u0[i] = *p[i];
-        burgers_steps_adj<Steps, Cells>(u0, *p[N]);
-        for (int i = 0; i < Cells; ++i) *p[i] = u0[i];
+        aad::ad<double> u0[M];
+        for (int i = 0; i < M; ++i) u0[i] = *p[i];
+        burgers_steps_adj<N, M>(u0, *p[M]);
+        for (int i = 0; i < M; ++i) *p[i] = u0[i];
     };
-
-    static aad::verify::spec<N> make_spec(const char* name, std::vector<point> v1, std::vector<point> v23) {
-        aad::verify::spec<N> s{name, {}, {}, {}};
-        for (std::size_t i = 0; i < N; ++i) s.domain[i] = {0.1, 1.0};
-        s.v1_points = v1;
-        s.v23_points = v1;
-        s.v23_points.insert(s.v23_points.end(), v23.begin(), v23.end());
-        return s;
-    }
 };
 
-using case_a = burgers_case<3, 6>;
-using case_b = burgers_case<4, 2>;
-using case_c = burgers_case<8, 5>;
+using case_pos = burgers_case<8, 8>;
+using case_neg = burgers_case<8, 8>;
+using case_mix = burgers_case<2, 4>;
+using case_two = burgers_case<1, 2>;
+using case_one = burgers_case<2, 1>;
 
-static const auto spec_a = case_a::make_spec(
-    "burgers_steps N3 M6",
-    {
-        {-0.3, -0.8, -0.5, -0.9, -0.2, -0.6},   // all negative: a < 0 everywhere
-        {0.7, -0.4, 0.7, -0.4, 0.7, -0.4},      // period 2: a = +0.15 everywhere
-        {0.4, -0.7, 0.4, -0.7, 0.4, -0.7},      // period 2: a = -0.15 everywhere
-        {0.8, -0.3, 0.5, -0.9, 0.6, -0.2},      // mixed arms in every step, min |a| = 0.054
-    },
-    {
-        {0.5, -0.5, 0.5, -0.5, 0.5, -0.5},      // a = 0 exactly at every step
-        {-0.5, 0.5, 0.3, -0.3, 0.7, -0.7},      // a = 0 exactly at interfaces 0, 2, 4 of step 0
-    });
-static const auto spec_b = case_b::make_spec(
-    "burgers_steps N4 M2",
-    {
-        {0.7, -0.4},    // a = +0.15 at every step
-        {0.4, -0.7},    // a = -0.15 at every step
-        {-0.6, -0.2},   // all negative
-    },
-    {
-        {0.5, -0.5},    // a = 0 exactly at every step
-    });
-static const auto spec_c = case_c::make_spec(
-    "burgers_steps N8 M5",
-    {
-        {-0.3, -0.9, -0.5, -0.2, -0.7},   // all negative
-    },
-    {});
+aad::verify::spec<8> make_pos() {
+    aad::verify::spec<8> s{"burgers_steps<8,8> positive", {}, {}, {}};
+    for (auto& d : s.domain) d = {0.2, 1.0};
+    s.v1_points = {{0.2, 0.4, 0.6, 0.8, 1.0, 0.8, 0.6, 0.4}};
+    s.v23_points = {{0.2, 0.4, 0.6, 0.8, 1.0, 0.8, 0.6, 0.4},
+                    {0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5},
+                    {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0}};
+    return s;
+}
+
+aad::verify::spec<8> make_neg() {
+    aad::verify::spec<8> s{"burgers_steps<8,8> negative", {}, {}, {}};
+    for (auto& d : s.domain) d = {-1.0, -0.2};
+    s.v1_points = {{-0.2, -0.4, -0.6, -0.8, -1.0, -0.8, -0.6, -0.4}};
+    s.v23_points = {{-0.2, -0.4, -0.6, -0.8, -1.0, -0.8, -0.6, -0.4},
+                    {-0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5},
+                    {0.9, -0.9, 0.3, 0.6, -0.6, -0.2, 0.2, 0.7}};
+    return s;
+}
+
+aad::verify::spec<4> make_mix() {
+    aad::verify::spec<4> s{"burgers_steps<2,4> mixed", {{0.6, 1.0}, {0.6, 1.0}, {-0.3, -0.2}, {-0.3, -0.2}}, {}, {}};
+    s.v1_points = {{0.8, 0.6, -0.3, -0.5}, {-0.7, 0.2, 0.9, -0.1},
+                   {0.3, 0.6, -0.3, -0.2995}, {0.2995, 0.6, -0.3, -0.3}};
+    s.v23_points = {{0.8, 0.6, -0.3, -0.5},
+                    {-0.7, 0.2, 0.9, -0.1},
+                    {0.3, 0.6, -0.3, -0.2995},
+                    {0.2995, 0.6, -0.3, -0.3},
+                    {0.3, 0.6, -0.3, -0.3},
+                    {0.5, -0.5, 0.5, -0.5},
+                    {0.4, -0.4, 0.9, -0.2},
+                    {0.0, 0.0, 0.0, 0.0}};
+    return s;
+}
+
+aad::verify::spec<2> make_two() {
+    aad::verify::spec<2> s{"burgers_steps<1,2> two cells", {{0.5, 1.0}, {-0.4, -0.1}}, {}, {}};
+    s.v1_points = {{-0.9, 0.3}};
+    s.v23_points = {{-0.9, 0.3}, {0.3, -0.3}};
+    return s;
+}
+
+aad::verify::spec<1> make_one() {
+    aad::verify::spec<1> s{"burgers_steps<2,1> one cell", {{-1.0, 1.0}}, {}, {}};
+    s.v1_points = {{0.5}, {-0.5}};
+    s.v23_points = {{0.0}};
+    return s;
+}
+
+const auto spec_pos = make_pos();
+const auto spec_neg = make_neg();
+const auto spec_mix = make_mix();
+const auto spec_two = make_two();
+const auto spec_one = make_one();
+
+}  // namespace
 
 TEST_CASE("V1 finite difference: burgers_steps") {
-    ::aad::verify::v1(spec_a, case_a::f, case_a::adj);
-    ::aad::verify::v1(spec_b, case_b::f, case_b::adj);
-    ::aad::verify::v1(spec_c, case_c::f, case_c::adj);
+    ::aad::verify::v1(spec_pos, case_pos::f, case_pos::adj);
+    ::aad::verify::v1(spec_neg, case_neg::f, case_neg::adj);
+    ::aad::verify::v1(spec_mix, case_mix::f, case_mix::adj);
+    ::aad::verify::v1(spec_two, case_two::f, case_two::adj);
+    ::aad::verify::v1(spec_one, case_one::f, case_one::adj);
 }
 TEST_CASE("V2 dot-product: burgers_steps") {
-    ::aad::verify::v2(spec_a, case_a::f, case_a::adj);
-    ::aad::verify::v2(spec_b, case_b::f, case_b::adj);
-    ::aad::verify::v2(spec_c, case_c::f, case_c::adj);
+    ::aad::verify::v2(spec_pos, case_pos::f, case_pos::adj);
+    ::aad::verify::v2(spec_neg, case_neg::f, case_neg::adj);
+    ::aad::verify::v2(spec_mix, case_mix::f, case_mix::adj);
+    ::aad::verify::v2(spec_two, case_two::f, case_two::adj);
+    ::aad::verify::v2(spec_one, case_one::f, case_one::adj);
 }
 TEST_CASE("V3 contract: burgers_steps") {
-    ::aad::verify::v3(spec_a, case_a::f, case_a::adj);
-    ::aad::verify::v3(spec_b, case_b::f, case_b::adj);
-    ::aad::verify::v3(spec_c, case_c::f, case_c::adj);
+    ::aad::verify::v3(spec_pos, case_pos::f, case_pos::adj);
+    ::aad::verify::v3(spec_neg, case_neg::f, case_neg::adj);
+    ::aad::verify::v3(spec_mix, case_mix::f, case_mix::adj);
+    ::aad::verify::v3(spec_two, case_two::f, case_two::adj);
+    ::aad::verify::v3(spec_one, case_one::f, case_one::adj);
 }

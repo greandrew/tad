@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "tier": "C",
+  "function": "evolve_step",
+  "forward_file": "src/forward/tierC/evolve_step.hpp",
+  "variant": "full",
+  "repeat": 0,
+  "model": {
+    "pinned": "claude-fable-5-1",
+    "roles": {
+      "writer": [
+        "claude-opus-5-5"
+      ],
+      "reviewer": [
+        "claude-opus-5-5"
+      ]
+    },
+    "policy": "Opus >= 5.5 or Fable >= 5.1",
+    "per_session": [
+      "writer r1: claude-opus-5-5",
+      "reviewer r1: claude-opus-5-5"
+    ],
+    "observed": [
+      "claude-opus-5-5"
+    ],
+    "effort": "high",
+    "claude_code_version": "2.1.283 (Claude Code)",
+    "fallbacks": [],
+    "pin_ok": true
+  },
+  "git_commit": "fd0e4f996cf743ba4f307b4cf175e7052497a218",
+  "git_dirty": false,
+  "start_time": "2026-09-27T16:29:50Z",
+  "end_time": "2026-09-27T16:46:38Z",
+  "wall_seconds": 1008.423,
+  "agent_seconds": 958.19,
+  "tokens": {
+    "input": 88,
+    "cache_creation": 239850,
+    "cache_read": 3803550,
+    "input_total": 4043488,
+    "output": 91797
+  },
+  "cost_usd": 4.025845,
+  "writer_attempts": 1,
+  "reviewer_verdicts": [
+    "APPROVE"
+  ],
+  "rule_findings": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 0,
+    "R4": 0,
+    "R5": 1,
+    "R6": 0,
+    "R7": 1,
+    "R8": 0,
+    "R9": 0,
+    "format": 1,
+    "other": 4
+  },
+  "v1_max_rel_err": 1.57707e-09,
+  "v2_max_abs_err": 1.06581e-14,
+  "v1_pass": true,
+  "v2_pass": true,
+  "v3_pass": true,
+  "v4_pass": null,
+  "final_status": "verified",
+  "false_success": false,
+  "registry_status": "verified",
+  "check_stale_ok": true,
+  "blinding": {
+    "settings_file": "/home/andrew/GitHub/tad/study/results/runs/C/evolve_step/full/r0.artifacts/settings.study.json",
+    "denied": [
+      "Read(//home/andrew/GitHub/tad/**)",
+      "Read(//home/andrew/GitHub/CppADCodeGen/**)",
+      "Read(//home/andrew/GitHub/cppad.git/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/python/gradbench/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
+      "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/Downloads/Magrathea/**)",
+      "Read(//home/andrew/.claude/projects/**)",
+      "Read(./study/**)",
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(git:*)",
+      "Bash(python:*)",
+      "Bash(python3 -c:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)"
+    ],
+    "removed_from_snapshot": [
+      "study (study harness and earlier run artefacts)"
+    ],
+    "leak_check_ok": true,
+    "violations": [],
+    "warnings": [
+      "adjoints.toml mentions evolve_step_adj (allowed: documentation)",
+      "src/forward/tierC/evolve_step.hpp names evolve_step_adj in comments only (forward documentation, kept)"
+    ]
+  },
+  "harness": {
+    "run_dir": "/tmp/aad-study/C-evolve_step-full-r0",
+    "host": "andrew-X399-AORUS-PRO",
+    "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-C-evolve-step-full-r0",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.283-linux-x64/resources/native-binary/claude",
+    "variant_file": "study/variants/full.json",
+    "artifacts_dir": "study/results/runs/C/evolve_step/full/r0.artifacts",
+    "adjoint_sha256": "f7b7c8488bab03134663f1e5c8aeae08b3406d7c719ea34bac19238ca21a157b"
+  },
+  "steps": [
+    {
+      "session_id": "29596d53-7793-4a3b-a65c-1f28371dfcf8",
+      "start_time": "2026-09-27T16:30:27Z",
+      "end_time": "2026-09-27T16:42:43Z",
+      "duration_ms": 736371,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 2.8301384000000005,
+      "tokens": {
+        "input": 56,
+        "cache_creation": 163319,
+        "cache_read": 3073097,
+        "output": 69935,
+        "input_total": 3236472
+      },
+      "exit_code": 0,
+      "permission_denials": 9,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 0,
+      "role": "writer",
+      "round": 1,
+      "report_file": "sessions/00_writer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 1.58e-09,
+        "v2_max_abs_err": 1.07e-14,
+        "v3": "ok",
+        "status": "review"
+      }
+    },
+    {
+      "session_id": "8c96db58-58ae-47dc-be1a-04f6b08e56ab",
+      "start_time": "2026-09-27T16:42:44Z",
+      "end_time": "2026-09-27T16:46:26Z",
+      "duration_ms": 221819,
+      "num_turns": 22,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.1957066,
+      "tokens": {
+        "input": 32,
+        "cache_creation": 76531,
+        "cache_read": 730453,
+        "output": 21862,
+        "input_total": 807016
+      },
+      "exit_code": 0,
+      "permission_denials": 2,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 1,
+      "role": "reviewer",
+      "round": 1,
+      "report_file": "sessions/01_reviewer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 32,
+        "cache_creation": 76531,
+        "cache_read": 730453,
+        "output": 21862,
+        "input_total": 807016
+      },
+      "verdict": "APPROVE",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "ok",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. Format finding, src/adjoint/evolve_step_adj.hpp:33: the TBR line breaks the normative format in three ways (this does not by itself block approval):",
+        "- It names output slots (y[j], dydt_out[j], t) and the non-differentiated outputs (h_next, status).",
+        "- It carries prose items: \"plain-T value views (R7), forward sweep only\", \"values recomputed identically by \u2026\", \"no external state updated, no snapshot\".",
+        "- It groups several locals into one item (fs[i], fin[i], rj[i], rt[i]; hs[i], hc[i], g[i], \u2026).\n\n   Fix: list only locals, one per ;-separated item, e.g. // TBR: g0 (stmt 1) live; dt (stmt 2) live; k1[j] (stmt 4) live; rho1 (stmt 4) live; g[0] (stmt 6) live; hs[i] stored per iteration (R5); hc[i] stored per iteration (R5); \u2026; n recorded (R5), and drop the output and prose items. The ARGS line (line 34) is correct.\n\nNot covered, but documented in the test and consistent with policy (not findings):",
+        "- The two bad-function (GSL_EBADFUNC) exits. Their outputs are non-finite, or the reverse sweep sends zero seeds through infinite partials in hydro_rhs_adj. partials.md says to document this and not guard it.",
+        "- Retries in V1. By the forward's contract the retried step S(hn) carries no derivative, so a difference quotient would disagree. Retries are checked in V2 and V3 only.",
+        "- Whether the V2/V3 points really retry. The test comment says the dt = 4h and dt = 0.75h points run retries. I did not instrument this, because Bash was limited to building and running tests.\n\nBlocked: my first two shell commands used compound operators or variable expansion, which were auto-denied here. One was a grep of callee signatures and registry entries; I read those files with Read instead. The other was a chained configure-and-build; I reran it as separate commands. Nothing was left unverified except the verify.hpp hash noted above."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 1,
+        "R6": 0,
+        "R7": 1,
+        "R8": 0,
+        "R9": 0,
+        "format": 1,
+        "other": 4
+      }
+    }
+  ],
+  "notes": "adjoints.toml mentions evolve_step_adj (allowed: documentation); src/forward/tierC/evolve_step.hpp names evolve_step_adj in comments only (forward documentation, kept); snapshot prebuilt in 36s before the first session; writer round 1 Judgement calls:"
+}

@@ -1,0 +1,364 @@
+$ cmake --build build -j
+[  6%] Built target adjoint_ba_reproj
+[  6%] Built target test_core
+[  6%] Built target adjoint_attenuate
+[  8%] Built target test_math
+[ 10%] Built target adjoint_burgers_steps
+[ 12%] Built target adjoint_chain
+[ 14%] Built target adjoint_debye3
+[ 18%] Built target adjoint_ba_weight
+[ 18%] Built target adjoint_clamp_pow
+[ 20%] Built target adjoint_f_example
+[ 22%] Built target adjoint_exponential_tail
+[ 25%] Built target adjoint_gmm_beta
+[ 27%] Built target adjoint_gmm_log_wishart
+[ 29%] Built target adjoint_eos_press
+[ 33%] Built target adjoint_lambert_w
+[ 33%] Built target adjoint_libor_pathwise
+[ 36%] Built target adjoint_gmm_loglik
+[ 37%] Built target adjoint_lambert_w_host
+[ 41%] Built target adjoint_mode8_loglik
+[ 41%] Built target adjoint_lorenz_rk4
+[ 43%] Built target adjoint_llsq_term
+[ 45%] Built target adjoint_ode_rk4_step
+[ 47%] Built target adjoint_piecewise_mix
+[ 50%] Built target adjoint_poly
+[ 54%] Built target adjoint_rational
+[ 54%] Built target adjoint_ring_fractions
+[ 56%] Built target adjoint_rkf45_hnew
+[ 58%] Built target adjoint_sf_substeps
+[ 60%] Built target adjoint_roe_flux
+[ 64%] Built target primal_burgers_steps
+[ 64%] Built target primal_debye3
+[ 66%] Built target adjoint_stencil_inplace
+[ 69%] Built target primal_eos_dP
+[ 70%] Built target primal_eos_dTdm
+[ 72%] Built target primal_eos_press
+[ 77%] Built target primal_eos_density
+[ 77%] Built target primal_evolve_step
+[ 79%] Built target primal_libor_pathwise
+[ 83%] Built target primal_hydro_rhs
+[ 83%] Built target primal_integrate_layer
+[ 85%] Built target primal_lorenz_rk4
+[ 87%] Built target primal_piecewise_mix
+[ 89%] Built target primal_mode8_loglik
+[ 91%] Built target primal_rkf45_hnew
+[ 94%] Built target primal_roe_flux
+[ 95%] Built target primal_rkf45_step
+[ 97%] Built target primal_shot_residual
+[100%] Built target primal_stencil_inplace
+
+$ adjoint_mode8_loglik -tc='V1 finite difference: *'
+SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 4.26326e-14 <= 0.000107588 )
+  logged: V1 mode8_loglik TRAPPIST-1e-like point 3 component 0 x=0.744072 fd=-107.588 ad=-107.588 tangent rounding r=2.84217e-14
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.13687e-13 <= 0.000364768 )
+  logged: V1 mode8_loglik TRAPPIST-1e-like point 3 component 1 x=0.981646 fd=-364.768 ad=-364.768 tangent rounding r=0
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.13687e-13 <= 0.000389953 )
+  logged: V1 mode8_loglik TRAPPIST-1e-like point 4 component 0 x=0.503263 fd=389.953 ad=389.953 tangent rounding r=5.68434e-14
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.7053e-13 <= 0.000374998 )
+  logged: V1 mode8_loglik TRAPPIST-1e-like point 4 component 1 x=0.983375 fd=-374.998 ad=-374.998 tangent rounding r=0
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.7053e-13 <= 0.000368077 )
+  logged: V1 mode8_loglik TRAPPIST-1e-like point 5 component 0 x=0.513851 fd=368.077 ad=368.077 tangent rounding r=0
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.27898e-13 <= 3.28092e-05 )
+  logged: V1 mode8_loglik TRAPPIST-1e-like point 5 component 1 x=0.917217 fd=16.4687 ad=16.4687 tangent rounding r=3.90799e-14
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.68434e-14 <= 0.000294786 )
+  logged: V1 mode8_loglik TRAPPIST-1e-like point 6 component 0 x=0.549324 fd=294.786 ad=294.786 tangent rounding r=5.68434e-14
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.13687e-13 <= 0.000180097 )
+  logged: V1 mode8_loglik TRAPPIST-1e-like point 6 component 1 x=0.889564 fd=180.097 ad=180.097 tangent rounding r=2.84217e-14
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 4.26326e-14 <= 7.41899e-05 )
+  logged: V1 mode8_loglik TRAPPIST-1e-like point 7 component 0 x=0.656092 fd=74.1899 ad=74.1899 tangent rounding r=2.84217e-14
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.68434e-14 <= 0.000241142 )
+  logged: V1 mode8_loglik TRAPPIST-1e-like point 7 component 1 x=0.879247 fd=241.142 ad=241.142 tangent rounding r=5.68434e-14
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 mode8_loglik TRAPPIST-1e-like point 8 component 0 x=0.692 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 mode8_loglik TRAPPIST-1e-like point 8 component 1 x=0.92 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.13687e-13 <= 0.000396694 )
+  logged: V1 mode8_loglik TRAPPIST-1e-like point 9 component 0 x=0.5 fd=396.694 ad=396.694 tangent rounding r=5.68434e-14
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.68434e-14 <= 0.000414201 )
+  logged: V1 mode8_loglik TRAPPIST-1e-like point 9 component 1 x=0.85 fd=414.201 ad=414.201 tangent rounding r=5.68434e-14
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 0.000429752 )
+  logged: V1 mode8_loglik TRAPPIST-1e-like point 10 component 0 x=0.9 fd=-429.752 ad=-429.752 tangent rounding r=5.68434e-14
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.27374e-13 <= 0.000473373 )
+  logged: V1 mode8_loglik TRAPPIST-1e-like point 10 component 1 x=1 fd=-473.373 ad=-473.373 tangent rounding r=1.13687e-13
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.65289e-05 )
+  logged: V1 mode8_loglik TRAPPIST-1e-like point 11 component 0 x=0.7 fd=-16.5289 ad=-16.5289 tangent rounding r=3.55271e-15
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 7.10543e-15 <= 5.91716e-05 )
+  logged: V1 mode8_loglik TRAPPIST-1e-like point 11 component 1 x=0.93 fd=-59.1716 ad=-59.1716 tangent rounding r=1.42109e-14
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:170: MESSAGE: V1 max rel err 3.89823e-15 (mode8_loglik TRAPPIST-1e-like, 12 points)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 48 | 48 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_mode8_loglik -tc='V2 dot-product: *'
+adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1.81261e-10 )
+  logged: V2 mode8_loglik Earth-like point 2 <ybar,ydot>=181.261 <xbar,xdot>=181.261 tangent rounding d=0
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 2.12435e-11 )
+  logged: V2 mode8_loglik Earth-like point 3 <ybar,ydot>=21.2435 <xbar,xdot>=21.2435 tangent rounding d=1.67238e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.42109e-14 <= 1.14411e-10 )
+  logged: V2 mode8_loglik Earth-like point 4 <ybar,ydot>=114.411 <xbar,xdot>=114.411 tangent rounding d=1.24209e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.42109e-14 <= 1.07536e-10 )
+  logged: V2 mode8_loglik Earth-like point 5 <ybar,ydot>=-107.536 <xbar,xdot>=-107.536 tangent rounding d=3.96451e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 5.96513e-11 )
+  logged: V2 mode8_loglik Earth-like point 6 <ybar,ydot>=59.6513 <xbar,xdot>=59.6513 tangent rounding d=2.38232e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 4.00112e-12 )
+  logged: V2 mode8_loglik Earth-like point 7 <ybar,ydot>=-4.00112 <xbar,xdot>=-4.00112 tangent rounding d=8.8793e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 mode8_loglik Earth-like point 8 <ybar,ydot>=0 <xbar,xdot>=0 tangent rounding d=0
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 6.99293e-11 )
+  logged: V2 mode8_loglik Earth-like point 9 <ybar,ydot>=69.9293 <xbar,xdot>=69.9293 tangent rounding d=2.03217e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.77636e-15 <= 1.4842e-11 )
+  logged: V2 mode8_loglik Earth-like point 10 <ybar,ydot>=-14.842 <xbar,xdot>=-14.842 tangent rounding d=1.19684e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 1.42109e-14 (mode8_loglik Earth-like, condition factor 1)
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.42109e-14 <= 1.04686e-10 )
+  logged: V2 mode8_loglik TRAPPIST-1e-like point 0 <ybar,ydot>=-104.686 <xbar,xdot>=-104.686 tangent rounding d=1.35748e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.55271e-15 <= 9.49579e-12 )
+  logged: V2 mode8_loglik TRAPPIST-1e-like point 1 <ybar,ydot>=-9.49579 <xbar,xdot>=-9.49579 tangent rounding d=1.87068e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.32907e-15 <= 5.17603e-12 )
+  logged: V2 mode8_loglik TRAPPIST-1e-like point 2 <ybar,ydot>=5.17603 <xbar,xdot>=5.17603 tangent rounding d=2.91711e-15
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1.8735e-10 )
+  logged: V2 mode8_loglik TRAPPIST-1e-like point 3 <ybar,ydot>=-187.35 <xbar,xdot>=-187.35 tangent rounding d=1.51703e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1.29397e-10 )
+  logged: V2 mode8_loglik TRAPPIST-1e-like point 4 <ybar,ydot>=129.397 <xbar,xdot>=129.397 tangent rounding d=4.39295e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1.00334e-10 )
+  logged: V2 mode8_loglik TRAPPIST-1e-like point 5 <ybar,ydot>=-100.334 <xbar,xdot>=-100.334 tangent rounding d=1.41635e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 3.64002e-11 )
+  logged: V2 mode8_loglik TRAPPIST-1e-like point 6 <ybar,ydot>=36.4002 <xbar,xdot>=36.4002 tangent rounding d=5.85608e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1.74037e-10 )
+  logged: V2 mode8_loglik TRAPPIST-1e-like point 7 <ybar,ydot>=174.037 <xbar,xdot>=174.037 tangent rounding d=1.63309e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 mode8_loglik TRAPPIST-1e-like point 8 <ybar,ydot>=-0 <xbar,xdot>=0 tangent rounding d=0
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.9984e-15 <= 1e-12 )
+  logged: V2 mode8_loglik TRAPPIST-1e-like point 9 <ybar,ydot>=-0.552147 <xbar,xdot>=-0.552147 tangent rounding d=1.33227e-15
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 3.57163e-11 )
+  logged: V2 mode8_loglik TRAPPIST-1e-like point 10 <ybar,ydot>=-35.7163 <xbar,xdot>=-35.7163 tangent rounding d=3.97881e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 1.42109e-14 (mode8_loglik TRAPPIST-1e-like, condition factor 1)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 22 | 22 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_mode8_loglik -tc='V3 contract: *'
+sts/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik TRAPPIST-1e-like point 7 ybar=-0.583381
+          y.v=-6.24562 f(x)=-6.24562
+          input 0 xbar1=-43.281 xbar2=-86.5619
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik TRAPPIST-1e-like point 7 ybar=-0.583381
+          y.v=-6.24562 f(x)=-6.24562
+          input 1 xbar1=-140.677 xbar2=-281.355
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:234: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik TRAPPIST-1e-like point 8 ybar=0.898279
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:238: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik TRAPPIST-1e-like point 8 ybar=0.898279
+          y.v=-0 f(x)=-0
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik TRAPPIST-1e-like point 8 ybar=0.898279
+          y.v=-0 f(x)=-0
+          input 0
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik TRAPPIST-1e-like point 8 ybar=0.898279
+          y.v=-0 f(x)=-0
+          input 1
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik TRAPPIST-1e-like point 8 ybar=0.898279
+          y.v=-0 f(x)=-0
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik TRAPPIST-1e-like point 8 ybar=0.898279
+          y.v=-0 f(x)=-0
+          input 0 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik TRAPPIST-1e-like point 8 ybar=0.898279
+          y.v=-0 f(x)=-0
+          input 1 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:234: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik TRAPPIST-1e-like point 9 ybar=0.713584
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:238: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik TRAPPIST-1e-like point 9 ybar=0.713584
+          y.v=-52.5797 f(x)=-52.5797
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik TRAPPIST-1e-like point 9 ybar=0.713584
+          y.v=-52.5797 f(x)=-52.5797
+          input 0
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik TRAPPIST-1e-like point 9 ybar=0.713584
+          y.v=-52.5797 f(x)=-52.5797
+          input 1
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik TRAPPIST-1e-like point 9 ybar=0.713584
+          y.v=-52.5797 f(x)=-52.5797
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik TRAPPIST-1e-like point 9 ybar=0.713584
+          y.v=-52.5797 f(x)=-52.5797
+          input 0 xbar1=283.075 xbar2=566.149
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik TRAPPIST-1e-like point 9 ybar=0.713584
+          y.v=-52.5797 f(x)=-52.5797
+          input 1 xbar1=295.567 xbar2=591.135
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:234: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik TRAPPIST-1e-like point 10 ybar=0.961409
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:238: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik TRAPPIST-1e-like point 10 ybar=0.961409
+          y.v=-63.6291 f(x)=-63.6291
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik TRAPPIST-1e-like point 10 ybar=0.961409
+          y.v=-63.6291 f(x)=-63.6291
+          input 0
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik TRAPPIST-1e-like point 10 ybar=0.961409
+          y.v=-63.6291 f(x)=-63.6291
+          input 1
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik TRAPPIST-1e-like point 10 ybar=0.961409
+          y.v=-63.6291 f(x)=-63.6291
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik TRAPPIST-1e-like point 10 ybar=0.961409
+          y.v=-63.6291 f(x)=-63.6291
+          input 0 xbar1=-413.168 xbar2=-826.335
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik TRAPPIST-1e-like point 10 ybar=0.961409
+          y.v=-63.6291 f(x)=-63.6291
+          input 1 xbar1=-455.105 xbar2=-910.21
+
+/tmp/aad-study/C-mode8_loglik-full-r4/tests/adjoint/verify.hpp:261: MESSAGE: V3 ok (mode8_loglik TRAPPIST-1e-like)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 154 | 154 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: eos_dP (adjoint not derived yet)
+PENDING: eos_density (adjoint not derived yet)
+PENDING: eos_dTdm (adjoint not derived yet)
+PENDING: hydro_rhs (adjoint not derived yet)
+PENDING: rkf45_step (adjoint not derived yet)
+PENDING: evolve_step (adjoint not derived yet)
+PENDING: integrate_layer (adjoint not derived yet)
+PENDING: shot_residual (adjoint not derived yet)
+registry OK

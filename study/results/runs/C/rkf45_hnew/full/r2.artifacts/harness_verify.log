@@ -1,0 +1,368 @@
+$ cmake --build build -j
+[  4%] Built target test_math
+[  4%] Built target test_core
+[  6%] Built target adjoint_attenuate
+[  8%] Built target adjoint_ba_reproj
+[ 10%] Built target adjoint_burgers_steps
+[ 12%] Built target adjoint_debye3
+[ 16%] Built target adjoint_clamp_pow
+[ 16%] Built target adjoint_eos_press
+[ 20%] Built target adjoint_ba_weight
+[ 20%] Built target adjoint_chain
+[ 22%] Built target adjoint_f_example
+[ 25%] Built target adjoint_exponential_tail
+[ 27%] Built target adjoint_gmm_log_wishart
+[ 29%] Built target adjoint_gmm_beta
+[ 33%] Built target adjoint_lambert_w
+[ 33%] Built target adjoint_mode8_loglik
+[ 35%] Built target adjoint_gmm_loglik
+[ 37%] Built target adjoint_libor_pathwise
+[ 39%] Built target adjoint_lambert_w_host
+[ 42%] Built target adjoint_llsq_term
+[ 43%] Built target adjoint_piecewise_mix
+[ 45%] Built target adjoint_ode_rk4_step
+[ 47%] Built target adjoint_lorenz_rk4
+[ 50%] Built target adjoint_poly
+[ 52%] Built target adjoint_rational
+[ 54%] Built target adjoint_ring_fractions
+[ 56%] Built target adjoint_rkf45_hnew
+[ 58%] Built target adjoint_roe_flux
+[ 62%] Built target adjoint_sf_substeps
+[ 62%] Built target adjoint_stencil_inplace
+[ 66%] Built target primal_burgers_steps
+[ 66%] Built target primal_debye3
+[ 68%] Built target primal_eos_dP
+[ 75%] Built target primal_eos_density
+[ 75%] Built target primal_eos_press
+[ 75%] Built target primal_eos_dTdm
+[ 77%] Built target primal_hydro_rhs
+[ 79%] Built target primal_integrate_layer
+[ 81%] Built target primal_libor_pathwise
+[ 83%] Built target primal_evolve_step
+[ 85%] Built target primal_lorenz_rk4
+[ 88%] Built target primal_mode8_loglik
+[ 90%] Built target primal_piecewise_mix
+[ 91%] Built target primal_roe_flux
+[ 93%] Built target primal_rkf45_step
+[ 95%] Built target primal_rkf45_hnew
+[100%] Built target primal_stencil_inplace
+[100%] Built target primal_shot_residual
+
+$ adjoint_rkf45_hnew -tc='V1 finite difference: *'
+joint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 7160.61 )
+  logged: V1 rkf45_hnew cgs increase point 6 component 2 x=4.0887e+12 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 4.89308e+13 )
+  logged: V1 rkf45_hnew cgs increase point 6 component 3 x=598.058 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 9.87238e+15 <= 3.66981e+21 )
+  logged: V1 rkf45_hnew cgs increase point 6 component 4 x=7.88321e-06 fd=-6.20696e+26 ad=-6.20696e+26 tangent rounding r=1.37439e+11
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 7.33962e+17 )
+  logged: V1 rkf45_hnew cgs increase point 6 component 5 x=0.0330065 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.83491e+28 )
+  logged: V1 rkf45_hnew cgs increase point 6 component 6 x=1.57967e-12 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.22045e-16 <= 11.1824 )
+  logged: V1 rkf45_hnew cgs increase point 7 component 0 x=6.47504e+21 fd=1.11824 ad=1.11824 tangent rounding r=1.11824
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 429.102 <= 1.50458e+11 )
+  logged: V1 rkf45_hnew cgs increase point 7 component 1 x=2.86988e+07 fd=4.20499e+13 ad=4.20499e+13 tangent rounding r=1.50458e+10
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1766.02 )
+  logged: V1 rkf45_hnew cgs increase point 7 component 2 x=3.93619e+12 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.20678e+13 )
+  logged: V1 rkf45_hnew cgs increase point 7 component 3 x=597.211 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.51975e+15 <= 9.05085e+20 )
+  logged: V1 rkf45_hnew cgs increase point 7 component 4 x=7.80008e-06 fd=-1.54714e+26 ad=-1.54714e+26 tangent rounding r=5.15396e+10
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.81017e+17 )
+  logged: V1 rkf45_hnew cgs increase point 7 component 5 x=0.0306196 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 4.52542e+27 )
+  logged: V1 rkf45_hnew cgs increase point 7 component 6 x=1.59795e-12 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.22045e-16 <= 10.2525 )
+  logged: V1 rkf45_hnew cgs increase point 8 component 0 x=2.29787e+22 fd=1.02525 ad=1.02525 tangent rounding r=1.02525
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2148.91 <= 5.72657e+11 )
+  logged: V1 rkf45_hnew cgs increase point 8 component 1 x=2.48767e+07 fd=1.57837e+14 ad=1.57837e+14 tangent rounding r=5.72657e+10
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 5746.05 )
+  logged: V1 rkf45_hnew cgs increase point 8 component 2 x=3.97491e+12 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 3.92647e+13 )
+  logged: V1 rkf45_hnew cgs increase point 8 component 3 x=595.174 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.32342e+15 <= 2.94485e+21 )
+  logged: V1 rkf45_hnew cgs increase point 8 component 4 x=1.13835e-05 fd=-3.44925e+26 ad=-3.44925e+26 tangent rounding r=6.87195e+10
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 5.8897e+17 )
+  logged: V1 rkf45_hnew cgs increase point 8 component 5 x=0.0371233 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.47242e+28 )
+  logged: V1 rkf45_hnew cgs increase point 8 component 6 x=1.57513e-12 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:170: MESSAGE: V1 max rel err 9.106e-12 (rkf45_hnew cgs increase, 9 points)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 497 | 497 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_rkf45_hnew -tc='V2 dot-product: *'
+dy/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.48637e-12 )
+  logged: V2 rkf45_hnew increase limited point 7 <ybar,ydot>=1.48637 <xbar,xdot>=1.48637 tangent rounding d=1.49387e-16
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 rkf45_hnew increase limited point 8 <ybar,ydot>=0.491644 <xbar,xdot>=0.491644 tangent rounding d=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.78467e-12 )
+  logged: V2 rkf45_hnew increase limited point 9 <ybar,ydot>=1.78467 <xbar,xdot>=1.78467 tangent rounding d=3.73254e-16
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 4.44089e-16 (rkf45_hnew increase limited, condition factor 1)
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 3.30306e+09 )
+  logged: V2 rkf45_hnew cgs decrease point 0 <ybar,ydot>=-3.30306e+21 <xbar,xdot>=-3.30306e+21 tangent rounding d=3.17456e-16
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 131072 <= 6.235e+08 )
+  logged: V2 rkf45_hnew cgs decrease point 1 <ybar,ydot>=6.235e+20 <xbar,xdot>=6.235e+20 tangent rounding d=4.20439e-16
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 262144 <= 1.39784e+09 )
+  logged: V2 rkf45_hnew cgs decrease point 2 <ybar,ydot>=1.39784e+21 <xbar,xdot>=1.39784e+21 tangent rounding d=1.87535e-16
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 2.30877e+08 )
+  logged: V2 rkf45_hnew cgs decrease point 3 <ybar,ydot>=-2.30877e+20 <xbar,xdot>=-2.30877e+20 tangent rounding d=1.13543e-15
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 16384 <= 1.32273e+08 )
+  logged: V2 rkf45_hnew cgs decrease point 4 <ybar,ydot>=-1.32273e+20 <xbar,xdot>=-1.32273e+20 tangent rounding d=2.35343e-15
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 16384 <= 5.82474e+07 )
+  logged: V2 rkf45_hnew cgs decrease point 5 <ybar,ydot>=-5.82474e+19 <xbar,xdot>=-5.82474e+19 tangent rounding d=2.25026e-15
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 32768 <= 2.87505e+08 )
+  logged: V2 rkf45_hnew cgs decrease point 6 <ybar,ydot>=-2.87505e+20 <xbar,xdot>=-2.87505e+20 tangent rounding d=2.27947e-16
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 32768 <= 9.92245e+07 )
+  logged: V2 rkf45_hnew cgs decrease point 7 <ybar,ydot>=9.92245e+19 <xbar,xdot>=9.92245e+19 tangent rounding d=4.95362e-16
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 262144 (rkf45_hnew cgs decrease, condition factor 1)
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 3.51383e+13 )
+  logged: V2 rkf45_hnew cgs increase point 0 <ybar,ydot>=3.51383e+25 <xbar,xdot>=3.51383e+25 tangent rounding d=1.2223e-16
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.58993e+09 <= 5.71425e+13 )
+  logged: V2 rkf45_hnew cgs increase point 1 <ybar,ydot>=5.71425e+25 <xbar,xdot>=5.71425e+25 tangent rounding d=1.50325e-16
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.12317e+11 <= 8.85063e+14 )
+  logged: V2 rkf45_hnew cgs increase point 2 <ybar,ydot>=-8.85063e+26 <xbar,xdot>=-8.85063e+26 tangent rounding d=1.55287e-16
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1.86849e+14 )
+  logged: V2 rkf45_hnew cgs increase point 3 <ybar,ydot>=1.86849e+26 <xbar,xdot>=1.86849e+26 tangent rounding d=1.8389e-16
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.71799e+10 <= 1.47733e+14 )
+  logged: V2 rkf45_hnew cgs increase point 4 <ybar,ydot>=-1.47733e+26 <xbar,xdot>=-1.47733e+26 tangent rounding d=2.3258e-16
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 3.93892e+14 )
+  logged: V2 rkf45_hnew cgs increase point 5 <ybar,ydot>=3.93892e+26 <xbar,xdot>=3.93892e+26 tangent rounding d=1.74463e-16
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.43597e+10 <= 1.26266e+14 )
+  logged: V2 rkf45_hnew cgs increase point 6 <ybar,ydot>=1.26266e+26 <xbar,xdot>=1.26266e+26 tangent rounding d=2.72121e-16
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.58993e+09 <= 2.66817e+13 )
+  logged: V2 rkf45_hnew cgs increase point 7 <ybar,ydot>=-2.66817e+25 <xbar,xdot>=-2.66817e+25 tangent rounding d=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 4.12317e+11 (rkf45_hnew cgs increase, condition factor 1)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 64 | 64 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_rkf45_hnew -tc='V3 contract: *'
+57: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew cgs increase point 6 ybar=0.507853
+          y.v=2.93585e+22 f(x)=2.93585e+22
+          input 2 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew cgs increase point 6 ybar=0.507853
+          y.v=2.93585e+22 f(x)=2.93585e+22
+          input 3 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew cgs increase point 6 ybar=0.507853
+          y.v=2.93585e+22 f(x)=2.93585e+22
+          input 4 xbar1=-3.15222e+26 xbar2=-6.30445e+26
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew cgs increase point 6 ybar=0.507853
+          y.v=2.93585e+22 f(x)=2.93585e+22
+          input 5 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew cgs increase point 6 ybar=0.507853
+          y.v=2.93585e+22 f(x)=2.93585e+22
+          input 6 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:234: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew cgs increase point 7 ybar=-0.759297
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:238: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew cgs increase point 7 ybar=-0.759297
+          y.v=7.24068e+21 f(x)=7.24068e+21
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew cgs increase point 7 ybar=-0.759297
+          y.v=7.24068e+21 f(x)=7.24068e+21
+          input 0
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew cgs increase point 7 ybar=-0.759297
+          y.v=7.24068e+21 f(x)=7.24068e+21
+          input 1
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew cgs increase point 7 ybar=-0.759297
+          y.v=7.24068e+21 f(x)=7.24068e+21
+          input 2
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew cgs increase point 7 ybar=-0.759297
+          y.v=7.24068e+21 f(x)=7.24068e+21
+          input 3
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew cgs increase point 7 ybar=-0.759297
+          y.v=7.24068e+21 f(x)=7.24068e+21
+          input 4
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew cgs increase point 7 ybar=-0.759297
+          y.v=7.24068e+21 f(x)=7.24068e+21
+          input 5
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew cgs increase point 7 ybar=-0.759297
+          y.v=7.24068e+21 f(x)=7.24068e+21
+          input 6
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew cgs increase point 7 ybar=-0.759297
+          y.v=7.24068e+21 f(x)=7.24068e+21
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew cgs increase point 7 ybar=-0.759297
+          y.v=7.24068e+21 f(x)=7.24068e+21
+          input 0 xbar1=-0.849079 xbar2=-1.69816
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew cgs increase point 7 ybar=-0.759297
+          y.v=7.24068e+21 f(x)=7.24068e+21
+          input 1 xbar1=-3.19283e+13 xbar2=-6.38567e+13
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew cgs increase point 7 ybar=-0.759297
+          y.v=7.24068e+21 f(x)=7.24068e+21
+          input 2 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew cgs increase point 7 ybar=-0.759297
+          y.v=7.24068e+21 f(x)=7.24068e+21
+          input 3 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew cgs increase point 7 ybar=-0.759297
+          y.v=7.24068e+21 f(x)=7.24068e+21
+          input 4 xbar1=1.17474e+26 xbar2=2.34947e+26
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew cgs increase point 7 ybar=-0.759297
+          y.v=7.24068e+21 f(x)=7.24068e+21
+          input 5 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew cgs increase point 7 ybar=-0.759297
+          y.v=7.24068e+21 f(x)=7.24068e+21
+          input 6 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r2/tests/adjoint/verify.hpp:261: MESSAGE: V3 ok (rkf45_hnew cgs increase)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 1088 | 1088 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: eos_dP (adjoint not derived yet)
+PENDING: eos_density (adjoint not derived yet)
+PENDING: eos_dTdm (adjoint not derived yet)
+PENDING: hydro_rhs (adjoint not derived yet)
+PENDING: rkf45_step (adjoint not derived yet)
+PENDING: evolve_step (adjoint not derived yet)
+PENDING: integrate_layer (adjoint not derived yet)
+PENDING: shot_residual (adjoint not derived yet)
+registry OK

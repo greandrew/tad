@@ -1,0 +1,354 @@
+$ cmake --build build -j
+[  3%] Built target adjoint_ba_reproj
+[  6%] Built target test_core
+[  6%] Built target test_math
+[  7%] Built target adjoint_attenuate
+[  9%] Built target adjoint_chain
+[ 12%] Built target adjoint_burgers_steps
+[ 13%] Built target adjoint_ba_weight
+[ 15%] Built target adjoint_eos_dP
+[ 18%] Built target adjoint_debye3
+[ 18%] Built target adjoint_clamp_pow
+[ 20%] Built target adjoint_eos_dTdm
+[ 22%] Built target adjoint_evolve_step
+[ 24%] Built target adjoint_eos_density
+[ 26%] Built target adjoint_eos_press
+[ 27%] Built target adjoint_exponential_tail
+[ 29%] Built target adjoint_gmm_log_wishart
+[ 31%] Built target adjoint_hydro_rhs
+[ 33%] Built target adjoint_gmm_beta
+[ 38%] Built target adjoint_lambert_w
+[ 38%] Built target adjoint_libor_pathwise
+[ 38%] Built target adjoint_lambert_w_host
+[ 42%] Built target adjoint_gmm_loglik
+[ 42%] Built target adjoint_mode8_loglik
+[ 44%] Built target adjoint_lorenz_rk4
+[ 48%] Built target adjoint_llsq_term
+[ 49%] Built target adjoint_f_example
+[ 49%] Built target adjoint_ode_rk4_step
+[ 51%] Built target adjoint_piecewise_mix
+[ 55%] Built target adjoint_rational
+[ 56%] Built target adjoint_ring_fractions
+[ 58%] Built target adjoint_roe_flux
+[ 61%] Built target adjoint_sf_substeps
+[ 61%] Built target adjoint_rkf45_step
+[ 62%] Built target adjoint_poly
+[ 66%] Built target adjoint_stencil_inplace
+[ 67%] Built target primal_debye3
+[ 67%] Built target adjoint_rkf45_hnew
+[ 70%] Built target primal_burgers_steps
+[ 72%] Built target primal_eos_dP
+[ 74%] Built target primal_eos_press
+[ 77%] Built target primal_eos_density
+[ 77%] Built target primal_eos_dTdm
+[ 80%] Built target primal_hydro_rhs
+[ 80%] Built target primal_evolve_step
+[ 82%] Built target primal_integrate_layer
+[ 84%] Built target primal_lorenz_rk4
+[ 86%] Built target primal_piecewise_mix
+[ 88%] Built target primal_rkf45_step
+[ 92%] Built target primal_rkf45_hnew
+[ 93%] Built target primal_roe_flux
+[ 93%] Built target primal_libor_pathwise
+[ 95%] Built target primal_shot_residual
+[ 98%] Built target primal_mode8_loglik
+[100%] Built target primal_stencil_inplace
+
+$ adjoint_evolve_step -tc='V1 finite difference: *'
+!
+  values: CHECK( 0 <= 3.3367e-06 )
+  logged: V1 evolve_step 6 PPv reuse1 final out point 8 output 18 component 1 x=1.03398 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 7.45042e-11 <= 4.26245e-06 )
+  logged: V1 evolve_step 6 PPv reuse1 final out point 8 output 18 component 2 x=1.61841 fd=1.36405 ad=1.36405 tangent rounding r=4.44089e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.22597e-12 <= 4.63061e-06 )
+  logged: V1 evolve_step 6 PPv reuse1 final out point 8 output 18 component 3 x=1.11759 fd=-0.00985183 ad=-0.00985183 tangent rounding r=3.69496e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 7.86116e-12 <= 1.1672e-06 )
+  logged: V1 evolve_step 6 PPv reuse1 final out point 8 output 18 component 4 x=3.18323 fd=0.585714 ad=0.585714 tangent rounding r=2.22045e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 6.67119e-13 <= 1.76644e-06 )
+  logged: V1 evolve_step 6 PPv reuse1 final out point 8 output 18 component 5 x=1.46484 fd=-0.0467766 ad=-0.0467766 tangent rounding r=2.08167e-17
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.20929e-15 <= 1.24686e-06 )
+  logged: V1 evolve_step 6 PPv reuse1 final out point 8 output 18 component 6 x=-0.922337 fd=-1.59274e-06 ad=-1.59274e-06 tangent rounding r=5.10235e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.09836e-15 <= 1e-06 )
+  logged: V1 evolve_step 6 PPv reuse1 final out point 8 output 18 component 7 x=3.3777 fd=0.000168226 ad=0.000168226 tangent rounding r=1.30673e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.10157e-15 <= 1.42692e-06 )
+  logged: V1 evolve_step 6 PPv reuse1 final out point 8 output 18 component 8 x=1.20893 fd=-1.34357e-05 ad=-1.34357e-05 tangent rounding r=2.20872e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 evolve_step 6 PPv reuse1 final out point 8 output 18 component 9 x=-1 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.67808e-14 <= 5.69464e-06 )
+  logged: V1 evolve_step 6 PPv reuse1 final out point 8 output 18 component 10 x=1.00974 fd=0.00453849 ad=0.00453849 tangent rounding r=2.18575e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 6.90014e-06 )
+  logged: V1 evolve_step 6 PPv reuse1 final out point 8 output 18 component 11 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 6.90014e-06 )
+  logged: V1 evolve_step 6 PPv reuse1 final out point 8 output 18 component 12 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 6.90014e-06 )
+  logged: V1 evolve_step 6 PPv reuse1 final out point 8 output 18 component 13 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 6.90014e-06 )
+  logged: V1 evolve_step 6 PPv reuse1 final out point 8 output 18 component 14 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 6.90014e-06 )
+  logged: V1 evolve_step 6 PPv reuse1 final out point 8 output 18 component 15 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 6.90014e-06 )
+  logged: V1 evolve_step 6 PPv reuse1 final out point 8 output 18 component 16 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 6.90014e-06 )
+  logged: V1 evolve_step 6 PPv reuse1 final out point 8 output 18 component 17 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 6.90014e-06 )
+  logged: V1 evolve_step 6 PPv reuse1 final out point 8 output 18 component 18 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:352: MESSAGE: V1 max rel err 1.02776e-09 (evolve_step 6 PPv reuse1 final out, 9 points, 8 outputs)
+
+===============================================================================
+[doctest] test cases:     1 |     1 passed | 0 failed | 2 skipped
+[doctest] assertions: 11552 | 11552 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_evolve_step -tc='V2 dot-product: *'
+step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-15 <= 1e-12 )
+  logged: V2 evolve_step 2 Fo reuse1 step out point 1 <ybar,ydot>=-0.356425 <xbar,xdot>=-0.356425 tangent rounding d=1.38778e-15
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.62267e-12 )
+  logged: V2 evolve_step 2 Fo reuse1 step out point 2 <ybar,ydot>=-1.62267 <xbar,xdot>=-1.62267 tangent rounding d=6.84195e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 3.83446e-12 )
+  logged: V2 evolve_step 2 Fo reuse1 step out point 3 <ybar,ydot>=3.83446 <xbar,xdot>=3.83446 tangent rounding d=2.31631e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1.93785e-12 )
+  logged: V2 evolve_step 2 Fo reuse1 step out point 4 <ybar,ydot>=1.93785 <xbar,xdot>=1.93785 tangent rounding d=8.02081e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1.31584e-11 )
+  logged: V2 evolve_step 2 Fo reuse1 step out point 5 <ybar,ydot>=-13.1584 <xbar,xdot>=-13.1584 tangent rounding d=1.34998e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6.66134e-16 <= 1.61878e-12 )
+  logged: V2 evolve_step 2 Fo reuse1 step out point 6 <ybar,ydot>=1.61878 <xbar,xdot>=1.61878 tangent rounding d=5.48672e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 2.47986e-12 )
+  logged: V2 evolve_step 2 Fo reuse1 step out point 7 <ybar,ydot>=-2.47986 <xbar,xdot>=-2.47986 tangent rounding d=3.58157e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 5.73919e-12 )
+  logged: V2 evolve_step 2 Fo reuse1 step out point 8 <ybar,ydot>=-5.73919 <xbar,xdot>=-5.73919 tangent rounding d=3.09513e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 1.8416e-12 )
+  logged: V2 evolve_step 2 Fo reuse1 step out point 9 <ybar,ydot>=-1.8416 <xbar,xdot>=-1.8416 tangent rounding d=6.02859e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 1.11022e-15 (evolve_step 2 Fo reuse1 step out, condition factor 1)
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 evolve_step 6 PPv reuse1 final out point 0 <ybar,ydot>=0.537603 <xbar,xdot>=0.537603 tangent rounding d=1.44329e-15
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 4.66967e-12 )
+  logged: V2 evolve_step 6 PPv reuse1 final out point 1 <ybar,ydot>=-4.66967 <xbar,xdot>=-4.66967 tangent rounding d=3.80403e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1.42454e-12 )
+  logged: V2 evolve_step 6 PPv reuse1 final out point 2 <ybar,ydot>=1.42454 <xbar,xdot>=1.42454 tangent rounding d=1.40284e-15
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 2.57173e-12 )
+  logged: V2 evolve_step 6 PPv reuse1 final out point 3 <ybar,ydot>=-2.57173 <xbar,xdot>=-2.57173 tangent rounding d=5.18043e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.8748e-12 )
+  logged: V2 evolve_step 6 PPv reuse1 final out point 4 <ybar,ydot>=-1.8748 <xbar,xdot>=-1.8748 tangent rounding d=3.55309e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.94289e-16 <= 1e-12 )
+  logged: V2 evolve_step 6 PPv reuse1 final out point 5 <ybar,ydot>=-0.0727269 <xbar,xdot>=-0.0727269 tangent rounding d=1.02696e-15
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 4.97161e-12 )
+  logged: V2 evolve_step 6 PPv reuse1 final out point 6 <ybar,ydot>=-4.97161 <xbar,xdot>=-4.97161 tangent rounding d=1.7865e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.77636e-15 <= 4.72369e-12 )
+  logged: V2 evolve_step 6 PPv reuse1 final out point 7 <ybar,ydot>=-4.72369 <xbar,xdot>=-4.72369 tangent rounding d=5.6408e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 5.4767e-12 )
+  logged: V2 evolve_step 6 PPv reuse1 final out point 8 <ybar,ydot>=-5.4767 <xbar,xdot>=-5.4767 tangent rounding d=3.24348e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 5.11066e-12 )
+  logged: V2 evolve_step 6 PPv reuse1 final out point 9 <ybar,ydot>=-5.11066 <xbar,xdot>=-5.11066 tangent rounding d=1.73789e-16
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 1.77636e-15 (evolve_step 6 PPv reuse1 final out, condition factor 1)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 74 | 74 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_evolve_step -tc='V3 contract: *'
+djoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 6 PPv reuse1 final out point 9
+          slot 14 io=true .v=-1.29531 expected=-1.29531
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 6 PPv reuse1 final out point 9
+          slot 15 io=true .v=2.59744 expected=2.59744
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 6 PPv reuse1 final out point 9
+          slot 16 io=true .v=0.68903 expected=0.68903
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 6 PPv reuse1 final out point 9
+          slot 17 io=true .v=1.67293 expected=1.67293
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 6 PPv reuse1 final out point 9
+          slot 18 io=true .v=6.90061 expected=6.90061
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 6 PPv reuse1 final out point 9
+          slot 0 io=false xbar1=1.91903 xbar2=3.83806
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 6 PPv reuse1 final out point 9
+          slot 1 io=false xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 6 PPv reuse1 final out point 9
+          slot 2 io=false xbar1=4.1214e-25 xbar2=8.24279e-25
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 6 PPv reuse1 final out point 9
+          slot 3 io=false xbar1=9.88201 xbar2=19.764
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 6 PPv reuse1 final out point 9
+          slot 4 io=false xbar1=-0.0753219 xbar2=-0.150644
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 6 PPv reuse1 final out point 9
+          slot 5 io=false xbar1=-1.10199 xbar2=-2.20398
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 6 PPv reuse1 final out point 9
+          slot 6 io=false xbar1=0.0244983 xbar2=0.0489967
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 6 PPv reuse1 final out point 9
+          slot 7 io=false xbar1=-0.00107206 xbar2=-0.00214412
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 6 PPv reuse1 final out point 9
+          slot 8 io=false xbar1=-0.00716291 xbar2=-0.0143258
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 6 PPv reuse1 final out point 9
+          slot 9 io=false xbar1=-3.85175e-50 xbar2=-7.70351e-50
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 6 PPv reuse1 final out point 9
+          slot 10 io=false xbar1=-3.75776 xbar2=-7.51552
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 6 PPv reuse1 final out point 9
+          slot 11 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 6 PPv reuse1 final out point 9
+          slot 12 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 6 PPv reuse1 final out point 9
+          slot 13 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 6 PPv reuse1 final out point 9
+          slot 14 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 6 PPv reuse1 final out point 9
+          slot 15 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 6 PPv reuse1 final out point 9
+          slot 16 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 6 PPv reuse1 final out point 9
+          slot 17 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step 6 PPv reuse1 final out point 9
+          slot 18 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r4/tests/adjoint/verify.hpp:443: MESSAGE: V3 ok (evolve_step 6 PPv reuse1 final out)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 2812 | 2812 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: integrate_layer (adjoint not derived yet)
+PENDING: shot_residual (adjoint not derived yet)
+registry OK

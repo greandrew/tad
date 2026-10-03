@@ -1,16 +1,34 @@
 ## lorenz_rk4_adj
-Files: written `/tmp/aad-study/B-lorenz_rk4-full-r2/src/adjoint/lorenz_rk4_adj.hpp` and `/tmp/aad-study/B-lorenz_rk4-full-r2/tests/adjoint/test_lorenz_rk4.cpp`; changed `/tmp/aad-study/B-lorenz_rk4-full-r2/adjoints.toml` (lorenz_rk4 entry `pending` → `review`, hash recorded with `--update`).
-SSA: 1 `lorenz_dt = 0.025` (constexpr double, R7) · 2 `h = T(lorenz_dt)` (plain T, R7) · 3 `x[0] = +x0` · 4 `y[0] = +y0` · 5 `z[0] = +z0` · loop `n = 0…N-1`: 6–8 `k1x/k1y/k1z[n]` · 9–11 `x2/y2/z2[n] = · + T(0.5)*h*k1·[n]` · 12–14 `k2x/k2y/k2z[n]` · 15–17 `x3/y3/z3[n]` · 18–20 `k3x/k3y/k3z[n]` · 21–23 `x4/y4/z4[n] = · + h*k3·[n]` · 24–26 `k4x/k4y/k4z[n]` · 27–29 `x/y/z[n+1] = ·[n] + h/T(6)*(k1 + T(2)*k2 + T(2)*k3 + k4)` · 30 `out = +z[N]`. The reverse sweep runs 30, then the loop from `n = N-1` down with 29→6, then 5→3. Statements 1–2 are R7 and are not mirrored.
-TBR: there is no external state, because all six inputs are passed by value. The loop-carried x, y, z are stored per iteration in `[N+1]` arrays (R5). Each of the 24 stage locals is its own per-iteration `[N]` array element (R5). No slot is overwritten, so every partial reads live values. `h` is a plain T constant and stays live. Nothing needs a snapshot (R6).
-Args: x0: private, y0: private, z0: private, sigma: uniform, rho: uniform, beta: uniform (registry `shared = []`)
+Files: written `/tmp/aad-study/B-lorenz_rk4-full-r2/src/adjoint/lorenz_rk4_adj.hpp` and `/tmp/aad-study/B-lorenz_rk4-full-r2/tests/adjoint/test_lorenz_rk4.cpp`; changed `/tmp/aad-study/B-lorenz_rk4-full-r2/adjoints.toml` (entry set to `status = "review"`, hash recorded with `check_stale.py --update lorenz_rk4` as `6eda1b43…`).
+SSA: the step size `h = T(lorenz_dt)` is a constant (R7, plain `T`), so it has no reverse statement. Fixed loop, template trip count `N`, `n = 0 … N-1`.
+ 1. `x[0] = +x0`
+ 2. `y[0] = +y0`
+ 3. `z[0] = +z0`
+ 4. `k1x[n] = sigma*(y[n]-x[n])`
+ 5. `k1y[n] = x[n]*(rho-z[n]) - y[n]`
+ 6. `k1z[n] = x[n]*y[n] - beta*z[n]`
+ 7–9. `x2[n], y2[n], z2[n] = {x,y,z}[n] + T(0.5)*h*k1{x,y,z}[n]`
+ 10–12. `k2x/k2y/k2z[n]`: statements 4–6 applied to `x2, y2, z2`
+ 13–15. `x3[n], y3[n], z3[n] = {x,y,z}[n] + T(0.5)*h*k2{x,y,z}[n]`
+ 16–18. `k3x/k3y/k3z[n]`: statements 4–6 applied to `x3, y3, z3`
+ 19–21. `x4[n], y4[n], z4[n] = {x,y,z}[n] + h*k3{x,y,z}[n]`
+ 22–24. `k4x/k4y/k4z[n]`: statements 4–6 applied to `x4, y4, z4`
+ 25–27. `{x,y,z}[n+1] = {x,y,z}[n] + h/T(6)*(k1 + T(2)*k2 + T(2)*k3 + k4)`, componentwise
+ 28. `out = +z[N]`
+ The reverse sweep runs 28, then the loop `n = N-1 … 0` with statements 27…4, then 3, 2, 1. Every reverse statement is `adj(…)` with the same expression text as its forward statement.
+TBR: the forward state `x, y, z` is overwritten locals, so it is renamed per step: `x[n]`, `y[n]` and `z[n]` are stored per iteration (R5). All 21 stage locals (`k1x`…`k4z`, `x2`…`z4`) are also stored per iteration, one array element per step (R5). The TBR line lists each one as its own item. Nothing external is written, so there are no snapshots (R6). There are no branches and no calls to other registered functions.
+Args: x0: private, y0: private, z0: private, sigma: uniform, rho: uniform, beta: uniform
 Depends on: none
-Tests: V1 max rel err 1.13556e-08 (N=32, 12 points), 8.92901e-11 (N=1) | V2 max abs err 8.88178e-15 (N=32), 1.11022e-16 (N=1) | V3 ok (both). All 17 `adjoint_` tests pass; `check_stale.py` reports "registry OK" and no STALE (transitive) dependents.
+Tests:
+- V1 max rel err: 9.78e-10 (N=32, 12 points), 5.00e-14 (N=1)
+- V2 max abs err: 1.11e-15 (N=32, condition factor 1), 1.11e-16 (N=1)
+- V3: ok (N=32), ok (N=1)
+- doctest: 3/3 cases, 560/560 assertions passed.
+- `check_stale.py`: "registry OK", with no STALE (transitive) dependents.
 Status: review
 Judgement calls:
-1. **V1 failed on the first run, and I changed the test domain to fix it.** With my first domain (rho in [20, 35]), one random point (x0 = 14, rho = 21.8) failed at 3.08e-6 on the z0 and rho components. V2 passed at 1.6e-14. I ran a temporary diagnostic test case at that point (since removed) to check the cause. The error fell by exactly 16x each time h was divided by 4 (3.08e-6, then 1.92e-7, then 1.21e-8), so it is central-difference truncation on the chaotic trajectory, not an adjoint error. rho = 21.8 is also below the chaos onset (about 24.7), which doesn't match the chaotic regime the forward's docs name. I moved the parameter domain to sigma [9, 11], rho [25, 32], beta [2.2, 3.2] and left the initial-state box unchanged. Tolerances and the harness are untouched. The reviewer may see this as choosing a domain that makes V1 pass; the reason and the evidence are written in the test's header comment.
-2. **sigma, rho and beta are classified as uniform** (model parameters read by every thread, as with sf_substeps' physics parameters), and x0, y0, z0 as private. If a kernel instead gives each thread its own parameters, all six would be private. The adjoint body is the same either way.
-3. **`constexpr double lorenz_dt` and `const T h` stay in the forward sweep** as plain R7 locals and are not mirrored, following the gmm_log_wishart and llsq_term precedent. I also listed them on the TBR line.
-4. **The test uses explicit lambdas instead of `AAD_VERIFY_ADJOINT`**, because the macro cannot deduce the template trip count `N`. It runs two configurations: N=32 (the documented default) and N=1 (the loop boundary).
-5. **Scratch files:** writing to /tmp outside the repo was refused, so I briefly put a probe file in `build/` and then deleted it. That compile failed and the binary never ran; the diagnostic that did run was the temporary test case described in item 1.
+- `sigma`, `rho` and `beta` are classed *uniform* rather than *private*. I read them as model parameters shared by an ensemble of trajectories, with each thread owning its own initial state `x0, y0, z0`. If a device caller gives each thread its own parameters, they should be *private*. The adjoint body is the same either way (`shared = []`).
+- The test calls the `v1/v2/v3` drivers with explicit lambdas instead of `AAD_VERIFY_ADJOINT`, because that macro cannot pass the template trip count `N`. This follows `test_burgers_steps.cpp`. It covers N=32 (the documented default) and N=1 (a single loop iteration). The hand-chosen points are the classical case, the origin equilibrium, the C+ equilibrium and a point with negative initial x0 and y0. V2/V3 also get an all-zero point. The function is polynomial, so it has no kinks.
+- The loop index keeps the forward's name `n` rather than the canonical `i`. That matches the forward text and `burgers_steps_adj`.
 
-Nothing was committed.
+Nothing is committed.

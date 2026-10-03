@@ -4,14 +4,14 @@
 
 template <class T>
 AAD_HD void piecewise_mix_adj(aad::ad<T>& x, aad::ad<T>& y, aad::ad<T>& z, aad::ad<T>& out) {
-    // TBR: r (stmt 1) live; th (stmt 2) live; lo (stmt 3) live; hi (stmt 4) live; d (stmt 5) live; b1 (stmt 6) recorded once from x.v, y.v (R4); lo2 (stmt 7) live; b2 (stmt 8) recorded once from y.v, z.v (R4); hi2 (stmt 9) live; b3 (stmt 10) recorded once from d.v, r.v (R4); e (stmt 11) live
+    // TBR: r (stmt 1) live; th (stmt 2) live; lo (stmt 3) live; hi (stmt 4) live; d (stmt 5) live; b1 (stmt 6) recorded once from .v (R4); lo2 (stmt 7) live; b2 (stmt 8) recorded once from .v (R4); hi2 (stmt 9) live; b3 (stmt 10) recorded once from .v (R4); e (stmt 11) live
     // ARGS: x private; y private; z private
     // ---- forward sweep ----
-    aad::ad<T> r  = aad::hypot(x, y);
+    aad::ad<T> r = aad::hypot(x, y);
     aad::ad<T> th = aad::atan2(y, x);
     aad::ad<T> lo = aad::min(x, y);
     aad::ad<T> hi = aad::max(y, z);
-    aad::ad<T> d  = aad::abs(z - x);
+    aad::ad<T> d = aad::abs(z - x);
     const bool b1 = (x.v <= y.v);
     aad::ad<T> lo2;
     if (b1) { lo2 = +x; } else { lo2 = +y; }
@@ -27,9 +27,9 @@ AAD_HD void piecewise_mix_adj(aad::ad<T>& x, aad::ad<T>& y, aad::ad<T>& z, aad::
     if (b3) { adj(e) = d - r; } else { adj(e) = T(0); }
     if (b2) { adj(hi2) = +y; } else { adj(hi2) = +z; }
     if (b1) { adj(lo2) = +x; } else { adj(lo2) = +y; }
-    adj(d)  = aad::abs(z - x);
+    adj(d) = aad::abs(z - x);
     adj(hi) = aad::max(y, z);
     adj(lo) = aad::min(x, y);
     adj(th) = aad::atan2(y, x);
-    adj(r)  = aad::hypot(x, y);
+    adj(r) = aad::hypot(x, y);
 }

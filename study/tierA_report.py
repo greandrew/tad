@@ -307,7 +307,7 @@ def main():
         "for these; superseded records are kept.",
         "**Contamination.** gmm, ba, ode and llsq and their derivatives are public (GradBench, ADBench, cmpad); "
         "the agents could not read them during the runs (deny rules, transcript check), but the model may "
-        "have seen them in training. Tier C carries the contamination-free claim.",
+        "have seen them in training.",
         "**Decomposition.** Each eval is split into registered functions at the grain where one call's storage "
         "stays small (DESIGN.md R5, compile-time sizes), and the tool's driver sums the calls or, for `ode`, "
         "chains the step adjoint over the time steps. The driver code is the experimenter's, not the agents'.",

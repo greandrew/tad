@@ -1,0 +1,361 @@
+$ cmake --build build -j
+[  4%] Built target adjoint_ba_weight
+[  4%] Built target test_math
+[  7%] Built target test_core
+[  7%] Built target adjoint_attenuate
+[ 11%] Built target adjoint_eos_dP
+[ 11%] Built target adjoint_ba_reproj
+[ 13%] Built target adjoint_burgers_steps
+[ 16%] Built target adjoint_clamp_pow
+[ 23%] Built target adjoint_debye3
+[ 23%] Built target adjoint_eos_dTdm
+[ 23%] Built target adjoint_eos_density
+[ 23%] Built target adjoint_evolve_step
+[ 25%] Built target adjoint_eos_press
+[ 25%] Built target adjoint_chain
+[ 28%] Built target adjoint_exponential_tail
+[ 29%] Built target adjoint_gmm_beta
+[ 34%] Built target adjoint_gmm_log_wishart
+[ 34%] Built target adjoint_f_example
+[ 34%] Built target adjoint_integrate_layer
+[ 35%] Built target adjoint_hydro_rhs
+[ 37%] Built target adjoint_lambert_w
+[ 40%] Built target adjoint_libor_pathwise
+[ 40%] Built target adjoint_gmm_loglik
+[ 42%] Built target adjoint_lambert_w_host
+[ 44%] Built target adjoint_llsq_term
+[ 46%] Built target adjoint_lorenz_rk4
+[ 49%] Built target adjoint_piecewise_mix
+[ 49%] Built target adjoint_mode8_loglik
+[ 51%] Built target adjoint_ode_rk4_step
+[ 54%] Built target adjoint_rational
+[ 56%] Built target adjoint_poly
+[ 56%] Built target adjoint_rkf45_hnew
+[ 58%] Built target adjoint_ring_fractions
+[ 61%] Built target adjoint_rkf45_step
+[ 62%] Built target adjoint_sf_substeps
+[ 64%] Built target adjoint_roe_flux
+[ 65%] Built target adjoint_shot_residual
+[ 69%] Built target primal_burgers_steps
+[ 69%] Built target adjoint_stencil_inplace
+[ 72%] Built target primal_eos_dTdm
+[ 73%] Built target primal_debye3
+[ 75%] Built target primal_eos_density
+[ 76%] Built target primal_evolve_step
+[ 79%] Built target primal_eos_dP
+[ 79%] Built target primal_eos_press
+[ 81%] Built target primal_hydro_rhs
+[ 84%] Built target primal_libor_pathwise
+[ 86%] Built target primal_lorenz_rk4
+[ 88%] Built target primal_mode8_loglik
+[ 88%] Built target primal_integrate_layer
+[ 90%] Built target primal_piecewise_mix
+[ 92%] Built target primal_rkf45_hnew
+[ 94%] Built target primal_roe_flux
+[ 95%] Built target primal_rkf45_step
+[ 97%] Built target primal_stencil_inplace
+[100%] Built target primal_shot_residual
+
+$ adjoint_shot_residual -tc='V1 finite difference: *'
+mp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual fit at CMB point 7 output 5 component 6 x=0.0731756 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual fit at CMB point 7 output 5 component 7 x=0.114301 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 7.81348e-07 <= 7.46851e-06 )
+  logged: V1 shot_residual fit at CMB point 7 output 6 component 0 x=1.18892 fd=7.46851 ad=7.46851 tangent rounding r=1.06581e-14
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.23741e-11 <= 1.02823e-06 )
+  logged: V1 shot_residual fit at CMB point 7 output 6 component 1 x=0.832173 fd=1.02823 ad=1.02823 tangent rounding r=1.9984e-15
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.35957e-13 <= 1e-06 )
+  logged: V1 shot_residual fit at CMB point 7 output 6 component 2 x=0.744958 fd=0.0163152 ad=0.0163152 tangent rounding r=1.71391e-15
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.51061e-08 <= 3.31429e-06 )
+  logged: V1 shot_residual fit at CMB point 7 output 6 component 3 x=1.008 fd=-3.31429 ad=-3.31429 tangent rounding r=4.88498e-15
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.45778e-11 <= 1e-06 )
+  logged: V1 shot_residual fit at CMB point 7 output 6 component 4 x=0.200063 fd=-0.00183361 ad=-0.00183361 tangent rounding r=1.5812e-15
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual fit at CMB point 7 output 6 component 5 x=0.48648 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual fit at CMB point 7 output 6 component 6 x=0.0731756 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual fit at CMB point 7 output 6 component 7 x=0.114301 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.08045e-07 <= 1.07247e-06 )
+  logged: V1 shot_residual fit at CMB point 7 output 7 component 0 x=1.18892 fd=1.07247 ad=1.07247 tangent rounding r=6.66134e-16
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 4.06195e-12 <= 1e-06 )
+  logged: V1 shot_residual fit at CMB point 7 output 7 component 1 x=0.832173 fd=0.0710661 ad=0.0710661 tangent rounding r=4.44089e-16
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.04351e-11 <= 1e-06 )
+  logged: V1 shot_residual fit at CMB point 7 output 7 component 2 x=0.744958 fd=0.373715 ad=0.373715 tangent rounding r=4.44089e-16
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 8.43619e-09 <= 1e-06 )
+  logged: V1 shot_residual fit at CMB point 7 output 7 component 3 x=1.008 fd=-0.483528 ad=-0.483528 tangent rounding r=3.88578e-16
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.33297e-12 <= 3.31481e-06 )
+  logged: V1 shot_residual fit at CMB point 7 output 7 component 4 x=0.200063 fd=-0.0446776 ad=-0.0446776 tangent rounding r=8.32667e-17
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual fit at CMB point 7 output 7 component 5 x=0.48648 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual fit at CMB point 7 output 7 component 6 x=0.0731756 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual fit at CMB point 7 output 7 component 7 x=0.114301 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:352: MESSAGE: V1 max rel err 3.94708e-07 (shot_residual fit at CMB, 8 points, 3 outputs)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 600 | 600 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_shot_residual -tc='V2 dot-product: *'
+adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.68141e-12 <= 2.48521e-10 )
+  logged: V2 shot_residual core fit point 9 <ybar,ydot>=4.52146 <xbar,xdot>=4.52146 tangent rounding d=5.49648e-12
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 3.49246e-10 (shot_residual core fit, condition factor 54.9648)
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.77636e-15 <= 1e-12 )
+  logged: V2 shot_residual mantle fit point 0 <ybar,ydot>=-0.582221 <xbar,xdot>=-0.582221 tangent rounding d=4.44089e-15
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.33067e-16 <= 1e-12 )
+  logged: V2 shot_residual mantle fit point 1 <ybar,ydot>=0.544648 <xbar,xdot>=0.544648 tangent rounding d=8.88178e-16
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.19904e-14 <= 2.89655e-12 )
+  logged: V2 shot_residual mantle fit point 2 <ybar,ydot>=-2.89655 <xbar,xdot>=-2.89655 tangent rounding d=1.07322e-15
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-15 <= 2.83529e-12 )
+  logged: V2 shot_residual mantle fit point 3 <ybar,ydot>=-2.83529 <xbar,xdot>=-2.83529 tangent rounding d=6.26516e-16
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-15 <= 5.73173e-12 )
+  logged: V2 shot_residual mantle fit point 4 <ybar,ydot>=-5.73173 <xbar,xdot>=-5.73173 tangent rounding d=2.32437e-15
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.21965e-15 <= 1e-12 )
+  logged: V2 shot_residual mantle fit point 5 <ybar,ydot>=0.44598 <xbar,xdot>=0.44598 tangent rounding d=2.498e-15
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.33067e-16 <= 1e-12 )
+  logged: V2 shot_residual mantle fit point 6 <ybar,ydot>=0.188907 <xbar,xdot>=0.188907 tangent rounding d=1.11022e-16
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.59872e-14 <= 1.2083e-11 )
+  logged: V2 shot_residual mantle fit point 7 <ybar,ydot>=12.083 <xbar,xdot>=12.083 tangent rounding d=2.05817e-15
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.26464e-10 <= 1.56945e-09 )
+  logged: V2 shot_residual mantle fit point 8 <ybar,ydot>=283.944 <xbar,xdot>=283.944 tangent rounding d=5.52731e-13
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 2.26464e-10 (shot_residual mantle fit, condition factor 5.52731)
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.55271e-15 <= 2.06074e-12 )
+  logged: V2 shot_residual fit at CMB point 0 <ybar,ydot>=-2.06074 <xbar,xdot>=-2.06074 tangent rounding d=1.293e-15
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.32907e-15 <= 2.01338e-12 )
+  logged: V2 shot_residual fit at CMB point 1 <ybar,ydot>=-2.01338 <xbar,xdot>=-2.01338 tangent rounding d=1.54398e-15
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.77476e-15 <= 1.08398e-12 )
+  logged: V2 shot_residual fit at CMB point 2 <ybar,ydot>=1.08398 <xbar,xdot>=1.08398 tangent rounding d=9.62754e-15
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.77476e-15 <= 1e-12 )
+  logged: V2 shot_residual fit at CMB point 3 <ybar,ydot>=-0.268428 <xbar,xdot>=-0.268428 tangent rounding d=1.77636e-15
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.9984e-15 <= 1.28781e-12 )
+  logged: V2 shot_residual fit at CMB point 4 <ybar,ydot>=1.28781 <xbar,xdot>=1.28781 tangent rounding d=2.93115e-15
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.67291e-12 )
+  logged: V2 shot_residual fit at CMB point 5 <ybar,ydot>=1.67291 <xbar,xdot>=1.67291 tangent rounding d=1.3273e-15
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.77556e-16 <= 1e-12 )
+  logged: V2 shot_residual fit at CMB point 6 <ybar,ydot>=-0.252201 <xbar,xdot>=-0.252201 tangent rounding d=3.33067e-16
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.996e-16 <= 1e-12 )
+  logged: V2 shot_residual fit at CMB point 7 <ybar,ydot>=0.224437 <xbar,xdot>=0.224437 tangent rounding d=2.30371e-15
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 2.25838e-12 )
+  logged: V2 shot_residual fit at CMB point 8 <ybar,ydot>=2.25838 <xbar,xdot>=2.25838 tangent rounding d=9.83202e-16
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 5.32907e-15 (shot_residual fit at CMB, condition factor 1)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 28 | 28 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_shot_residual -tc='V3 contract: *'
+9: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual fit at CMB point 7
+          slot 7 io=true .v=0.663194 expected=0.663194
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual fit at CMB point 7
+          slot 0 io=false xbar1=9.73121 xbar2=19.4624
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual fit at CMB point 7
+          slot 1 io=false xbar1=0.738901 xbar2=1.4778
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual fit at CMB point 7
+          slot 2 io=false xbar1=0.250292 xbar2=0.500585
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual fit at CMB point 7
+          slot 3 io=false xbar1=-3.90072 xbar2=-7.80144
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual fit at CMB point 7
+          slot 4 io=false xbar1=0.716907 xbar2=1.43381
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual fit at CMB point 7
+          slot 5 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual fit at CMB point 7
+          slot 6 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual fit at CMB point 7
+          slot 7 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual fit at CMB point 8
+          slot 0 io=false .v=1.18669 expected=1.18669
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual fit at CMB point 8
+          slot 1 io=false .v=0.818545 expected=0.818545
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual fit at CMB point 8
+          slot 2 io=false .v=0.732422 expected=0.732422
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual fit at CMB point 8
+          slot 3 io=false .v=1 expected=1
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual fit at CMB point 8
+          slot 4 io=false .v=0.2001 expected=0.2001
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual fit at CMB point 8
+          slot 5 io=true .v=0.0876406 expected=0.0876406
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual fit at CMB point 8
+          slot 6 io=true .v=-0.118927 expected=-0.118927
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual fit at CMB point 8
+          slot 7 io=true .v=0.658956 expected=0.658956
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual fit at CMB point 8
+          slot 0 io=false xbar1=-10.8995 xbar2=-21.799
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual fit at CMB point 8
+          slot 1 io=false xbar1=-0.988046 xbar2=-1.97609
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual fit at CMB point 8
+          slot 2 io=false xbar1=0.275829 xbar2=0.551658
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual fit at CMB point 8
+          slot 3 io=false xbar1=4.4098 xbar2=8.81961
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual fit at CMB point 8
+          slot 4 io=false xbar1=-0.856522 xbar2=-1.71304
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual fit at CMB point 8
+          slot 5 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual fit at CMB point 8
+          slot 6 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual fit at CMB point 8
+          slot 7 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r3/tests/adjoint/verify.hpp:443: MESSAGE: V3 ok (shot_residual fit at CMB)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 448 | 448 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+registry OK

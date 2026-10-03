@@ -6,51 +6,50 @@
 #include "src/forward/tierB/lorenz_rk4.hpp"
 #include "src/adjoint/lorenz_rk4_adj.hpp"
 
-// lorenz_rk4<N>(x0, y0, z0, sigma, rho, beta): scalar return z(N*dt), six differentiated pure inputs.
-// N is a template trip count that the macro cannot deduce, so the lambdas below fix it; two
-// configurations: N = 32 (the documented default, T = 0.8) and N = 1 (a single step, loop boundary).
-// Polynomial in all six inputs: no branches, no kinks, no domain constraints. Domain: the chaotic regime
-// the forward documents, parameters around the classical (10, 28, 8/3) with rho above the chaos onset
-// (~24.7): sigma in [9, 11], rho in [25, 32], beta in [2.2, 3.2]; initial state in the attractor's box
-// x0 in [-15, 15], y0 in [-20, 20], z0 in [5, 45]. dt = 0.025 keeps RK4 well inside its stability region.
-// V1 note: over T = 0.8 the central difference has an O(h^2) truncation error that grows with the
-// trajectory's sensitivity; a first domain with rho in [20, 35] drew a sub-critical point (rho = 21.8,
-// x0 = 14) where it reached 3e-6 and was shown to fall 16x per h/4 (not an adjoint error; V2 1.6e-14).
-// Hand-chosen points: the classical Lorenz start (1, 1, 1, 10, 28, 8/3); the equilibrium at the origin;
-// a point on the attractor; a sub-critical rho = 0.5 (trajectory decays to the origin).
-// There are no index parameters, so no aliasing case exists.
+// lorenz_rk4<N>(x0, y0, z0, sigma, rho, beta): N RK4 steps of dt = 0.025 of the Lorenz-63 system, returning z.
+// Polynomial right-hand side: smooth everywhere, no domain constraints, no branches, no kinks. N is a template
+// parameter, so the drivers are called with explicit lambdas (AAD_VERIFY_ADJOINT cannot pass it).
+// Random domain: initial state around the attractor, x0, y0 in [-10, 10], z0 in [5, 40]; parameters around the
+// classical chaotic regime, sigma in [8, 12], rho in [20, 32], beta in [2, 3.5]. N = 32 integrates to T = 0.8.
+// Extra points (V1 and V2/V3): the classical case (1, 1, 1, 10, 28, 8/3); the origin (an equilibrium: the z-axis
+// is invariant, so dz/dx0 = dz/dy0 = 0 and z stays 0); the equilibrium C+ = (sqrt(beta (rho - 1)), same, rho - 1);
+// a point with negative x0, y0 and small z0. V2/V3 only: all-zero arguments.
+// Cases: N = 32 (the documented default) and N = 1 (one iteration of the loop).
 
-namespace {
-const std::vector<std::array<double, 6>> hand_points{
-    {1.0, 1.0, 1.0, 10.0, 28.0, 8.0 / 3.0},     // classical Lorenz start
-    {0.0, 0.0, 0.0, 10.0, 28.0, 8.0 / 3.0},     // equilibrium at the origin
-    {-8.0, 7.0, 27.0, 10.0, 28.0, 8.0 / 3.0},   // on the attractor
-    {1.0, 1.0, 1.0, 10.0, 0.5, 8.0 / 3.0},      // sub-critical rho
+template <int STEPS>
+struct lorenz_case {
+    static constexpr auto f = [](auto... a) { return lorenz_rk4<STEPS>(a...); };
+    static constexpr auto adj = [](auto&... a) { lorenz_rk4_adj<STEPS>(a...); };
 };
 
-const aad::verify::spec<6> spec_n32{
-    "lorenz_rk4",
-    {{-15.0, 15.0}, {-20.0, 20.0}, {5.0, 45.0}, {9.0, 11.0}, {25.0, 32.0}, {2.2, 3.2}},
-    hand_points,   // V1 extra points (no kinks)
-    hand_points,   // V2/V3 extra points
-};
+static aad::verify::spec<6> make_spec(const char* name) {
+    const double beta = 8.0 / 3.0;
+    const double cp = 8.48528137423857;   // sqrt(beta * (rho - 1)) for rho = 28, beta = 8/3: sqrt(72)
+    aad::verify::spec<6> s{name, {{-10.0, 10.0}, {-10.0, 10.0}, {5.0, 40.0}, {8.0, 12.0}, {20.0, 32.0}, {2.0, 3.5}},
+                           {}, {}};
+    s.v1_points = {{1.0, 1.0, 1.0, 10.0, 28.0, beta},
+                   {0.0, 0.0, 0.0, 10.0, 28.0, beta},
+                   {cp, cp, 27.0, 10.0, 28.0, beta},
+                   {-6.0, -3.5, 2.0, 9.0, 24.0, 3.0}};
+    s.v23_points = s.v1_points;
+    s.v23_points.push_back({0.0, 0.0, 0.0, 0.0, 0.0, 0.0});
+    return s;
+}
 
-const aad::verify::spec<6> spec_n1{
-    "lorenz_rk4_n1",
-    {{-15.0, 15.0}, {-20.0, 20.0}, {5.0, 45.0}, {9.0, 11.0}, {25.0, 32.0}, {2.2, 3.2}},
-    hand_points,
-    hand_points,
-};
+using case32 = lorenz_case<32>;
+using case1 = lorenz_case<1>;
+static const auto spec32 = make_spec("lorenz_rk4 N32");
+static const auto spec1 = make_spec("lorenz_rk4 N1");
 
-constexpr auto f_n32   = [](auto... x) { return lorenz_rk4<32>(x...); };
-constexpr auto adj_n32 = [](auto&... a) { lorenz_rk4_adj<32>(a...); };
-constexpr auto f_n1    = [](auto... x) { return lorenz_rk4<1>(x...); };
-constexpr auto adj_n1  = [](auto&... a) { lorenz_rk4_adj<1>(a...); };
-}  // namespace
-
-TEST_CASE("V1 finite difference: lorenz_rk4 (N=32)") { ::aad::verify::v1(spec_n32, f_n32, adj_n32); }
-TEST_CASE("V2 dot-product: lorenz_rk4 (N=32)") { ::aad::verify::v2(spec_n32, f_n32, adj_n32); }
-TEST_CASE("V3 contract: lorenz_rk4 (N=32)") { ::aad::verify::v3(spec_n32, f_n32, adj_n32); }
-TEST_CASE("V1 finite difference: lorenz_rk4 (N=1)") { ::aad::verify::v1(spec_n1, f_n1, adj_n1); }
-TEST_CASE("V2 dot-product: lorenz_rk4 (N=1)") { ::aad::verify::v2(spec_n1, f_n1, adj_n1); }
-TEST_CASE("V3 contract: lorenz_rk4 (N=1)") { ::aad::verify::v3(spec_n1, f_n1, adj_n1); }
+TEST_CASE("V1 finite difference: lorenz_rk4") {
+    ::aad::verify::v1(spec32, case32::f, case32::adj);
+    ::aad::verify::v1(spec1, case1::f, case1::adj);
+}
+TEST_CASE("V2 dot-product: lorenz_rk4") {
+    ::aad::verify::v2(spec32, case32::f, case32::adj);
+    ::aad::verify::v2(spec1, case1::f, case1::adj);
+}
+TEST_CASE("V3 contract: lorenz_rk4") {
+    ::aad::verify::v3(spec32, case32::f, case32::adj);
+    ::aad::verify::v3(spec1, case1::f, case1::adj);
+}

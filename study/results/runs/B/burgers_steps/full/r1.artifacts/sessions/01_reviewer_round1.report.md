@@ -1,48 +1,35 @@
 ## Review: burgers_steps_adj — APPROVE
 
-**Independent SSA/TBR agree:** yes. I worked out my own version from the forward function first, then compared.
-- **SSA:**
-  - `u[N+1][M]`: every step's state stored. `u[n+1][i] = u[n][i] - T(0.5)*(F[n][i] - F[n][im])`.
-  - `F[N][M]`, chosen per arm by a recorded bool `b[n][i]`.
-  - The wave speed `a` is only used in the comparison, so it becomes a plain-`T` predicate computed from `.v` (R4/R7).
-  - `J` is built up through `s[M]`. Because the forward starts from `S(0)`, either peel the first term or keep the constant out of an `ad<T>`.
-- **TBR:** every `u[n][i]` is needed (the `F` partials read `u[n][i]` or `u[n][ip]`). `b[n][i]` is recorded. The `F` values are never read (they enter linearly), so they need an adjoint slot per step but not their values. `s[i]` is stored per iteration.
-- **ARGS:** `u0 private`. The return value `J` is not listed.
-- **Math functions:** only `+ - *` and `>=`, so there are no domain notes. The one kink is where `a = ½(u_i + u_{i+1})` crosses 0 at any step. The flux is continuous there and only its derivative jumps.
-- **Difference from the writer:** the TBR line says "F[n][i] stored per step". Only per-step adjoint slots are needed, not the values. Storing them is still correct and conservative, so this is not a finding.
+**Independent SSA/TBR agree:** yes. Before opening the adjoint I derived: `u[0][i] = +u0[i]`; per step, a bool `b[n][i]` recorded from `.v` (the wave speed `a` only feeds the predicate, so it is not an `ad<T>`); `F[n][i]` in the then or else arm; `u[n+1][i] = u[n][i] − λ·(F[n][i] − F[n][im])`; then the J sum stored per iteration. `u` and `F` are stored per step and `b` is recorded per step. Nothing external is written, so no snapshot. ARGS: `u0` private, nothing shared. The only operations are `+ − *`, so no partials.md notes apply. The one kink is at `u_i + u_{i+1} = 0`. The adjoint matches all of this, with two differences:
+- It peels the zero off the J sum: `J[0] = u*u` instead of `J[0] = T(0)` followed by `J[1] = J[0] + u*u`. The result is bitwise identical, because `0 + x*x == x*x` when `x*x ≥ +0`.
+- It declares the step size as a `constexpr double burgers_lambda` local, the same way the forward does.
 
-**Rules:** R1 ok · R2 ok · R3 ok · R4 ok · R5 ok · R6 n/a · R7 ok · R8 ok · R9 ok
-- **R1:** every `u[n][i]`, `F[n][i]`, `b[n][i]` and `s[i]` is assigned once. `u0` is never assigned and `J` is assigned once.
-- **R2:** every left-hand side is a different SSA element from anything on its right-hand side.
-- **R3:** the reverse sweep mirrors the forward one line by line:
-  - line 35 ↔ 37, 33 ↔ 39, 31 ↔ 41, 28 ↔ 44, 25 ↔ 47 and 20 ↔ 51 have identical text.
-  - Loops run backwards, and within step `n` the `u` loop comes before the `F` loop, which is the reverse of the forward order.
-- **R4:** `b[n][i]` is computed once from `.v` using the forward's `>=` tie rule, and reused, not recomputed, in the reverse sweep.
-- **R5:** all trip counts are template parameters.
-- **R7:** `T(0.5)` and `T(burgers_lambda)` are plain constants. The `constexpr double` matches the forward and follows existing verified adjoints (e.g. `gmm_*`).
-- **R8:** no bare `ad<T>` appears on any right-hand side; copies use `+u0[i]` and `+s[M-1]`.
-- **R9:** the registry's `shared` list is `[]`, and no argument is wrapped in `aad::shared`. No atomic, warp or `#if` tokens.
-- **Signature:** `(ad<T>(&u0)[M], ad<T>& J)` with `<N, M>` kept, which matches DESIGN §4.
-- **Body shape:** only the TBR/ARGS block and the two sweep markers. The TBR/ARGS block is exactly two lines, lists locals only, and ARGS omits `J`.
+**Rules:** R1 ok · R2 ok · R3 ok (update loop reversed before the flux loop in each step, steps run `N−1 … 0`, same text on both sides, `adj()` on the left) · R4 ok (`b[n][i]` is computed from `.v` and never re-evaluated) · R5 ok (fixed template trip counts, stored per step, reverse loops count down) · R6 n/a · R7 ok · R8 ok (the grep hits are only `int` loop counters) · R9 ok (no hits, `shared = []`, nothing wrapped in `aad::shared`). The signature `<int N, int M, class T>(ad<T> (&u0)[M], ad<T>& out)` follows DESIGN §4.
 
-**Tests (as I ran them):** I rebuilt the target (it was already up to date) and ran `ctest -R adjoint_burgers_steps -V`. All 660 assertions passed.
-- **V1** (finite-difference check), worst relative error:
-  - N=4, M=6: 2.9e-10
-  - N=8, M=8: 1.0e-9
-  - N=3, M=2: 1.3e-10
-  - N=2, M=1: 1.2e-12
-- **V2** (dot-product check), worst absolute error: 1.3e-15 or less in every case.
-- **V3** (contract check): ok in all 4 cases.
-- **Test setup:**
-  - The test includes `verify.hpp` and sets no tolerance of its own. There is no reference copy I can reach, so I could not confirm the file is unmodified byte for byte.
-  - The domain is [-1, 1], the scheme's stable range.
-  - There are hand-picked V1 points for both flux branches: all-positive and all-negative states, plus a shock and a rarefaction.
-  - Exact kink points (`a = 0`, and the all-zero state) are used only for V2/V3.
-  - Indices are not parameters, so there is no separate aliasing case to add. The wrap-around cases M=2 (`ip == im`) and M=1 (`ip == im == i`) are covered.
+**Tests:** I ran them myself: `cmake --build build` then `ctest -R adjoint_burgers_steps -V`.
+- **V1 max relative error:** 2.40e-11 (N8 M6 right-moving), 1.18e-11 (N8 M6 left-moving), 1.51e-11 (N1 M3), 2.02e-15 (N1 M1).
+- **V2 max absolute error:** ≤ 5.6e-16 on every spec, condition factor 1.
+- **V3:** ok on all 4 specs.
+- **Totals:** 820/820 assertions pass. `check_stale.py`: registry OK.
+- **Test contents:** the test includes `verify.hpp` and sets no tolerance of its own. Both flux branches are hand-picked in V1 (N1 M3, every |a| ≥ 0.1, far more than 10h ≈ 6e-5). Exact ties at a = 0 are in V2/V3. The index expressions depend only on the loop variables, so no aliasing case is needed.
 
-**Findings:** none.
-- One non-blocking remark: the test comment claims the shock and rarefaction points are at least 10h from the kink, but only shows this for step 0. I could not check later steps without a script, since Bash was limited to building and running tests here. The largest V1 error of 1e-9 is consistent with no point being near a kink.
+**Findings** (none of them block approval):
+1. **Format finding** — `src/adjoint/burgers_steps_adj.hpp:11`, TBR line.
+   - `burgers_lambda (stmt 0) constexpr scalar, live (R7)` is a constant, not something to record, and has prose added.
+   - `J[i] (stmts 5-6) live` describes a value carried through a loop.
+   - Fix: `// TBR: u[n][i] stored per step (R5); b[n][i] recorded per step from .v (R4, R5); F[n][i] stored per step (R5); J[i] stored per iteration (R5)`.
+2. **Style, bitwise-equivalent** — `burgers_steps_adj.hpp:5, 33–43`.
+   - The peeled sum departs from the form in the verified adjoints `gmm_beta_adj.hpp:21/43` and `gmm_loglik_adj.hpp:40/53`, which keep `acc[0] = T(0)` mirrored by `adj(acc[0]) = T(0)`.
+   - The comment's R7 reason ("no ad<T> holds the constant 0") conflicts with that precedent.
+   - Suggested fix at the next re-derivation: `ad<T> J[M + 1]; J[0] = T(0);` and a matching `adj(J[0]) = T(0);`.
+3. **Edge case** — `burgers_steps_adj.hpp:16–17`.
+   - `F[N][M]` and `b[N][M]` are zero-length arrays when N = 0, so `burgers_steps_adj<0, M>` does not compile, although the forward accepts N = 0.
+   - It is documented only in the line 5 comment. Accept it as a precondition, or give the arrays size `N > 0 ? N : 1`.
+4. **Informational, test** — `test_burgers_steps.cpp:91`.
+   - `spec_13` declares domain `[0.1, 1]` while all its hand points have mixed signs.
+   - This is harmless: the domain only controls the random points (kept same-sign, away from the kink) and the finite-difference step scale (1 either way).
+   - Mixed-sign N=8 data is checked only in V2/V3. That is acceptable because the N=1 V1 cases cover both branches.
 
-**Summary for reviewer_notes:** Independent SSA/TBR match; exact mirror with per-step u/F/b storage, a folded into a .v predicate (R4/R7), J sum peeled, u0 private, shared=[]; V1 ≤1.0e-9, V2 ≤1.3e-15, V3 ok for (N,M) = (4,6), (8,8), (3,2), (2,1) incl. periodic ip==im cases.
+I could not confirm that `verify.hpp` is unmodified by comparing file timestamps: the listing was blocked by the permission system because this session has no approval prompt. I confirmed only that the test includes it and states no tolerance of its own.
 
-**Blocked:** my first build command (configure-if-missing, build, then run the test, joined with `&&`/`;`/pipes) was denied because shell operators need approval and nobody can grant it in this session. I ran build and test as separate plain commands instead. The first of those used the wrong target name, `test_burgers_steps`; I rebuilt with the correct one, `adjoint_burgers_steps`.
+**Summary for reviewer_notes:** SSA/TBR independently confirmed, R1–R9 clean, V1 ≤ 2.4e-11 / V2 ≤ 5.6e-16 / V3 ok on N8M6 (both directions), N1M3 (both branches by hand), N1M1; minor: TBR line format, peeled J accumulator differs from the `acc[0]=T(0)` precedent, N ≥ 1 needed to compile.

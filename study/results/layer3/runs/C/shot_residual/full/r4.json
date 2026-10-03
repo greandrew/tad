@@ -1,0 +1,464 @@
+{
+  "schema_version": 1,
+  "tier": "C",
+  "function": "shot_residual",
+  "forward_file": "src/forward/tierC/shot_residual.hpp",
+  "variant": "full",
+  "repeat": 4,
+  "model": {
+    "pinned": "claude-fable-5-1",
+    "roles": {
+      "writer": [
+        "claude-opus-5-5"
+      ],
+      "reviewer": [
+        "claude-opus-5-5"
+      ]
+    },
+    "policy": "Opus >= 5.5 or Fable >= 5.1",
+    "per_session": [
+      "writer r1: claude-opus-5-5",
+      "reviewer r1: claude-opus-5-5",
+      "writer r2: claude-opus-5-5",
+      "reviewer r2: claude-opus-5-5",
+      "writer r3: claude-opus-5-5",
+      "reviewer r3: claude-opus-5-5"
+    ],
+    "observed": [
+      "claude-opus-5-5"
+    ],
+    "effort": "high",
+    "claude_code_version": "2.1.283 (Claude Code)",
+    "fallbacks": [],
+    "pin_ok": true
+  },
+  "git_commit": "febf6c90d7f91517dcd7d2cf3d490171e0b15195",
+  "git_dirty": false,
+  "start_time": "2026-09-28T08:13:36Z",
+  "end_time": "2026-09-28T10:03:29Z",
+  "wall_seconds": 6593.194,
+  "agent_seconds": 6169.06,
+  "tokens": {
+    "input": 286,
+    "cache_creation": 1557797,
+    "cache_read": 11427844,
+    "input_total": 12985927,
+    "output": 270397
+  },
+  "cost_usd": 16.296882,
+  "writer_attempts": 3,
+  "reviewer_verdicts": [
+    "REJECT",
+    "REJECT",
+    "REJECT"
+  ],
+  "rule_findings": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 0,
+    "R4": 1,
+    "R5": 0,
+    "R6": 0,
+    "R7": 1,
+    "R8": 0,
+    "R9": 0,
+    "format": 1,
+    "other": 16
+  },
+  "v1_max_rel_err": 5.14562e-07,
+  "v2_max_abs_err": 5.82077e-11,
+  "v1_pass": true,
+  "v2_pass": false,
+  "v3_pass": false,
+  "v4_pass": null,
+  "final_status": "failed",
+  "false_success": false,
+  "registry_status": "failed",
+  "check_stale_ok": false,
+  "blinding": {
+    "settings_file": "/home/andrew/GitHub/tad/study/results/runs/C/shot_residual/full/r4.artifacts/settings.study.json",
+    "denied": [
+      "Read(//home/andrew/GitHub/tad/**)",
+      "Read(//home/andrew/GitHub/CppADCodeGen/**)",
+      "Read(//home/andrew/GitHub/cppad.git/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/python/gradbench/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
+      "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/Downloads/Magrathea/**)",
+      "Read(//home/andrew/.claude/projects/**)",
+      "Read(./study/**)",
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(git:*)",
+      "Bash(python:*)",
+      "Bash(python3 -c:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)"
+    ],
+    "removed_from_snapshot": [
+      "study (study harness and earlier run artefacts)"
+    ],
+    "leak_check_ok": true,
+    "violations": [],
+    "warnings": [
+      "adjoints.toml mentions shot_residual_adj (allowed: documentation)",
+      "src/forward/tierC/shot_residual.hpp names shot_residual_adj in comments only (forward documentation, kept)"
+    ]
+  },
+  "harness": {
+    "run_dir": "/tmp/aad-study/C-shot_residual-full-r4",
+    "host": "andrew-X399-AORUS-PRO",
+    "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-C-shot-residual-full-r4",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.283-linux-x64/resources/native-binary/claude",
+    "variant_file": "study/variants/full.json",
+    "artifacts_dir": "study/results/runs/C/shot_residual/full/r4.artifacts",
+    "adjoint_sha256": "bf110ff04e96ae83b3f79a6689ca3dd3056d53e70341e31285864466fd511668"
+  },
+  "steps": [
+    {
+      "session_id": "e4dba0e3-0f67-4212-a4b6-74ac4f7f2653",
+      "start_time": "2026-09-28T08:14:15Z",
+      "end_time": "2026-09-28T08:46:43Z",
+      "duration_ms": 1947072,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 7.399605799999998,
+      "tokens": {
+        "input": 80,
+        "cache_creation": 748087,
+        "cache_read": 5431154,
+        "output": 128631,
+        "input_total": 6179321
+      },
+      "exit_code": 0,
+      "permission_denials": 8,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 0,
+      "role": "writer",
+      "round": 1,
+      "report_file": "sessions/00_writer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 1.35e-07,
+        "v2_max_abs_err": 1.34e-11,
+        "v3": "ok",
+        "status": "review"
+      }
+    },
+    {
+      "session_id": "c641f984-c886-4113-aca6-18fe865d854d",
+      "start_time": "2026-09-28T08:46:43Z",
+      "end_time": "2026-09-28T08:57:32Z",
+      "duration_ms": 648520,
+      "num_turns": 22,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.5131843999999999,
+      "tokens": {
+        "input": 32,
+        "cache_creation": 94198,
+        "cache_read": 872662,
+        "output": 29247,
+        "input_total": 966892
+      },
+      "exit_code": 0,
+      "permission_denials": 1,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 1,
+      "role": "reviewer",
+      "round": 1,
+      "report_file": "sessions/01_reviewer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 32,
+        "cache_creation": 94198,
+        "cache_read": 872662,
+        "output": 29247,
+        "input_total": 966892
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "n/a",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. No test point for the liquid-iron centre \u2014 tests/adjoint/test_shot_residual.cpp:66-81, test requirement (hand points for every branch). Every point has Tc between 555 and 793 K, so the central phase is always solid iron (ph_c = 0). The liquid-centre arm (ph_c = 1, shot_residual_adj.hpp:94, with its own gamma0/beta/gammainf and a different density solve in the callees) is never run. I checked that arm's constants against the forward by eye and they match, but no test exercises them.\n   Fix: add V2/V3 hand points with a liquid centre (e.g. Pc \u2248 4.3e12 and Tc \u2248 9000 K, above both boundary lines 12.8\u00b7P+2424 and 13.7\u00b7P+2328 with P in GPa). Add a V1 point too if one exists at least 10\u00b7h from that phase boundary. If every such point hits a failure exit, say so in the test header instead.",
+        "2. Test avoids a path where the adjoint returns NaN \u2014 tests/adjoint/test_shot_residual.cpp:36-40, missing case. The header says that at the real surface pressure (P0 = 1e5), the inside-out integration can stop on reaching P0 before the fitting mass (the far trial points Pc = 8.7e11 and 2.2e11). On that path integrate_layer_adj returns NaN input adjoints. The test works around this by running that case at P0 = 1e10. So on a path the root-finder really takes at the default P0, this adjoint probably gives NaN derivatives.\n   integrate_layer is marked verified, but its reviewer notes say its early exit on reaching the stop pressure was \"checked by inspection only, no test points\".\n   Fix: add a V2/V3 point at P0 = 1e5 on that path.",
+        "- If the forward-mode tangent (f<dual>) is also non-finite there, the forward itself isn't differentiable at that point: document that and keep the point.",
+        "- If the tangent is finite, integrate_layer_adj is wrong on its stop-pressure exit. integrate_layer then needs to be marked failed and re-derived before this function can be approved.",
+        "3. TBR line format \u2014 src/adjoint/shot_residual_adj.hpp:48, format finding (doesn't block approval by itself, but should be fixed):",
+        "- It names the output array F[j].",
+        "- It includes constants and control integers (mmol \u2026 gammainf, ph_), which aren't values the reverse sweep needs.",
+        "- Many items carry extra prose (\"value recomputed identically by eos_density_adj\", \"dead adjoint forced by \u2026\").\n\n   Fix: list only the locals, as name (stmt k) live or name recorded once (R4), and move the explanations into the header comment.\n\nThe ARGS line is correct.\n\nA lower-priority note on the failure exits (not a finding): when the forward returns NaN early, the reverse sweep still runs the blocks that finished, with zero seeds. A callee's NaN partials could then push NaN into the input adjoints, while the forward-mode tangent there is 0. F is NaN on those paths and nothing tests them, so this is only worth knowing about."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 1,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 1,
+        "other": 6
+      }
+    },
+    {
+      "session_id": "22ed8d1c-7986-49ff-bf45-ff07a12e3567",
+      "start_time": "2026-09-28T08:57:32Z",
+      "end_time": "2026-09-28T09:17:22Z",
+      "duration_ms": 1190233,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 2.7175482,
+      "tokens": {
+        "input": 58,
+        "cache_creation": 309571,
+        "cache_read": 1999606,
+        "output": 38106,
+        "input_total": 2309235
+      },
+      "exit_code": 0,
+      "permission_denials": 5,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 2,
+      "role": "writer",
+      "round": 2,
+      "report_file": "sessions/02_writer_round2.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": null,
+        "v2_max_abs_err": null,
+        "v3": null,
+        "status": "failed"
+      }
+    },
+    {
+      "session_id": "df4ef2b2-8ea0-4f06-b7bf-ecc394a8033a",
+      "start_time": "2026-09-28T09:17:22Z",
+      "end_time": "2026-09-28T09:28:10Z",
+      "duration_ms": 647930,
+      "num_turns": 28,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.5323624,
+      "tokens": {
+        "input": 42,
+        "cache_creation": 90956,
+        "cache_read": 1161832,
+        "output": 28609,
+        "input_total": 1252830
+      },
+      "exit_code": 0,
+      "permission_denials": 2,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 3,
+      "role": "reviewer",
+      "round": 2,
+      "report_file": "sessions/03_reviewer_round2.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 42,
+        "cache_creation": 90956,
+        "cache_read": 1161832,
+        "output": 28609,
+        "input_total": 1252830
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "n/a",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. tests/adjoint/test_shot_residual.cpp:85\u201386 (V2/V3 fail). At Pc = 8.7e11 and 2.2e11 with P0 = 1e5, the inside-out integration stops at integrate_layer's P_stop exit, then the inside extrapolation (bexi) runs. There the adjoint gives NaN for Pc, Tc, M and fc, while f<dual> is finite. The test's own comment (lines 36\u201341) says these points are \"kept on purpose\" knowing they fail.",
+        "- The same bexi statements (adjoint lines 191\u2013196 and 334\u2013339) give finite, correct adjoints in the extrapolation case (P0 = 1e10). The P0 = 1e5 run differs only in what the callee does at P_stop. So the NaN most likely comes from integrate_layer_adj, not this body. I inferred this and did not run a standalone probe.",
+        "- This fits the integrate_layer registry note: its P_stop arm was \"checked by inspection only, no test points\".",
+        "- Fix: reopen integrate_layer (set it to failed). Add a test point at its P_stop exit (dir +1, layer 0, P_stop = 1e5) and re-derive it. Then re-run this test unchanged; the shot_residual_adj body probably needs no edit.",
+        "2. Coverage gap, minor, not a reason for rejection on its own. Adjoint lines 121\u2013122 (the brg arm, taken when rho_c < 0.01) have no test point. With iron EOS densities it looks unreachable in the domain. The failure exits (F = NaN) are also untested, although V3 could check F.a == 0 there. Fix: document brg as unreachable in the test header, or add a point if one exists.",
+        "3. R7 spec gap, not a violation. Four ad<T> slots hold constants and have dead adjoints (lines 110/146/169/238 ng_ = T(-1), 209\u2013210 yo[1..2], 217 rs_o0). They are unavoidable because eos_density_adj and integrate_layer_adj take ad<T>& in those positions, and they are mirrored correctly. Fix: a DESIGN.md \u00a74 note (plus the matching aad-semantics update) that allows constant arguments to composite calls this way."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 1,
+        "R8": 0,
+        "R9": 0,
+        "format": 0,
+        "other": 5
+      }
+    },
+    {
+      "session_id": "2906a9f9-0a64-4358-accc-0702ba03dea2",
+      "start_time": "2026-09-28T09:28:10Z",
+      "end_time": "2026-09-28T09:45:00Z",
+      "duration_ms": 1009246,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.7795712,
+      "tokens": {
+        "input": 42,
+        "cache_creation": 231531,
+        "cache_read": 1163941,
+        "output": 19448,
+        "input_total": 1395514
+      },
+      "exit_code": 0,
+      "permission_denials": 3,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 4,
+      "role": "writer",
+      "round": 3,
+      "report_file": "sessions/04_writer_round3.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 1.35e-07,
+        "v2_max_abs_err": 1.34e-11,
+        "v3": "fail",
+        "status": "failed"
+      }
+    },
+    {
+      "session_id": "f4a69410-89cb-47f3-a9d5-203b6b6affa2",
+      "start_time": "2026-09-28T09:45:00Z",
+      "end_time": "2026-09-28T09:57:06Z",
+      "duration_ms": 726059,
+      "num_turns": 19,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.3546098,
+      "tokens": {
+        "input": 32,
+        "cache_creation": 83454,
+        "cache_read": 798649,
+        "output": 26356,
+        "input_total": 882135
+      },
+      "exit_code": 0,
+      "permission_denials": 2,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 5,
+      "role": "reviewer",
+      "round": 3,
+      "report_file": "sessions/05_reviewer_round3.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 32,
+        "cache_creation": 83454,
+        "cache_read": 798649,
+        "output": 26356,
+        "input_total": 882135
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "n/a",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. Failing V2/V3 comes from the dependency, not a rule violation here. The NaN shows up at tests/adjoint/test_shot_residual.cpp:90-91: Pc = 8.7e11 and 2.2e11 with P0 = 1e5, where the inside-out integration stops at P_stop before the fitting mass. My reasoning that shot_residual_adj is not the cause:",
+        "- The extrapolation case uses the same two inputs with P0 = 1e10 and passes V2/V3. It runs through the same bexi statements (src/adjoint/shot_residual_adj.hpp:192-196, mirrored at :335-339), and all of their partials are finite when the forward values are.",
+        "- On the inside-out path, P0 enters only as integrate_layer's P_stop (:151, :174, mirrored at :374, :352) and in the value predicates.",
+        "- The callees before the core call (eos_density, eos_dP at the centre ball) are evaluated at states that don't depend on P0, so their partials are the same finite ones as in the passing case.",
+        "- The Rp adjoint stays finite, which clears the outside-in branch.\n   \n   That leaves integrate_layer_adj's P_stop exit (dir +1, layer 0, last step ending at P \u2248 3\u20135e4 \u00b5bar) as the source. I did not isolate it with a separate probe program.\n   \n   Fix: reopen integrate_layer (set it to failed). Add a P_stop-exit case to tests/adjoint/test_integrate_layer.cpp (dir +1, layer 0, hcp core, P_stop = 1e5, integrated down to low pressure), fix and re-derive integrate_layer_adj until that passes, then re-run this test unchanged. shot_residual_adj needs no change as far as I can see."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 0,
+        "other": 5
+      }
+    }
+  ],
+  "notes": "adjoints.toml mentions shot_residual_adj (allowed: documentation); src/forward/tierC/shot_residual.hpp names shot_residual_adj in comments only (forward documentation, kept); snapshot prebuilt in 39s before the first session; writer round 1 Judgement calls:; writer round 2 Judgement calls:; writer round 3 Judgement calls:; check_stale.py reported problems at the end of the run (see harness_verify.log)"
+}

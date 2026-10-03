@@ -1,42 +1,46 @@
 ## Review: lorenz_rk4_adj — APPROVE
 
-**Independent SSA/TBR agree:** yes, with one difference that isn't a finding. I worked out the SSA before opening the adjoint:
-- The loop-carried `x`, `y`, `z` become per-iteration arrays `x[N+1]`, `y[N+1]`, `z[N+1]`, starting from `+x0`, `+y0`, `+z0`.
-- All 21 RK stage locals (`k1x`…`k4z`, `x2`…`z4`) need their own `[N]` arrays. The product partials (`sigma*(y−x)`, `x*(rho−z)`, `x*y`, `beta*z`) need the stage values at the reverse position, and each stage local is its own SSA local.
-- `h`, `T(0.5)`, `T(2)` and `h/T(6)` are plain-`T` constants.
-- The function only uses `+ − *` (partials.md rows 14–16) and a constant division, so there are no kinks, domain limits, branches, snapshots or shared arguments.
+**Independent SSA/TBR agree:** yes, with one difference in argument classification, explained below.
 
-The adjoint matches all of this.
+My SSA from the forward matched the adjoint statement for statement:
+- `h` is a plain `T` constant (R7).
+- `x`, `y`, `z` are stored as `[N+1]` arrays, starting from `+x0`, `+y0`, `+z0`.
+- The 21 per-iteration locals (k1x…k4z, x2…z4) are stored as `[N]` arrays.
+- The output is `zN = +z[N]`.
 
-The difference: I would have marked all six arguments `private`. The writer marked `sigma`, `rho` and `beta` as `uniform`. That is defensible, since these are the model parameters you would calibrate across points. It doesn't change the adjoint body, where both classes accumulate thread-privately, and registry `shared = []` is right either way.
+The stored values are needed because the stage points feed products like `sigma*(…)`, `x*(rho−z)`, `x*y` and `beta*z`. The k's are only needed as adjoint accumulators. The loop is fixed (template `N`), there are no snapshots, and the function is arithmetic only, so there are no `partials.md` rows, kinks or domain limits to test.
+
+**Difference:** I classified `sigma`, `rho` and `beta` as *private*; the writer marked them *uniform*. The adjoint body is the same either way: plain `+=`, no `aad::shared`, and the registry has `shared = []`. The difference only affects how a future kernel wrapper treats them. Model parameters shared by many trajectories are the skill's own example of "uniform", so I accept the writer's choice.
 
 **Rules:** R1 ok · R2 ok · R3 ok · R4 n/a · R5 ok · R6 n/a · R7 ok · R8 ok · R9 ok
 
-- **Structure:** the body is exactly the TBR/ARGS lines, `// ---- forward sweep ----`, then `// ---- reverse sweep ----`.
-- **R1/R2:** every array element and `out` is assigned once, the inputs are never assigned, and no left-hand side appears on its own right-hand side.
-- **R3:** I checked all 24 loop statements one by one (lines 44–67 against 96–73). The expression text is identical, the order is reversed, and `out` and the initial copies (lines 69/71 and 40–42/98–100) mirror correctly. The forward sweep also matches the source: `x3` and `x4` start from `x[n]`, and the weights are 1/2/2/1.
-- **R5:** the trip count is the template parameter `N` with an `int` index, and the reverse loop runs `N−1…0`.
-- **R7:** constants are written `T(0.5)`, `T(2)`, `T(6)`; `lorenz_dt` is a `constexpr` scalar, which §8 allows.
-- **R8:** every value copy uses `+` (lines 40–42, 69, 71, 98–100).
-- **R9:** there are no atomic, `__shfl`, `__sync` or `#if` tokens, and no `aad::shared`, which is correct for an empty `shared` list.
-- **Signature:** six inputs, then a trailing `ad<T>& out`; `template <int N, class T>` matches the forward.
-- **Format:** exactly two lines. The TBR line lists only locals, and the ARGS line lists the six inputs in signature order without `out`.
+- **Body shape:** exactly the TBR/ARGS lines, `// ---- forward sweep ----`, then `// ---- reverse sweep ----`.
+- **Signature:** matches DESIGN §4. It is `template <int N, class T>`, the six inputs are `ad<T>&` in forward order, and `zN` is the trailing output.
+- **R1/R2:** each array element and `zN` is assigned once; inputs are never assigned; the left-hand side never appears on the right.
+- **R3:** I compared all 24 statement pairs in the loop (lines 44–67 against 96–73). Each has identical expression text and appears in exactly reversed order. The loop runs `N-1 … 0`, and the three initialisations and the output are mirrored at lines 98–100 and 71. `const T h` and the `constexpr double lorenz_dt` have no mirror, which is correct.
+- **R7:** constants are written `T(0.5)`, `T(2)`, `T(6)` and `T(lorenz_dt)`. The operation order matches the forward.
+- **R8:** every value copy uses `+`.
+- **R9:** no atomic, warp, sync or `#if` tokens, and no argument is wrapped in `aad::shared`, which matches the empty `shared` list.
 
-I checked R8, R9 and the mirror by reading the file rather than with grep/diff scripts. Those Bash calls were blocked because they needed approval, and my instructions limit Bash to building and running tests anyway.
+**Tests (run by me):**
 
-**Tests:**
-- The test includes `tests/adjoint/verify.hpp` and sets no tolerance of its own. It calls `v1/v2/v3` directly for fixed `N` = 32 and 1, which is equivalent to the macro. I couldn't compare checksums against other trees (that command was also blocked), but reading the file shows the stock harness with the §9 constants.
-- The domain is the chaotic regime, and the function has no constraints to respect. The hand-picked points are the classical start, the origin, the fixed point C+ and a ρ < 1 case. No kink or aliasing points are needed.
+| Check | N = 32 | N = 1 |
+|---|---|---|
+| V1 max rel err | 1.32e-9 (12 points) | 4.5e-14 (11 points) |
+| V2 max abs err | 2.7e-15 (condition factor 1) | 1.1e-16 (condition factor 1) |
+| V3 | ok | ok |
 
-As run by me (`ctest -R adjoint_lorenz_rk4 -V`):
+- 506 of 506 assertions passed, and `check_stale.py` reports "registry OK".
+- **V4 was not run:** the `build` tree has no `cuda_` tests and I found no CUDA tree.
+- **Test file:** it includes `verify.hpp` and sets no tolerances of its own. It calls the drivers directly because the template `N` prevents using the macro. The domains are sensible (around the classical 10 / 28 / 8/3 values). There are no kinks, so no V1 kink points are needed, and no index parameters, so no aliasing case is needed. The hand-chosen points cover the classical start, the fixed point at the origin, the sub-critical ρ = 0.5 case and negative initial states.
 
-| N | V1 max rel err | V2 max abs err | V3 |
-|---|---|---|---|
-| 32 | 4.6e-9 (12 points) | 4.4e-15 | ok |
-| 1 | 3.2e-11 | 1.1e-16 | ok |
+**Blocked actions** (automatically denied, and not retried):
+- **Mechanical mirror diff:** the command used process substitution. I did the same comparison by reading the statement pairs instead.
+- **First build/test command:** it used `cd` with relative paths. I re-ran the same build and test with absolute paths, which succeeded.
 
-All 6 test cases passed. `check_stale.py` reports `registry OK` (lorenz_rk4 not stale). V4 (device) was not run.
+I also could not confirm that `verify.hpp` is unmodified: the directory is not a git repository and I found no baseline to compare against.
 
-**Findings:** none.
+**Findings:** none that block approval.
+1. Minor (optional), `src/adjoint/lorenz_rk4_adj.hpp:11` (TBR line). The first item, "h (plain T, R7) live", names an R7 constant, which carries no adjoint and so is not really a to-be-recorded value. Fix if wanted: drop that item and start the line at `x[i] stored per iteration (R5)`. The line is otherwise well formed: a single line, `;`-separated items, no inputs named.
 
-**Summary for reviewer_notes:** Exact mirror with per-step storage of state and all 21 RK stages (R5); no branches or kinks; V1 4.6e-9 / V2 4.4e-15 / V3 ok at N=32 and N=1; sigma, rho and beta marked uniform (acceptable).
+**Summary for reviewer_notes:** Adjoint matches independent SSA; mirror, R1–R9 and signature ok; fixed loop with per-iteration storage of state and stages; host V1 1.3e-9 (N32), V2 ≤ 2.7e-15 with condition factor 1, V3 ok; V4 not run (no CUDA tree); sigma/rho/beta marked uniform (the body is the same as for private).

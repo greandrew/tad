@@ -1,0 +1,14 @@
+{
+  "removed": [
+    "study (study harness and earlier run artefacts)",
+    "src/adjoint/libor_pathwise_adj.hpp (target adjoint)",
+    "tests/adjoint/test_libor_pathwise.cpp (target test)",
+    "tests/cuda/test_device_tierB.cu (mentions libor_pathwise_adj)"
+  ],
+  "warnings": [
+    "adjoints.toml mentions libor_pathwise_adj (allowed: documentation)",
+    "src/forward/tierB/libor_pathwise.hpp names libor_pathwise_adj in comments only (forward documentation, kept)"
+  ],
+  "leak_check_ok": true,
+  "leaks": []
+}

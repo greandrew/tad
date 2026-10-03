@@ -9,92 +9,99 @@
 #include <array>
 #include <cstddef>
 #include <type_traits>
-#include <vector>
 
-// stencil_inplace<K, n>(u[n*n], west[n], east[n], south[n], north[n], f[n*n]): K Gauss-Seidel sweeps of the
-// 5-point Laplacian, u updated in place. State function with one in-out array (u) and five pure-input arrays.
-// The `_io` drivers take a flat argument list: arguments 0..n*n-1 are the u slots (io mask true), then west,
-// east, south, north (n each), then f (n*n); the pack below copies them into the C arrays for the call and back.
-// The function is linear in every argument: no data-dependent branches (the neighbour selects depend only on
-// the cell index, so every point exercises every arm), no kinks, no domain constraints.
-// Configurations: K = 2, n = 3 (the centre cell has four interior neighbours, edge and corner cells read
-// the boundaries; two sweeps exercise the per-sweep storage) and K = 3, n = 4 (interior cells with two, three and
-// four interior neighbours; three sweeps). n <= 2 is not instantiated: with the r, c loops fully unrolled, GCC's
-// -Warray-bounds (-Werror) flags the unreachable out-of-range arms of the reverse sweep, whose recorded bools it
-// cannot fold (reported with the derivation; the adjoint body is left in canonical form).
-// Domain: u and the boundaries in [-1, 1], f in [-4, 4].
-// Hand-chosen points (V1 and V2/V3): the discrete-harmonic state u = x + y with matching boundaries and f = 0
-// (a fixed point of the sweep), and the Poisson start u = 0, zero boundaries, f = 1.
+// stencil_inplace<K, n>(u[n*n], west[n], east[n], south[n], north[n], f[n*n]): K Gauss-Seidel sweeps updating u in
+// place. State function: the `_io` drivers take a flat argument list — slots 0..n*n-1 are u (in-out, mask true), then
+// west, east, south, north (n each) and f (n*n), all pure inputs. The pack below builds the C arrays, calls, unpacks.
+// Linear in all arguments: no value branches, no kinks, no domain constraints (the interior/boundary selects depend on
+// the cell indices only). Domain u, boundaries in [-1, 1], f in [-2, 2].
+// Hand-chosen points: zero interior with unit boundaries (Laplace), zero boundaries with f = 1 (Poisson), and an
+// alternating-sign pattern over every argument.
+// Cases: K = 2 sweeps on n = 3, K = 3 on n = 4, and the smallest instantiation K = 1, n = 1 (every neighbour a boundary).
 
 template <int K, int n>
 struct stencil_case {
-    static constexpr int nn = n * n;
-    static constexpr std::size_t N = 2 * nn + 4 * n;
-    using point = std::array<double, N>;
+    static constexpr std::size_t NU = std::size_t(n * n);
+    static constexpr std::size_t NB = std::size_t(n);
+    static constexpr std::size_t N = 2 * NU + 4 * NB;
 
-    static point harmonic() {
-        const double h = 1.0 / (n + 1);
-        point x{};
-        for (int r = 0; r < n; ++r)
-            for (int c = 0; c < n; ++c) x[r * n + c] = (c + 1) * h + (r + 1) * h;
-        for (int i = 0; i < n; ++i) {
-            x[nn + i]         = (i + 1) * h;          // west  x = 0, y = (r+1)h
-            x[nn + n + i]     = 1.0 + (i + 1) * h;    // east  x = 1
-            x[nn + 2 * n + i] = (i + 1) * h;          // south y = 0, x = (c+1)h
-            x[nn + 3 * n + i] = 1.0 + (i + 1) * h;    // north y = 1
-        }
-        return x;   // f = 0
-    }
-    static point poisson() {
-        point x{};
-        for (int i = 0; i < nn; ++i) x[nn + 4 * n + i] = 1.0;   // u = 0, boundaries 0, f = 1
-        return x;
-    }
-    static aad::verify::io_spec<N> spec(const char* name) {
-        aad::verify::io_spec<N> s{};
-        s.name = name;
-        for (std::size_t i = 0; i < N; ++i) {
-            s.io[i]     = (i < std::size_t(nn));
-            s.domain[i] = (i < std::size_t(nn + 4 * n)) ? aad::verify::range{-1.0, 1.0} : aad::verify::range{-4.0, 4.0};
-        }
-        s.v1_points  = {harmonic(), poisson()};
-        s.v23_points = {harmonic(), poisson()};
-        return s;
-    }
-
-    // Pack the flat slots into the six arrays, call, unpack (struct copies carry .v and .a both ways; test code only).
+    // Flat slots -> arrays, call forward (double / long double / dual<double>) or adjoint (ad<double>), arrays -> flat
+    // (struct copies carry .v and .a both ways; test code only).
     template <class S, class... A>
     static void pack(S& a0, A&... a) {
         static_assert(sizeof...(a) + 1 == N);
         static_assert((std::is_same_v<S, A> && ...));
         S* p[N] = {&a0, &a...};
-        S u[nn], w[n], e[n], so[n], no[n], f[nn];
-        for (int i = 0; i < nn; ++i) { u[i] = *p[i]; f[i] = *p[nn + 4 * n + i]; }
-        for (int i = 0; i < n; ++i) {
-            w[i] = *p[nn + i]; e[i] = *p[nn + n + i]; so[i] = *p[nn + 2 * n + i]; no[i] = *p[nn + 3 * n + i];
-        }
+        S u[n * n], west[n], east[n], south[n], north[n], f[n * n];
+        std::size_t j = 0;
+        for (int i = 0; i < n * n; ++i) u[i] = *p[j++];
+        for (int i = 0; i < n; ++i) west[i] = *p[j++];
+        for (int i = 0; i < n; ++i) east[i] = *p[j++];
+        for (int i = 0; i < n; ++i) south[i] = *p[j++];
+        for (int i = 0; i < n; ++i) north[i] = *p[j++];
+        for (int i = 0; i < n * n; ++i) f[i] = *p[j++];
         if constexpr (std::is_same_v<S, aad::ad<double>>) {
-            stencil_inplace_adj<K, n>(u, w, e, so, no, f);
+            stencil_inplace_adj<K, n>(u, west, east, south, north, f);
         } else {
-            stencil_inplace<K, n>(u, w, e, so, no, f);
+            stencil_inplace<K, n>(u, west, east, south, north, f);
         }
-        for (int i = 0; i < nn; ++i) { *p[i] = u[i]; *p[nn + 4 * n + i] = f[i]; }
-        for (int i = 0; i < n; ++i) {
-            *p[nn + i] = w[i]; *p[nn + n + i] = e[i]; *p[nn + 2 * n + i] = so[i]; *p[nn + 3 * n + i] = no[i];
+        j = 0;
+        for (int i = 0; i < n * n; ++i) *p[j++] = u[i];
+        for (int i = 0; i < n; ++i) *p[j++] = west[i];
+        for (int i = 0; i < n; ++i) *p[j++] = east[i];
+        for (int i = 0; i < n; ++i) *p[j++] = south[i];
+        for (int i = 0; i < n; ++i) *p[j++] = north[i];
+        for (int i = 0; i < n * n; ++i) *p[j++] = f[i];
+    }
+
+    // Point from per-group values: u, the four boundaries, f.
+    static std::array<double, N> point(double uv, double bw, double be, double bs, double bn, double fv, bool alt) {
+        std::array<double, N> x{};
+        std::size_t j = 0;
+        auto sg = [&](std::size_t i) { return (alt && (i % 2 == 1)) ? -1.0 : 1.0; };
+        for (std::size_t i = 0; i < NU; ++i) x[j++] = uv * sg(i);
+        for (std::size_t i = 0; i < NB; ++i) x[j++] = bw * sg(i);
+        for (std::size_t i = 0; i < NB; ++i) x[j++] = be * sg(i + 1);
+        for (std::size_t i = 0; i < NB; ++i) x[j++] = bs * sg(i);
+        for (std::size_t i = 0; i < NB; ++i) x[j++] = bn * sg(i + 1);
+        for (std::size_t i = 0; i < NU; ++i) x[j++] = fv * sg(i + 1);
+        return x;
+    }
+
+    static aad::verify::io_spec<N> make_spec(const char* name) {
+        aad::verify::io_spec<N> s{name, {}, {}, {}, {}};
+        for (std::size_t i = 0; i < N; ++i) {
+            s.io[i] = i < NU;
+            s.domain[i] = (i >= N - NU) ? aad::verify::range{-2.0, 2.0} : aad::verify::range{-1.0, 1.0};
         }
+        const auto laplace = point(0.0, 1.0, 1.0, 1.0, 1.0, 0.0, false);
+        const auto poisson = point(0.0, 0.0, 0.0, 0.0, 0.0, 1.0, false);
+        const auto alternating = point(0.7, -0.4, 0.9, 0.3, -0.8, 1.5, true);
+        s.v1_points = {laplace, poisson, alternating};
+        s.v23_points = {laplace, poisson, alternating};
+        return s;
     }
 };
 
-using case_2_3 = stencil_case<2, 3>;
-using case_3_4 = stencil_case<3, 4>;
-static const auto spec_2_3 = case_2_3::spec("stencil_inplace<2,3>");
-static const auto spec_3_4 = case_3_4::spec("stencil_inplace<3,4>");
-static constexpr auto flat_2_3 = [](auto&... a) { case_2_3::pack(a...); };   // double / dual<double> / ad<double>
-static constexpr auto flat_3_4 = [](auto&... a) { case_3_4::pack(a...); };
+using case_a = stencil_case<2, 3>;
+using case_b = stencil_case<3, 4>;
+using case_c = stencil_case<1, 1>;
+static const auto spec_a = case_a::make_spec("stencil_inplace K2 n3");
+static const auto spec_b = case_b::make_spec("stencil_inplace K3 n4");
+static const auto spec_c = case_c::make_spec("stencil_inplace K1 n1");
 
-TEST_CASE("V1 finite difference: stencil_inplace<2,3>") { ::aad::verify::v1_io(spec_2_3, flat_2_3, flat_2_3); }
-TEST_CASE("V2 dot-product: stencil_inplace<2,3>") { ::aad::verify::v2_io(spec_2_3, flat_2_3, flat_2_3); }
-TEST_CASE("V3 contract: stencil_inplace<2,3>") { ::aad::verify::v3_io(spec_2_3, flat_2_3, flat_2_3); }
-TEST_CASE("V1 finite difference: stencil_inplace<3,4>") { ::aad::verify::v1_io(spec_3_4, flat_3_4, flat_3_4); }
-TEST_CASE("V2 dot-product: stencil_inplace<3,4>") { ::aad::verify::v2_io(spec_3_4, flat_3_4, flat_3_4); }
-TEST_CASE("V3 contract: stencil_inplace<3,4>") { ::aad::verify::v3_io(spec_3_4, flat_3_4, flat_3_4); }
+TEST_CASE("V1 finite difference: stencil_inplace") {
+    ::aad::verify::v1_io(spec_a, [](auto&... a) { case_a::pack(a...); }, [](auto&... a) { case_a::pack(a...); });
+    ::aad::verify::v1_io(spec_b, [](auto&... a) { case_b::pack(a...); }, [](auto&... a) { case_b::pack(a...); });
+    ::aad::verify::v1_io(spec_c, [](auto&... a) { case_c::pack(a...); }, [](auto&... a) { case_c::pack(a...); });
+}
+TEST_CASE("V2 dot-product: stencil_inplace") {
+    ::aad::verify::v2_io(spec_a, [](auto&... a) { case_a::pack(a...); }, [](auto&... a) { case_a::pack(a...); });
+    ::aad::verify::v2_io(spec_b, [](auto&... a) { case_b::pack(a...); }, [](auto&... a) { case_b::pack(a...); });
+    ::aad::verify::v2_io(spec_c, [](auto&... a) { case_c::pack(a...); }, [](auto&... a) { case_c::pack(a...); });
+}
+TEST_CASE("V3 contract: stencil_inplace") {
+    ::aad::verify::v3_io(spec_a, [](auto&... a) { case_a::pack(a...); }, [](auto&... a) { case_a::pack(a...); });
+    ::aad::verify::v3_io(spec_b, [](auto&... a) { case_b::pack(a...); }, [](auto&... a) { case_b::pack(a...); });
+    ::aad::verify::v3_io(spec_c, [](auto&... a) { case_c::pack(a...); }, [](auto&... a) { case_c::pack(a...); });
+}

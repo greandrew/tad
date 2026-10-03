@@ -26,15 +26,17 @@ under study is the agentic layer in `.claude/` (agents `adjoint-writer`, `adjoin
 | Tier | Functions | Purpose | Blinding beyond the standard rules |
 |---|---|---|---|
 | **A** GradBench | forward functions for the evals `gmm` (`gmm_beta`, `gmm_loglik`, `gmm_log_wishart`), `ba` (`ba_reproj`, `ba_weight`), `ode` (`ode_rk4_step`) and `llsq` (`llsq_term`) written from the eval specifications into `src/forward/gradbench/`; `ode` and `llsq` replace `ht` and `lstm`, which no allowed source specifies (§11); `hello` is the protocol smoke test only | comparability with published tools on known problems | GradBench's `tools/`, `python/gradbench/gradbench/tools/`, `cpp/gradbench/evals/` and `cpp/adbench/` are in `study/denied_paths.txt` (Session A1, §11) |
-| **B** classic kernels, one per rule | `roe_flux` (R4), `burgers_steps` (R5+R4), `lorenz_rk4` (R5), `stencil_inplace` (R6+R2), `libor_pathwise` (R5+R7, long chain), `piecewise_mix` (R4, tie conventions) in `src/forward/tierB/` | every DESIGN.md §5 rule exercised on problems the AD community knows (R1–R8 here; R9 needs a shared-scattered argument and is exercised by Tier C's `cic_assign`) | written from specifications; each function has an experimenter-written hidden test under `study/hidden_tests/tierB/`, fixed before the first run and unreadable by every session (`study/` is stripped); baselines differentiate the same forward headers with Enzyme and CoDiPack, drivers written by the experimenter *outside* blinded runs and recorded here |
-| **C** unpublished domain code | MLAPM: `pair_force_softened`, `cic_assign`, `mg_smooth`, `leapfrog_kdk`; L-Galaxies (Yates 2023): `cooling_recipe`, `star_formation_recipe`, `sn_feedback_recipe`, `galaxy_step` in `src/forward/tierC/` | contamination-free headline result: no adjoint of these functions exists anywhere | the original simulation sources and their AD ports are in `study/denied_paths.txt` |
+| **B** classic kernels, one per rule | `roe_flux` (R4), `burgers_steps` (R5+R4), `lorenz_rk4` (R5), `stencil_inplace` (R6+R2), `libor_pathwise` (R5+R7, long chain), `piecewise_mix` (R4, tie conventions) in `src/forward/tierB/` | every DESIGN.md §5 rule exercised on problems the AD community knows (R1–R8 by design; R9 exercised unplanned by `roe_flux`) | written from specifications; each function has an experimenter-written hidden test under `study/hidden_tests/tierB/`, fixed before the first run and unreadable by every session (`study/` is stripped); baselines differentiate the same forward headers with Enzyme and CoDiPack, drivers written by the experimenter *outside* blinded runs and recorded here |
+| **C** MAGRATHEA (2026-09-26) | Stage A of MAGRATHEA's planet-radius likelihood (two-layer core/mantle, θ = (M, f_core)), decomposed at C1 into registered functions extracted into `src/forward/tierC/`; Stage B (three layers, TRAPPIST-1 f) after Gate C | contamination-free headline result on an existing published C++ code: no parameter derivative of MAGRATHEA exists (checked at C1); domain level: primal equivalence with unmodified MAGRATHEA, finite-difference h-sweep and directional checks of ∇ log 𝓛, MAP by L-BFGS against Mode 8's Metropolis–Hastings (§13) | MAGRATHEA lives under `~/Downloads` (denied); hidden tests under `study/hidden_tests/tierC/` |
 | **D-maint** | 10 functions drawn across A–C × 8 mutation classes M1–M8 × 3 repeats (`study/mutate.py`, Session D1) | RQ3 | as the function's own tier |
 | **D-ablation** | all Tier B and C functions × variants `no-reviewer`, `no-tbr`, `no-rules`, `no-skills`, `bare` (Session D2) | RQ4 | as the function's own tier |
 | **E0** | `f_example` only | harness smoke test (this session) | **excluded from the paper**: `f_example_adj` is printed in DESIGN.md §4, which every session reads, so it cannot be blinded |
 
 The functions already in the repository (`poly`, `rational`, `chain`, `attenuate`, `clamp_pow`,
 `exponential_tail`, `ring_fractions`, `sf_substeps`) were derived while the agentic layer was being
-built and their worked examples are part of the `derive-adjoint` skill. They are development
+built and their worked examples are part of the `derive-adjoint` skill; `lambert_w` (bounded loop)
+and `lambert_w_host` (host-only loop) were added with layer 2 (amendment of 2026-09-26) and have no
+worked example. They are development
 fixtures, not study targets; if a tier reuses one, its worked example and every dependent's are
 stripped from the snapshot by the harness (§6), and the record's `blinding.removed_from_snapshot`
 says so.
@@ -67,7 +69,7 @@ success that the harness rejects is a *false success*.
 | `rule_findings.R1…R9`, `.format`, `.other` | number of reviewer findings citing each rule (DESIGN.md §5 has nine rules, R8 and R9 were added after the prompt's "R1–R7" was written; a finding citing two rules counts for both), TBR/ARGS format findings, findings citing no rule |
 | `v1_max_rel_err`, `v2_max_abs_err`, `v1_pass`, `v2_pass`, `v3_pass` | from the harness's own run of `build/tests/adjoint_<name>` (`-tc` per protocol step) after the loop |
 | `v4_pass` | device test, `null` until a tier session provides a device driver for the function (Session 3's `tests/cuda/test_device.cu` is hand-written per function) |
-| `final_status` | `verified` (agents' success *and* harness V1–V3 pass) · `failed` (rounds exhausted, or harness disagreed) · `error` (a session errored, hit `--max-turns`/`--max-budget-usd`, or timed out) · `blinding_violation` (§6; overrides everything) |
+| `final_status` | `verified` (agents' success *and* harness V1–V3 pass) · `failed` (rounds exhausted, or harness disagreed) · `error` (a session errored, or hit a cap set for a smoke test) · `blinding_violation` (§6; overrides everything) |
 | `false_success` | agents claimed success, harness V1–V3 failed |
 | `registry_status`, `check_stale_ok` | state of the snapshot's registry at the end |
 | `blinding.*` | deny rules in force, what the snapshot removed, leak check, transcript-check violations |
@@ -107,7 +109,8 @@ tables report the spread, not only the mean.**
   `--setting-sources project` (the user's global settings are not loaded), `--strict-mcp-config`
   (no MCP servers), `--permission-mode acceptEdits --permission-prompts none` (edits inside the
   snapshot auto-accepted; any command not on the allow-list is denied, never prompted),
-  `--max-turns 300`, `--max-budget-usd 20` per session, one-hour wall cap per session.
+  and no turn, budget or wall-clock cap (amendment of 2026-09-26; `STUDY_STEP_MAX_TURNS`,
+  `STUDY_STEP_BUDGET_USD`, `STUDY_STEP_TIMEOUT_S` set one for smoke tests only).
 - **Automatic model fallback.** Fable models re-run a request that a safety classifier flags on
   a fallback model (`claude-fable-5-1 → claude-opus-5`; Claude Code docs, model configuration,
   "Automatic Model Fallback (Content-Based)"; it is independent of `--fallback-model`). Seen
@@ -168,7 +171,7 @@ directory and passed with `--settings`; deny always wins over allow, applies to 
 | Deny rule | What it blinds |
 |---|---|
 | `Read(//<repo>/**)` — `/home/andrew/GitHub/tad` at E0 | the main repository: reference adjoints, tests, results, `.git` |
-| `Read(//<dir>/**)` for each line of `study/denied_paths.txt` — at E0: `~/GitHub/L-Galaxies-AD`, `~/GitHub/LGalaxies2020_PublicRepository`, `~/GitHub/CppADCodeGen`, `~/GitHub/cppad.git` | other tools' derivative code and the original simulation sources (Tier C); Tier A adds `third_party/gradbench/tools/**`; Tier B adds `~/Downloads` (Giles & Glasserman's paper, §12) |
+| `Read(//<dir>/**)` for each line of `study/denied_paths.txt` — at E0: `~/GitHub/CppADCodeGen`, `~/GitHub/cppad.git` | other tools' derivative code; Tier A adds `third_party/gradbench/tools/**`; Tier B adds `~/Downloads` (Giles & Glasserman's paper, §12) |
 | `Read(//<CLAUDE_CONFIG_DIR>/projects/**)` | every Claude Code transcript on the machine (earlier derivations, this study's own runs) |
 | `Read(./study/**)` | the study directory inside the snapshot (already removed; belt and braces) |
 | `WebFetch`, `WebSearch`, `Bash(curl:*)`, `Bash(wget:*)` | published derivative code |
@@ -201,8 +204,7 @@ proves the layer: a session told to read the main repository's reference adjoint
 **Limits, stated for the paper.** The check is by path: an agent that reconstructs a derivative
 from memory, or reads a denied file through a command the permission system does not trace and
 that names no denied path, is not caught. The agents are not adversarial; the blinding guards
-against *accidental* leakage, and Tier C's claim rests on the non-existence of the derivative
-code, not on the deny rules.
+against *accidental* leakage.
 
 ## 7. Run procedure (`study/run_derivation.sh <tier> <file>::<name> <variant> <repeat>`)
 
@@ -403,8 +405,8 @@ study/results/gradbench/                                         GradBench run o
   | `libor_pathwise` | Nmat = 4 (N = 44) | ✓ | `L[i] = L[i]·…`, running sums | 15 (one per swaption) | ✓ (nested, triangular) | — | Z, δ, h, strikes, lengths | loop-state init | — |
   | `piecewise_mix` | — | ✓ | — | 3 (duplicating `min`, `max` and a hinge) | — | — | — | — | — |
 
-  R9 is exercised by no Tier B function: with one thread per point no argument is shared-scattered
-  (Tier C `cic_assign`, amendment of 2026-09-25). Library selects (`abs`, `min`, `max`) appear in
+  R9 is exercised by no Tier B function: with one thread per point no argument is shared-scattered.
+  Library selects (`abs`, `min`, `max`) appear in
   `roe_flux` and `piecewise_mix` and test the tie conventions of partials.md, not R4.
 - **`libor_pathwise`** follows Giles & Glasserman, "Smoking adjoints", Oxford NA report 05/15 (2005),
   §3 (one-factor LMM, log-Euler (3.2), running sums (3.3), volatility by time to maturity (3.1),
@@ -426,6 +428,92 @@ study/results/gradbench/                                         GradBench run o
   (not kept). **Frozen:** `study/hidden_tests/tierB/SHA256SUMS` lists each file's sha256; the sha256
   of `SHA256SUMS` is `155b5752505031c0e35923c79af70a855dc2833127d309f1f750a56661e2fa43`. An adjoint whose signature differs from §4 is reported as a signature
   deviation; the hidden test gets a per-run adapter only when the deviation is legitimate under §4.
+
+## 13. MAGRATHEA (Tier C)
+
+- **Source:** `Huang-CL/Magrathea` at `4c560f36d2734f6b63ae5118d4074e0c255b59f0` (2026-09-15), MIT
+  licence, cloned by the experimenter to `~/Downloads/Magrathea` (denied to every derivation
+  session). Methods: Huang, Rice & Steffen (2022), MNRAS 513, 5256; v2: Rice et al. (2026), JOSS 11,
+  10692; science case: Rice et al. (2025), ApJ 986, 2 (TRAPPIST-1 f).
+- **Brief:** `study/tierC_brief.md`, the experimenter's text verbatim; `study/PAPER_PROMPTS.md`
+  (Tier C) maps it onto the harness. The brief's V1–V3 (primal equivalence, finite differences,
+  directional derivative) are domain-level checks; DESIGN.md §9's V1–V4 apply per function as in
+  every tier.
+- **Extraction, not specification:** unlike Tiers A and B, the forward functions are MAGRATHEA's own
+  code templated on the scalar type with the least change; GSL calls on the differentiated path are
+  replaced by templated equivalents of the same algorithm; every change is listed in
+  `study/tierC_spec.md` and checked by the primal regression tests against unmodified MAGRATHEA.
+- **Layer:** layer 2 (amendment of 2026-09-26): MAGRATHEA's adaptive loops are bounded or host-only
+  under R5.
+- **Shooting solve (experimenter's decision, 2026-09-26, before C1):** the radius is a component of
+  the converged root of MAGRATHEA's 3-unknown shooting problem F(Rp, Pc, Tc; θ) = 0 (GSL `hybrids`,
+  finite-difference Jacobian, Broyden updates, 1–3 iterations). It is differentiated by the
+  implicit-function rule in the experimenter's assembly code, not through the iterations: the agents
+  derive the shot residual F and everything below it; the driver solves the 3×3 system with Jᵀ at
+  the solution (J from the residual's tangent or adjoint) and pulls the result back through F's
+  adjoint. No DESIGN change; the study reports it as the driver's step, as Tier A reports its
+  GradBench drivers. The radius-bracketing Brent search (`Rloop`) only supplies the starting guess
+  and is not differentiated.
+- **Assessment** (`study/tierC_assessment.md`, 2026-09-26): Stage A active path ≈ 1,050 lines
+  (≈ 600 unique); only the per-layer ODE loop is uncapped (host-only); Brent, hybrids, the density
+  Newton solve and step halving are capped (bounded). At MAGRATHEA's default tolerances R is noisy at
+  ≈ 3e-9 relative, so the nominal configuration tightens them (fit 1e-9, ODE 1e-12; Stage B 1e-12 /
+  1e-14), a configuration change only. Mode 8's sampler counts the mass constraint twice (mass is
+  proposed from its prior and accepted on the full likelihood ratio); the MAP–MCMC comparison states
+  it and uses a corrected copy for the comparison. No Rice et al. (2025) configuration is in the
+  repository.
+- **C1 checkpoint (2026-09-26, experimenter's decisions; `study/tierC_spec.md` §3):** D1 eleven registered
+  functions (`debye3`, `eos_press`, `eos_dP_fd`, `eos_density`, `eos_dTdm`, `hydro_rhs`, `rkf45_step`,
+  `rkf45_hnew`, `integrate_layer`, `shot_residual`, `mode8_loglik`); Brent, hybrids and the implicit
+  gradient are the experimenter's driver. D2 no in-out argument crosses a composite call (layer state as
+  outputs into the next call's inputs). D3 extraction changes as listed, latent bugs kept for primal
+  equivalence. D4 the phase choice is an R7 `int` computed from `.v` (no DESIGN change). D5 the step-size
+  controller is differentiated through. D6 nominal points Earth-like and TRAPPIST-1 f-like with a 3×3
+  neighbourhood, counts recorded at θ ± h. D7 `lambert_w` fixtures stay visible (no reuse). D8 functions
+  1–8 and 11 `AAD_HD` with V4, 9–10 host-only, R9 not planned. Tier D-ablation covers 6 + 11 functions.
+- **After the extraction (2026-09-26, experimenter's decisions; `study/tierC_spec.md` §6):** the faithful
+  port (`58b9137`, bitwise equal to MAGRATHEA) shows that the derivative of the executed program misses
+  phase-boundary motion — MAGRATHEA snaps each switch to its step-halving grid, so R(θ) is a fine staircase
+  (dR/dM 2.1 %, dR/dfc 1.0 % off central differences at h = 1e-4…1e-6). (1) **Boundaries are located
+  exactly:** after the step halving, a bounded secant/Newton solve places each switch at the phase boundary,
+  so its position is differentiated; primal equal to MAGRATHEA to ≈ ε, and the unmodified error is reported
+  as a finding (a modification the brief asks to document). (2) The GSL-derived ports are marked
+  GPL-3.0-or-later. (3) `integrate_layer` is split: `evolve_step` (one adaptive attempt with its retries)
+  becomes a twelfth registered function; Tier D-ablation covers 6 + 12. (4) Tier C V4 gates on the
+  `--fmad=false` tree; the default-FMA tree is run and reported (condition factors of the functions whose
+  tangents pass through `eos_dP_fd`'s step choice) but does not gate. The Newton starting density is a
+  differentiated argument (V2 needs the tangent and the adjoint to see the same program).
+- **Hidden tests** (`study/hidden_tests/tierC/`, Session C1; re-frozen in C2 on 2026-09-27):
+  `<name>_points.hpp` (specs, domains, points, the pack that calls the adjoint with the DESIGN §4
+  signature: R7 `S` constants as `double`, `int`s, non-differentiated outputs as `double&`/`double (&)[N]`
+  and `evolve_step`'s `int& status` in place) and `test_<name>.cpp` (the three `tests/adjoint/verify.hpp`
+  drivers per instantiation, `_io` drivers for array outputs) for the 12 functions; design and point
+  lists in `study/tierC_spec.md` §4. Slots are dimensionless (P in GPa, T in 10³ K, r in 10⁸ cm, m in
+  10²⁷ g, …; the pack applies the units and maps adjoints back); the C1 unit choices are kept. V2/V3
+  points sit on the Debye region boundaries and count changes, `rkf45_hnew`'s r = 1.1 and 0.5 exactly,
+  the final-step clip, `evolve_step` attempts with rejections and retries, located phase switches (the
+  whole mantle: four switches and seven retried steps; a boundary-Newton iteration at ode_tol 1e-6) and the
+  M_fit shift; `shot_residual`'s extrapolation branches (taken only far from the root) are not V2/V3
+  points. V1 points stay clear of branches and count changes and include layers across located
+  boundaries. **C2 re-freeze — what changed and why:** (1) `eos_dP` (analytic EOS partials, amendment of
+  2026-09-27) replaces `eos_dP_fd`: new `eos_dP` test (10 instantiations), `eos_dP_fd`'s removed; (2) the
+  step-size control is not differentiated (DESIGN §4 "Non-differentiated outputs", layer 3): the RKF
+  error estimate, `evolve_step`'s suggested step and `integrate_layer`'s last step and previous grid point
+  are no longer slots, and those three tests gain a "hidden V3" case checking the adjoint's values of them
+  against the forward's; (3) DESIGN §9 is condition-aware (layer 3), the tests use the drivers unchanged,
+  and `integrate_layer`'s ode_tol 1e-6 instantiation is V2/V3 only (there V1 would measure the documented
+  ≈ 300·ode_tol difference between the derivative at the executed step sequence and differences of the
+  whole integration); (4) `check.sh` runs every spec through the real drivers with a forward-mode
+  reference adjoint. No Tier C function above level 2 had run against the C1 freeze (sha256 of
+  `SHA256SUMS` `909b8e28…`) except `eos_dP_fd` (level 3, failed 5/5), so no record is affected.
+  `check.sh` (before any adjoint): every spec passes V1-V3 through the drivers with the reference adjoint
+  (worst V1 error 9.8·10⁻⁸ relative, `integrate_layer` Rwd→Brg; largest V2 condition factor 2.6), and every
+  test compiles against signature-only stubs (not kept); every test also passes against forward-mode
+  reference adjoints (experimenter check). `study/hidden_verify.py` finds each tier's hash in its own
+  paragraph (Tier B unchanged). **Frozen:** `study/hidden_tests/tierC/SHA256SUMS`
+  lists each file's sha256; the sha256 of `SHA256SUMS` is `56cd18c4e9118b67951337ad3e0a895aa4e8aac0f2075de4b69f0ac2d96e4894`
+  (Stage B re-freeze, Session C4, 2026-09-30: the Stage A points unchanged plus the Stage B points of the nine
+  re-derived functions; the C2 freeze was 522e54c5…, used by every Stage A record).
 
 ## Amendments
 
@@ -511,7 +599,7 @@ study/results/gradbench/                                         GradBench run o
   post-hoc failure. (3) **R4** counts only source-level `if`s: library `abs`/`min`/`max` are selects
   that need no recorded `bool` (DESIGN.md §7), so the Tier B specifications write the branches
   meant to exercise R4 as `if`s. (4) **R9** is not exercised in Tier B: with one thread per point no
-  argument is shared-scattered; Tier C's `cic_assign` exercises it, and Gate B covers R1–R8.
+  argument is shared-scattered; Gate B covers R1–R8.
   (5) `stencil_inplace` is a `void` state function with one in-out interior array, because the
   `_io` verification drivers take in-out slots only. (6) Baselines differentiate the same forward
   headers (Enzyme on `f<double>`, CoDiPack through the `codi_like` shim), host only.
@@ -547,7 +635,7 @@ study/results/gradbench/                                         GradBench run o
   change): every V4 bound with default contraction is multiplied by c = max(1, 10·d/1e-14), d the
   device-vs-host deviation of the `f<dual>` tangent on the same points; `--fmad=false` criteria are
   unchanged. This edits the frozen layer's text, but only the device check, which no derivation
-  session runs (the harness verifies V1–V3 on host); Tier C sessions will read the new §9 row.
+  session runs (the harness verifies V1–V3 on host).
   `tests/cuda/test_device_tierB.cu` applies it (`lorenz_rk4`: c ≈ 4 700, all six pass in both
   configurations); the Session 3 device test is unaffected (its functions are well-conditioned).
 - 2026-09-26 (after Session B2, experimenter's decision): **host baselines are timed as a compiler ×
@@ -555,6 +643,167 @@ study/results/gradbench/                                         GradBench run o
   (`study/baselines/tierB/run_baselines.sh`; the earlier two-build Tier B records are replaced). Reason:
   g++ `-O2` declines to inline one deep expression-template node in `libor_pathwise_adj` (measured:
   forward sweep 1.1× primal, reverse sweep the rest; raising the inlining limit halves the adjoint), so
-  aad vs CoDiPack at Nmat = 40 is 0.71 at g++ `-O2` and 1.3–2.6 in the other three builds. Tiers C and
-  D use the matrix from the start; Tier A is re-timed across it after Tiers C and D. `study/bench`
+  aad vs CoDiPack at Nmat = 40 is 0.71 at g++ `-O2` and 1.3–2.6 in the other three builds. Tier D
+  uses the matrix from the start; Tier A is re-timed across it after Tier D. `study/bench`
   (adjoint/primal, repeat spread, device) stays at `-O2` as §8 specifies.
+- 2026-09-26 (experimenter's decision): **per-session caps removed.** Sessions no longer run with
+  `--max-turns 300`, `--max-budget-usd 20` or a one-hour wall clock. Tiers A and B ran under them;
+  no run reached one.
+- 2026-09-26 (experimenter's decision, before any Tier C work): **layer 2 — R5 relaxed.** Besides
+  fixed trip counts, DESIGN.md R5 now allows *bounded* loops (a run-time count under a compile-time
+  cap `NMAX`, recorded in an `int` as R4 records a `bool`; host and device) and *host-only* functions
+  (`AAD_HOST`, registry `profile = "host"`: uncapped loops with per-iteration state in
+  `std::deque<ad<T>>`, no V4). Changed in the same commit: DESIGN.md §1, §2, §4, §5, §8, §9 and the
+  decision log; `aad-semantics`, `derive-adjoint`, `verify-adjoint`, `adjoint-registry`,
+  `doxygen-author`, `adjoint-reviewer`; CLAUDE.md; `AAD_HOST` in `include/aad/cuda.hpp`. Reason:
+  fixed trip counts excluded ordinary CPU code (adaptive steps, iteration to a tolerance) for a
+  restriction only the device imposes, and only for uncapped loops. This changes the frozen layer
+  between tiers (amendment of 2026-09-25): Tiers A and B ran on layer 1, every run from here on
+  layer 2. A fixed loop is the bounded form with `n = N`, so every installed adjoint stays valid and
+  nothing is re-derived for correctness. Development fixtures `lambert_w` (bounded) and
+  `lambert_w_host` (host-only) exercise the new forms (§2). **Tier B `full` is rerun on layer 2**
+  (6 functions × 5 repeats) so that Tier D-ablation's paired comparisons against `full` share one
+  layer. The layer-1 records with their hidden-test results and artefacts, the per-repeat timings
+  (`perf/B-repeats`) and the layer-1 report move to `study/results/layer1/`; paths inside those
+  records keep their old `study/results/runs/B/…` prefix. The installed Tier B adjoints (layer-1 r0)
+  stay installed, so the Tier B performance results (`perf/B`, `perf/B-baselines`) are unchanged.
+  Tier A is not rerun: nothing pairs against it, and it is reported as layer 1.
+- 2026-09-26 (experimenter's decision, before any Tier C work): **Tier C is MAGRATHEA** (§2, §13),
+  from the experimenter's brief `study/tierC_brief.md`: Stage A (two-layer planet radius and Mode 8
+  log-likelihood) is the derivation target, Stage B (three layers, TRAPPIST-1 f) follows Gate C.
+  Unlike Tiers A and B the functions are extracted from the existing code, not written from a
+  specification. Pinned at `4c560f36d2734f6b63ae5118d4074e0c255b59f0`; the clone is under the denied
+  `~/Downloads`. Tier D-ablation covers the Tier B and Tier C functions.
+- 2026-09-26 (Session B3, experimenter's decision): **Tier B `full` on layer 2**: 30 runs, 29 verified,
+  30 first-attempt APPROVE, 30 hidden-test passes, $47.74 (`study/results/tierB_layers.md`, generated by
+  `study/tierB_layers.py`). `lorenz_rk4` r4 stays a **blinding violation**: its writer tried to read
+  `study/tierB_spec.md`, which a comment in `tests/primal/test_lorenz_rk4.cpp` named; the deny rule
+  refused the call and the file was not in the snapshot, so nothing was read, and its adjoint passes the
+  harness and hidden tests. It is not re-run: the attempt is the agent's behaviour, and the paper reports
+  it. The pointer and every other `study/` path in files that reach snapshots are removed (`fbe06a4`).
+- 2026-09-27 (Session C2, level 3; experimenter's decisions): (1) **`eos_dP_fd` failed 5/5** (15 REJECTs;
+  every reviewer: the adjoint text is right, DESIGN §9's fixed V1/V2 tolerances cannot be met — the
+  derivative of a difference quotient cancels terms of size |∂P|/h, V2 ≈ 1e-9 against 1e-12, f<double> too
+  noisy for V1). The records stay as data. MAGRATHEA's numerical EOS partials are replaced by analytic
+  ∂P/∂ρ, ∂P/∂T of the same EOS (a documented modification, like the exact boundaries); the new function's
+  hidden test is written and the affected hidden tests re-frozen before their runs. (2) **Blinding
+  exemption extended:** a session's own `tool-results` file named by any tool (here `grep` in Bash), not
+  only `Read`, is not a violation — the same data as the A3 exemption; `eos_dP_fd` r1 re-scanned
+  (blinding_violation → failed); re-scanning every Tier A–C record changes no other verdict. (3) **git_dirty:**
+  `run_tierC.sh` committed `study/results/runs/C/batch.log` after level 1, and the batch appends to it, so
+  every later record (eos_press r1–r4, eos_dP_fd r1–r4) reads `git_dirty = true`. That log was the only
+  dirty file and `study/` is stripped from every snapshot, so no snapshot differed from its commit; the
+  records are not re-run. The log is now committed only at the end.
+- 2026-09-27 (Session C2, before level 3; experimenter's decisions): **layer 3.** Tier C showed that DESIGN
+  §9's fixed host bounds reject correct adjoints of a real application (cgs magnitudes; tangents through
+  ≈ 1,400 adaptive steps; rounding-dominated step-control outputs). Changed in one commit, with the skills:
+  (1) **V1** takes its reference difference on `f<long double>` (host-only `long double` scalar forms in
+  `math.hpp`, §7); its scale gains the unit-invariant term |f(x)|/D_i; its bound is
+  max(1e-6·scale, 10·r_i), r_i the tangent's own rounding in component i on the same execution path.
+  (2) **V2** is condition-aware: bound max(1e-12, 10·d)·scale, d the tangent's own rounding measured as the
+  largest linearity defect ⟨ȳ, ẏ(ẋ) − ẏ(u) − ẏ(ẋ−u)⟩/scale over 3 random splits (a `long double` V2
+  reference was tried and rejected: adaptive code takes another step sequence in `long double`).
+  (3) **Non-differentiated outputs** (DESIGN §4, R7): `scalar_t<S>&` in the forward, assigned from
+  `aad::value(...)` (`include/aad/dual.hpp`), plain `T&` in the adjoint, no reverse statement, not checked.
+  Every earlier adjoint test runs at condition factor 1 (all 50 host tests pass), so no earlier verdict
+  would change; the unit-invariant V1 floor makes some components near-vacuous in writers' own tests
+  (Tier C: exact zeros and weak couplings), which the scaled-unit hidden tests check strictly. Tier C
+  consequences (`study/tierC_spec.md` D5, §6): the step-size controller's outputs (`rkf45_step`'s error
+  estimates, `evolve_step`'s and `integrate_layer`'s next step and previous grid point) are
+  non-differentiated, reversing D5 for the controller only (the final-step clip, first step and phase
+  crossing stay differentiated); the derivative is taken at the executed step sequence and agrees with
+  finite differences to ≈ 300·ode_tol; implicit dR/dθ within 8.1e-7 of central differences. Hidden tests
+  re-frozen (§13). **Reruns on layer 3:** Tier C from level 1 (the layer-2 records of levels 1–3 move to
+  `study/results/layer2/runs/C/`) and Tier B `full` (layer-2 records to `study/results/layer2/runs/B/`), so
+  every tier used in Tier D pairs on one layer; Tier A stays layer 1.
+- 2026-09-28 (after Tier C C2 on layer 3; experimenter's decision): **layer 4 — zero seeds push nothing**
+  (DESIGN.md §3, decision log; `aad-semantics`; `include/aad/ad.hpp`): `adj(y) = e` skips `e.propagate`
+  when the consumed seed is exactly 0. Cause: `integrate_layer` failed 3/5 and `shot_residual` 3/5 on layer
+  3; the reviewers traced 5 of the 7 Tier C failures to NaN adjoints on reachable paths where the forward
+  discards a non-finite attempt (P < 0 gives ρ = NaN) and retries — the mirrored discarded work carries
+  zero seeds through NaN partials (0 · NaN = NaN), in the installed dependency `evolve_step_adj`, which
+  the writers could not fix. Rebuilt against the fixed library in a scratch copy (records untouched), the
+  failed repeats' own adjoints and tests pass: `integrate_layer` r2, r4 and `shot_residual` r2, r3, r4;
+  `integrate_layer` r1 still fails V2 (a genuine adjoint error, also caught by its hidden test). No finite
+  result changes: 58/58 host tests and both CUDA trees pass. Layer-3 results (Tier C 53/60 verified,
+  hidden tests 59/60; Tier B 30/30, hidden 30/30) stay as data. The frozen Tier C hidden tests never reach
+  the non-finite retry path (a recorded coverage gap). **Rerun on layer 4:** Tier C levels 7–9
+  (`evolve_step`, `integrate_layer`, `shot_residual`), whose pass rates the bug determined; their layer-3
+  records move to `study/results/layer3/runs/C/`. Levels 1–6 and Tier B are not rerun: no statement of
+  theirs reaches a non-finite partial, so the change cannot alter their adjoints or verdicts.
+- 2026-09-28 (harness fix, before the layer-4 rerun of Tier C levels 7–9): the snapshot stripped only
+  *direct* dependents of the target (adjoints calling `<name>_adj`). Re-deriving a mid-chain function with
+  its dependents installed left `shot_residual_adj` (which calls `integrate_layer_adj`) in the snapshot of
+  `evolve_step`, and the snapshot did not build (five aborted attempts, no records). Dependents are now
+  stripped transitively (`studylib.make_snapshot`, step 4); the first pass never met this because the
+  higher levels were not yet installed. `study/results/runs/C/batch.log` is no longer tracked (a tracked
+  log that the batch appends to marks later records `git_dirty`); the script commits a dated copy at the end.
+- 2026-09-29 (Session C3, experimenter's decisions on Tier C V4): (1) **V4 for functions calling §7 math is
+  condition-aware without contraction too** (DESIGN.md §9 and decision log; `aad-semantics`, `verify-adjoint`
+  in the same change): bound max(1e-14, 10·d_s)·c, d_s the largest host V2 split defect over the test's
+  points, c as before (1 with `--fmad=false`). Reason: on the `--fmad=false` tree `eos_press` deviated from the
+  host by 1.4e-13, `eos_dP` by 2.4e-13 (∂/∂ρ) and 2.9e-12 (∂/∂T), `eos_density` by 2.7e-14 — device math is not
+  glibc in the last bit and these partials cancel — while their in-kernel V2/V3 passed and their own host
+  split defects are 1.1e-13, 2.4e-13, 5.9e-12, 3.1e-15. The old criterion ("c on nofmad" would not have
+  helped: `eos_press`'s tangent deviates only 9.8e-15) cannot separate that from a wrong adjoint. Like the
+  2026-09-26 V4 amendment it edits the frozen layer's text only for the device check, which no derivation
+  session runs; arithmetic-only functions stay bitwise and every earlier device test passes under the fixed
+  bound, which implies the new one. (2) **nvcc 13.0 device fault, reported, not fixed:** built at NVVM
+  -O2/-O3 (the default), the V4 kernels of `eos_dP` (∂/∂ρ), `eos_density`, `eos_dTdm`, `hydro_rhs` and
+  `rkf45_step` fault with an illegal address (compute-sanitizer: invalid local read in
+  `aad::detail::push`); `study/tierC/cuda_repro/` reduces it to one `eos_dP_adj` call whose `Temp` leaf lives in
+  global memory, which faults at -O2/-O3 and runs, equal to the host to 2e-15, at `-Xcicc -O0/-O1`, `-G` or with
+  thread-local leaves. Host builds of the same calls are clean under gcc and clang ASan (use-after-scope),
+  UBSan and valgrind. Classified as a suspected NVVM code-generation bug (not proven; no other installed
+  toolkit supports C++20). `cuda_test_device_tierC` is built with `-G` (`tests/CMakeLists.txt`); device timing
+  of Tier C (`study/bench`, `perf_bench_cuda`) is off by default for the same reason.
+- 2026-09-30 (Session C4, experimenter's decisions): **Tier C Stage B** (TRAPPIST-1 f after Rice et al. 2025). Gate C
+  closed on 2026-09-29 (the eleven C3 judgement calls confirmed). The checkpoint plan `study/tierC_stageB_plan.md` was
+  approved as proposed (B0–B11): pinned v2 configuration (Brg Oganov; the publication-era Pv Dorogokupets reported as a
+  sensitivity number), `water_legacy` hydrosphere, 218 K, θ = (M, f_core, f_mantle); the ice phases as ids 7–11 of the
+  existing EOS functions; the Dunaeva curve inline in `integrate_layer`; the transitive three re-derived; massless-layer
+  skip for mantle and water, a massless core → NaN, inference on the open simplex; corrected Metropolis–Hastings at the
+  loose tolerance; the Stage A records of the nine re-derived functions moved to `study/results/stageA/runs/C/`; hidden
+  tests re-frozen in place. (1) **Extraction** (`ed7c644`, `635b44a`): `eos_press`, `eos_dP`, `eos_density`, `eos_dTdm`,
+  `integrate_layer`, `shot_residual` changed; `check_stale.py` names exactly the 6 direct and 3 transitive stale
+  adjoints predicted; primal: ice arms of `eos_press`/`eos_dTdm` bitwise, `eos_density` 5e-16; whole model vs MAGRATHEA R
+  9.3e-14 (tight) at 25 points; f_water = 0 reproduces Stage A's `shot_residual` (bitwise before the fix below, within
+  0.2·ode_tol after it). (2) **Forward-code audit** (`study/auditor/`, approved for Stage B with the draft's defaults:
+  one agent, two skills, before `/derive-adjoint`, evaluated outside the Tier A–C layer), run blinded before any
+  derivation: report and scoring in `study/auditor/stageB_audit_report.md` (recall 6/9 of the ground truth fixed
+  beforehand, no false positives, one consequential new finding). Decisions: **D1 applied** — the boundary solve takes at
+  least one Newton step with the analytic slope and keeps the step fraction in [−1, 2] (the chord through a crossing
+  step of at most M⊕·ode_tol made each switch position's derivative a rounded difference quotient, error ∝ eps/ode_tol;
+  it is also present in the Stage A adjoints, whose recorded results at ODE 1e-12 are left as they are: their gradient
+  plateau 3–7e-7 includes it); the 1 g skip kept with its documentation corrected; no optional departure from
+  MAGRATHEA; domain checks at the tight setting (with the fix the implicit gradient agrees with differences of the full
+  solve to 1e-10–1e-7 at fit 1e-12 / ODE 1e-14, where it was 1.7e-5–4.3e-4). (3) **Hidden tests re-frozen** (§13): the
+  Stage B specs cover the ice phases of every re-derived function, the Ice VII 300 K kink (V2/V3 at T₀ exactly), the
+  located water switches (vertical lines and the Dunaeva curve, the 1e-6 boundary-Newton case), Ice X, the inside-out
+  hydrosphere, the two-layer planet through a pack with fm = 1 − fc (Stage A's points), no-mantle and fitting-mass cases
+  of the three-layer `shot_residual`, and **the non-finite retry paths C2 never reached**: `evolve_step` GSL_EBADFUNC
+  (a separate pack whose dydt_out is not a slot, so its seed stays 0; status 2 asserted) and `integrate_layer`'s halving
+  (≈ 20–27 retries, ≈ 100 non-finite stage densities). Every spec passes the real drivers with forward-mode reference
+  adjoints (`study/results/tierC/stageB/hidden_check_points.log`). A zero-width random box (an exact-zero input,
+  dT/dm of the isothermal ice) is widened to ±1e-6 slot units in the spec builders, since V1's step is proportional to
+  it; no Stage A spec has one. (4) **Batch:** `STAGE=B study/run_tierC.sh` runs the nine functions in seven levels,
+  leaves first; its per-level ctest leaves out the tests of later levels' still-stale Stage A adjoints (after the D1
+  fix they differentiate an older forward).
+- 2026-10-03 (Session C4, experimenter's decisions, continued). (5) **One derivation per function** (decided
+  2026-09-30, after level 1): `REPEATS=1` for levels 2–7; level 1 keeps the repeats already run (`eos_press` 5/5,
+  `eos_dP` 2/2). Stage B pass rates therefore rest on one run per function and are reported as such; the variant stays
+  `full` (writer, reviewer, harness V1–V3), so Stage B stays comparable with Tiers A–C Stage A run by run.
+  (6) **Spend limit.** Claude Code 2.1.285 reports the account's spend limit as "You've hit your monthly spend limit"
+  and may cut a session off mid-run; the harness recognises both (`is_usage_limit`) and aborts with exit 6 as for the
+  usage limit. `derive_run.py --resume-writer` resumes a run whose writer finished its adjoint and test before the cut:
+  the harness does the writer's mechanical registry step and the run continues at the reviewer, the cut writer session
+  counting as round 1 (its cost and transcripts kept). Used once: `integrate_layer` r0 (first attempt kept as
+  `r0.aborted-1`; round-1 REJECT for a development block the cut writer had not yet removed, round-2 APPROVE). Level 7's
+  install, ctest and commit were finished by hand after the batch script stopped (ctest 65/65, registry OK).
+  (7) **Longer broad-prior chains.** At 4 × 5000 steps the corrected and Mode 8 broad-prior chains missed R̂ ≤ 1.01 and
+  bulk ESS ≥ 400 (R̂ 1.07–1.10, ESS 36–42; their f_w means within 1.4 MCSE of the grid); they are kept in
+  `chains_5000/` and re-run as 80 chains × 8000 steps per sampler (seeds 20260930 + c) on a second machine (HP DL580
+  Gen9, 4 × Xeon E7-8890 v4, g++ 13.3), whose sampler reproduces the primary host's chain bit for bit (checked on the
+  first 30 steps of seed 20260930). The Earth-like chains (4 × 5000) pass and are unchanged.
+  (8) **Production policy.** A write-once, gate-on-the-tests derivation policy for use after the study is drafted in
+  `study/production/`; it is not part of the frozen layer and changes nothing in Tiers A–D.

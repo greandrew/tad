@@ -7,98 +7,111 @@
 #include "src/adjoint/burgers_steps_adj.hpp"
 
 #include <array>
-#include <type_traits>
+#include <cstddef>
+#include <tuple>
 
-// burgers_steps<N, M>(u0[M]) = sum_i (u_i^N)^2. The M cells of u0 are flattened into the driver's
-// argument list. Kinks: the flux select a = (u_i + u_{i+1})/2 >= 0 at every step and interface.
-// Random domains are same-sign, [0.2, 0.9] or [-0.9, -0.2]: there the Murman-Roe flux is plain
-// upwind, monotone for lambda*max|u| <= 0.45, so every state stays in the domain and |a| >= 0.2
-// at every step (>> 10h, h ~ 5.5e-6).
-// Hand-chosen V1 points (predicates >= 10h from flipping at every step):
-//  - mixed sign (0.8, 0.6, -0.4, -0.8, -0.6, 0.4), both arms in the same step, min |a| ~ 0.034 over
-//    5 steps (hand-simulated); its reflection-negation v_j = -u_{-j} (-0.8, -0.4, 0.6, 0.8, 0.4, -0.6)
-//    has the same |a| (the scheme is equivariant away from ties);
-//  - period-2 data: a is the conserved mean at every interface and step, so (0.7, -0.3, ...) takes the
-//    a >= 0 arm with negative u_i (|a| = 0.2) and (-0.8, 0.3, ...) the a < 0 arm with positive u_{i+1}
-//    (|a| = 0.25).
-// V2/V3 extra points on the kink: (0.5, -0.5, ...) has a == 0 at every interface and step (tie arm
-// a >= 0), (0.3, -0.3, 0.6, ...) has a == 0 at one interface at step 0, and all-zero data.
-// Sizes: N = 5, M = 6 (main); N = 3, M = 2 (ip == im, periodic aliasing); N = 2, M = 1 (i == ip == im).
-
-namespace {
+// burgers_steps<N, M>(u0[M]) -> J: M differentiated inputs (the initial cells), scalar output. The flat argument list
+// is u0[0..M-1]; the lambdas pack it into the C array.
+// Kinks: the source branch a = (u_i + u_{i+1})/2 >= 0 at every interface and step (flux continuous, derivative not).
+// Step h = eps^(1/3) * 1 ~ 6.1e-6 for every domain below, so V1 points keep every |a| >= 10h ~ 6e-5.
+//  right-moving: u0 in [0.1, 1]. All a >= 0, u_i <- u_i - u_i^2/4 + u_{i-1}^2/4 stays in (0.09, 1] over 4 steps, so
+//                every predicate is >= 0.09 from its threshold (then arm everywhere).
+//  left-moving:  u0 in [-1, -0.1], the mirror image: every a <= -0.09 (else arm everywhere).
+//  Mixed hand point (N4 M6) {-0.4 x3, 0.8 x3}: both arms at every step, min |a| over the 4 steps = 0.0765 (by hand).
+//  Mixed hand point (N2 M4) {0.8, 0.6, -0.2, -0.6}: both arms at both steps, min |a| = 0.065 (by hand).
+// V2/V3 on the kink: {0.5, -0.5, ...} gives a = 0 at every interface (stationary, every step a tie, then arm);
+// the stationary shock {1, 1, 1, -1, -1, -1} has a = 0 exactly at both jumps.
+// Smallest instantiation N1 M1: ip = im = i (the periodic index aliasing case), F cancels, J = u^2; u = 0 is on the
+// predicate threshold (both arms give the same flux) and goes in V2/V3.
 
 template <int N, int M>
-auto forward() {
-    return [](auto... x) {
-        static_assert(sizeof...(x) == M);
-        using S = std::common_type_t<decltype(x)...>;
-        const S a[M] = {x...};
-        return burgers_steps<N, M>(a);
+struct burgers_case {
+    // Forward on double / long double / dual: pack the flat arguments into the array, call.
+    static constexpr auto f = [](auto... a) {
+        static_assert(sizeof...(a) == M);
+        using S = std::tuple_element_t<0, std::tuple<decltype(a)...>>;
+        const std::array<S, M> all{a...};
+        S u0[M];
+        for (int i = 0; i < M; ++i) u0[i] = all[i];
+        return burgers_steps<N, M>(u0);
     };
-}
 
-// Adjoint: the driver passes M ad<double>& cells then the ad<double>& output; pack the cells into the
-// array parameter and unpack afterwards (struct copies carry .v and .a both ways; test code only).
-template <int N, int M>
-auto adjoint() {
-    return [](auto&... a) {
+    // Adjoint: the same packing on ad<double> (struct copies carry .v and .a both ways; test code only).
+    static constexpr auto adj = [](auto&... a) {
         static_assert(sizeof...(a) == M + 1);
-        static_assert((std::is_same_v<std::remove_reference_t<decltype(a)>, aad::ad<double>> && ...));
-        aad::ad<double>* p[M + 1] = {&a...};
-        aad::ad<double> x[M];
-        for (int i = 0; i < M; ++i) x[i] = *p[i];
-        burgers_steps_adj<N, M>(x, *p[M]);
-        for (int i = 0; i < M; ++i) *p[i] = x[i];
+        aad::ad<double>* p[] = {&a...};
+        aad::ad<double> u0[M];
+        for (int i = 0; i < M; ++i) u0[i] = *p[i];
+        burgers_steps_adj<N, M>(u0, *p[M]);
+        for (int i = 0; i < M; ++i) *p[i] = u0[i];
     };
-}
 
-template <int M>
-aad::verify::spec<M> make_spec(const char* name, double lo, double hi,
-                               std::vector<std::array<double, M>> v1, std::vector<std::array<double, M>> v23) {
-    aad::verify::spec<M> s{name, {}, {}, {}};
-    for (int i = 0; i < M; ++i) s.domain[i] = {lo, hi};
-    s.v1_points = v1;
-    s.v23_points = v23;
+    static aad::verify::spec<std::size_t(M)> make_spec(const char* name, double lo, double hi) {
+        aad::verify::spec<std::size_t(M)> s{name, {}, {}, {}};
+        for (int i = 0; i < M; ++i) s.domain[i] = {lo, hi};
+        return s;
+    }
+};
+
+using case_46 = burgers_case<4, 6>;
+using case_24 = burgers_case<2, 4>;
+using case_11 = burgers_case<1, 1>;
+
+static aad::verify::spec<6> spec_right() {
+    auto s = case_46::make_spec("burgers_steps N4 M6 right-moving", 0.1, 1.0);
+    s.v1_points = {
+        {-0.4, -0.4, -0.4, 0.8, 0.8, 0.8},        // both arms every step, min |a| = 0.0765
+    };
+    s.v23_points = {
+        {0.5, -0.5, 0.5, -0.5, 0.5, -0.5},        // a = 0 at every interface, every step
+        {1.0, 1.0, 1.0, -1.0, -1.0, -1.0},        // stationary shock, a = 0 at both jumps
+        {-0.4, -0.4, -0.4, 0.8, 0.8, 0.8},
+        {0.7, 0.3, -0.4, -0.6, 0.2, 0.5},         // mixed signs
+    };
+    return s;
+}
+static aad::verify::spec<6> spec_left() {
+    return case_46::make_spec("burgers_steps N4 M6 left-moving", -1.0, -0.1);
+}
+static aad::verify::spec<4> spec_24() {
+    auto s = case_24::make_spec("burgers_steps N2 M4 right-moving", 0.1, 1.0);
+    s.v1_points = {
+        {0.8, 0.6, -0.2, -0.6},                   // both arms both steps, min |a| = 0.065
+    };
+    s.v23_points = {
+        {0.5, -0.5, 0.5, -0.5},                   // a = 0 at every interface
+        {0.8, 0.6, -0.2, -0.6},
+    };
+    return s;
+}
+static aad::verify::spec<1> spec_11() {
+    auto s = case_11::make_spec("burgers_steps N1 M1", -1.0, 1.0);
+    s.v23_points = {
+        {0.0},                                    // on the predicate threshold
+    };
     return s;
 }
 
-const aad::verify::spec<6> spec_pos6 = make_spec<6>(
-    "burgers_steps N=5 M=6 positive", 0.2, 0.9,
-    {{0.8, 0.6, -0.4, -0.8, -0.6, 0.4}, {0.7, -0.3, 0.7, -0.3, 0.7, -0.3}},
-    {{0.8, 0.6, -0.4, -0.8, -0.6, 0.4}, {0.5, -0.5, 0.5, -0.5, 0.5, -0.5}, {0.3, -0.3, 0.6, 0.7, 0.5, 0.4},
-     {0.0, 0.0, 0.0, 0.0, 0.0, 0.0}});
-const aad::verify::spec<6> spec_neg6 = make_spec<6>(
-    "burgers_steps N=5 M=6 negative", -0.9, -0.2,
-    {{-0.8, -0.4, 0.6, 0.8, 0.4, -0.6}, {-0.8, 0.3, -0.8, 0.3, -0.8, 0.3}},
-    {{-0.8, -0.4, 0.6, 0.8, 0.4, -0.6}, {-0.8, 0.3, -0.8, 0.3, -0.8, 0.3}});
-const aad::verify::spec<2> spec_pos2 = make_spec<2>(
-    "burgers_steps N=3 M=2 positive", 0.2, 0.9,
-    {{0.7, -0.3}, {-0.8, 0.3}},
-    {{0.7, -0.3}, {-0.8, 0.3}, {0.5, -0.5}});
-const aad::verify::spec<2> spec_neg2 = make_spec<2>("burgers_steps N=3 M=2 negative", -0.9, -0.2, {}, {});
-const aad::verify::spec<1> spec_1 = make_spec<1>(
-    "burgers_steps N=2 M=1", 0.2, 0.9, {{-0.5}}, {{-0.5}, {0.0}});
-
-}  // namespace
+static const auto s_right = spec_right();
+static const auto s_left  = spec_left();
+static const auto s_24    = spec_24();
+static const auto s_11    = spec_11();
 
 TEST_CASE("V1 finite difference: burgers_steps") {
-    ::aad::verify::v1(spec_pos6, forward<5, 6>(), adjoint<5, 6>());
-    ::aad::verify::v1(spec_neg6, forward<5, 6>(), adjoint<5, 6>());
-    ::aad::verify::v1(spec_pos2, forward<3, 2>(), adjoint<3, 2>());
-    ::aad::verify::v1(spec_neg2, forward<3, 2>(), adjoint<3, 2>());
-    ::aad::verify::v1(spec_1, forward<2, 1>(), adjoint<2, 1>());
+    ::aad::verify::v1(s_right, case_46::f, case_46::adj);
+    ::aad::verify::v1(s_left, case_46::f, case_46::adj);
+    ::aad::verify::v1(s_24, case_24::f, case_24::adj);
+    ::aad::verify::v1(s_11, case_11::f, case_11::adj);
 }
 TEST_CASE("V2 dot-product: burgers_steps") {
-    ::aad::verify::v2(spec_pos6, forward<5, 6>(), adjoint<5, 6>());
-    ::aad::verify::v2(spec_neg6, forward<5, 6>(), adjoint<5, 6>());
-    ::aad::verify::v2(spec_pos2, forward<3, 2>(), adjoint<3, 2>());
-    ::aad::verify::v2(spec_neg2, forward<3, 2>(), adjoint<3, 2>());
-    ::aad::verify::v2(spec_1, forward<2, 1>(), adjoint<2, 1>());
+    ::aad::verify::v2(s_right, case_46::f, case_46::adj);
+    ::aad::verify::v2(s_left, case_46::f, case_46::adj);
+    ::aad::verify::v2(s_24, case_24::f, case_24::adj);
+    ::aad::verify::v2(s_11, case_11::f, case_11::adj);
 }
 TEST_CASE("V3 contract: burgers_steps") {
-    ::aad::verify::v3(spec_pos6, forward<5, 6>(), adjoint<5, 6>());
-    ::aad::verify::v3(spec_neg6, forward<5, 6>(), adjoint<5, 6>());
-    ::aad::verify::v3(spec_pos2, forward<3, 2>(), adjoint<3, 2>());
-    ::aad::verify::v3(spec_neg2, forward<3, 2>(), adjoint<3, 2>());
-    ::aad::verify::v3(spec_1, forward<2, 1>(), adjoint<2, 1>());
+    ::aad::verify::v3(s_right, case_46::f, case_46::adj);
+    ::aad::verify::v3(s_left, case_46::f, case_46::adj);
+    ::aad::verify::v3(s_24, case_24::f, case_24::adj);
+    ::aad::verify::v3(s_11, case_11::f, case_11::adj);
 }

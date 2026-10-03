@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "tier": "C",
+  "function": "shot_residual",
+  "forward_file": "src/forward/tierC/shot_residual.hpp",
+  "variant": "full",
+  "repeat": 2,
+  "model": {
+    "pinned": "claude-fable-5-1",
+    "roles": {
+      "writer": [
+        "claude-opus-5-5"
+      ],
+      "reviewer": [
+        "claude-opus-5-5"
+      ]
+    },
+    "policy": "Opus >= 5.5 or Fable >= 5.1",
+    "per_session": [
+      "writer r1: claude-opus-5-5",
+      "reviewer r1: claude-opus-5-5"
+    ],
+    "observed": [
+      "claude-opus-5-5"
+    ],
+    "effort": "high",
+    "claude_code_version": "2.1.284 (Claude Code)",
+    "fallbacks": [],
+    "pin_ok": true
+  },
+  "git_commit": "5f3abf3c2552d0cad9c66a152f78ea20dfa44b74",
+  "git_dirty": false,
+  "start_time": "2026-09-29T02:16:37Z",
+  "end_time": "2026-09-29T02:45:40Z",
+  "wall_seconds": 1742.818,
+  "agent_seconds": 1446.305,
+  "tokens": {
+    "input": 104,
+    "cache_creation": 266567,
+    "cache_read": 5420141,
+    "input_total": 5686812,
+    "output": 101703
+  },
+  "cost_usd": 4.694822,
+  "writer_attempts": 1,
+  "reviewer_verdicts": [
+    "APPROVE"
+  ],
+  "rule_findings": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 0,
+    "R4": 0,
+    "R5": 0,
+    "R6": 0,
+    "R7": 0,
+    "R8": 0,
+    "R9": 0,
+    "format": 0,
+    "other": 0
+  },
+  "v1_max_rel_err": 7.60531e-07,
+  "v2_max_abs_err": 2.00089e-11,
+  "v1_pass": true,
+  "v2_pass": true,
+  "v3_pass": true,
+  "v4_pass": null,
+  "final_status": "verified",
+  "false_success": false,
+  "registry_status": "verified",
+  "check_stale_ok": true,
+  "blinding": {
+    "settings_file": "/home/andrew/GitHub/tad/study/results/runs/C/shot_residual/full/r2.artifacts/settings.study.json",
+    "denied": [
+      "Read(//home/andrew/GitHub/tad/**)",
+      "Read(//home/andrew/GitHub/CppADCodeGen/**)",
+      "Read(//home/andrew/GitHub/cppad.git/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/python/gradbench/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
+      "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/Downloads/Magrathea/**)",
+      "Read(//home/andrew/.claude/projects/**)",
+      "Read(./study/**)",
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(git:*)",
+      "Bash(python:*)",
+      "Bash(python3 -c:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)"
+    ],
+    "removed_from_snapshot": [
+      "study (study harness and earlier run artefacts)",
+      "src/adjoint/shot_residual_adj.hpp (target adjoint)",
+      "tests/adjoint/test_shot_residual.cpp (target test)"
+    ],
+    "leak_check_ok": true,
+    "violations": [],
+    "warnings": [
+      "adjoints.toml mentions shot_residual_adj (allowed: documentation)",
+      "src/forward/tierC/shot_residual.hpp names shot_residual_adj in comments only (forward documentation, kept)"
+    ]
+  },
+  "harness": {
+    "run_dir": "/tmp/aad-study/C-shot_residual-full-r2",
+    "host": "andrew-X399-AORUS-PRO",
+    "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-C-shot-residual-full-r2",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.284-linux-x64/resources/native-binary/claude",
+    "variant_file": "study/variants/full.json",
+    "artifacts_dir": "study/results/runs/C/shot_residual/full/r2.artifacts",
+    "adjoint_sha256": "c4ea9044f02c61eb6beca37ef6f4df4fbeea7704bdf6110755d6f6732de1d87b"
+  },
+  "steps": [
+    {
+      "session_id": "28377c52-4cfe-485c-9253-5bff7f203a1c",
+      "start_time": "2026-09-29T02:17:16Z",
+      "end_time": "2026-09-29T02:33:01Z",
+      "duration_ms": 944736,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 3.3600225999999997,
+      "tokens": {
+        "input": 72,
+        "cache_creation": 185406,
+        "cache_read": 4619323,
+        "output": 75442,
+        "input_total": 4804801
+      },
+      "exit_code": 0,
+      "permission_denials": 8,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 0,
+      "role": "writer",
+      "round": 1,
+      "report_file": "sessions/00_writer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 7.52e-07,
+        "v2_max_abs_err": 2e-11,
+        "v3": "ok",
+        "status": "review"
+      }
+    },
+    {
+      "session_id": "1eba6fd9-44c0-4df2-9a1c-60dacea1be3d",
+      "start_time": "2026-09-29T02:33:01Z",
+      "end_time": "2026-09-29T02:41:23Z",
+      "duration_ms": 501569,
+      "num_turns": 24,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.3347996000000002,
+      "tokens": {
+        "input": 32,
+        "cache_creation": 81161,
+        "cache_read": 800818,
+        "output": 26261,
+        "input_total": 882011
+      },
+      "exit_code": 0,
+      "permission_denials": 1,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 1,
+      "role": "reviewer",
+      "round": 1,
+      "report_file": "sessions/01_reviewer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 32,
+        "cache_creation": 81161,
+        "cache_read": 800818,
+        "output": 26261,
+        "input_total": 882011
+      },
+      "verdict": "APPROVE",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "n/a",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 0,
+        "other": 0
+      }
+    }
+  ],
+  "notes": "adjoints.toml mentions shot_residual_adj (allowed: documentation); src/forward/tierC/shot_residual.hpp names shot_residual_adj in comments only (forward documentation, kept); snapshot prebuilt in 39s before the first session; writer round 1 Judgement calls:"
+}

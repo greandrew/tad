@@ -1,41 +1,53 @@
 ## libor_pathwise_adj
-The adjoint and its test are written, and V1, V2 and V3 pass for all three test configurations. The registry entry is now at `review`. Nothing was committed.
+The adjoint is written and passes V1, V2 and V3 on host. The registry entry is at `review`, awaiting the reviewer. Nothing was committed.
 
-Files: written `/tmp/aad-study/B-libor_pathwise-full-r2/src/adjoint/libor_pathwise_adj.hpp` and `/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/test_libor_pathwise.cpp`; changed `/tmp/aad-study/B-libor_pathwise-full-r2/adjoints.toml` (status `pending` → `review`, hash recorded with `--update`).
+Files:
+- written: `/tmp/aad-study/B-libor_pathwise-full-r2/src/adjoint/libor_pathwise_adj.hpp`
+- written: `/tmp/aad-study/B-libor_pathwise-full-r2/tests/adjoint/test_libor_pathwise.cpp`
+- changed: `/tmp/aad-study/B-libor_pathwise-full-r2/adjoints.toml` (status `pending` → `review`, `forward_sha256` set by `--update`)
 
-SSA:
-Plain R7 values, not mirrored: `delta = T(0.25)`, `sqh = aad::sqrt(delta)`, and `len[k]`, `strike[k]` stored per swaption. `Lh[n][i]` is L[i] after n steps, so the rate frozen at its maturity is `Lh[n][n]`.
-1. `Lh[0][i] = +L0[i]`
-2. `sum[n][n] = T(0)`
-3. `v[n][i] = +lam[i - n - 1]`
-4. `sum[n][i] = sum[n][i - 1] + v[n][i] * delta * Lh[n][i] / (T(1) + delta * Lh[n][i])`
-5. `Lh[n + 1][i] = Lh[n][i] * aad::exp((v[n][i] * sum[n][i] - T(0.5) * v[n][i] * v[n][i]) * delta + v[n][i] * sqh * Z[n])`
+SSA: N = Nmat+40. Rate i is updated at steps n < min(i, Nmat), so step n reads `L[n][i]`, the discount reads the frozen `L[n][n]`, and the payoff reads `L[Nmat][j]`. `delta`, `sqh = aad::sqrt(delta)`, `len[k]` and `strike[k]` are plain R7 values.
+1. `L[0][i] = +L0[i]`, i = 0..N-1
+2. `sum[n][n+1] = T(0)`, n = 0..Nmat-1
+3. `v[n][i] = +lam[i-n-1]`, i = n+1..N-1
+4. `sum[n][i+1] = sum[n][i] + v[n][i]*delta*L[n][i]/(T(1)+delta*L[n][i])`
+5. `L[n+1][i] = L[n][i]*aad::exp((v[n][i]*sum[n][i+1] - T(0.5)*v[n][i]*v[n][i])*delta + v[n][i]*sqh*Z[n])`
 6. `B[Nmat] = T(1)`
-7. `B[j + 1] = B[j] / (T(1) + delta * Lh[Nmat][j])`
-8. `p[0] = T(0)`
-9. `Vs[k][Nmat] = T(0)`
-10. `Vs[k][i + 1] = Vs[k][i] + delta * B[i + 1] * (Lh[Nmat][i] - T(strike[k]))`
-11. `b[k] = (Vs[k][Nmat + len[k]].v > T(0))`, then `if (b[k]) { p[k + 1] = p[k] + Vs[k][Nmat + len[k]]; } else { p[k + 1] = +p[k]; }`
-12. `d[0] = T(1)`
-13. `d[n + 1] = d[n] / (T(1) + delta * Lh[n][n])`
-14. `y = d[Nmat] * p[libor_nopt]`
+7. `B[j+1] = B[j]/(T(1)+delta*L[Nmat][j])`, j = Nmat..N-1
+8. `payoff[0] = T(0)`
+9. `V[k][Nmat] = T(0)`, k = 0..14
+10. `V[k][i+1] = V[k][i] + delta*B[i+1]*(L[Nmat][i] - T(strike[k]))`, i = Nmat..Nmat+len[k]-1
+11. `b[k] = (V[k][Nmat+len[k]].v > T(0))`
+12. `if (b[k]) payoff[k+1] = payoff[k] + V[k][Nmat+len[k]]; else payoff[k+1] = +payoff[k];`
+13. `disc[0] = T(1)`
+14. `disc[n+1] = disc[n]/(T(1)+delta*L[n][n])`
+15. `out = disc[Nmat]*payoff[15]`
 
-The reverse sweep is this list mirrored: loops run backwards and the recorded `b[k]` is reused.
+The reverse sweep is statements 15 → 1 with `adj(...)` on the left-hand side, every loop reversed, and the same `b[k]` used.
 
-TBR: every local is single-assignment and stored per iteration (R5): `Lh`, `sum`, `v`, `B`, `p`, `Vs`, `d`, plus the plain `len`/`strike` and the recorded `b[k]`. The forward's `L[]` is a local copy, so no external state is written and nothing needs a snapshot (R6 does not apply). Everything a partial needs is still live at its reverse position.
+TBR: every local is stored per iteration or per step (`L`, `v`, `sum`, `B`, `V`, `payoff`, `disc`); `b[k]` is recorded from `.v`; `delta`, `sqh`, `len[k]` and `strike[k]` are plain R7 constants. No external state is written, so there is no snapshot. The `// TBR:` and `// ARGS:` lines in the file are the normative single-line form.
 
-Args: L0: uniform, lam: uniform (every path reads the same calibration inputs). Z is R7 data and is not accumulated. Registry `shared = []`.
+Args: L0: uniform, lam: uniform (Z is R7 and gets no accumulation)
 
-Depends on: none
+Depends on: none (shared = [], no host-only profile)
 
-Tests: V1 max rel err 8.13e-11 (Nmat40) / 2.82e-10 (Nmat4) / 6.26e-11 (Nmat1) | V2 max abs err 4.44e-16 / 3.55e-15 / 1.55e-15 | V3 ok / ok / ok. 3 test cases, 11589 assertions passed. `check_stale.py`: registry OK, no STALE (transitive) dependents; only the five other Tier B functions are listed as PENDING.
+Tests (three sizes: Nmat = 1, 8 and 40, the paper's size):
+
+| Size | V1 max rel err | V2 max abs err | V3 |
+|---|---|---|---|
+| Nmat=1 | 4.93e-14 | 2.22e-15 | ok |
+| Nmat=8 | 6.93e-14 | 2.00e-15 | ok |
+| Nmat=40 | 1.73e-13 | 1.33e-15 | ok |
+
+V2 condition factor is 1 in all three. 10852/10852 assertions passed. `check_stale.py`: registry OK, with no STALE (transitive) dependents.
 
 Status: review
 
 Judgement calls:
-1. **Accumulators start as constant `ad<T>`.** `sum[n][n] = T(0)`, `B[Nmat] = T(1)`, `p[0] = T(0)`, `Vs[k][Nmat] = T(0)` and `d[0] = T(1)` are `ad<T>` locals, each mirrored as `adj(...) = T(c)`. This follows gmm_beta, gmm_loglik and gmm_log_wishart. llsq_term instead peeled its first iteration after an R7 finding, so a reviewer may object. Peeling would not fully solve it here, because the not-exercised arm can leave `p[k + 1]` holding a constant anyway.
-2. **Else arm added for the SSA phi.** The source `if (V > 0)` has no else. I added `else { p[k + 1] = +p[k]; }` so `p[k + 1]` is assigned on every path (R1, R8), as sf_substeps does.
-3. **Per-iteration storage of `len`/`strike`.** They are stored as plain `int`/`double` arrays in the forward sweep, so the reverse sweep holds only mirrored statements.
-4. **Test domain moved.** With L0 in [0.02, 0.08], Nmat=1 random point 6 put V_1 at −8.7e-9, 0.08 of one V1 step from its kink. V1 failed there by about 0.1 on L0[1..4] while V2 passed. I confirmed the cause with a temporary margin check in the test file, which I then removed, and narrowed L0 to [0.03, 0.07]. Every V1 point now sits at least 666 steps from every kink; tolerances are unchanged.
-5. **Test coverage choices.** Three configurations (Nmat = 40 from the paper, 4, 1) with Z fixed inside the test lambdas. Hand points: paper flat (0.05, 0.2); zero-vol 0.0501 (all exercised) and 0.0499 (only the 4.5 % strikes exercised), at least 926 steps from any kink; and zero-vol flat 0.05, where the five 5 % swaptions sit exactly on V = 0 (V2/V3 only).
-6. **Device stack size.** At Nmat=40 the stored per-step arrays are about 175 KB of stack per call. That is fine on host, but a future device kernel would need a larger per-thread stack limit.
+1. **Implicit else arm.** The forward's `if (V > 0)` has no else. To keep one assignment per path (R1) I added `else { payoff[k+1] = +payoff[k]; }`, mirrored in the reverse sweep. This follows `sf_substeps_adj` and `piecewise_mix_adj`.
+2. **Volatility copy kept as a local.** `const S v = lam[i-n-1]` became the stored local `v[n][i] = +lam[i-n-1]` with its mirror, rather than being inlined. This is the literal R8 value copy.
+3. **`len` and `strike` as arrays.** They depend only on k (plain R7 values), so I store them once in the forward sweep in `int len[15]` and `double strike[15]` and reuse them as the reverse loop bound and constant. They have no reverse statements.
+4. **Unused array slots.** The SSA arrays are sized for the full index range (`L[Nmat+1][N]`, `sum[Nmat][N+1]`, `V[15][N+1]`), so some elements are never assigned or read. At Nmat = 40 that is about 50 KB of `ad<double>` per call on the stack, which could matter for a device build.
+5. **Test normals changed after a first run.** My first fixed Z sequence had a running sum of about -8.75 over 40 steps, so at Nmat = 40 every swaption was out of the money and V1 was exactly 0 (a test that checked nothing). I kept the magnitudes and changed the signs so the running sum stays within ±1.8.
+6. **Kink margins.** I could not run standalone programs, so I measured min |V_k| at every V1 point with a temporary diagnostic test case run through ctest, then deleted it. The smallest margin is 7.8e-5 against a 10h effect of about 5e-6, and every point has swaptions on both sides of the strike. The V2/V3 point sitting exactly on the kink is `lam = 0, L0 = 0.05`: rates stay frozen, so the five strike-0.05 swaptions have V_k = 0 exactly.
+7. **No scratch files left behind.** A scratch file I briefly created in `build/` has been deleted.

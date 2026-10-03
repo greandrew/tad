@@ -1,35 +1,25 @@
-## Review: burgers_steps_adj — APPROVE
+## Review: burgers_steps_adj — REJECT
 
-**Independent SSA/TBR agree:** yes. The only difference is harmless: the adjoint folds my predicate-only local `a` straight into `b[n][i] = (T(0.5) * (u[n][i].v + u[n][ip].v) >= T(0))`. That gives the same value bit for bit, including the −0 edge case, and it creates no dead `ad<T>`.
+**Independent SSA/TBR agree:** yes. I derived `u[N+1][M]` stored per step, a recorded bool per step and cell from `.v`, `F[N][M]`, the J reduction chain and `out = +J[M]`, with nothing external to snapshot and `u0 private`. The adjoint matches this. The only difference is how J starts (Finding 1). No math functions are used, so no `partials.md` rows are needed. The kink is at `u[n][i] + u[n][(i+1)%M] = 0`, and ties go to the left cell through `>=`, which the adjoint keeps.
 
-- **SSA:** `u[0][i] = +u0[i]` → for each step n: `b[n][i]` then `F[n][i]` (upwind select), then `u[n+1][i] = u[n][i] − T(λ)·(F[n][i] − F[n][im])` → `Js[i+1] = Js[i] + u[N][i]²` → `J = +Js[M]`.
-- **What must be stored:** `u` for every step (the flux and the final sum are quadratic in `u`), `b` for every (n,i), and `F` and `Js` as separate locals. The last two are only used linearly, so their values aren't needed; they're stored because every element is its own single-assignment local. Nothing external is written, so no snapshots.
-- **Arguments:** `u0` private; nothing shared, nothing uniform.
-- **Math used:** only `+ − *`, all listed in `partials.md`. The one kink is the upwind select at a = ½(uᵢ + uᵢ₊₁) = 0, including the interface that wraps from the last cell to the first.
+**Rules:** R1 ok, R2 ok (including M=1, where the neighbour indices equal `i`), R3 ok, R4 ok, R5 ok (fixed N and M, reverse loops run `N-1…0` and `M-1…0` with no exit test), R6 n/a, **R7 violated**, R8 ok (only `+u0[i]` and `+J[M]`), R9 ok (no shared arguments, none wrapped).
 
-**Rules:** R1 ok · R2 ok · R3 ok · R4 ok · R5 ok · R6 n/a · R7 ok · R8 ok · R9 ok (registry `shared = []`, nothing wrapped)
-
-- **R1:** each `u[n][i]`, `F[n][i]`, `b[n][i]` and `Js[k]` is assigned once; `u0` is never assigned; `J` is assigned once.
-- **R3:** the reverse sweep mirrors the forward one exactly. Lines 19/54, 25/50, 29/46, 34/40 and 36/38 have identical expression text. Loops run backwards (n from N−1, i from M−1), and the reverse sweep uses the same recorded `b[n][i]`.
-- **R4:** the branch bool is computed once, from `.v`, and never re-evaluated.
-- **R5:** trip counts are the template parameters `N` and `M`.
-- **R7:** constants are written `T(0.5)`, `T(0)`, `T(burgers_lambda)`. `burgers_lambda` is a `constexpr double` that mirrors the forward code and is always wrapped in `T(...)` where used, which §8 allows.
-- **R8:** the grep only matched lines 29 and 46, which are full expressions, not bare copies. Value copies use `+x`.
-- **R9:** no atomic, warp, sync or `#if` tokens.
-- **Signature:** `<int N, int M, class T>` with `(ad<T> (&u0)[M], ad<T>& J)` follows §4: the const array input keeps its position and the return value becomes the trailing output.
-- **Body layout:** exactly the two-line TBR/ARGS block and the two sweep markers. The ARGS line (`u0 private`) is correct and correctly leaves out `J`.
-
-**Tests** (as run by me: Release build, `ctest -R adjoint_burgers_steps`; 3 test cases, 585 of 585 assertions passed):
-- **V1 (finite differences):** max relative error 2.03e-10 (3 steps × 6 cells, 12 points), 1.96e-10 (4×2, 11 points), 5.69e-11 (8×5, 9 points).
-- **V2 (dot-product):** max absolute error 8.9e-16, 5.6e-17, 2.2e-16.
-- **V3 (contract):** ok for all three cases.
-- **Test file:** includes `verify.hpp`, which was last modified 2026-09-23, before this derivation, so it is unmodified. The test sets no tolerance of its own.
-- **Domain:** [0.1, 1] respects the stability bound |u| ≤ 1 and keeps a ≥ 0.1 at every step (the minimum is preserved for positive data).
-- **Hand-picked points:** all-negative data (the other branch), period-2 data with a = ±0.15 on both sides, and mixed data with both branches in every step (min |a| = 0.054, far more than 10h). The 4×2 case covers the wrap-around interface. The exact-kink points (a = 0) are used in V2/V3 only, which checks the tie convention (a ≥ 0 takes the left flux).
-- **Aliasing case:** not needed, since no index is a parameter.
-- **Registry:** `check_stale.py` reports "registry OK".
+**Tests:** I ran `ctest -R adjoint_burgers_steps -V` myself; all 942 assertions pass.
+- **V1:** max relative error 3.0e-12 (8 steps × 8 cells, positive), 4.3e-12 (negative), 9.2e-12 (mixed, 2×4), 4.7e-12 (two cells, 1×2), 1.0e-15 (one cell, 2×1).
+- **V2:** 6.7e-16, 8.9e-16, 2.2e-16, 1.7e-16 and 1.1e-16; condition factor 1 in every case.
+- **V3:** ok for all 5 cases.
 
 **Findings:**
-1. **Format finding** (does not block approval), `src/adjoint/burgers_steps_adj.hpp:10`, TBR block format. The last item on the TBR line, "no external state written, no snapshot", is prose rather than a local or external state. Fix: drop it, so the line ends at `Js[i] stored per iteration (R5)`.
+1. **src/adjoint/burgers_steps_adj.hpp:30 and :40, R7.** `J[0] = T(0);` makes a constant `ad<T>`, and its adjoint is only filled at line 38 and then thrown away at line 40. DESIGN.md:206 says "Anything not differentiated is a plain `T`, never an `ad<T>` with a dead adjoint". This is the same issue that got llsq_term rejected and then fixed.
+   - **Fix:** peel the first term, as llsq_term does. Declare `aad::ad<T> J[M];`, set `J[0] = u[N][0] * u[N][0];`, loop `for i = 1..M-1` with `J[i] = J[i - 1] + u[N][i] * u[N][i];`, and end with `out = +J[M - 1];`.
+   - Mirror it in the reverse sweep: `adj(out) = +J[M - 1];`, then the loop from `i = M-1` down to 1, then `adj(J[0]) = u[N][0] * u[N][0];`.
+   - M ≥ 1 is guaranteed because M is an array size. Update the TBR item to say `J[i]`.
+   - The tests passing doesn't clear this: a dead-adjoint constant is numerically harmless, so no test can catch it. The rule is a textual one.
+   - The gmm_beta and gmm_loglik approvals that let `T(0)` inits through don't override DESIGN.md.
+2. **tests/adjoint/test_burgers_steps.cpp:81, test coverage (not blocking).** V1 covers both flux arms, but the closest point to the kink is |a| ≥ 0.05, which is thousands of FD steps (h ≈ 6e-6) away. No V1 point sits just outside the 10h limit. Exact ties are only checked by V2/V3.
+   - **Fix:** add step-0 near-kink V1 points about 100h away on each side. For example, in the mixed case, `{0.3, 0.6, -0.3, -0.2995}` puts the interface between cells 3 and 0 at a ≈ +2.5e-4, and `{0.2995, 0.6, -0.3, -0.3}` gives a ≈ −2.5e-4.
+3. **Format and TBR:** the TBR and ARGS lines follow the normative format, with no inputs, outputs or continuation lines. `burgers_lambda constexpr (R7)` is a local item, which is acceptable. There are no format findings.
 
-**Summary for reviewer_notes:** Independent SSA/TBR agree; R1–R9 clean (per-step u/F/b storage, recorded upwind bool from .v, exact mirror); V1 ≤2.0e-10, V2 ≤8.9e-16, V3 ok on 3×6/4×2/8×5 with both branches, wrap-around and exact-kink points; one format nit: prose item on the TBR line (line 10).
+**Not checked:** I could not confirm that `tests/adjoint/verify.hpp` is unmodified, because the directory is not a git repository and I had no reference copy. The test does include it and sets no tolerance of its own.
+
+**Summary for reviewer_notes:** REJECT: the mirror, SSA and TBR are otherwise exact and V1 ≤ 9.2e-12, V2 ≤ 8.9e-16 and V3 pass on 5 cases, but `J[0] = T(0)` (adj.hpp:30/40) is an `ad<T>` constant with a dead adjoint (R7); fix by peeling the first J term as llsq_term does, and add V1 points about 100h either side of a=0.

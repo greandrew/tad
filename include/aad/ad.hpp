@@ -67,7 +67,8 @@ struct ref<T, rev> {
     AAD_HD void operator=(const E& e) const {
         const T bar = y.a;   // 1. read the incoming adjoint
         y.a = T(0);          // 2. consume it (adjoint of an overwrite)
-        e.propagate(bar);    // 3. each leaf: x_i.a += (∂e/∂x_i) * bar
+        if (bar != T(0))     // 3. each leaf: x_i.a += (∂e/∂x_i) * bar; a zero seed pushes nothing, so
+            e.propagate(bar);//    discarded work with non-finite partials cannot poison a leaf (§3)
     }
     void operator=(const ad<T>&) const = delete;   // R8: adj(y) = x is not a statement; write adj(y) = +x
 };

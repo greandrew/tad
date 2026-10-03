@@ -1,19 +1,71 @@
 ## roe_flux_adj
-Files: `/tmp/aad-study/B-roe_flux-full-r3/src/adjoint/roe_flux_adj.hpp` (new), `/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/test_roe_flux.cpp` (new), `/tmp/aad-study/B-roe_flux-full-r3/adjoints.toml` (the roe_flux entry changed from `pending` to `review`; its hash was set by `check_stale.py --update roe_flux`, `a036d713d235…`)
-SSA: 1 `rL = +qL[0]`; 2 `uL = +qL[1]`; 3 `pL = +qL[2]`; 4 `rR = +qR[0]`; 5 `uR = +qR[1]`; 6 `pR = +qR[2]`; 7 `EL`; 8 `ER`; 9 `HL`; 10 `HR`; 11 `wL = sqrt(rL)`; 12 `wR = sqrt(rR)`; 13 `ut`; 14 `Ht`; 15 `ct`; 16 `rt`; 17 `l1 = ut - ct`; 18 `l2 = +ut`; 19 `l3 = ut + ct`; 20 `dr`; 21 `du`; 22 `dp`; 23 `a1`; 24 `a2`; 25 `a3`; 26 `delta = T(roe_eps)*ct`; 27 `b1 = (abs(l1.v) >= delta.v)`, then `s1 = abs(l1)` or `(l1*l1 + delta*delta)/(T(2)*delta)`; 28 `s2 = abs(l2)`; 29 `b3 = (abs(l3.v) >= delta.v)`, then `s3` with the same two arms; 30 `w1`; 31 `w2`; 32 `w3`; 33 `F[0]`; 34 `F[1]`; 35 `F[2]`. The reverse sweep is statements 35 to 1, with the `b3` and `b1` blocks mirrored on the recorded bools.
-TBR: every local (stmts 1–32) is SSA and never overwritten, so all are live at their reverse position with no storage. `b1` and `b3` are each recorded once from `.v` (R4). `F[0..2]` are pure output slots, written once and never read, so there is no snapshot. There is no external state.
-Args: qL: private, qR: private, F: private (registry `shared = []`)
-Depends on: none
-Tests: V1 max rel err 7.39664e-11 (13 points, 3 outputs) | V2 max abs err 8.43076e-16 | V3 ok
+Files: written `/tmp/aad-study/B-roe_flux-full-r3/src/adjoint/roe_flux_adj.hpp` and `/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/test_roe_flux.cpp`; changed `/tmp/aad-study/B-roe_flux-full-r3/adjoints.toml` (the `roe_flux` entry went from `pending` to `review`, and `--update` set its `forward_sha256` to `a036d713…`).
+
+SSA:
+1. `roe_gamma = 1.4` (R7, constexpr)
+2. `roe_eps = 0.2` (R7, constexpr)
+3. `rL = +qL[0]`
+4. `uL = +qL[1]`
+5. `pL = +qL[2]`
+6. `rR = +qR[0]`
+7. `uR = +qR[1]`
+8. `pR = +qR[2]`
+9. `EL = pL/T(γ-1) + T(0.5)·rL·uL·uL`
+10. `ER` (same form as 9, right state)
+11. `HL = (EL+pL)/rL`
+12. `HR = (ER+pR)/rR`
+13. `wL = sqrt(rL)`
+14. `wR = sqrt(rR)`
+15. `ut = (wL·uL + wR·uR)/(wL+wR)`
+16. `Ht = (wL·HL + wR·HR)/(wL+wR)`
+17. `ct = sqrt(T(γ-1)·(Ht − T(0.5)·ut·ut))`
+18. `rt = wL·wR`
+19. `l1 = ut − ct`
+20. `l2 = +ut`
+21. `l3 = ut + ct`
+22. `dr = rR − rL`
+23. `du = uR − uL`
+24. `dp = pR − pL`
+25. `a1`
+26. `a2`
+27. `a3`
+28. `delta = T(roe_eps)·ct`
+29. `b1 = (abs(l1.v) >= delta.v)`
+30. `s1` = `abs(l1)` if `b1`, else `(l1·l1 + delta·delta)/(T(2)·delta)`
+31. `s2 = abs(l2)`
+32. `b2 = (abs(l3.v) >= delta.v)`
+33. `s3`, the same branch form as 30 on `l3` and `b2`
+34. `w1 = s1·a1`
+35. `w2 = s2·a2`
+36. `w3 = s3·a3`
+37. `F[0]`
+38. `F[1]`
+39. `F[2]`
+
+Statements 25–27 and 37–39 copy the forward's text with `S` changed to `T`. The reverse sweep runs 39 down to 3, with the `b2` and `b1` arms mirrored as blocks.
+
+TBR:
+- Every local (statements 3–36) is single-assignment and still live when the reverse sweep reads it.
+- `b1` and `b2` are recorded once from `.v` (R4).
+- `F[0..2]` are pure output slots, written once and never read, so they need no snapshot.
+- No external state, no loops, and no snapshots were needed.
+
+Args: qL: private, qR: private, F: private (no shared or uniform arguments; registry `shared = []`).
+
+Depends on: none (no calls to registered functions).
+
+Tests: V1 max rel err 1.35208e-09 (16 points, 3 outputs) | V2 max abs err 1.11022e-15 (condition factor 1) | V3 ok. `adjoint_roe_flux` passes, the full `adjoint_` suite passes (36/36), and `check_stale.py` reports "registry OK" with no STALE (transitive) dependents.
+
 Status: review
+
 Judgement calls:
-- **Local constants.** The forward's `constexpr double roe_gamma = 1.4; roe_eps = 0.2;` are kept as local constexpr scalars at the top of the forward sweep (R7, §8). Constants are written `T(roe_gamma - 1.0)`, not `T(0.4)`, so the forward text and the values match bitwise. They are not mirrored because they are not assignments.
-- **Named copies.** The forward's named copies (`const S rL = qL[0];` …, `const S l2 = ut;`) became `+x` value-copy statements (R8), each mirrored. This follows the `ode_rk4_step` precedent. The alternative would have been to substitute them away.
-- **Signature.** The adjoint signature drops `const` on `qL`/`qR`, giving `ad<T> (&)[3]` because their adjoints accumulate. This is the `ba_reproj` precedent.
-- **Test point margins.** Python was denied permission, so I could not check the branch margins with a script. I derived them by hand from the Roe formulas; they are written in the test's header comment.
-  - At random points every predicate is at least 0.1 from its threshold, which is more than 10h.
-  - The hand points reach the entropy-fix arm of `b1` (fix1, about 0.23 from the flip), the fix arm of `b3` (fix3), `ut < 0`, and `l1 > 0`.
-  - The `ut == 0` point and the `|l1| ≈ delta` point are in V2/V3 only.
-- **Remaining pending entries.** `check_stale.py` prints "registry OK" with no STALE (transitive) entries. The only PENDING entries are burgers_steps, lorenz_rk4, stencil_inplace, libor_pathwise and piecewise_mix.
+1. **Const array inputs.** The forward takes `const S (&qL)[3]` and `const S (&qR)[3]`. The adjoint takes them as non-const `ad<T> (&)[3]` (never assigned), following the precedent of `hydro_rhs_adj`, because leaves must bind as `ad<T>&`.
+2. **Copies of the inputs.** The forward's `const S rL = qL[0];` and the other five copies became the SSA locals `+qL[k]` / `+qR[k]` (R8), with mirrored `adj(rL) = +qL[0];` and so on. I kept them rather than inlining `qL[k]`, so the text mirrors the forward.
+3. **Harten switches treated as kinks.** At `|l| = δ` the functions `s1`/`s3` have a continuous first derivative but a jumping second derivative, so I treated the `b1`/`b2` flips as kinks for V1.
+   - The random domain (ρ, p in [0.8, 1.2], u in [0.2, 0.6]) keeps every predicate about 0.17 or more from its flip and keeps `ut` at least 0.2 away from 0.
+   - V1 hand points sit 3.4e-3 to 6.6e-3 from each flip, on both sides and for both waves (about 50 times the predicate's 10h). Other V1 points cover the transonic fix arms, `ut < 0`, and a Sod-like jump with `ut = 0.05`.
+   - V2/V3 points sit on the kinks: Sod with `ut = 0` exactly, and equal states with `|l| = δ` up to rounding.
+   - I checked these margins by hand, because the permission settings blocked running ad hoc Python.
+4. **Test harness.** There is no scalar return value, so the test uses the `_io` drivers with a flat 9-argument list: `qL`, `qR` as pure inputs, then `F` with mask true. This follows the `ring_fractions`/`hydro_rhs` tests.
 
 Nothing was committed.

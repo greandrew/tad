@@ -1,0 +1,379 @@
+$ cmake --build build -j
+[  2%] Built target adjoint_attenuate
+[  6%] Built target adjoint_ba_reproj
+[  6%] Built target test_core
+[  8%] Built target adjoint_chain
+[ 11%] Built target test_math
+[ 12%] Built target adjoint_burgers_steps
+[ 14%] Built target adjoint_ba_weight
+[ 16%] Built target adjoint_eos_press
+[ 20%] Built target adjoint_clamp_pow
+[ 21%] Built target adjoint_debye3
+[ 22%] Built target adjoint_exponential_tail
+[ 25%] Built target adjoint_f_example
+[ 27%] Built target adjoint_gmm_beta
+[ 31%] Built target adjoint_gmm_loglik
+[ 31%] Built target adjoint_gmm_log_wishart
+[ 33%] Built target adjoint_lambert_w
+[ 35%] Built target adjoint_lambert_w_host
+[ 37%] Built target adjoint_mode8_loglik
+[ 39%] Built target adjoint_libor_pathwise
+[ 43%] Built target adjoint_llsq_term
+[ 43%] Built target adjoint_lorenz_rk4
+[ 50%] Built target adjoint_ode_rk4_step
+[ 50%] Built target adjoint_poly
+[ 50%] Built target adjoint_piecewise_mix
+[ 52%] Built target adjoint_rational
+[ 54%] Built target adjoint_ring_fractions
+[ 56%] Built target adjoint_rkf45_hnew
+[ 60%] Built target adjoint_roe_flux
+[ 60%] Built target adjoint_stencil_inplace
+[ 62%] Built target adjoint_sf_substeps
+[ 66%] Built target primal_burgers_steps
+[ 66%] Built target primal_debye3
+[ 68%] Built target primal_eos_dTdm
+[ 72%] Built target primal_eos_dP
+[ 75%] Built target primal_eos_press
+[ 79%] Built target primal_hydro_rhs
+[ 79%] Built target primal_evolve_step
+[ 79%] Built target primal_eos_density
+[ 82%] Built target primal_libor_pathwise
+[ 84%] Built target primal_mode8_loglik
+[ 85%] Built target primal_integrate_layer
+[ 87%] Built target primal_lorenz_rk4
+[ 89%] Built target primal_rkf45_step
+[ 92%] Built target primal_rkf45_hnew
+[ 96%] Built target primal_roe_flux
+[ 97%] Built target primal_piecewise_mix
+[ 98%] Built target primal_stencil_inplace
+[100%] Built target primal_shot_residual
+
+$ adjoint_mode8_loglik -tc='V1 finite difference: *'
+r <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 0.000236901 )
+  logged: V1 mode8_loglik tight point 3 component 1 x=0.960036 fd=-236.901 ad=-236.901 tangent rounding r=5.68434e-14
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.84217e-14 <= 0.000144967 )
+  logged: V1 mode8_loglik tight point 4 component 0 x=0.621836 fd=144.967 ad=144.967 tangent rounding r=2.84217e-14
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 9.7492e-05 )
+  logged: V1 mode8_loglik tight point 4 component 1 x=0.936476 fd=-97.492 ad=-97.492 tangent rounding r=1.42109e-14
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.84217e-14 <= 4.63276e-05 )
+  logged: V1 mode8_loglik tight point 5 component 0 x=0.714423 fd=-46.3276 ad=-46.3276 tangent rounding r=2.13163e-14
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.68434e-14 <= 0.000347744 )
+  logged: V1 mode8_loglik tight point 5 component 1 x=0.978769 fd=-347.744 ad=-347.744 tangent rounding r=5.68434e-14
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.68434e-14 <= 0.000164275 )
+  logged: V1 mode8_loglik tight point 6 component 0 x=0.612491 fd=164.275 ad=164.275 tangent rounding r=2.84217e-14
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.13687e-13 <= 0.000329494 )
+  logged: V1 mode8_loglik tight point 6 component 1 x=0.975684 fd=-329.494 ad=-329.494 tangent rounding r=5.68434e-14
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.13687e-13 <= 0.000168545 )
+  logged: V1 mode8_loglik tight point 7 component 0 x=0.773576 fd=-168.545 ad=-168.545 tangent rounding r=2.84217e-14
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 0.000450904 )
+  logged: V1 mode8_loglik tight point 7 component 1 x=0.996203 fd=-450.904 ad=-450.904 tangent rounding r=1.13687e-13
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 mode8_loglik tight point 8 component 0 x=0.692 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 mode8_loglik tight point 8 component 1 x=0.92 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 2.5e-06 )
+  logged: V1 mode8_loglik tight point 9 component 0 x=0.692 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.84217e-14 <= 0.000153846 )
+  logged: V1 mode8_loglik tight point 9 component 1 x=0.946 fd=-153.846 ad=-153.846 tangent rounding r=0
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 6.81818e-05 )
+  logged: V1 mode8_loglik tight point 10 component 0 x=0.659 fd=68.1818 ad=68.1818 tangent rounding r=1.42109e-14
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.125e-06 )
+  logged: V1 mode8_loglik tight point 10 component 1 x=0.92 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.42109e-13 <= 0.000181818 )
+  logged: V1 mode8_loglik tight point 11 component 0 x=0.78 fd=-181.818 ad=-181.818 tangent rounding r=5.68434e-14
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 0.000307692 )
+  logged: V1 mode8_loglik tight point 11 component 1 x=0.868 fd=307.692 ad=307.692 tangent rounding r=0
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.55271e-15 <= 1.36364e-05 )
+  logged: V1 mode8_loglik tight point 12 component 0 x=0.6854 fd=13.6364 ad=13.6364 tangent rounding r=3.55271e-15
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 5.38462e-05 )
+  logged: V1 mode8_loglik tight point 12 component 1 x=0.9291 fd=-53.8462 ad=-53.8462 tangent rounding r=7.10543e-15
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:170: MESSAGE: V1 max rel err 7.81597e-16 (mode8_loglik tight, 13 points)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 78 | 78 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_mode8_loglik -tc='V2 dot-product: *'
+dot>=0.113206 tangent rounding d=2.77556e-17
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 7.76835e-12 )
+  logged: V2 mode8_loglik super-Earth point 6 <ybar,ydot>=-7.76835 <xbar,xdot>=-7.76835 tangent rounding d=2.28666e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 7.80325e-12 )
+  logged: V2 mode8_loglik super-Earth point 7 <ybar,ydot>=7.80325 <xbar,xdot>=7.80325 tangent rounding d=2.27643e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 mode8_loglik super-Earth point 8 <ybar,ydot>=-0 <xbar,xdot>=0 tangent rounding d=0
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 2.36656e-12 )
+  logged: V2 mode8_loglik super-Earth point 9 <ybar,ydot>=2.36656 <xbar,xdot>=2.36656 tangent rounding d=1.87652e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 mode8_loglik super-Earth point 10 <ybar,ydot>=0.159278 <xbar,xdot>=0.159278 tangent rounding d=2.77556e-17
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 6.1314e-12 )
+  logged: V2 mode8_loglik super-Earth point 11 <ybar,ydot>=6.1314 <xbar,xdot>=6.1314 tangent rounding d=1.44857e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 mode8_loglik super-Earth point 12 <ybar,ydot>=-0.841493 <xbar,xdot>=-0.841493 tangent rounding d=3.33067e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 1.77636e-15 (mode8_loglik super-Earth, condition factor 1)
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.77636e-15 <= 8.1736e-12 )
+  logged: V2 mode8_loglik tight point 0 <ybar,ydot>=8.1736 <xbar,xdot>=8.1736 tangent rounding d=8.69314e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.77636e-15 <= 9.13712e-12 )
+  logged: V2 mode8_loglik tight point 1 <ybar,ydot>=-9.13712 <xbar,xdot>=-9.13712 tangent rounding d=3.88822e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 7.40555e-11 )
+  logged: V2 mode8_loglik tight point 2 <ybar,ydot>=74.0555 <xbar,xdot>=74.0555 tangent rounding d=1.91895e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.14907e-12 )
+  logged: V2 mode8_loglik tight point 3 <ybar,ydot>=-1.14907 <xbar,xdot>=-1.14907 tangent rounding d=1.15943e-15
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.55271e-15 <= 9.7861e-12 )
+  logged: V2 mode8_loglik tight point 4 <ybar,ydot>=-9.7861 <xbar,xdot>=-9.7861 tangent rounding d=5.44555e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.84217e-14 <= 1.70044e-10 )
+  logged: V2 mode8_loglik tight point 5 <ybar,ydot>=-170.044 <xbar,xdot>=-170.044 tangent rounding d=1.67144e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 5.07251e-11 )
+  logged: V2 mode8_loglik tight point 6 <ybar,ydot>=-50.7251 <xbar,xdot>=-50.7251 tangent rounding d=7.00386e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.42109e-14 <= 7.00527e-11 )
+  logged: V2 mode8_loglik tight point 7 <ybar,ydot>=70.0527 <xbar,xdot>=70.0527 tangent rounding d=2.0286e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 mode8_loglik tight point 8 <ybar,ydot>=0 <xbar,xdot>=0 tangent rounding d=0
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 1.8843e-12 )
+  logged: V2 mode8_loglik tight point 9 <ybar,ydot>=1.8843 <xbar,xdot>=1.8843 tangent rounding d=1.17839e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.55271e-15 <= 2.47831e-11 )
+  logged: V2 mode8_loglik tight point 10 <ybar,ydot>=24.7831 <xbar,xdot>=24.7831 tangent rounding d=2.86705e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.42109e-14 <= 6.57423e-11 )
+  logged: V2 mode8_loglik tight point 11 <ybar,ydot>=-65.7423 <xbar,xdot>=-65.7423 tangent rounding d=2.1616e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1.98683e-11 )
+  logged: V2 mode8_loglik tight point 12 <ybar,ydot>=-19.8683 <xbar,xdot>=-19.8683 tangent rounding d=1.78813e-16
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 2.84217e-14 (mode8_loglik tight, condition factor 1)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 39 | 39 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_mode8_loglik -tc='V3 contract: *'
+ight point 9 ybar=-0.718034
+          y.v=-2 f(x)=-2
+          input 1
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik tight point 9 ybar=-0.718034
+          y.v=-2 f(x)=-2
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik tight point 9 ybar=-0.718034
+          y.v=-2 f(x)=-2
+          input 0 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik tight point 9 ybar=-0.718034
+          y.v=-2 f(x)=-2
+          input 1 xbar1=110.467 xbar2=220.934
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:234: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik tight point 10 ybar=0.656781
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:238: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik tight point 10 ybar=0.656781
+          y.v=-1.125 f(x)=-1.125
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik tight point 10 ybar=0.656781
+          y.v=-1.125 f(x)=-1.125
+          input 0
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik tight point 10 ybar=0.656781
+          y.v=-1.125 f(x)=-1.125
+          input 1
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik tight point 10 ybar=0.656781
+          y.v=-1.125 f(x)=-1.125
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik tight point 10 ybar=0.656781
+          y.v=-1.125 f(x)=-1.125
+          input 0 xbar1=44.7805 xbar2=89.561
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik tight point 10 ybar=0.656781
+          y.v=-1.125 f(x)=-1.125
+          input 1 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:234: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik tight point 11 ybar=0.573145
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:238: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik tight point 11 ybar=0.573145
+          y.v=-16 f(x)=-16
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik tight point 11 ybar=0.573145
+          y.v=-16 f(x)=-16
+          input 0
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik tight point 11 ybar=0.573145
+          y.v=-16 f(x)=-16
+          input 1
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik tight point 11 ybar=0.573145
+          y.v=-16 f(x)=-16
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik tight point 11 ybar=0.573145
+          y.v=-16 f(x)=-16
+          input 0 xbar1=-104.208 xbar2=-208.416
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik tight point 11 ybar=0.573145
+          y.v=-16 f(x)=-16
+          input 1 xbar1=176.352 xbar2=352.705
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:234: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik tight point 12 ybar=0.520911
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:238: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik tight point 12 ybar=0.520911
+          y.v=-0.29 f(x)=-0.29
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik tight point 12 ybar=0.520911
+          y.v=-0.29 f(x)=-0.29
+          input 0
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik tight point 12 ybar=0.520911
+          y.v=-0.29 f(x)=-0.29
+          input 1
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik tight point 12 ybar=0.520911
+          y.v=-0.29 f(x)=-0.29
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik tight point 12 ybar=0.520911
+          y.v=-0.29 f(x)=-0.29
+          input 0 xbar1=7.10334 xbar2=14.2067
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 mode8_loglik tight point 12 ybar=0.520911
+          y.v=-0.29 f(x)=-0.29
+          input 1 xbar1=-28.0491 xbar2=-56.0982
+
+/tmp/aad-study/C-mode8_loglik-full-r3/tests/adjoint/verify.hpp:261: MESSAGE: V3 ok (mode8_loglik tight)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 273 | 273 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: eos_dP (adjoint not derived yet)
+PENDING: eos_density (adjoint not derived yet)
+PENDING: eos_dTdm (adjoint not derived yet)
+PENDING: hydro_rhs (adjoint not derived yet)
+PENDING: rkf45_step (adjoint not derived yet)
+PENDING: evolve_step (adjoint not derived yet)
+PENDING: integrate_layer (adjoint not derived yet)
+PENDING: shot_residual (adjoint not derived yet)
+registry OK

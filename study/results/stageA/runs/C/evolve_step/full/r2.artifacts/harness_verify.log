@@ -1,0 +1,351 @@
+$ cmake --build build -j
+[  2%] Built target adjoint_ba_reproj
+[  6%] Built target test_core
+[  7%] Built target test_math
+[  7%] Built target adjoint_attenuate
+[ 12%] Built target adjoint_burgers_steps
+[ 12%] Built target adjoint_eos_dP
+[ 16%] Built target adjoint_chain
+[ 16%] Built target adjoint_clamp_pow
+[ 19%] Built target adjoint_eos_dTdm
+[ 19%] Built target adjoint_ba_weight
+[ 21%] Built target adjoint_eos_density
+[ 23%] Built target adjoint_debye3
+[ 25%] Built target adjoint_eos_press
+[ 28%] Built target adjoint_f_example
+[ 28%] Built target adjoint_evolve_step
+[ 29%] Built target adjoint_exponential_tail
+[ 31%] Built target adjoint_gmm_log_wishart
+[ 33%] Built target adjoint_gmm_loglik
+[ 37%] Built target adjoint_gmm_beta
+[ 37%] Built target adjoint_hydro_rhs
+[ 39%] Built target adjoint_llsq_term
+[ 41%] Built target adjoint_lambert_w
+[ 42%] Built target adjoint_libor_pathwise
+[ 44%] Built target adjoint_lambert_w_host
+[ 46%] Built target adjoint_lorenz_rk4
+[ 48%] Built target adjoint_mode8_loglik
+[ 49%] Built target adjoint_ode_rk4_step
+[ 51%] Built target adjoint_piecewise_mix
+[ 55%] Built target adjoint_ring_fractions
+[ 55%] Built target adjoint_poly
+[ 59%] Built target adjoint_rkf45_hnew
+[ 59%] Built target adjoint_rational
+[ 61%] Built target adjoint_sf_substeps
+[ 64%] Built target adjoint_roe_flux
+[ 66%] Built target adjoint_stencil_inplace
+[ 69%] Built target primal_debye3
+[ 69%] Built target primal_burgers_steps
+[ 71%] Built target primal_eos_dP
+[ 71%] Built target adjoint_rkf45_step
+[ 75%] Built target primal_eos_dTdm
+[ 75%] Built target primal_eos_press
+[ 77%] Built target primal_eos_density
+[ 79%] Built target primal_evolve_step
+[ 80%] Built target primal_hydro_rhs
+[ 84%] Built target primal_integrate_layer
+[ 84%] Built target primal_lorenz_rk4
+[ 86%] Built target primal_libor_pathwise
+[ 88%] Built target primal_mode8_loglik
+[ 90%] Built target primal_rkf45_hnew
+[ 91%] Built target primal_piecewise_mix
+[ 93%] Built target primal_rkf45_step
+[ 95%] Built target primal_roe_flux
+[ 97%] Built target primal_stencil_inplace
+[100%] Built target primal_shot_residual
+
+$ adjoint_evolve_step -tc='V1 finite difference: *'
+es: CHECK( 0 <= 1.6354e-05 )
+  logged: V1 evolve_step attempt badfunc reuse0 Fe hcp in point 7 output 18 component 1 x=0.404148 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 8.46856e-12 <= 6.69861e-06 )
+  logged: V1 evolve_step attempt badfunc reuse0 Fe hcp in point 7 output 18 component 2 x=1.65297 fd=1.44556 ad=1.44556 tangent rounding r=4.44089e-16
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 6.91225e-13 <= 3.5649e-06 )
+  logged: V1 evolve_step attempt badfunc reuse0 Fe hcp in point 7 output 18 component 3 x=1.04093 fd=-0.104942 ad=-0.104942 tangent rounding r=4.16334e-17
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 evolve_step attempt badfunc reuse0 Fe hcp in point 7 output 18 component 4 x=1261.99 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 evolve_step attempt badfunc reuse0 Fe hcp in point 7 output 18 component 5 x=30.5244 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 2.20178e-06 )
+  logged: V1 evolve_step attempt badfunc reuse0 Fe hcp in point 7 output 18 component 6 x=1.31464 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 evolve_step attempt badfunc reuse0 Fe hcp in point 7 output 18 component 7 x=-14.5306 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 2.51974e-06 )
+  logged: V1 evolve_step attempt badfunc reuse0 Fe hcp in point 7 output 18 component 8 x=-1.73925 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 evolve_step attempt badfunc reuse0 Fe hcp in point 7 output 18 component 9 x=5.06234 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.0056e-05 )
+  logged: V1 evolve_step attempt badfunc reuse0 Fe hcp in point 7 output 18 component 10 x=0.932412 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.21847e-05 )
+  logged: V1 evolve_step attempt badfunc reuse0 Fe hcp in point 7 output 18 component 11 x=0.0560726 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.21847e-05 )
+  logged: V1 evolve_step attempt badfunc reuse0 Fe hcp in point 7 output 18 component 12 x=0.620097 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.21847e-05 )
+  logged: V1 evolve_step attempt badfunc reuse0 Fe hcp in point 7 output 18 component 13 x=0.373363 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.21847e-05 )
+  logged: V1 evolve_step attempt badfunc reuse0 Fe hcp in point 7 output 18 component 14 x=0.0804346 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.21847e-05 )
+  logged: V1 evolve_step attempt badfunc reuse0 Fe hcp in point 7 output 18 component 15 x=0.878509 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.21847e-05 )
+  logged: V1 evolve_step attempt badfunc reuse0 Fe hcp in point 7 output 18 component 16 x=0.0145057 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.21847e-05 )
+  logged: V1 evolve_step attempt badfunc reuse0 Fe hcp in point 7 output 18 component 17 x=0.0834204 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.21847e-05 )
+  logged: V1 evolve_step attempt badfunc reuse0 Fe hcp in point 7 output 18 component 18 x=0.0128613 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:352: MESSAGE: V1 max rel err 9.56572e-12 (evolve_step attempt badfunc reuse0 Fe hcp in, 8 points, 5 outputs)
+
+===============================================================================
+[doctest] test cases:     1 |     1 passed | 0 failed | 2 skipped
+[doctest] assertions: 12312 | 12312 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_evolve_step -tc='V2 dot-product: *'
+HECK( 0 <= 1e-12 )
+  logged: V2 evolve_step start badfunc Fe hcp in point 6 <ybar,ydot>=0.564781 <xbar,xdot>=0.564781 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step start badfunc Fe hcp in point 7 <ybar,ydot>=0.986819 <xbar,xdot>=0.986819 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step start badfunc Fe hcp in point 8 <ybar,ydot>=0.955811 <xbar,xdot>=0.955811 tangent rounding d=1.11022e-16
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 1.11022e-16 (evolve_step start badfunc Fe hcp in, condition factor 1)
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.1661e-12 )
+  logged: V2 evolve_step attempt badfunc reuse1 Fe hcp in point 0 <ybar,ydot>=-1.1661 <xbar,xdot>=-1.1661 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step attempt badfunc reuse1 Fe hcp in point 1 <ybar,ydot>=-0.566317 <xbar,xdot>=-0.566317 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step attempt badfunc reuse1 Fe hcp in point 2 <ybar,ydot>=-0.644638 <xbar,xdot>=-0.644638 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step attempt badfunc reuse1 Fe hcp in point 3 <ybar,ydot>=0.252634 <xbar,xdot>=0.252634 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step attempt badfunc reuse1 Fe hcp in point 4 <ybar,ydot>=0.442277 <xbar,xdot>=0.442277 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step attempt badfunc reuse1 Fe hcp in point 5 <ybar,ydot>=0.523616 <xbar,xdot>=0.523616 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step attempt badfunc reuse1 Fe hcp in point 6 <ybar,ydot>=0.0417286 <xbar,xdot>=0.0417286 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1.18904e-12 )
+  logged: V2 evolve_step attempt badfunc reuse1 Fe hcp in point 7 <ybar,ydot>=1.18904 <xbar,xdot>=1.18904 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 2.22045e-16 (evolve_step attempt badfunc reuse1 Fe hcp in, condition factor 1)
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.77556e-17 <= 1e-12 )
+  logged: V2 evolve_step attempt badfunc reuse0 Fe hcp in point 0 <ybar,ydot>=-0.05218 <xbar,xdot>=-0.05218 tangent rounding d=4.16334e-17
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 evolve_step attempt badfunc reuse0 Fe hcp in point 1 <ybar,ydot>=0.512182 <xbar,xdot>=0.512182 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step attempt badfunc reuse0 Fe hcp in point 2 <ybar,ydot>=0.630127 <xbar,xdot>=0.630127 tangent rounding d=3.33067e-16
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step attempt badfunc reuse0 Fe hcp in point 3 <ybar,ydot>=-0.0812965 <xbar,xdot>=-0.0812965 tangent rounding d=5.55112e-17
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 evolve_step attempt badfunc reuse0 Fe hcp in point 4 <ybar,ydot>=0.373885 <xbar,xdot>=0.373885 tangent rounding d=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.02694e-12 )
+  logged: V2 evolve_step attempt badfunc reuse0 Fe hcp in point 5 <ybar,ydot>=1.02694 <xbar,xdot>=1.02694 tangent rounding d=6.48657e-16
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.77556e-17 <= 1e-12 )
+  logged: V2 evolve_step attempt badfunc reuse0 Fe hcp in point 6 <ybar,ydot>=-0.137191 <xbar,xdot>=-0.137191 tangent rounding d=2.77556e-17
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 evolve_step attempt badfunc reuse0 Fe hcp in point 7 <ybar,ydot>=0.443332 <xbar,xdot>=0.443332 tangent rounding d=2.22045e-16
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 2.22045e-16 (evolve_step attempt badfunc reuse0 Fe hcp in, condition factor 1)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 91 | 91 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_evolve_step -tc='V3 contract: *'
+      slot 14 io=false .v=0.0804346 expected=0.0804346
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step attempt badfunc reuse0 Fe hcp in point 7
+          slot 15 io=false .v=0.878509 expected=0.878509
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step attempt badfunc reuse0 Fe hcp in point 7
+          slot 16 io=false .v=0.0145057 expected=0.0145057
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step attempt badfunc reuse0 Fe hcp in point 7
+          slot 17 io=true .v=2.02721 expected=2.02721
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step attempt badfunc reuse0 Fe hcp in point 7
+          slot 18 io=true .v=12.1847 expected=12.1847
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step attempt badfunc reuse0 Fe hcp in point 7
+          slot 0 io=false xbar1=-0.612045 xbar2=-1.22409
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step attempt badfunc reuse0 Fe hcp in point 7
+          slot 1 io=false xbar1=-0.839009 xbar2=-1.67802
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step attempt badfunc reuse0 Fe hcp in point 7
+          slot 2 io=false xbar1=2.06651 xbar2=4.13303
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step attempt badfunc reuse0 Fe hcp in point 7
+          slot 3 io=false xbar1=0.547267 xbar2=1.09453
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step attempt badfunc reuse0 Fe hcp in point 7
+          slot 4 io=false xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step attempt badfunc reuse0 Fe hcp in point 7
+          slot 5 io=false xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step attempt badfunc reuse0 Fe hcp in point 7
+          slot 6 io=false xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step attempt badfunc reuse0 Fe hcp in point 7
+          slot 7 io=false xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step attempt badfunc reuse0 Fe hcp in point 7
+          slot 8 io=false xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step attempt badfunc reuse0 Fe hcp in point 7
+          slot 9 io=false xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step attempt badfunc reuse0 Fe hcp in point 7
+          slot 10 io=false xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step attempt badfunc reuse0 Fe hcp in point 7
+          slot 11 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step attempt badfunc reuse0 Fe hcp in point 7
+          slot 12 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step attempt badfunc reuse0 Fe hcp in point 7
+          slot 13 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step attempt badfunc reuse0 Fe hcp in point 7
+          slot 14 io=false xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step attempt badfunc reuse0 Fe hcp in point 7
+          slot 15 io=false xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step attempt badfunc reuse0 Fe hcp in point 7
+          slot 16 io=false xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step attempt badfunc reuse0 Fe hcp in point 7
+          slot 17 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 evolve_step attempt badfunc reuse0 Fe hcp in point 7
+          slot 18 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-evolve_step-full-r2/tests/adjoint/verify.hpp:443: MESSAGE: V3 ok (evolve_step attempt badfunc reuse0 Fe hcp in)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 3458 | 3458 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: integrate_layer (adjoint not derived yet)
+PENDING: shot_residual (adjoint not derived yet)
+registry OK

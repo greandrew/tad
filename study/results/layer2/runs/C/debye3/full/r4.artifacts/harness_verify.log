@@ -1,0 +1,398 @@
+$ cmake --build build -j
+[  5%] Built target adjoint_ba_reproj
+[  5%] Built target test_math
+[  7%] Built target adjoint_attenuate
+[ 10%] Built target adjoint_burgers_steps
+[ 14%] Built target adjoint_clamp_pow
+[ 14%] Built target adjoint_ba_weight
+[ 15%] Built target test_core
+[ 17%] Built target adjoint_debye3
+[ 20%] Built target adjoint_chain
+[ 24%] Built target adjoint_exponential_tail
+[ 24%] Built target adjoint_f_example
+[ 27%] Built target adjoint_gmm_beta
+[ 30%] Built target adjoint_lambert_w
+[ 32%] Built target adjoint_gmm_loglik
+[ 35%] Built target adjoint_lambert_w_host
+[ 35%] Built target adjoint_gmm_log_wishart
+[ 40%] Built target adjoint_llsq_term
+[ 42%] Built target adjoint_libor_pathwise
+[ 42%] Built target adjoint_ode_rk4_step
+[ 45%] Built target adjoint_lorenz_rk4
+[ 47%] Built target adjoint_poly
+[ 48%] Built target adjoint_piecewise_mix
+[ 51%] Built target adjoint_ring_fractions
+[ 54%] Built target adjoint_roe_flux
+[ 56%] Built target adjoint_rational
+[ 58%] Built target adjoint_sf_substeps
+[ 60%] Built target adjoint_stencil_inplace
+[ 62%] Built target primal_burgers_steps
+[ 64%] Built target primal_eos_density
+[ 66%] Built target primal_debye3
+[ 70%] Built target primal_eos_dTdm
+[ 72%] Built target primal_evolve_step
+[ 75%] Built target primal_hydro_rhs
+[ 80%] Built target primal_eos_dP_fd
+[ 80%] Built target primal_mode8_loglik
+[ 80%] Built target primal_eos_press
+[ 84%] Built target primal_integrate_layer
+[ 85%] Built target primal_libor_pathwise
+[ 86%] Built target primal_lorenz_rk4
+[ 88%] Built target primal_rkf45_hnew
+[ 91%] Built target primal_roe_flux
+[ 96%] Built target primal_piecewise_mix
+[ 97%] Built target primal_rkf45_step
+[ 97%] Built target primal_stencil_inplace
+[100%] Built target primal_shot_residual
+
+$ adjoint_debye3 -tc='V1 finite difference: *'
+= 1e-06 )
+  logged: V1 debye3 asymptotic point 2 component 0 x=366.176 fd=-3.2508e-09 ad=-3.2508e-09
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.4455e-18 <= 1e-06 )
+  logged: V1 debye3 asymptotic point 3 component 0 x=367.346 fd=-3.20959e-09 ad=-3.20959e-09
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.95742e-19 <= 1e-06 )
+  logged: V1 debye3 asymptotic point 4 component 0 x=512.961 fd=-8.44137e-10 ad=-8.44137e-10
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 7.53164e-18 <= 1e-06 )
+  logged: V1 debye3 asymptotic point 5 component 0 x=279.313 fd=-9.60253e-09 ad=-9.60253e-09
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.89339e-19 <= 1e-06 )
+  logged: V1 debye3 asymptotic point 6 component 0 x=516.768 fd=-8.19535e-10 ad=-8.19535e-10
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.60162e-19 <= 1e-06 )
+  logged: V1 debye3 asymptotic point 7 component 0 x=531.49 fd=-7.32439e-10 ad=-7.32439e-10
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.78903e-12 <= 1e-06 )
+  logged: V1 debye3 asymptotic point 8 component 0 x=35.5 fd=-3.67991e-05 ad=-3.67991e-05
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 3.58087e-15 <= 1e-06 )
+  logged: V1 debye3 asymptotic point 9 component 0 x=100 fd=-5.84455e-07 ad=-5.84455e-07
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 8.78431e-19 <= 1e-06 )
+  logged: V1 debye3 asymptotic point 10 component 0 x=400 fd=-2.28303e-09 ad=-2.28303e-09
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.90753e-20 <= 1e-06 )
+  logged: V1 debye3 asymptotic point 11 component 0 x=708 fd=-2.32604e-10 ad=-2.32604e-10
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:118: MESSAGE: V1 max rel err 1.78903e-12 (debye3 asymptotic, 12 points)
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 9.58282e-21 <= 1e-06 )
+  logged: V1 debye3 tail point 0 component 0 x=944.366 fd=-7.34835e-11 ad=-7.34835e-11
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.05678e-20 <= 1e-06 )
+  logged: V1 debye3 tail point 1 component 0 x=940.035 fd=-7.48471e-11 ad=-7.48471e-11
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.3436e-20 <= 1e-06 )
+  logged: V1 debye3 tail point 2 component 0 x=821.834 fd=-1.28119e-10 ad=-1.28119e-10
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 9.16034e-21 <= 1e-06 )
+  logged: V1 debye3 tail point 3 component 0 x=960.703 fd=-6.8611e-11 ad=-6.8611e-11
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.0049e-20 <= 1e-06 )
+  logged: V1 debye3 tail point 4 component 0 x=945.709 fd=-7.30668e-11 ad=-7.30668e-11
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 3.68342e-20 <= 1e-06 )
+  logged: V1 debye3 tail point 5 component 0 x=761.711 fd=-1.73616e-10 ad=-1.73616e-10
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.31421e-20 <= 1e-06 )
+  logged: V1 debye3 tail point 6 component 0 x=903.464 fd=-8.77216e-11 ad=-8.77216e-11
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 7.46425e-21 <= 1e-06 )
+  logged: V1 debye3 tail point 7 component 0 x=995.199 fd=-5.95813e-11 ad=-5.95813e-11
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 5.59327e-20 <= 1e-06 )
+  logged: V1 debye3 tail point 8 component 0 x=708.5 fd=-2.31948e-10 ad=-2.31948e-10
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.71552e-20 <= 1e-06 )
+  logged: V1 debye3 tail point 9 component 0 x=800 fd=-1.42689e-10 ad=-1.42689e-10
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 7.05272e-21 <= 1e-06 )
+  logged: V1 debye3 tail point 10 component 0 x=1000 fd=-5.84455e-11 ad=-5.84455e-11
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:118: MESSAGE: V1 max rel err 5.59327e-20 (debye3 tail, 11 points)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 50 | 50 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_debye3 -tc='V2 dot-product: *'
+9289e-08
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 4.1359e-25 <= 1e-12 )
+  logged: V2 debye3 asymptotic point 2 <ybar,ydot>=-9.21803e-10 <xbar,xdot>=-9.21803e-10
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 debye3 asymptotic point 3 <ybar,ydot>=4.46082e-10 <xbar,xdot>=4.46082e-10
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 3.23117e-27 <= 1e-12 )
+  logged: V2 debye3 asymptotic point 4 <ybar,ydot>=-2.47772e-11 <xbar,xdot>=-2.47772e-11
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 8.27181e-25 <= 1e-12 )
+  logged: V2 debye3 asymptotic point 5 <ybar,ydot>=-5.13997e-09 <xbar,xdot>=-5.13997e-09
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 debye3 asymptotic point 6 <ybar,ydot>=-3.60578e-12 <xbar,xdot>=-3.60578e-12
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 debye3 asymptotic point 7 <ybar,ydot>=-2.435e-10 <xbar,xdot>=-2.435e-10
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.69407e-21 <= 1e-12 )
+  logged: V2 debye3 asymptotic point 8 <ybar,ydot>=-1.13314e-05 <xbar,xdot>=-1.13314e-05
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 debye3 asymptotic point 9 <ybar,ydot>=3.48573e-06 <xbar,xdot>=3.48573e-06
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 6.61744e-24 <= 1e-12 )
+  logged: V2 debye3 asymptotic point 10 <ybar,ydot>=-2.65456e-08 <xbar,xdot>=-2.65456e-08
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 6.46235e-27 <= 1e-12 )
+  logged: V2 debye3 asymptotic point 11 <ybar,ydot>=-1.77633e-11 <xbar,xdot>=-1.77633e-11
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.61559e-27 <= 1e-12 )
+  logged: V2 debye3 asymptotic point 12 <ybar,ydot>=-1.37049e-11 <xbar,xdot>=-1.37049e-11
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:145: MESSAGE: V2 max abs err 1.69407e-21 (debye3 asymptotic)
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 debye3 tail point 0 <ybar,ydot>=4.96453e-12 <xbar,xdot>=4.96453e-12
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 6.46235e-27 <= 1e-12 )
+  logged: V2 debye3 tail point 1 <ybar,ydot>=-2.96272e-11 <xbar,xdot>=-2.96272e-11
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 6.46235e-27 <= 1e-12 )
+  logged: V2 debye3 tail point 2 <ybar,ydot>=4.29239e-11 <xbar,xdot>=4.29239e-11
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 6.46235e-27 <= 1e-12 )
+  logged: V2 debye3 tail point 3 <ybar,ydot>=4.72886e-11 <xbar,xdot>=4.72886e-11
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 debye3 tail point 4 <ybar,ydot>=-1.35741e-11 <xbar,xdot>=-1.35741e-11
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.29247e-26 <= 1e-12 )
+  logged: V2 debye3 tail point 5 <ybar,ydot>=-4.75599e-11 <xbar,xdot>=-4.75599e-11
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 debye3 tail point 6 <ybar,ydot>=-2.96499e-11 <xbar,xdot>=-2.96499e-11
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 4.03897e-28 <= 1e-12 )
+  logged: V2 debye3 tail point 7 <ybar,ydot>=-3.26655e-12 <xbar,xdot>=-3.26655e-12
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 8.07794e-28 <= 1e-12 )
+  logged: V2 debye3 tail point 8 <ybar,ydot>=5.45211e-12 <xbar,xdot>=5.45211e-12
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 debye3 tail point 9 <ybar,ydot>=-5.73356e-12 <xbar,xdot>=-5.73356e-12
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 debye3 tail point 10 <ybar,ydot>=-7.98221e-12 <xbar,xdot>=-7.98221e-12
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 debye3 tail point 11 <ybar,ydot>=6.58779e-17 <xbar,xdot>=6.58779e-17
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:145: MESSAGE: V2 max abs err 1.29247e-26 (debye3 tail)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 53 | 53 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_debye3 -tc='V3 contract: *'
+f(x)=2.64178e-08
+          input 0 xbar1=6.28818e-11 xbar2=1.25764e-10
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:168: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 7 ybar=-0.619186
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:172: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 7 ybar=-0.619186
+          y.v=1.97651e-08 f(x)=1.97651e-08
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 7 ybar=-0.619186
+          y.v=1.97651e-08 f(x)=1.97651e-08
+          input 0
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:186: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 7 ybar=-0.619186
+          y.v=1.97651e-08 f(x)=1.97651e-08
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 7 ybar=-0.619186
+          y.v=1.97651e-08 f(x)=1.97651e-08
+          input 0 xbar1=3.68919e-11 xbar2=7.37839e-11
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:168: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 8 ybar=-0.791152
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:172: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 8 ybar=-0.791152
+          y.v=5.48025e-08 f(x)=5.48025e-08
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 8 ybar=-0.791152
+          y.v=5.48025e-08 f(x)=5.48025e-08
+          input 0
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:186: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 8 ybar=-0.791152
+          y.v=5.48025e-08 f(x)=5.48025e-08
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 8 ybar=-0.791152
+          y.v=5.48025e-08 f(x)=5.48025e-08
+          input 0 xbar1=1.83614e-10 xbar2=3.67228e-10
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:168: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 9 ybar=-0.655152
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:172: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 9 ybar=-0.655152
+          y.v=5.47785e-08 f(x)=5.47785e-08
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 9 ybar=-0.655152
+          y.v=5.47785e-08 f(x)=5.47785e-08
+          input 0
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:186: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 9 ybar=-0.655152
+          y.v=5.47785e-08 f(x)=5.47785e-08
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 9 ybar=-0.655152
+          y.v=5.47785e-08 f(x)=5.47785e-08
+          input 0 xbar1=1.51961e-10 xbar2=3.03923e-10
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:168: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 10 ybar=-0.855184
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:172: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 10 ybar=-0.855184
+          y.v=1.94818e-08 f(x)=1.94818e-08
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 10 ybar=-0.855184
+          y.v=1.94818e-08 f(x)=1.94818e-08
+          input 0
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:186: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 10 ybar=-0.855184
+          y.v=1.94818e-08 f(x)=1.94818e-08
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 10 ybar=-0.855184
+          y.v=1.94818e-08 f(x)=1.94818e-08
+          input 0 xbar1=4.99816e-11 xbar2=9.99632e-11
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:168: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 11 ybar=-0.899337
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:172: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 11 ybar=-0.899337
+          y.v=1.94818e-11 f(x)=1.94818e-11
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 11 ybar=-0.899337
+          y.v=1.94818e-11 f(x)=1.94818e-11
+          input 0
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:186: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 11 ybar=-0.899337
+          y.v=1.94818e-11 f(x)=1.94818e-11
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 debye3 tail point 11 ybar=-0.899337
+          y.v=1.94818e-11 f(x)=1.94818e-11
+          input 0 xbar1=5.25622e-15 xbar2=1.05124e-14
+
+/tmp/aad-study/C-debye3-full-r4/tests/adjoint/verify.hpp:195: MESSAGE: V3 ok (debye3 tail)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 265 | 265 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: eos_press (adjoint not derived yet)
+PENDING: eos_dP_fd (adjoint not derived yet)
+PENDING: eos_density (adjoint not derived yet)
+PENDING: eos_dTdm (adjoint not derived yet)
+PENDING: hydro_rhs (adjoint not derived yet)
+PENDING: rkf45_step (adjoint not derived yet)
+PENDING: rkf45_hnew (adjoint not derived yet)
+PENDING: evolve_step (adjoint not derived yet)
+PENDING: integrate_layer (adjoint not derived yet)
+PENDING: shot_residual (adjoint not derived yet)
+PENDING: mode8_loglik (adjoint not derived yet)
+registry OK

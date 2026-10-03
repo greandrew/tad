@@ -1,0 +1,359 @@
+$ cmake --build build -j
+[  2%] Built target test_core
+[  4%] Built target test_math
+[  5%] Built target adjoint_attenuate
+[  9%] Built target adjoint_eos_dP
+[  9%] Built target adjoint_ba_reproj
+[ 10%] Built target adjoint_chain
+[ 13%] Built target adjoint_ba_weight
+[ 14%] Built target adjoint_burgers_steps
+[ 16%] Built target adjoint_debye3
+[ 19%] Built target adjoint_eos_dTdm
+[ 19%] Built target adjoint_clamp_pow
+[ 21%] Built target adjoint_eos_press
+[ 24%] Built target adjoint_exponential_tail
+[ 26%] Built target adjoint_gmm_log_wishart
+[ 28%] Built target adjoint_f_example
+[ 29%] Built target adjoint_evolve_step
+[ 31%] Built target adjoint_gmm_beta
+[ 32%] Built target adjoint_hydro_rhs
+[ 35%] Built target adjoint_integrate_layer
+[ 37%] Built target adjoint_eos_density
+[ 37%] Built target adjoint_gmm_loglik
+[ 41%] Built target adjoint_lambert_w
+[ 42%] Built target adjoint_lambert_w_host
+[ 41%] Built target adjoint_libor_pathwise
+[ 44%] Built target adjoint_llsq_term
+[ 46%] Built target adjoint_mode8_loglik
+[ 50%] Built target adjoint_lorenz_rk4
+[ 50%] Built target adjoint_ode_rk4_step
+[ 52%] Built target adjoint_piecewise_mix
+[ 54%] Built target adjoint_rational
+[ 56%] Built target adjoint_rkf45_hnew
+[ 57%] Built target adjoint_rkf45_step
+[ 59%] Built target adjoint_ring_fractions
+[ 61%] Built target adjoint_poly
+[ 62%] Built target adjoint_roe_flux
+[ 64%] Built target adjoint_sf_substeps
+[ 68%] Built target primal_debye3
+[ 68%] Built target adjoint_shot_residual
+[ 70%] Built target primal_burgers_steps
+[ 72%] Built target adjoint_stencil_inplace
+[ 73%] Built target primal_eos_dP
+[ 74%] Built target primal_eos_dTdm
+[ 77%] Built target primal_eos_press
+[ 78%] Built target primal_eos_density
+[ 81%] Built target primal_integrate_layer
+[ 81%] Built target primal_evolve_step
+[ 83%] Built target primal_libor_pathwise
+[ 85%] Built target primal_hydro_rhs
+[ 89%] Built target primal_roe_flux
+[ 89%] Built target primal_lorenz_rk4
+[ 89%] Built target primal_mode8_loglik
+[ 93%] Built target primal_piecewise_mix
+[ 93%] Built target primal_rkf45_hnew
+[ 97%] Built target primal_shot_residual
+[ 97%] Built target primal_rkf45_step
+[100%] Built target primal_stencil_inplace
+
+$ adjoint_shot_residual -tc='V1 finite difference: *'
+ests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual extrapolation point 7 output 5 component 6 x=0.0483351 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual extrapolation point 7 output 5 component 7 x=0.210801 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 8.24262e-07 <= 6.55156e-06 )
+  logged: V1 shot_residual extrapolation point 7 output 6 component 0 x=1.16844 fd=6.55156 ad=6.55156 tangent rounding r=7.99361e-15
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.6075e-11 <= 1e-06 )
+  logged: V1 shot_residual extrapolation point 7 output 6 component 1 x=0.986669 fd=0.811058 ad=0.811058 tangent rounding r=2.88658e-15
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.61359e-14 <= 1e-06 )
+  logged: V1 shot_residual extrapolation point 7 output 6 component 2 x=1.19351 fd=0.00129728 ad=0.00129728 tangent rounding r=3.14007e-15
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.23792e-07 <= 2.95232e-06 )
+  logged: V1 shot_residual extrapolation point 7 output 6 component 3 x=0.995342 fd=-2.95232 ad=-2.95232 tangent rounding r=6.66134e-15
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 4.68906e-10 <= 1e-06 )
+  logged: V1 shot_residual extrapolation point 7 output 6 component 4 x=0.314415 fd=0.966723 ad=0.966723 tangent rounding r=3.55271e-15
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual extrapolation point 7 output 6 component 5 x=0.491184 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual extrapolation point 7 output 6 component 6 x=0.0483351 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual extrapolation point 7 output 6 component 7 x=0.210801 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.21344e-07 <= 1.6723e-06 )
+  logged: V1 shot_residual extrapolation point 7 output 7 component 0 x=1.16844 fd=1.6723 ad=1.6723 tangent rounding r=3.9968e-15
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 6.477e-12 <= 1e-06 )
+  logged: V1 shot_residual extrapolation point 7 output 7 component 1 x=0.986669 fd=0.0839865 ad=0.0839865 tangent rounding r=5.41234e-16
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.98592e-12 <= 1e-06 )
+  logged: V1 shot_residual extrapolation point 7 output 7 component 2 x=1.19351 fd=0.41858 ad=0.41858 tangent rounding r=2.77556e-16
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 6.39263e-08 <= 1e-06 )
+  logged: V1 shot_residual extrapolation point 7 output 7 component 3 x=0.995342 fd=-0.755752 ad=-0.755752 tangent rounding r=7.77156e-16
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.96057e-10 <= 1e-06 )
+  logged: V1 shot_residual extrapolation point 7 output 7 component 4 x=0.314415 fd=0.202885 ad=0.202885 tangent rounding r=2.77556e-16
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual extrapolation point 7 output 7 component 5 x=0.491184 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual extrapolation point 7 output 7 component 6 x=0.0483351 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 shot_residual extrapolation point 7 output 7 component 7 x=0.210801 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:352: MESSAGE: V1 max rel err 5.14562e-07 (shot_residual extrapolation, 8 points, 3 outputs)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 648 | 648 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_shot_residual -tc='V2 dot-product: *'
+/verify.hpp:395: ERROR: CHECK( err <= bound * scale ) is NOT correct!
+  values: CHECK( nan <= 4.40691e-05 )
+  logged: V2 shot_residual core point 15 <ybar,ydot>=-4.40691e+07 <xbar,xdot>=nan tangent rounding d=3.71945e-15
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 1.34186e-11 (shot_residual core, condition factor 34.3613)
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.77316e-15 <= 2.39582e-12 )
+  logged: V2 shot_residual mantle point 0 <ybar,ydot>=2.39582 <xbar,xdot>=2.39582 tangent rounding d=5.5608e-16
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.06581e-14 <= 2.93185e-12 )
+  logged: V2 shot_residual mantle point 1 <ybar,ydot>=2.93185 <xbar,xdot>=2.93185 tangent rounding d=1.36324e-15
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.9968e-15 <= 2.73708e-12 )
+  logged: V2 shot_residual mantle point 2 <ybar,ydot>=-2.73708 <xbar,xdot>=-2.73708 tangent rounding d=1.62249e-15
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.77316e-15 <= 2.01573e-12 )
+  logged: V2 shot_residual mantle point 3 <ybar,ydot>=2.01573 <xbar,xdot>=2.01573 tangent rounding d=1.10156e-15
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.10862e-15 <= 2.90236e-12 )
+  logged: V2 shot_residual mantle point 4 <ybar,ydot>=-2.90236 <xbar,xdot>=-2.90236 tangent rounding d=6.12039e-16
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.23273e-16 <= 1e-12 )
+  logged: V2 shot_residual mantle point 5 <ybar,ydot>=0.0582081 <xbar,xdot>=0.0582081 tangent rounding d=7.28584e-16
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-14 <= 3.35622e-12 )
+  logged: V2 shot_residual mantle point 6 <ybar,ydot>=3.35622 <xbar,xdot>=3.35622 tangent rounding d=1.85246e-15
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6.66134e-15 <= 2.53908e-12 )
+  logged: V2 shot_residual mantle point 7 <ybar,ydot>=2.53908 <xbar,xdot>=2.53908 tangent rounding d=8.74508e-16
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 1.11022e-14 (shot_residual mantle, condition factor 1)
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-15 <= 1.61865e-12 )
+  logged: V2 shot_residual extrapolation point 0 <ybar,ydot>=1.61865 <xbar,xdot>=1.61865 tangent rounding d=1.09743e-15
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.77636e-15 <= 1.00249e-12 )
+  logged: V2 shot_residual extrapolation point 1 <ybar,ydot>=-1.00249 <xbar,xdot>=-1.00249 tangent rounding d=3.5439e-15
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.32667e-17 <= 1e-12 )
+  logged: V2 shot_residual extrapolation point 2 <ybar,ydot>=0.155587 <xbar,xdot>=0.155587 tangent rounding d=1.38778e-16
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 1e-12 )
+  logged: V2 shot_residual extrapolation point 3 <ybar,ydot>=-0.429051 <xbar,xdot>=-0.429051 tangent rounding d=5.55112e-16
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.88738e-15 <= 1e-12 )
+  logged: V2 shot_residual extrapolation point 4 <ybar,ydot>=-0.835348 <xbar,xdot>=-0.835348 tangent rounding d=1.11022e-15
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.33227e-15 <= 1.35302e-12 )
+  logged: V2 shot_residual extrapolation point 5 <ybar,ydot>=-1.35302 <xbar,xdot>=-1.35302 tangent rounding d=1.14877e-15
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.55271e-15 <= 3.83598e-12 )
+  logged: V2 shot_residual extrapolation point 6 <ybar,ydot>=3.83598 <xbar,xdot>=3.83598 tangent rounding d=8.10387e-16
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.10862e-15 <= 1e-12 )
+  logged: V2 shot_residual extrapolation point 7 <ybar,ydot>=0.549222 <xbar,xdot>=0.549222 tangent rounding d=1.33227e-15
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.63425e-13 <= 4.54994e-11 )
+  logged: V2 shot_residual extrapolation point 8 <ybar,ydot>=-45.4994 <xbar,xdot>=-45.4994 tangent rounding d=3.12331e-15
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.82077e-11 <= 1.83266e-08 )
+  logged: V2 shot_residual extrapolation point 9 <ybar,ydot>=18326.6 <xbar,xdot>=18326.6 tangent rounding d=3.97016e-15
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 5.82077e-11 (shot_residual extrapolation, condition factor 1)
+
+===============================================================================
+[doctest] test cases:  1 |  0 passed | 1 failed | 2 skipped
+[doctest] assertions: 34 | 32 passed | 2 failed |
+[doctest] Status: FAILURE!
+
+$ adjoint_shot_residual -tc='V3 contract: *'
+: V3 shot_residual extrapolation point 8
+          slot 7 io=true .v=-0.479462 expected=-0.479462
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual extrapolation point 8
+          slot 0 io=false xbar1=-8.64841 xbar2=-17.2968
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual extrapolation point 8
+          slot 1 io=false xbar1=97.7162 xbar2=195.432
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual extrapolation point 8
+          slot 2 io=false xbar1=30.9965 xbar2=61.993
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual extrapolation point 8
+          slot 3 io=false xbar1=1.65771 xbar2=3.31543
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual extrapolation point 8
+          slot 4 io=false xbar1=-1.61919 xbar2=-3.23839
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual extrapolation point 8
+          slot 5 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual extrapolation point 8
+          slot 6 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual extrapolation point 8
+          slot 7 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual extrapolation point 9
+          slot 0 io=false .v=1.16933 expected=1.16933
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual extrapolation point 9
+          slot 1 io=false .v=0.0493825 expected=0.0493825
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual extrapolation point 9
+          slot 2 io=false .v=1.19147 expected=1.19147
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual extrapolation point 9
+          slot 3 io=false .v=1 expected=1
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual extrapolation point 9
+          slot 4 io=false .v=0.325 expected=0.325
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual extrapolation point 9
+          slot 5 io=true .v=0.0664303 expected=0.0664303
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual extrapolation point 9
+          slot 6 io=true .v=-5.64877 expected=-5.64877
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual extrapolation point 9
+          slot 7 io=true .v=-9.64169 expected=-9.64169
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual extrapolation point 9
+          slot 0 io=false xbar1=-24.7144 xbar2=-49.4288
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual extrapolation point 9
+          slot 1 io=false xbar1=-42154.8 xbar2=-84309.7
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual extrapolation point 9
+          slot 2 io=false xbar1=-21620.4 xbar2=-43240.7
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual extrapolation point 9
+          slot 3 io=false xbar1=83.5283 xbar2=167.057
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual extrapolation point 9
+          slot 4 io=false xbar1=-6.9924 xbar2=-13.9848
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual extrapolation point 9
+          slot 5 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual extrapolation point 9
+          slot 6 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 shot_residual extrapolation point 9
+          slot 7 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/verify.hpp:443: MESSAGE: V3 ok (shot_residual extrapolation)
+
+===============================================================================
+[doctest] test cases:   1 |   0 passed | 1 failed | 2 skipped
+[doctest] assertions: 544 | 536 passed | 8 failed |
+[doctest] Status: FAILURE!
+
+$ python3 tools/check_stale.py
+FAILED: shot_residual (Independent SSA/TBR agree; R1–R9 ok and no format findings; V1 ≤ 5.2e-7 on all 3 cases; V2/V3 ok on mantle and extrapolation but NaN adjoints for Pc/Tc/M/fc at core points 14–15 (P0 = 1e5 inside extrapolation). The same inputs pass at P0 = 1e10, which points to integrate_layer_adj's untested P_stop exit; reopen integrate_layer and re-run this test unchanged.)

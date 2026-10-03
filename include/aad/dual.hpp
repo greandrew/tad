@@ -35,6 +35,18 @@ struct dual {
     friend AAD_HD constexpr bool operator!=(const dual& a, const dual& b) { return a.v != b.v; }
 };
 
+// A forward function's non-differentiated output (DESIGN.md §4, R7): declared scalar_t<S>& and assigned
+// from aad::value(...), so on dual<T> it carries the value and no tangent; its adjoint is a plain T&.
+template <class S> struct scalar_of { using type = S; };
+template <class T> struct scalar_of<dual<T>> { using type = T; };
+template <class S> using scalar_t = typename scalar_of<S>::type;
+
+template <class T>
+AAD_HD constexpr T value(const dual<T>& x) { return x.v; }
+template <class T>
+    requires std::is_floating_point_v<T>
+AAD_HD constexpr T value(T x) { return x; }
+
 static_assert(std::is_trivially_copyable_v<dual<double>> && std::is_standard_layout_v<dual<double>>);
 static_assert(!std::is_convertible_v<dual<double>, double>);
 

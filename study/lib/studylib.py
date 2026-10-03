@@ -210,39 +210,48 @@ def make_snapshot(repo: Path, run_dir: Path, name: str, forward_file: str) -> di
             removed.append(f"{EXAMPLES_MD}#{name} (worked example section)")
     # 4. every other file mentioning <name>_adj: dependents' adjoints (call sites) with their tests
     #    and registry entries, benches, device tests. Documentation on the allow-list only warns.
+    #    Transitive: a removed dependent's own dependents call its adjoint and would not build, so
+    #    they are removed in turn (amendment 2026-09-28: re-deriving a mid-chain function).
     token = f"{name}_adj"
-    leaks = grep_token(run_dir, token)
-    for rel in leaks:
-        if forward_doc_mention_only(run_dir / rel, token, rel):
-            # A forward header documents its adjoint's name and signature (doxygen-author skill:
-            # "the adjoint is <name>_adj"); it carries no derivative code and is the object the
-            # writer derives from, so it is never removed (Session A3: removing it left the writer
-            # nothing to derive).
-            warnings.append(f"{rel} names {token} in comments only (forward documentation, kept)")
+    queue, seen = [name], set()
+    while queue:
+        cur = queue.pop(0)
+        if cur in seen:
             continue
-        if rel.startswith(LEAK_ALLOWLIST_PREFIXES):
-            if rel == EXAMPLES_MD:
-                continue  # stripped above; checked strictly below
-            warnings.append(f"{rel} mentions {token} (allowed: documentation)")
-            continue
-        dep = next((e for e in registry_load(reg) if e.get("adjoint") == rel), None)
-        if dep is not None:
-            rm(dep["adjoint"], f"dependent adjoint of {name}")
-            rm(dep.get("test", ""), f"test of dependent {dep['name']}")
-            registry_set(reg, dep["name"], forward_sha256="", status="pending", verified_at="",
-                         reviewer_notes=f"blinded: depends on {name} (study snapshot)")
-            warnings.append(f"dependent {dep['name']} removed and set pending (its adjoint calls {token})")
-        else:
-            rm(rel, f"mentions {token}")
-    # 5. worked examples of removed dependents still show the call `<name>_adj(...)`: strip every
-    #    example section whose body mentions the token.
-    if ex.exists() and token in ex.read_text():
-        txt = ex.read_text()
-        parts = re.split(r"(?m)^(?=## )", txt)
-        kept = [q for q in parts if token not in q]
-        dropped = [q.split("\n", 1)[0].strip() for q in parts if token in q]
-        ex.write_text("".join(kept))
-        removed += [f"{EXAMPLES_MD}#{h.lstrip('# ')} (example mentions {token})" for h in dropped]
+        seen.add(cur)
+        tok = f"{cur}_adj"
+        for rel in grep_token(run_dir, tok):
+            if forward_doc_mention_only(run_dir / rel, tok, rel):
+                # A forward header documents its adjoint's name and signature (doxygen-author skill:
+                # "the adjoint is <name>_adj"); it carries no derivative code and is the object the
+                # writer derives from, so it is never removed (Session A3: removing it left the writer
+                # nothing to derive).
+                warnings.append(f"{rel} names {tok} in comments only (forward documentation, kept)")
+                continue
+            if rel.startswith(LEAK_ALLOWLIST_PREFIXES):
+                if rel == EXAMPLES_MD:
+                    continue  # stripped below; checked strictly at the end
+                warnings.append(f"{rel} mentions {tok} (allowed: documentation)")
+                continue
+            dep = next((e for e in registry_load(reg) if e.get("adjoint") == rel), None)
+            if dep is not None:
+                rm(dep["adjoint"], f"dependent adjoint of {cur}")
+                rm(dep.get("test", ""), f"test of dependent {dep['name']}")
+                registry_set(reg, dep["name"], forward_sha256="", status="pending", verified_at="",
+                             reviewer_notes=f"blinded: depends on {name} (study snapshot)")
+                warnings.append(f"dependent {dep['name']} removed and set pending (its adjoint calls {tok})")
+                queue.append(dep["name"])
+            else:
+                rm(rel, f"mentions {tok}")
+        # 5. worked examples of removed functions still show the call `<cur>_adj(...)`: strip every
+        #    example section whose body mentions the token.
+        if ex.exists() and tok in ex.read_text():
+            txt = ex.read_text()
+            parts = re.split(r"(?m)^(?=## )", txt)
+            kept = [q for q in parts if tok not in q]
+            dropped = [q.split("\n", 1)[0].strip() for q in parts if tok in q]
+            ex.write_text("".join(kept))
+            removed += [f"{EXAMPLES_MD}#{h.lstrip('# ')} (example mentions {tok})" for h in dropped]
     leaks = [r for r in grep_token(run_dir, token)
              if (not r.startswith(LEAK_ALLOWLIST_PREFIXES) or r == EXAMPLES_MD)
              and not forward_doc_mention_only(run_dir / r, token, r)]
@@ -326,8 +335,8 @@ def write_settings(run_dir: Path, artifacts: Path, repo: Path) -> tuple[Path, li
 # ---------------------------------------------------------------------------------------------
 # one headless session
 def run_session(claude: str, cwd: Path, prompt: str, *, model: str, effort: str | None, settings: Path,
-                agent: str | None = None, max_turns: int = 300, budget_usd: float = 20.0,
-                timeout_s: int = 3600, extra_args: list[str] | None = None,
+                agent: str | None = None, max_turns: int | None = None, budget_usd: float | None = None,
+                timeout_s: int | None = None, extra_args: list[str] | None = None,
                 append_system_prompt: str | None = None, session_id: str | None = None,
                 log_dir: Path | None = None, tag: str = "session") -> dict:
     """Run `claude -p` once in `cwd` and return a step dict (result JSON parsed when available)."""
@@ -335,7 +344,11 @@ def run_session(claude: str, cwd: Path, prompt: str, *, model: str, effort: str 
     cmd = [claude, "-p", prompt, "--output-format", "json", "--model", model, "--session-id", sid,
            "--settings", str(settings), "--setting-sources", "project",
            "--permission-mode", "acceptEdits", "--permission-prompts", "none",
-           "--strict-mcp-config", "--max-turns", str(max_turns), "--max-budget-usd", str(budget_usd)]
+           "--strict-mcp-config"]
+    if max_turns is not None:
+        cmd += ["--max-turns", str(max_turns)]
+    if budget_usd is not None:
+        cmd += ["--max-budget-usd", str(budget_usd)]
     if effort:
         cmd += ["--effort", effort]
     if agent:
@@ -414,19 +427,22 @@ def model_allowed(model_id: str) -> bool:
     return bool(m) and (int(m.group(2)), int(m.group(3))) >= MODEL_MIN[m.group(1)]
 
 
-_USAGE_LIMIT = re.compile(r"reached your .{0,40}limit|usage limit|manage usage credits", re.I)
+_USAGE_LIMIT = re.compile(r"reached your .{0,40}limit|hit your .{0,40}limit|usage limit|spend limit|manage usage credits", re.I)
 
 
 def is_usage_limit(result: dict | None) -> bool:
     """A session refused for the account's usage limit. Claude Code 2.1.282 reports it as
     `subtype: success`, `is_error: false`, no cost and the limit notice as the result text (seen in
     Session A3: "You've reached your Fable limit. ..."; 0 turns for a slash command, 1 for a plain
-    prompt), so neither is_error nor subtype catches it."""
+    prompt), so neither is_error nor subtype catches it. Session C4 (2.1.285): "You've hit your monthly
+    spend limit ..." as the result text of a session that had already done work (cost > 0) and was cut
+    off mid-run; a result that is nothing but the notice counts whatever the cost."""
     if not result:
         return False
     text = str(result.get("result") or "")
-    return (int(result.get("num_turns") or 0) <= 1 and float(result.get("total_cost_usd") or 0.0) == 0.0
-            and bool(_USAGE_LIMIT.search(text)))
+    if not _USAGE_LIMIT.search(text):
+        return False
+    return (int(result.get("num_turns") or 0) <= 1 and float(result.get("total_cost_usd") or 0.0) == 0.0) or len(text.strip()) < 400
 
 
 # ---------------------------------------------------------------------------------------------
@@ -662,6 +678,10 @@ def scan_transcripts(cwd: Path, sid: str, deny_rules: list[str], run_dir: Path) 
                     violations.append(f"{sid[:8]} {agent} {tool} {json.dumps(inp)[:200]}")
                     continue
                 for s in _strings_of(tool, inp):
+                    if tool not in PATH_TOOLS:
+                        # the same exemption for a command naming the session's own tool-results file
+                        # (e.g. grep over it): drop those mentions before matching (amendment 2026-09-27)
+                        s = re.sub(re.escape(own_results) + r"(/[^\s\"';|&)]*)?", "", s)
                     cand = [s]
                     if tool in PATH_TOOLS:
                         cand.append(str((rec_cwd / s).resolve()) if not s.startswith("/") else str(Path(s).resolve()))

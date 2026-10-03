@@ -1,354 +1,376 @@
 $ cmake --build build -j
-[  4%] Built target adjoint_attenuate
-[  8%] Built target test_core
-[ 12%] Built target test_math
-[ 16%] Built target adjoint_chain
-[ 22%] Built target adjoint_ba_weight
-[ 24%] Built target adjoint_f_example
-[ 28%] Built target adjoint_ba_reproj
-[ 40%] Built target adjoint_llsq_term
-[ 40%] Built target adjoint_clamp_pow
-[ 40%] Built target adjoint_gmm_beta
-[ 44%] Built target adjoint_poly
-[ 48%] Built target adjoint_gmm_log_wishart
-[ 58%] Built target adjoint_exponential_tail
-[ 58%] Built target adjoint_sf_substeps
-[ 60%] Built target adjoint_roe_flux
-[ 64%] Built target adjoint_ode_rk4_step
-[ 74%] Built target adjoint_ring_fractions
-[ 74%] Built target primal_burgers_steps
-[ 80%] Built target adjoint_gmm_loglik
-[ 80%] Built target adjoint_rational
-[ 84%] Built target primal_piecewise_mix
-[ 88%] Built target primal_libor_pathwise
-[ 96%] Built target primal_lorenz_rk4
+[  4%] Built target test_core
+[  4%] Built target test_math
+[  7%] Built target adjoint_attenuate
+[  9%] Built target adjoint_burgers_steps
+[  9%] Built target adjoint_clamp_pow
+[ 13%] Built target adjoint_chain
+[ 13%] Built target adjoint_ba_weight
+[ 19%] Built target adjoint_debye3
+[ 19%] Built target adjoint_eos_dP
+[ 19%] Built target adjoint_eos_density
+[ 20%] Built target adjoint_ba_reproj
+[ 22%] Built target adjoint_f_example
+[ 22%] Built target adjoint_eos_dTdm
+[ 24%] Built target adjoint_eos_press
+[ 27%] Built target adjoint_gmm_beta
+[ 28%] Built target adjoint_evolve_step
+[ 30%] Built target adjoint_gmm_log_wishart
+[ 34%] Built target adjoint_gmm_loglik
+[ 34%] Built target adjoint_exponential_tail
+[ 35%] Built target adjoint_hydro_rhs
+[ 37%] Built target adjoint_libor_pathwise
+[ 39%] Built target adjoint_lambert_w
+[ 40%] Built target adjoint_lambert_w_host
+[ 42%] Built target adjoint_lorenz_rk4
+[ 48%] Built target adjoint_integrate_layer
+[ 48%] Built target adjoint_llsq_term
+[ 48%] Built target adjoint_mode8_loglik
+[ 50%] Built target adjoint_piecewise_mix
+[ 51%] Built target adjoint_ode_rk4_step
+[ 53%] Built target adjoint_ring_fractions
+[ 57%] Built target adjoint_rkf45_hnew
+[ 58%] Built target adjoint_poly
+[ 58%] Built target adjoint_rational
+[ 62%] Built target adjoint_roe_flux
+[ 62%] Built target adjoint_rkf45_step
+[ 66%] Built target adjoint_stencil_inplace
+[ 66%] Built target adjoint_sf_substeps
+[ 68%] Built target primal_burgers_steps
+[ 72%] Built target primal_eos_dTdm
+[ 73%] Built target primal_eos_dP
+[ 76%] Built target primal_eos_density
+[ 76%] Built target adjoint_shot_residual
+[ 78%] Built target primal_eos_press
+[ 79%] Built target primal_evolve_step
+[ 79%] Built target primal_debye3
+[ 81%] Built target primal_libor_pathwise
+[ 84%] Built target primal_mode8_loglik
+[ 84%] Built target primal_integrate_layer
+[ 88%] Built target primal_lorenz_rk4
+[ 88%] Built target primal_hydro_rhs
+[ 91%] Built target primal_rkf45_hnew
+[ 92%] Built target primal_piecewise_mix
+[ 94%] Built target primal_rkf45_step
 [ 96%] Built target primal_stencil_inplace
+[ 98%] Built target primal_shot_residual
 [100%] Built target primal_roe_flux
 
 $ adjoint_roe_flux -tc='V1 finite difference: *'
--06 )
-  logged: V1 roe_flux point 12 output 6 component 4 x=1.9 fd=0 ad=2.08167e-17
-
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
-  values: CHECK( 2.77556e-17 <= 1e-06 )
-  logged: V1 roe_flux point 12 output 6 component 5 x=0.8 fd=0 ad=2.77556e-17
-
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+orrect!
   values: CHECK( 0 <= 1e-06 )
-  logged: V1 roe_flux point 12 output 6 component 6 x=0 fd=0 ad=0
+  logged: V1 roe_flux point 15 output 6 component 7 x=0 fd=0 ad=0 tangent rounding r=0
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
   values: CHECK( 0 <= 1e-06 )
-  logged: V1 roe_flux point 12 output 6 component 7 x=0 fd=0 ad=0
+  logged: V1 roe_flux point 15 output 6 component 8 x=0 fd=0 ad=0 tangent rounding r=0
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.2941e-13 <= 1e-06 )
+  logged: V1 roe_flux point 15 output 7 component 0 x=1 fd=0.016685 ad=0.016685 tangent rounding r=6.93889e-17
+
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.05638e-12 <= 1e-06 )
+  logged: V1 roe_flux point 15 output 7 component 1 x=0.05 fd=0.838515 ad=0.838515 tangent rounding r=2.22045e-16
+
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.10054e-13 <= 1e-06 )
+  logged: V1 roe_flux point 15 output 7 component 2 x=1 fd=0.527899 ad=0.527899 tangent rounding r=2.22045e-16
+
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.46179e-11 <= 1e-06 )
+  logged: V1 roe_flux point 15 output 7 component 3 x=0.125 fd=0.0360015 ad=0.0360015 tangent rounding r=3.05311e-16
+
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.0647e-13 <= 1e-06 )
+  logged: V1 roe_flux point 15 output 7 component 4 x=0.05 fd=0.0088912 ad=0.0088912 tangent rounding r=1.75207e-16
+
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.03674e-11 <= 1e-06 )
+  logged: V1 roe_flux point 15 output 7 component 5 x=0.1 fd=0.416338 ad=0.416338 tangent rounding r=2.22045e-16
+
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
   values: CHECK( 0 <= 1e-06 )
-  logged: V1 roe_flux point 12 output 6 component 8 x=0 fd=0 ad=0
+  logged: V1 roe_flux point 15 output 7 component 6 x=0 fd=0 ad=0 tangent rounding r=0
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
-  values: CHECK( 1.2907e-11 <= 3.24e-06 )
-  logged: V1 roe_flux point 12 output 7 component 0 x=1 fd=3.24 ad=3.24
-
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
-  values: CHECK( 2.44458e-11 <= 3.6e-06 )
-  logged: V1 roe_flux point 12 output 7 component 1 x=1.8 fd=3.6 ad=3.6
-
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
-  values: CHECK( 2.9335e-11 <= 1e-06 )
-  logged: V1 roe_flux point 12 output 7 component 2 x=1 fd=1 ad=1
-
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
-  values: CHECK( 1.78056e-16 <= 1e-06 )
-  logged: V1 roe_flux point 12 output 7 component 3 x=0.9 fd=0 ad=1.78056e-16
-
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
-  values: CHECK( 1.89333e-16 <= 1e-06 )
-  logged: V1 roe_flux point 12 output 7 component 4 x=1.9 fd=0 ad=1.89333e-16
-
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
-  values: CHECK( 1.84795e-16 <= 1e-06 )
-  logged: V1 roe_flux point 12 output 7 component 5 x=0.8 fd=0 ad=1.84795e-16
-
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
   values: CHECK( 0 <= 1e-06 )
-  logged: V1 roe_flux point 12 output 7 component 6 x=0 fd=0 ad=0
+  logged: V1 roe_flux point 15 output 7 component 7 x=0 fd=0 ad=0 tangent rounding r=0
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
   values: CHECK( 0 <= 1e-06 )
-  logged: V1 roe_flux point 12 output 7 component 7 x=0 fd=0 ad=0
+  logged: V1 roe_flux point 15 output 7 component 8 x=0 fd=0 ad=0 tangent rounding r=0
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
-  values: CHECK( 0 <= 1e-06 )
-  logged: V1 roe_flux point 12 output 7 component 8 x=0 fd=0 ad=0
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.39571e-11 <= 1.16137e-06 )
+  logged: V1 roe_flux point 15 output 8 component 0 x=1 fd=-0.491287 ad=-0.491287 tangent rounding r=1.66533e-16
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
-  values: CHECK( 1.74838e-11 <= 2.916e-06 )
-  logged: V1 roe_flux point 12 output 8 component 0 x=1 fd=2.916 ad=2.916
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.64642e-12 <= 2.32273e-06 )
+  logged: V1 roe_flux point 15 output 8 component 1 x=0.05 fd=1.83108 ad=1.83108 tangent rounding r=2.22045e-16
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
-  values: CHECK( 5.54099e-11 <= 8.36e-06 )
-  logged: V1 roe_flux point 12 output 8 component 1 x=1.8 fd=8.36 ad=8.36
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.73657e-12 <= 2.0335e-06 )
+  logged: V1 roe_flux point 15 output 8 component 2 x=1 fd=2.0335 ad=2.0335 tangent rounding r=8.88178e-16
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
-  values: CHECK( 8.80096e-12 <= 6.3e-06 )
-  logged: V1 roe_flux point 12 output 8 component 2 x=1 fd=6.3 ad=6.3
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.6861e-09 <= 1.24704e-06 )
+  logged: V1 roe_flux point 15 output 8 component 3 x=0.125 fd=-1.24704 ad=-1.24704 tangent rounding r=8.88178e-16
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
-  values: CHECK( 2.22045e-16 <= 1e-06 )
-  logged: V1 roe_flux point 12 output 8 component 3 x=0.9 fd=0 ad=2.22045e-16
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 4.08451e-13 <= 2.32273e-06 )
+  logged: V1 roe_flux point 15 output 8 component 4 x=0.05 fd=0.154992 ad=0.154992 tangent rounding r=6.66134e-16
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
-  values: CHECK( 4.44089e-16 <= 1e-06 )
-  logged: V1 roe_flux point 12 output 8 component 4 x=1.9 fd=0 ad=4.44089e-16
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 9.16376e-11 <= 1.16137e-06 )
+  logged: V1 roe_flux point 15 output 8 component 5 x=0.1 fd=0.0730468 ad=0.0730468 tangent rounding r=3.33067e-16
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
-  values: CHECK( 4.44089e-16 <= 1e-06 )
-  logged: V1 roe_flux point 12 output 8 component 5 x=0.8 fd=0 ad=4.44089e-16
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.39364e-06 )
+  logged: V1 roe_flux point 15 output 8 component 6 x=0 fd=0 ad=0 tangent rounding r=0
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
-  values: CHECK( 0 <= 1e-06 )
-  logged: V1 roe_flux point 12 output 8 component 6 x=0 fd=0 ad=0
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.39364e-06 )
+  logged: V1 roe_flux point 15 output 8 component 7 x=0 fd=0 ad=0 tangent rounding r=0
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
-  values: CHECK( 0 <= 1e-06 )
-  logged: V1 roe_flux point 12 output 8 component 7 x=0 fd=0 ad=0
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.39364e-06 )
+  logged: V1 roe_flux point 15 output 8 component 8 x=0 fd=0 ad=0 tangent rounding r=0
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:260: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
-  values: CHECK( 0 <= 1e-06 )
-  logged: V1 roe_flux point 12 output 8 component 8 x=0 fd=0 ad=0
-
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:264: MESSAGE: V1 max rel err 7.39664e-11 (roe_flux, 13 points, 3 outputs)
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:352: MESSAGE: V1 max rel err 1.35208e-09 (roe_flux, 16 points, 3 outputs)
 
 ===============================================================================
 [doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
-[doctest] assertions: 351 | 351 passed | 0 failed |
+[doctest] assertions: 432 | 432 passed | 0 failed |
 [doctest] Status: SUCCESS!
 
 $ adjoint_roe_flux -tc='V2 dot-product: *'
 [doctest] doctest version is "2.4.12"
 [doctest] run with "--help" for options
 ===============================================================================
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/test_roe_flux.cpp:81:
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/test_roe_flux.cpp:86:
 TEST CASE:  V2 dot-product: roe_flux
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
   values: CHECK( 3.33067e-16 <= 1e-12 )
-  logged: V2 roe_flux point 0 <ybar,ydot>=0.565931 <xbar,xdot>=0.565931
+  logged: V2 roe_flux point 0 <ybar,ydot>=0.903593 <xbar,xdot>=0.903593 tangent rounding d=4.44089e-16
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
-  values: CHECK( 0 <= 3.3921e-12 )
-  logged: V2 roe_flux point 1 <ybar,ydot>=-3.3921 <xbar,xdot>=-3.3921
-
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
-  values: CHECK( 3.33067e-16 <= 1e-12 )
-  logged: V2 roe_flux point 2 <ybar,ydot>=0.31317 <xbar,xdot>=0.31317
-
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
-  values: CHECK( 1.11022e-16 <= 1e-12 )
-  logged: V2 roe_flux point 3 <ybar,ydot>=-0.617897 <xbar,xdot>=-0.617897
-
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
-  values: CHECK( 1.11022e-16 <= 1e-12 )
-  logged: V2 roe_flux point 4 <ybar,ydot>=0.602098 <xbar,xdot>=0.602098
-
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
-  values: CHECK( 2.22045e-16 <= 1.61108e-12 )
-  logged: V2 roe_flux point 5 <ybar,ydot>=-1.61108 <xbar,xdot>=-1.61108
-
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
-  values: CHECK( 3.33067e-16 <= 1e-12 )
-  logged: V2 roe_flux point 6 <ybar,ydot>=0.982055 <xbar,xdot>=0.982055
-
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
-  values: CHECK( 3.33067e-16 <= 1e-12 )
-  logged: V2 roe_flux point 7 <ybar,ydot>=0.915682 <xbar,xdot>=0.915682
-
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
   values: CHECK( 2.22045e-16 <= 1e-12 )
-  logged: V2 roe_flux point 8 <ybar,ydot>=-0.37792 <xbar,xdot>=-0.37792
+  logged: V2 roe_flux point 1 <ybar,ydot>=-0.105478 <xbar,xdot>=-0.105478 tangent rounding d=2.22045e-16
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.66533e-16 <= 1e-12 )
+  logged: V2 roe_flux point 2 <ybar,ydot>=-0.379381 <xbar,xdot>=-0.379381 tangent rounding d=5.55112e-16
+
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.66533e-16 <= 1e-12 )
+  logged: V2 roe_flux point 3 <ybar,ydot>=0.363555 <xbar,xdot>=0.363555 tangent rounding d=1.11022e-16
+
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1.22081e-12 )
+  logged: V2 roe_flux point 4 <ybar,ydot>=1.22081 <xbar,xdot>=1.22081 tangent rounding d=1.81884e-16
+
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 7.30319e-16 <= 1e-12 )
+  logged: V2 roe_flux point 5 <ybar,ydot>=-0.00866841 <xbar,xdot>=-0.00866841 tangent rounding d=8.62158e-16
+
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-15 <= 1.97697e-12 )
+  logged: V2 roe_flux point 6 <ybar,ydot>=1.97697 <xbar,xdot>=1.97697 tangent rounding d=3.36946e-16
+
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 roe_flux point 7 <ybar,ydot>=0.218294 <xbar,xdot>=0.218294 tangent rounding d=1.66533e-16
+
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 roe_flux point 8 <ybar,ydot>=-0.521672 <xbar,xdot>=-0.521672 tangent rounding d=2.22045e-16
+
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
   values: CHECK( 2.22045e-16 <= 1e-12 )
-  logged: V2 roe_flux point 9 <ybar,ydot>=-0.507469 <xbar,xdot>=-0.507469
+  logged: V2 roe_flux point 9 <ybar,ydot>=-0.943572 <xbar,xdot>=-0.943572 tangent rounding d=1.11022e-16
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
-  values: CHECK( 7.21645e-16 <= 1e-12 )
-  logged: V2 roe_flux point 10 <ybar,ydot>=-0.399608 <xbar,xdot>=-0.399608
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 4.25182e-12 )
+  logged: V2 roe_flux point 10 <ybar,ydot>=4.25182 <xbar,xdot>=4.25182 tangent rounding d=2.08894e-16
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
-  values: CHECK( 4.44089e-16 <= 2.65295e-12 )
-  logged: V2 roe_flux point 11 <ybar,ydot>=2.65295 <xbar,xdot>=2.65295
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.66533e-16 <= 1e-12 )
+  logged: V2 roe_flux point 11 <ybar,ydot>=0.287143 <xbar,xdot>=0.287143 tangent rounding d=3.88578e-16
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
-  values: CHECK( 8.43076e-16 <= 1e-12 )
-  logged: V2 roe_flux point 12 <ybar,ydot>=-0.0209098 <xbar,xdot>=-0.0209098
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.28116e-16 <= 1e-12 )
+  logged: V2 roe_flux point 12 <ybar,ydot>=0.00124383 <xbar,xdot>=0.00124383 tangent rounding d=3.88578e-16
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
-  values: CHECK( 0 <= 1.63144e-12 )
-  logged: V2 roe_flux point 13 <ybar,ydot>=1.63144 <xbar,xdot>=1.63144
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.55112e-16 <= 1e-12 )
+  logged: V2 roe_flux point 13 <ybar,ydot>=0.661333 <xbar,xdot>=0.661333 tangent rounding d=3.33067e-16
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:289: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
-  values: CHECK( 1.11022e-16 <= 1e-12 )
-  logged: V2 roe_flux point 14 <ybar,ydot>=0.912245 <xbar,xdot>=0.912245
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.57883e-12 )
+  logged: V2 roe_flux point 14 <ybar,ydot>=1.57883 <xbar,xdot>=1.57883 tangent rounding d=1.40638e-16
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:291: MESSAGE: V2 max abs err 8.43076e-16 (roe_flux)
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1.94511e-12 )
+  logged: V2 roe_flux point 15 <ybar,ydot>=-1.94511 <xbar,xdot>=-1.94511 tangent rounding d=3.42466e-16
+
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 3.9722e-12 )
+  logged: V2 roe_flux point 16 <ybar,ydot>=3.9722 <xbar,xdot>=3.9722 tangent rounding d=3.35398e-16
+
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 1.11022e-15 (roe_flux, condition factor 1)
 
 ===============================================================================
 [doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
-[doctest] assertions: 15 | 15 passed | 0 failed |
+[doctest] assertions: 17 | 17 passed | 0 failed |
 [doctest] Status: SUCCESS!
 
 $ adjoint_roe_flux -tc='V3 contract: *'
-true )
-  logged: V3 roe_flux point 13
-          slot 8 io=true .v=0 expected=0
+15
+          slot 8 io=true .v=-4.65308 expected=-4.65308
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
   values: CHECK( true )
-  logged: V3 roe_flux point 13
-          slot 0 io=false xbar1=0.00743016 xbar2=0.0148603
+  logged: V3 roe_flux point 15
+          slot 0 io=false xbar1=-0.00912097 xbar2=-0.0182419
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
   values: CHECK( true )
-  logged: V3 roe_flux point 13
-          slot 1 io=false xbar1=-1.64363 xbar2=-3.28726
+  logged: V3 roe_flux point 15
+          slot 1 io=false xbar1=0.0466468 xbar2=0.0932935
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
   values: CHECK( true )
-  logged: V3 roe_flux point 13
-          slot 2 io=false xbar1=-1.35513 xbar2=-2.71026
+  logged: V3 roe_flux point 15
+          slot 2 io=false xbar1=0.0383213 xbar2=0.0766426
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
   values: CHECK( true )
-  logged: V3 roe_flux point 13
-          slot 3 io=false xbar1=-0.122126 xbar2=-0.244253
+  logged: V3 roe_flux point 15
+          slot 3 io=false xbar1=1.39821 xbar2=2.79642
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
   values: CHECK( true )
-  logged: V3 roe_flux point 13
-          slot 4 io=false xbar1=-0.49667 xbar2=-0.99334
+  logged: V3 roe_flux point 15
+          slot 4 io=false xbar1=1.28481 xbar2=2.56962
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
   values: CHECK( true )
-  logged: V3 roe_flux point 13
-          slot 5 io=false xbar1=0.550349 xbar2=1.1007
+  logged: V3 roe_flux point 15
+          slot 5 io=false xbar1=-2.29802 xbar2=-4.59603
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
   values: CHECK( true )
-  logged: V3 roe_flux point 13
+  logged: V3 roe_flux point 15
           slot 6 io=true xbar1=0 xbar2=0
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
   values: CHECK( true )
-  logged: V3 roe_flux point 13
+  logged: V3 roe_flux point 15
           slot 7 io=true xbar1=0 xbar2=0
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
   values: CHECK( true )
-  logged: V3 roe_flux point 13
+  logged: V3 roe_flux point 15
           slot 8 io=true xbar1=0 xbar2=0
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:323: SUCCESS: CHECK( slot_ok ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
   values: CHECK( true )
-  logged: V3 roe_flux point 14
+  logged: V3 roe_flux point 16
           slot 0 io=false .v=1 expected=1
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:323: SUCCESS: CHECK( slot_ok ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
   values: CHECK( true )
-  logged: V3 roe_flux point 14
-          slot 1 io=false .v=0.946573 expected=0.946573
+  logged: V3 roe_flux point 16
+          slot 1 io=false .v=-0.3 expected=-0.3
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:323: SUCCESS: CHECK( slot_ok ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
   values: CHECK( true )
-  logged: V3 roe_flux point 14
+  logged: V3 roe_flux point 16
           slot 2 io=false .v=1 expected=1
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:323: SUCCESS: CHECK( slot_ok ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
   values: CHECK( true )
-  logged: V3 roe_flux point 14
-          slot 3 io=false .v=1 expected=1
+  logged: V3 roe_flux point 16
+          slot 3 io=false .v=0.9 expected=0.9
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:323: SUCCESS: CHECK( slot_ok ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
   values: CHECK( true )
-  logged: V3 roe_flux point 14
-          slot 4 io=false .v=0.946573 expected=0.946573
+  logged: V3 roe_flux point 16
+          slot 4 io=false .v=-0.4 expected=-0.4
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:323: SUCCESS: CHECK( slot_ok ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
   values: CHECK( true )
-  logged: V3 roe_flux point 14
-          slot 5 io=false .v=1 expected=1
+  logged: V3 roe_flux point 16
+          slot 5 io=false .v=1.1 expected=1.1
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:323: SUCCESS: CHECK( slot_ok ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
   values: CHECK( true )
-  logged: V3 roe_flux point 14
-          slot 6 io=true .v=0.946573 expected=0.946573
+  logged: V3 roe_flux point 16
+          slot 6 io=true .v=-0.354744 expected=-0.354744
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:323: SUCCESS: CHECK( slot_ok ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
   values: CHECK( true )
-  logged: V3 roe_flux point 14
-          slot 7 io=true .v=1.896 expected=1.896
+  logged: V3 roe_flux point 16
+          slot 7 io=true .v=1.24871 expected=1.24871
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:323: SUCCESS: CHECK( slot_ok ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
   values: CHECK( true )
-  logged: V3 roe_flux point 14
-          slot 8 io=true .v=3.73707 expected=3.73707
+  logged: V3 roe_flux point 16
+          slot 8 io=true .v=-1.55037 expected=-1.55037
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
   values: CHECK( true )
-  logged: V3 roe_flux point 14
-          slot 0 io=false xbar1=0.456347 xbar2=0.912694
+  logged: V3 roe_flux point 16
+          slot 0 io=false xbar1=-0.0181063 xbar2=-0.0362127
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
   values: CHECK( true )
-  logged: V3 roe_flux point 14
-          slot 1 io=false xbar1=4.87904 xbar2=9.75809
+  logged: V3 roe_flux point 16
+          slot 1 io=false xbar1=-0.869985 xbar2=-1.73997
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
   values: CHECK( true )
-  logged: V3 roe_flux point 14
-          slot 2 io=false xbar1=3.79758 xbar2=7.59517
+  logged: V3 roe_flux point 16
+          slot 2 io=false xbar1=-0.753754 xbar2=-1.50751
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
   values: CHECK( true )
-  logged: V3 roe_flux point 14
-          slot 3 io=false xbar1=0 xbar2=0
+  logged: V3 roe_flux point 16
+          slot 3 io=false xbar1=0.359158 xbar2=0.718316
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
   values: CHECK( true )
-  logged: V3 roe_flux point 14
-          slot 4 io=false xbar1=0.192917 xbar2=0.385833
+  logged: V3 roe_flux point 16
+          slot 4 io=false xbar1=-3.5507 xbar2=-7.10139
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
   values: CHECK( true )
-  logged: V3 roe_flux point 14
-          slot 5 io=false xbar1=-0.163044 xbar2=-0.326089
+  logged: V3 roe_flux point 16
+          slot 5 io=false xbar1=2.75168 xbar2=5.50336
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
   values: CHECK( true )
-  logged: V3 roe_flux point 14
+  logged: V3 roe_flux point 16
           slot 6 io=true xbar1=0 xbar2=0
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
   values: CHECK( true )
-  logged: V3 roe_flux point 14
+  logged: V3 roe_flux point 16
           slot 7 io=true xbar1=0 xbar2=0
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:333: SUCCESS: CHECK( doubled ) is correct!
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
   values: CHECK( true )
-  logged: V3 roe_flux point 14
+  logged: V3 roe_flux point 16
           slot 8 io=true xbar1=0 xbar2=0
 
-/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:337: MESSAGE: V3 ok (roe_flux)
+/tmp/aad-study/B-roe_flux-full-r3/tests/adjoint/verify.hpp:443: MESSAGE: V3 ok (roe_flux)
 
 ===============================================================================
 [doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
-[doctest] assertions: 270 | 270 passed | 0 failed |
+[doctest] assertions: 306 | 306 passed | 0 failed |
 [doctest] Status: SUCCESS!
 
 $ python3 tools/check_stale.py
-PENDING: burgers_steps (adjoint not derived yet)
-PENDING: lorenz_rk4 (adjoint not derived yet)
-PENDING: stencil_inplace (adjoint not derived yet)
-PENDING: libor_pathwise (adjoint not derived yet)
-PENDING: piecewise_mix (adjoint not derived yet)
 registry OK

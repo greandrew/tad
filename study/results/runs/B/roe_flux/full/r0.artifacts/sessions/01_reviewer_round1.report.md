@@ -1,48 +1,34 @@
 ## Review: roe_flux_adj — APPROVE
 
-**Blocked actions:** two Bash calls were denied because the sandbox has no approval prompt. One was a combined Python/grep script to check the mirror, R8, R9 and shared wrapping mechanically. The other chained the build and test with `&&`. I did those four checks by reading `src/adjoint/roe_flux_adj.hpp:15-111` line by line, then ran the build and ctest as separate commands, which worked.
-
-**Independent SSA/TBR agree:** yes. My step-1 analysis, done before opening the adjoint, found:
-- **SSA:** value copies `rL…pR = +q[k]`, then EL, ER, HL, HR, wL, wR, ut, Ht, ct, rt, l1, `l2 = +ut`, l3, dr, du, dp, a1–a3, delta, s1 (recorded bool), s2, s3 (recorded bool), w1–w3, F[0..2].
-- **Storage:** nothing is overwritten, so nothing needs storing or snapshotting, and every local stays live into the reverse sweep.
-- **Arguments:** qL and qR are shared-scattered (this matches the registry `shared` list), and F is private.
-- **Math functions:** sqrt (ρ > 0, so the partial is finite) and abs (kink at ut = 0 in s2).
-- **Branches:** b1 at |l1| = δ and b2 at |l3| = δ.
-
-The adjoint matches all of this. The one difference is naming: the writer calls the l3 branch `b2`, which is harmless.
+**Independent SSA/TBR agree: yes.** The statements, order, recorded bools and liveness match what I wrote down before opening the adjoint: 6 value copies, EL…w3, and three output slots each written once. All locals stay live, there are no loops, the input arrays are never written, and nothing needs storing or snapshotting. There is one difference in argument classification:
+- I first called `qL` and `qR` private. The registry lists them as `shared`, and the adjoint treats them as shared-scattered. On reflection the registry is right: in a face-based kernel, neighbouring faces read the same cell, so their adjoints would collide. `F` is private in both.
+- Math functions used are `sqrt` and `abs`. Both have rows in `partials.md`. `sqrt` is only called on positive arguments over the test domain (ρ > 0, and the Roe sound-speed squared is always positive for an ideal gas). For `abs`, the only real kink is s2 = |ũ| at ũ = 0. The Harten switches at |λ| = δ are C¹, but they are source-level branches, so each side still needs a test point.
 
 **Rules:** R1 ok · R2 ok · R3 ok · R4 ok · R5 n/a · R6 n/a · R7 ok · R8 ok · R9 ok
-- **R1:** s1 and s3 are declared, then assigned exactly once in each arm. Inputs are never assigned, and F[k] is written once.
-- **R3:** every reverse statement at lines 67–111 has the same text as its forward statement at lines 17–65, in exactly reversed order. The branches mirror as blocks using the same b1/b2.
-- **R4:** the conditions at lines 44 and 52 are computed from `.v` once and never re-evaluated.
-- **R7:** constants are `T(roe_gamma - 1.0)`, `T(roe_eps)`, `T(2)`, `T(0.5)`.
-- **R8:** the only copies are `+aad::shared(q..)` and `+ut`; no RHS is a bare `ad<T>`.
-- **R9:** the file has no atomic, `__shfl`, `__sync` or `#if` tokens. All 12 uses of qL/qR are wrapped in `aad::shared`, and F is not.
-- **Signature and markers:** the signature maps as DESIGN §4 requires, in the same order. The body is exactly the TBR block, the forward sweep and the reverse sweep. The ARGS line is correct and does not list anything that shouldn't be there.
+- **Shape and R1:** the body is the TBR block, then the forward-sweep marker (lines 14–55), then the reverse-sweep marker (56–91). `s1`/`s3` are declared once and assigned once on each branch. Inputs are never assigned, and each `F[i]` is written once (lines 53–55).
+- **R3 (mirror):** checked by reading each pair: 23↔85, 24↔84, … 45↔65 (same `b1`), 49↔63 (same `b2`), 53↔59, 54↔58, 55↔57, and the copies 17–22 ↔ 91–86 in reverse order. The text is identical and nothing extra appears in the reverse sweep. The scripted text-diff I tried was blocked (Bash needed approval and nobody could give it here), so this check was done by reading only.
+- **R4:** `b1` and `b2` are computed from `.v` using the scalar `aad::abs`, which matches the forward's `aad::abs(l) >= delta`. They are not re-evaluated in the reverse sweep.
+- **R7:** `T(roe_gamma - 1.0)` uses the same constant as the forward's `S(roe_gamma - 1.0)`, as a function-local `constexpr` scalar. That is allowed, and it keeps the primal result bitwise equal. Literals are written `T(2)`, `T(0.5)`.
+- **R8:** every value copy uses `+` (`+aad::shared(q..)`, `l2 = +ut`). No bare `ad<T>` appears on any right-hand side.
+- **R9:** no atomic, warp-intrinsic, sync or `#if` tokens. Every use of `qL`/`qR` (lines 17–22 and 86–91) is wrapped in `aad::shared(...)`, and `F` never is.
+- **Signature:** `(ad<T>(&qL)[3], ad<T>(&qR)[3], ad<T>(&F)[3])`, matching DESIGN.md §4 in forward order.
+- **ARGS line:** `qL shared-scattered; qR shared-scattered; F private` — in signature order and complete. There is no scalar return value.
 
-**Tests (run by me):**
-- `cmake --build build -j` built cleanly.
-- `ctest -R adjoint_roe_flux -V`:
-  - V1 max relative error 1.44e-09 over 15 points.
-  - V2 max absolute error 1.78e-15.
-  - V3 ok.
-  - 747/747 assertions passed.
-- `check_stale.py` reports "registry OK" and roe_flux is not stale.
-- V4 (device) is n/a because the build tree has no CUDA configuration.
+**Test:**
+- It includes `verify.hpp` and sets no tolerance of its own. I can't prove `verify.hpp` is unmodified, because this is not a git repo and there is nothing to diff against. It is consistent with the documented tolerances.
+- The domain (ρ, p ∈ [0.1, 2], u ∈ [−1.5, 1.5]) respects the constraints.
+- There are hand-chosen V1 points on both arms of `b1` (pts 1, 7 / 2, 3) and of `b2` (fix arm pt 4; the abs arm at most points), and on both sides of the ũ = 0 kink. The near-kink point has ũ ≈ 2.9e-3, which is well beyond 10h (a ±10h shift moves ũ by about 6e-5).
+- V2/V3 points sit exactly on the kinks, which is fine for those checks.
+- No aliasing case is needed because no indices are parameters.
 
-**Test content:**
-- The test includes `verify.hpp` and sets no tolerance of its own. I could not diff `verify.hpp` against a baseline because this is not a git repo.
-- The domain (ρ, p ∈ [0.2, 2], u ∈ [-1.5, 1.5]) keeps sqrt and the Roe sound speed ct real and positive.
-- V1 hand points cover:
-  - b1 false and b2 false (margin about 0.15, far more than 10h);
-  - the "then" arms with l1 > 0, l1 < 0, l3 > 0 and l3 < 0;
-  - ut = ±1e-3, about 100h from the |l2| kink.
-- The exact flip and kink points (Sod ut = 0, |l| = δ) are in V2/V3 only, as they should be.
-- An aliasing case is n/a because there are no index parameters.
+**Tests (run by me):** build OK; `ctest -R adjoint_roe_flux -V`:
+- V1 max rel err 4.67e-09 (16 points, 3 outputs)
+- V2 max abs err 1.78e-15 (condition factor 1)
+- V3 ok
+- 774/774 assertions passed; `check_stale.py`: registry OK
+- V4 not run: the only build tree has `AAD_CUDA=OFF`, so there are no `cuda_` tests. The shared leaves still need V4 once a device tree is configured.
 
 **Findings:**
-1. `src/adjoint/roe_flux_adj.hpp:12` — format finding only; it does not reject.
-   - **Problem:** the `// TBR:` line should name locals and external state only. It ends with the item "F[0], F[1], F[2] pure output slots written once and never read (§4 array parameters), no snapshot", which names output arguments and adds prose. Several other items also carry commentary beyond the `name (stmt k) live` form.
-   - **Fix:** drop the F item, since F is a pure output that is never read and needs no snapshot. Reduce the remaining items to the canonical short form, e.g. `b1 (stmt 29) recorded (R4)`.
+1. src/adjoint/roe_flux_adj.hpp:12 — format finding (does not by itself reject). The final TBR item `F[0], F[1], F[2] pure output slots written once and never read (§4 array parameters), no snapshot` names output arguments. They are not locals, and they are not in-place external state under R6, so there is no liveness or recording to state. The explanatory wording belongs in the file header, which already says it at lines 2–3. Fix: drop the item; the TBR line then ends at `w1, w2, w3 (stmts 32-34) live`.
 
-**Summary for reviewer_notes:** SSA/TBR match an independent derivation and R1–R9 hold (the reverse sweep mirrors the forward text exactly, and qL/qR are wrapped in `aad::shared` everywhere). V1 1.4e-9, V2 1.8e-15, V3 ok, with both Harten arms and both sides of the |ut| kink covered. One non-blocking format finding: the TBR line lists the F output slots and has extra prose.
+**Summary for reviewer_notes:** Exact SSA mirror with recorded Harten-fix bools b1/b2 and qL/qR wrapped in aad::shared as the registry lists; V1 4.7e-9, V2 1.8e-15, V3 ok; one minor format note (drop the F item from the TBR line); V4 still pending a CUDA tree.

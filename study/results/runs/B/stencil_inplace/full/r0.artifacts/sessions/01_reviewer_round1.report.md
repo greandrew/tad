@@ -1,39 +1,32 @@
 ## Review: stencil_inplace_adj — APPROVE
 
-I'm approving it. Every rule (R1–R9) holds and V1, V2 and V3 all pass. There is one small format problem in the `// TBR:` comment line, which should be fixed but doesn't block approval.
+**Independent SSA/TBR agree:** yes. Before opening the adjoint I derived a snapshot `U[0][k] = +u[k]`, one SSA layer `U[s+1][k]` per sweep, and a single write-back `u[k] = +U[K][k]`. West and south neighbours come from layer s+1 (or the boundary); east and north come from layer s (or the boundary). The statement is linear, so no partial needs a stored value. But every version of every cell needs its own adjoint slot, so storage is required anyway. The writer's version matches this. It also keeps each neighbour value as its own stored local and records the four edge tests as bools. Those tests depend only on the loop indices, so recording them is harmless and simply mirrored. Arguments: all private (u in-out; west, east, south, north, f inputs), registry `shared = []`, which agrees with the ARGS line. The function uses no library math (only `+ - *` and constants), so no partials.md rows, kinks or domain notes apply.
 
-**Independent SSA/TBR agree: yes.** I worked through the forward function before opening the adjoint:
-- **SSA:** the adjoint uses the same structure I arrived at. `U[K+1][n*n]` holds the cell values after each sweep, and `U[0]` is filled by the snapshot `+u[k]`. In each sweep, the west and south neighbours are read from `U[s+1]` (already updated this sweep) and the east and north neighbours from `U[s]`. `u` is written once at the end, and `h2` is a plain `T`.
-- **TBR:** every update is linear with constant partials (0.25 and −0.25·h2), so the reverse sweep needs no stored values. Per-sweep storage is still required so each value has its own adjoint slot.
-- **Differences from my version:** the writer added per-iteration neighbour locals `uw/ue/us/un[s][k]` and recorded bools `bw/be/bs/bn[s][k]`. That is the standard branch form applied to the source's `?:` reads, and it's correct. It is more storage than strictly necessary: (5K+1)·n² `ad<T>`, which is fine at the test size.
-- **ARGS:** all six arrays are private, the registry has `shared = []`, and nothing is wrapped in `aad::shared`. This matches my classification.
-- **Math:** only `+ - *`, all in partials.md, so there are no kinks. The four branch conditions depend only on cell indices, never on values.
+**Rules:** R1 ok · R2 ok · R3 ok · R4 ok (index-only tests recorded as bools, never re-evaluated) · R5 ok · R6 ok · R7 ok · R8 ok · R9 ok
 
-**Rules:** R1 ok · R2 ok · R3 ok · R4 ok · R5 ok · R6 ok · R7 ok · R8 ok · R9 ok
-- **R1:** every `U`, `uw…un` and `b*` element is assigned once per path. `u[k]` is written once (line 41), and the input arrays are never assigned.
-- **R3:** the reverse statements repeat the forward expression text exactly (lines 37↔48, 36↔49, 34↔50, 32↔51, 30↔52, 41↔43, 24↔56). All loops run backwards, and branches use the same recorded bools.
-- **Ordering:** every use of `U[s+1][k]` (by `uw` at k+1, `us` at k+n, `ue`/`un` in sweep s+1, and the final write to `u`) is processed earlier in the reverse sweep, as it must be.
-- **R4:** the bools are recorded in the forward sweep and not re-evaluated in reverse. They come from integer indices, since nothing depends on values.
-- **R6:** `u[k]` appears on a right-hand side only in its snapshot (lines 24 and 56). `adj(u[k])` consumes the seed and `adj(U[0][k]) = +u[k]` then replaces `.a` with the pre-state adjoint, as the in-out contract requires.
-- **R7:** constants are written `T(0.25)`, `T(1)` and `T((n+1)*(n+1))`.
-- **R8:** the grep for bare-copy patterns found nothing, and every copy is written `+x`.
-- **R9:** no `atomic`, `__shfl`, `__sync`, `#if` or `shared` tokens appear.
-- **Signature:** `<int K, int n, class T>` matches the forward's `<int K, int n, class S>`, and every array keeps its position as `ad<T> (&)[N]`. `ad<T>` zeros `.a` when default-constructed (ad.hpp:25), so the local arrays start clean.
+- **R1:** each U element and each neighbour local is assigned once per path. Inputs are never assigned. Each `u[k]` is written once (line 47).
+- **R3:** lines 42↔57 have identical text. Lines 35/37/39/41 mirror 61/60/59/58 in reverse order with the same bools. Line 28 mirrors 66 and line 47 mirrors 51. All loops run in reverse (`s`, `r`, `c` from the top down to 0; the `k` loops from n²−1 down to 0).
+- **R5:** fixed loops over the template parameters K and n, with storage per iteration.
+- **R6:** `u[k]` appears on a right-hand side only inside its snapshot (line 28 and its mirror, line 66).
+- **R7:** `h2` is a plain `T`; the literals are `T(0.25)` and `T(1)`.
+- **R8/R9:** the greps found no bare `ad<T>` copy, `atomic`, `__shfl`, `__sync`, `#if`, `shared` or `std::`.
+- **Signature:** matches the forward (`<int K, int n, class T>`, same argument order, arrays as `ad<T>(&)[…]`).
+- **Body shape:** exactly the TBR/ARGS lines followed by the two sweep markers. The `//` header comment above `#pragma once` is outside the body and every other adjoint in the repo has the same kind.
 
-**Tests (as run by me):** `ctest -R adjoint_stencil_inplace`, 3/3 test cases and 3310/3310 assertions passed.
-- **V1:** max relative error 2.27e-11 over 10 points, all 9 outputs.
-- **V2:** max absolute error 2.22e-16.
-- **V3:** ok (in-out slot adjoints equal on the second call, pure-input adjoints doubled).
-
-The test includes `verify.hpp` and sets no tolerance of its own, and the tolerances in `verify.hpp` match DESIGN §9. The repo isn't under git, so I couldn't diff `verify.hpp` against a baseline to confirm it is unmodified.
-
-The test uses K=3 so state carries across sweeps, and n=3 so every arm of the four index conditions is taken. The domains are unconstrained, which is right for a linear function. The two hand-chosen points are a harmonic fixed point and a Poisson start from rest. No kink points are needed, and no aliasing case either, because no index is a parameter.
-
-**Build note:** my first build command was blocked automatically because it chained commands with shell operators, and approval isn't available in this session. I re-ran it as separate plain `cmake --build` and `ctest` commands, which worked. The results above come from those runs.
+**Tests (my runs):**
+- **Build:** `cmake --build build -j`, then `ctest -R adjoint_stencil_inplace -V`: passed, 13365/13365 assertions.
+- **V1:** max relative error 1.46e-14 (K3 n4), 9.8e-15 (K2 n3), 2.2e-15 (K1 n1), 11 points each.
+- **V2:** max absolute error 2.8e-16, 1.1e-16, 5.6e-17; condition factor 1.
+- **V3:** ok for all three cases.
+- **Registry:** `check_stale.py` reports "registry OK".
+- **Test content:** it includes `verify.hpp` and states no tolerance. It calls `v1_io`/`v2_io`/`v3_io` directly because the `AAD_VERIFY_ADJOINT_IO` macro can't take the K and n template arguments. The domain is sensible. There are no value branches or kinks, and every index is a loop index, so no aliasing case is needed. The three cases cover interior, edge and corner cells, plus n=1 where every neighbour comes from the boundary.
+- **V4:** not run.
 
 **Findings:**
-1. **Format finding, `src/adjoint/stencil_inplace_adj.hpp:11`:** the `// TBR:` line has prose beyond its `;`-separated items. The last item, "update linear, no partial needs a stored value", names no local or external state. The `u` item also carries extra prose: "read only in its snapshot and written once (stmt 7)".
-   - **Fix:** remove the final item and shorten the `u` item to `u[k] snapshotted into U[0][k] before update (R6)`. The line would read: `// TBR: h2 (stmt 0) plain T constant (R7), live; u[k] snapshotted into U[0][k] before update (R6); U[s][k] stored per sweep (R5); uw[s][k], ue[s][k], us[s][k], un[s][k] stored per iteration (R5); bw[s][k], be[s][k], bs[s][k], bn[s][k] recorded per iteration (R4, R5)`.
-   - This doesn't cause rejection on its own, but the rules say it should not be treated as harmless.
+1. src/adjoint/stencil_inplace_adj.hpp:14 — format finding on the TBR line (does not reject, but should be fixed). Some items carry explanatory text beyond the short item form: "h2 (stmt 1) plain T, live (R7)" and "u[k] (stmt 4) written once from U[K][k], read only in its snapshot (R6)". Also, `h2` is a plain constant, not a stored value. Fix: drop the `h2` item and shorten the items, e.g. `// TBR: U[0][k] snapshot of u[k] before update (R6); bw/be/bs/bn[s][k] recorded per iteration (R4, R5); uw/ue/us/un[s][k] stored per iteration (R5); U[s+1][k] stored per sweep (R5)`.
+2. I couldn't confirm that `tests/adjoint/verify.hpp` is unmodified, because the repo has no reference hash for it. What I could see is consistent: its tolerances match DESIGN §9.
+3. Not a rule violation: stack use is about (5K+1)·n² `ad<T>` objects plus 4K·n² bools. The canonical form requires this, but it grows quickly with K and n, which matters for per-thread storage on the device.
 
-**Summary for reviewer_notes:** Gauss–Seidel in-place grid stored per sweep in U[K+1][n²] with the u snapshot mirrored (R6), R1–R9 clean; V1 2.3e-11, V2 2.2e-16, V3 ok (K=3, n=3, every index arm covered); one format finding: prose item on the TBR line (line 11).
+One command was blocked: a combined grep that used a shell variable needed approval that isn't available here. I reran it as plain greps, so no check was skipped.
+
+**Summary for reviewer_notes:** APPROVE — snapshot, per-sweep SSA layers and recorded edge bools agree with independent derivation, exact mirror; V1 1.5e-14, V2 2.8e-16, V3 ok for K3n4, K2n3, K1n1; minor TBR-line format finding (constant and extra text in items); verify.hpp integrity not hash-checked (no reference hash).

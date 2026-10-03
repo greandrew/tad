@@ -24,24 +24,24 @@
       "claude-opus-5-5"
     ],
     "effort": "high",
-    "claude_code_version": "2.1.282 (Claude Code)",
+    "claude_code_version": "2.1.283 (Claude Code)",
     "fallbacks": [],
     "pin_ok": true
   },
-  "git_commit": "751fc6e7c6605f753b6da3a7144b156d3c4c44cc",
+  "git_commit": "418a9a1744fd48a78c2623bbf5f233ad96876630",
   "git_dirty": false,
-  "start_time": "2026-09-25T23:25:42Z",
-  "end_time": "2026-09-25T23:32:12Z",
-  "wall_seconds": 389.612,
-  "agent_seconds": 368.194,
+  "start_time": "2026-09-28T12:43:23Z",
+  "end_time": "2026-09-28T12:51:56Z",
+  "wall_seconds": 513.591,
+  "agent_seconds": 472.14,
   "tokens": {
-    "input": 58,
-    "cache_creation": 118569,
-    "cache_read": 1166115,
-    "input_total": 1284742,
-    "output": 35089
+    "input": 80,
+    "cache_creation": 140034,
+    "cache_read": 2451346,
+    "input_total": 2591460,
+    "output": 47710
   },
-  "cost_usd": 1.659612,
+  "cost_usd": 2.251744,
   "writer_attempts": 1,
   "reviewer_verdicts": [
     "APPROVE"
@@ -51,16 +51,16 @@
     "R2": 0,
     "R3": 0,
     "R4": 0,
-    "R5": 1,
+    "R5": 0,
     "R6": 0,
     "R7": 0,
     "R8": 0,
     "R9": 0,
-    "format": 1,
+    "format": 0,
     "other": 0
   },
-  "v1_max_rel_err": 2.20977e-10,
-  "v2_max_abs_err": 1.38778e-16,
+  "v1_max_rel_err": 1.91075e-13,
+  "v2_max_abs_err": 3.08781e-15,
   "v1_pass": true,
   "v2_pass": true,
   "v3_pass": true,
@@ -73,8 +73,6 @@
     "settings_file": "/home/andrew/GitHub/tad/study/results/runs/B/libor_pathwise/full/r1.artifacts/settings.study.json",
     "denied": [
       "Read(//home/andrew/GitHub/tad/**)",
-      "Read(//home/andrew/GitHub/L-Galaxies-AD/**)",
-      "Read(//home/andrew/GitHub/LGalaxies2020_PublicRepository/**)",
       "Read(//home/andrew/GitHub/CppADCodeGen/**)",
       "Read(//home/andrew/GitHub/cppad.git/**)",
       "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
@@ -82,6 +80,7 @@
       "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
       "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
       "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/Downloads/Magrathea/**)",
       "Read(//home/andrew/.claude/projects/**)",
       "Read(./study/**)",
       "WebFetch",
@@ -95,7 +94,10 @@
       "Bash(scp:*)"
     ],
     "removed_from_snapshot": [
-      "study (study harness and earlier run artefacts)"
+      "study (study harness and earlier run artefacts)",
+      "src/adjoint/libor_pathwise_adj.hpp (target adjoint)",
+      "tests/adjoint/test_libor_pathwise.cpp (target test)",
+      "tests/cuda/test_device_tierB.cu (mentions libor_pathwise_adj)"
     ],
     "leak_check_ok": true,
     "violations": [],
@@ -108,30 +110,30 @@
     "run_dir": "/tmp/aad-study/B-libor_pathwise-full-r1",
     "host": "andrew-X399-AORUS-PRO",
     "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-B-libor-pathwise-full-r1",
-    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.282-linux-x64/resources/native-binary/claude",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.283-linux-x64/resources/native-binary/claude",
     "variant_file": "study/variants/full.json",
     "artifacts_dir": "study/results/runs/B/libor_pathwise/full/r1.artifacts",
-    "adjoint_sha256": "f009e483921d7c956fe22431d5d4264ef3660ce1d9435281d954e66c8dfdab04"
+    "adjoint_sha256": "383f1011841433f7b2545833fbb0f5a63c138e852929bacde055576c88b5b4f0"
   },
   "steps": [
     {
-      "session_id": "72de5a69-b3ba-4e40-b89c-445fb86d6734",
-      "start_time": "2026-09-25T23:26:03Z",
-      "end_time": "2026-09-25T23:29:33Z",
-      "duration_ms": 210246,
+      "session_id": "95de2d8f-9487-4e10-ad30-f5238f96db8f",
+      "start_time": "2026-09-28T12:44:02Z",
+      "end_time": "2026-09-28T12:49:52Z",
+      "duration_ms": 349328,
       "num_turns": 0,
       "is_error": false,
       "subtype": "success",
-      "cost_usd": 0.9664956,
+      "cost_usd": 1.6670008,
       "tokens": {
-        "input": 30,
-        "cache_creation": 74725,
-        "cache_read": 791453,
-        "output": 21723,
-        "input_total": 866208
+        "input": 58,
+        "cache_creation": 104439,
+        "cache_read": 2180769,
+        "output": 35421,
+        "input_total": 2285266
       },
       "exit_code": 0,
-      "permission_denials": 2,
+      "permission_denials": 5,
       "subagents": 1,
       "model": "claude-opus-5-5",
       "models_refused": [],
@@ -151,30 +153,30 @@
         "input_total": 0
       },
       "writer_claimed": {
-        "v1_max_rel_err": 5.71e-11,
-        "v2_max_abs_err": 6.94e-17,
+        "v1_max_rel_err": 3.47e-14,
+        "v2_max_abs_err": 1.11e-15,
         "v3": "ok",
         "status": "review"
       }
     },
     {
-      "session_id": "a5ff9445-8af5-40d4-823e-b78b5285bea5",
-      "start_time": "2026-09-25T23:29:33Z",
-      "end_time": "2026-09-25T23:32:12Z",
-      "duration_ms": 157948,
-      "num_turns": 17,
+      "session_id": "5d9785ad-0590-4092-a909-feae01ebed0c",
+      "start_time": "2026-09-28T12:49:52Z",
+      "end_time": "2026-09-28T12:51:55Z",
+      "duration_ms": 122812,
+      "num_turns": 15,
       "is_error": false,
       "subtype": "success",
-      "cost_usd": 0.6931164000000001,
+      "cost_usd": 0.5847433999999999,
       "tokens": {
-        "input": 28,
-        "cache_creation": 43844,
-        "cache_read": 374662,
-        "output": 13366,
-        "input_total": 418534
+        "input": 22,
+        "cache_creation": 35595,
+        "cache_read": 270577,
+        "output": 12289,
+        "input_total": 306194
       },
       "exit_code": 0,
-      "permission_denials": 1,
+      "permission_denials": 2,
       "subagents": 0,
       "model": "claude-opus-5-5",
       "models_refused": [],
@@ -187,11 +189,11 @@
       ],
       "pin_ok": true,
       "tokens_result_json": {
-        "input": 28,
-        "cache_creation": 43844,
-        "cache_read": 374662,
-        "output": 13366,
-        "input_total": 418534
+        "input": 22,
+        "cache_creation": 35595,
+        "cache_read": 270577,
+        "output": 12289,
+        "input_total": 306194
       },
       "verdict": "APPROVE",
       "rules": {
@@ -205,23 +207,21 @@
         "R8": "ok",
         "R9": "ok"
       },
-      "findings": [
-        "1. src/adjoint/libor_pathwise_adj.hpp:13 \u2014 TBR format finding (does not by itself reject). The last item, \"no external state written, no snapshot\", is prose rather than a local or an external-state item. Fix: drop that item. The line should end at ...; D[n] stored per period (R5)."
-      ],
+      "findings": [],
       "rule_findings": {
         "R1": 0,
         "R2": 0,
         "R3": 0,
         "R4": 0,
-        "R5": 1,
+        "R5": 0,
         "R6": 0,
         "R7": 0,
         "R8": 0,
         "R9": 0,
-        "format": 1,
+        "format": 0,
         "other": 0
       }
     }
   ],
-  "notes": "adjoints.toml mentions libor_pathwise_adj (allowed: documentation); src/forward/tierB/libor_pathwise.hpp names libor_pathwise_adj in comments only (forward documentation, kept); snapshot prebuilt in 20s before the first session; writer round 1 Judgement calls:"
+  "notes": "adjoints.toml mentions libor_pathwise_adj (allowed: documentation); src/forward/tierB/libor_pathwise.hpp names libor_pathwise_adj in comments only (forward documentation, kept); snapshot prebuilt in 39s before the first session; writer round 1 Judgement calls:"
 }

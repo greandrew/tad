@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Run the experimenter's hidden V1-V3 test on the adjoint each Tier B run produced.
+"""Run the experimenter's hidden V1-V3 test on the adjoint each Tier B / Tier C run produced.
 
     study/hidden_verify.py <record.json> [...]
-    study/hidden_verify.py --tier B          # every r<k>.json under study/results/runs/B/
+    study/hidden_verify.py --tier B          # every r<k>.json under study/results/runs/B/ (likewise C)
 
 For each record: rebuild the source tree of the record's git commit (`git archive`, without study/),
 put the run's adjoint (r<k>.artifacts/<name>_adj.hpp) in place, compile the frozen hidden test
@@ -12,8 +12,9 @@ is never changed (PROTOCOL.md §12 and the amendment of 2026-09-25): a repeat ve
 that fails here is a post-hoc failure, reported by the tier report, not re-run.
 
 Before anything is compiled, every hidden-test file is checked against study/hidden_tests/<tier>/
-SHA256SUMS, and the sha256 of SHA256SUMS against the value recorded in PROTOCOL.md §12; a mismatch
-stops the script (the tests are frozen). A hidden test that does not compile against the run's adjoint
+SHA256SUMS, and the sha256 of SHA256SUMS against the value PROTOCOL.md records for that tier (§12 for
+Tier B, §13 for Tier C: the first "the sha256 of `SHA256SUMS` is `…`" after the paragraph's mention of
+`study/hidden_tests/tier<T>/SHA256SUMS`); a mismatch stops the script (the tests are frozen). A hidden test that does not compile against the run's adjoint
 is recorded as `compile_ok: false` with the compiler's first error, so a signature deviation
 (DESIGN.md §4) is visible and can be judged by hand.
 """
@@ -33,6 +34,8 @@ import studylib as S  # noqa: E402
 
 CXX = ["g++", "-std=c++20", "-O2", "-Wall", "-Wextra"]
 STEPS = (("v1", "hidden V1: *"), ("v2", "hidden V2: *"), ("v3", "hidden V3: *"))
+TIMEOUT = {"B": 1800}   # seconds per compile and per protocol step; Tier C's host-only layers need longer
+TIMEOUT_DEFAULT = 7200
 
 
 def sha256(p: Path) -> str:
@@ -44,12 +47,13 @@ def check_frozen(tier: str) -> tuple[Path, str]:
     sums = d / "SHA256SUMS"
     if not sums.exists():
         sys.exit(f"hidden_verify: no {sums}")
-    recorded = re.findall(r"the sha256\s+of `SHA256SUMS` is `([0-9a-f]{64})`", (S.STUDY / "PROTOCOL.md").read_text())
+    recorded = re.findall(rf"study/hidden_tests/tier{tier}/SHA256SUMS`[^`]*?the sha256\s+of `SHA256SUMS` is `([0-9a-f]{{64}})`",
+                          (S.STUDY / "PROTOCOL.md").read_text(), re.S)
     if not recorded:
-        sys.exit("hidden_verify: PROTOCOL.md records no sha256 of SHA256SUMS")
+        sys.exit(f"hidden_verify: PROTOCOL.md records no sha256 of the tier {tier} SHA256SUMS")
     got = sha256(sums)
-    if got != recorded[-1]:
-        sys.exit(f"hidden_verify: SHA256SUMS is {got}, PROTOCOL.md records {recorded[-1]}: the hidden tests changed")
+    if got != recorded[0]:
+        sys.exit(f"hidden_verify: SHA256SUMS is {got}, PROTOCOL.md records {recorded[0]}: the hidden tests changed")
     for line in sums.read_text().splitlines():
         h, name = line.split(maxsplit=1)
         if sha256(d / name) != h:
@@ -106,7 +110,8 @@ def hidden_verify(rec_path: Path, hdir: Path, sums_sha: str) -> dict:
     exe = work / f"hidden_{name}"
     cmd = CXX + [f"-I{work / 'include'}", f"-I{work}", f"-I{work / 'tests'}", f"-I{work / 'tests' / 'adjoint'}",
                  f"-I{hdir}", str(hdir / f"test_{name}.cpp"), "-o", str(exe)]
-    c = S.run(cmd, cwd=work, timeout=1800)
+    limit = TIMEOUT.get(tier, TIMEOUT_DEFAULT)
+    c = S.run(cmd, cwd=work, timeout=limit)
     out["compile_ok"] = c.returncode == 0
     log = ["$ " + " ".join(cmd), c.stdout[-4000:], c.stderr[-8000:]]
     if not out["compile_ok"]:
@@ -114,7 +119,7 @@ def hidden_verify(rec_path: Path, hdir: Path, sums_sha: str) -> dict:
         out["compile_error"] = err.strip()[:600]
     else:
         for key, tc in STEPS:
-            r = S.run([str(exe), f"-tc={tc}", "-s", "-r=xml"], cwd=work, timeout=1800)
+            r = S.run([str(exe), f"-tc={tc}", "-s", "-r=xml"], cwd=work, timeout=limit)
             log.append(f"$ {exe.name} -tc={tc!r} -r=xml\n" + r.stdout[-20000:])
             per_case, text = parse_xml(r.stdout)
             out["cases"].update(per_case)

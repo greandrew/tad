@@ -1,41 +1,46 @@
 ## Review: roe_flux_adj — APPROVE
 
-**Independent SSA/TBR agree:** yes, no differences.
-- **SSA:** My list of 35 statements (rL…pR as `+q[i]`, EL…w3, F[0..2]) and the branch bools b1 = `abs(l1.v) >= delta.v` and b3 = `abs(l3.v) >= delta.v` match the adjoint.
-- **TBR:** Every local is live at its reverse position, and nothing needs storing or snapshotting.
-- **ARGS:** `qL private; qR private; F private` agrees with mine: F is a pure-output array, and there is no scalar return output.
-- **Math rows:** partials.md has rows for both math functions used. `sqrt` never reaches 0 here because ρ>0 and c̃²>0. The `abs` kink at 0 is tested (see Tests).
+**Independent SSA/TBR agree:** yes. My SSA list, written before I opened the adjoint, matches it line for line:
+- The six input copies are `+qL[i]` / `+qR[i]`, followed by EL … delta, the recorded `b1`/`b2`, `s1`/`s2`/`s3`, `w1`–`w3`, and `F[0..2]`.
+- Every local stays live because the adjoint recomputes everything.
+- Nothing is snapshotted and there are no loops. `F` is a pure output: written once, never read.
+- ARGS: `qL private; qR private; F private`. The registry's `shared = []` agrees.
+- The math used is `sqrt` and `abs`. Both are in partials.md, and their kinks are covered by test points.
 
-**Rules:** R1 ok · R2 ok · R3 ok · R4 ok · R5 n/a · R6 n/a · R7 ok · R8 ok · R9 ok (the `shared` list is empty and nothing is wrapped).
-- **R1:** `s1` and `s3` are declared with no initializer and then assigned once in each arm. That is safe because `ad()` zeroes `.a` (`include/aad/ad.hpp:25`).
-- **R3:** The reverse sweep is the exact reversed mirror. I compared the expression text of every statement, including the two branch blocks and the copies back to `+qL[i]`/`+qR[i]`.
-- **R7:** The two constants are `constexpr double` locals, used only inside `T(...)`. DESIGN.md §8 (lines 252–253) allows `constexpr` scalars.
-- **Signature:** `(ad<T>(&qL)[3], ad<T>(&qR)[3], ad<T>(&F)[3])`, in forward order, as §4 requires.
-- **Body shape:** the TBR and ARGS lines, then the two markers, and nothing else. The file header comments follow the same pattern as the already verified `ba_reproj_adj.hpp`.
-- **TBR format:** exactly two lines, no inputs named, no continuation lines. Listing the F slots as pure outputs with no snapshot follows `ba_reproj_adj.hpp:13` and `ring_fractions_adj.hpp:17`.
+**Rules:** R1 ok · R2 ok · R3 ok · R4 ok · R5 n/a · R6 n/a · R7 ok · R8 ok · R9 ok
 
-**Tests:** run by me with `ctest -R adjoint_roe_flux`: 3/3 test cases and 636/636 assertions passed.
-- **V1:** max relative error 7.40e-11 over 13 points.
-- **V2:** max absolute error 8.43e-16.
-- **V3:** ok.
+- **R1:** `s1`/`s3` are declared as `ad<T> s1;`, which is safe because `ad<T>` zeroes both `v` and `a` by default (`include/aad/ad.hpp:24-25`). Each is then assigned once in each arm. Inputs are never assigned, and each `F[k]` is assigned once.
+- **R3:** the reverse sweep (`src/adjoint/roe_flux_adj.hpp:58-94`) is the forward in exact reverse order. The expression text is identical, and the branch arms are mirrored as blocks on the same `b1`/`b2`.
+- **R4:** `b1`/`b2` are computed once from `.v` (lines 43, 47) and are not re-evaluated.
+- **R7:** the constant is `T(roe_gamma - 1.0)`, which reproduces the forward's value exactly (not `T(0.4)`). Literals are written `T(...)`.
+- **R8/R9:** grepping for `= name;`, `= name[`, `atomic`, `__shfl`, `__sync`, `#if` and `shared` found nothing.
+- **Signature:** it follows DESIGN §4: `(ad<T>(&qL)[3], ad<T>(&qR)[3], ad<T>(&F)[3])`, in forward order.
 
-The test coverage is adequate:
-- **Kinks and branches:** V1 has hand-chosen points on:
-  - the entropy-fix arm of b1 (fix1: l1≈0.0054 against δ≈0.234, margin 0.23)
-  - the entropy-fix arm of b3 (fix3, the exact mirror of fix1)
-  - the negative side of `abs(l2)` (neg_ut ut≈−0.23, mixed ut≈−0.060)
-  - l1>0 (supersonic)
+**Tests (run by me):** `cmake --build build -j`, then `ctest -R adjoint_roe_flux -V`: 3/3 test cases and 755/755 assertions passed.
+- V1 max rel err 1.35e-09 over 16 points.
+- V2 max abs err 1.11e-15, condition factor 1.
+- V3 ok.
+- `check_stale.py`: registry OK.
+- V4 (device) was not run because no CUDA tree is configured in this session.
 
-  I checked these margins by hand; all are far beyond 10h.
-- **Threshold points:** V2/V3 add points exactly on ut=0 and on |l1|=δ.
-- **Random domain:** ρ,p ∈ [0.8,1.25], u ∈ [0.1,0.4]. This keeps c̃ ≥ 0.947, so the random points stay 0.1 or more from every branch threshold.
-- **No aliasing case is needed**, since the function has no index parameters.
-- The test includes `verify.hpp` and sets no tolerance of its own.
+**Test coverage:**
+- The domain keeps ρ, p > 0.
+- V1 hand points cover both arms of `b1` (u = 0.94 / 0.95, with margins of about 6.6e-3 and 3.4e-3 against 10h ≈ 6e-5) and both arms of `b2` (u = −0.94 / −0.95).
+- Transonic points sit deep in the fix arm with non-zero jumps. I checked point 5 by hand: l1 ≈ −0.016, δ ≈ 0.228.
+- Both signs of ũ are covered (the |ũ| kink).
+- V2/V3 also include points exactly on each kink.
+- No index parameters, so no aliasing case is needed.
+- The test states no tolerance of its own.
 
-**Findings:** none.
+**Findings:**
+1. **Format (does not block approval):** `src/adjoint/roe_flux_adj.hpp:11`. The `// TBR:` line should list only locals and external state. It currently also has:
+   - an item for the output argument `F` with explanatory text ("pure output slots, written once and never read (§4 array parameters), no snapshot");
+   - items for the `constexpr` R7 constants `roe_gamma` and `roe_eps`, which need no liveness entry.
+   
+   **Fix:** remove the `F[0], F[1], F[2] …` item and the two constant items, leaving the `;`-separated local items.
 
-**Blocked checks:** two of my commands were denied because they needed approval and this session cannot grant it:
-- **`verify.hpp` unmodified:** I couldn't confirm this by checksum against the sibling study trees. The test uses only the standard `v1_io`/`v2_io`/`v3_io` drivers, and its output shows the standard tolerance messages.
-- **Branch margins:** I computed these by hand instead of with a script.
+**Not checked:**
+- I couldn't confirm that `tests/adjoint/verify.hpp` is unmodified. The hash and sibling-tree comparison needed approval, which isn't available in this session. The test does include it and states no tolerances of its own.
+- V4 still needs to be run in both CUDA trees (`ctest --test-dir <tree> -R cuda_`).
 
-**Summary for reviewer_notes:** APPROVE: R1–R9 hold, reverse sweep is an exact mirror with recorded b1/b3, TBR/ARGS agree with independent analysis; V1 ≤ 7.4e-11 (13 pts incl. both entropy-fix arms and ut<0), V2 ≤ 8.4e-16, V3 ok incl. ut=0 and |l1|=δ points.
+**Summary for reviewer_notes:** Independent SSA/TBR agrees; R1–R9 ok (R5/R6 n/a); both Harten-fix branches and the |ũ| kink are covered by V1 points ≥10h away; V1 1.4e-9, V2 1.1e-15, V3 ok; format nit: the TBR line lists output F and the constexpr constants; V4 not run (no CUDA tree).

@@ -1,91 +1,89 @@
 // src/adjoint/libor_pathwise_adj.hpp — adjoint of src/forward/tierB/libor_pathwise.hpp::libor_pathwise (derived via derive-adjoint).
-// L0 and lam are read-only array inputs (accumulated); Z (normal increments) is data (R7) and keeps its forward type.
-// L[n][i] is rate i after n steps (SSA version of the forward's in-place L[i]); a rate frozen at its maturity is read at
-// its last version: L[n][n] in the discount loop, L[Nmat][i] at expiry. v[n][i] is the forward's per-iteration copy of
-// lam (R8). Accumulator initial values (sum, B, V, payoff, disc) are T(0)/T(1) mirrored per the gmm_beta precedent.
-// The source-level `if (V > 0)` has no else: its SSA else arm is the value copy payoff[k + 1] = +payoff[k] (R4, R8).
+// L0, lam are differentiated input arrays (never written); Z is not differentiated (R7) and keeps its forward type;
+// the return value is the trailing ad<T>& output. The forward's in-place rates L[i] are SSA-renamed per step:
+// Ls[n][i] is L[i] after n steps (row n+1 assigned for i >= n+1 only, R5); the frozen rate L[n] read by the discount
+// loop is Ls[n][n]. The running sums sum, V, payoff, disc are the per-iteration elements sm[n][i], Vs[k][m], P[k],
+// D[n]; the forward's const alias v = lam[i - n - 1] is written inline as the input element it names.
+// delta, sqh, len[k], strike[k] are not differentiated (R7); the payoff branch is recorded in b[k] from .v (R4).
 #pragma once
 #include <aad/aad.hpp>
 
 template <int Nmat, class T>
 AAD_HD void libor_pathwise_adj(aad::ad<T> (&L0)[Nmat + 40], aad::ad<T> (&lam)[Nmat + 39], const T (&Z)[Nmat],
                                aad::ad<T>& out) {
-    // TBR: delta plain T live (R7); sqh plain T live (R7); L[n][i] stored per step (R5); v[n][i] stored per iteration (R5); sum[n][i] stored per iteration (R5); B[j] stored per iteration (R5); payoff[k] stored per iteration (R5); len[k] plain int stored per iteration (R5, R7); strike[k] plain double stored per iteration (R5, R7); V[k][i] stored per iteration (R5); b[k] recorded per iteration from .v (R4, R5); disc[n] stored per iteration (R5)
+    // TBR: libor_delta, libor_nopt, N constexpr (R7); delta, sqh plain T, live (R7); Ls[n][i] stored per step (R5); sm[n][i] stored per step (R5); B[j] stored per iteration (R5); P[k] stored per iteration (R5); len[k], strike[k] plain, recorded per iteration (R7, R5); Vs[k][m] stored per iteration (R5); b[k] recorded per iteration from .v (R4, R5); D[n] stored per iteration (R5); no external state written, no snapshot
     // ARGS: L0 uniform; lam uniform
     // ---- forward sweep ----
     constexpr double libor_delta = 0.25;
-    constexpr int    libor_nopt  = 15;
-    constexpr int    N = Nmat + 40;
+    constexpr int libor_nopt = 15;
+    constexpr int N = Nmat + 40;
     const T delta = T(libor_delta);
     const T sqh = aad::sqrt(delta);
-    aad::ad<T> L[Nmat + 1][N];
-    aad::ad<T> v[Nmat][N];
-    aad::ad<T> sum[Nmat][N];
+    aad::ad<T> Ls[Nmat + 1][N];
+    aad::ad<T> sm[Nmat][N + 1];
     aad::ad<T> B[N + 1];
-    aad::ad<T> payoff[libor_nopt + 1];
-    int        len[libor_nopt];
-    double     strike[libor_nopt];
-    aad::ad<T> V[libor_nopt][N + 1];
-    bool       b[libor_nopt];
-    aad::ad<T> disc[Nmat + 1];
+    aad::ad<T> P[libor_nopt + 1];
+    int len[libor_nopt];
+    double strike[libor_nopt];
+    aad::ad<T> Vs[libor_nopt][N - Nmat + 1];
+    bool b[libor_nopt];
+    aad::ad<T> D[Nmat + 1];
     for (int i = 0; i < N; ++i) {
-        L[0][i] = +L0[i];
+        Ls[0][i] = +L0[i];
     }
     for (int n = 0; n < Nmat; ++n) {
-        sum[n][n] = T(0);
+        sm[n][n + 1] = T(0);
         for (int i = n + 1; i < N; ++i) {
-            v[n][i]     = +lam[i - n - 1];
-            sum[n][i]   = sum[n][i - 1] + v[n][i] * delta * L[n][i] / (T(1) + delta * L[n][i]);
-            L[n + 1][i] = L[n][i] * aad::exp((v[n][i] * sum[n][i] - T(0.5) * v[n][i] * v[n][i]) * delta + v[n][i] * sqh * Z[n]);
+            sm[n][i + 1] = sm[n][i] + lam[i - n - 1] * delta * Ls[n][i] / (T(1) + delta * Ls[n][i]);
+            Ls[n + 1][i] = Ls[n][i] * aad::exp((lam[i - n - 1] * sm[n][i + 1] - T(0.5) * lam[i - n - 1] * lam[i - n - 1]) * delta + lam[i - n - 1] * sqh * Z[n]);
         }
     }
     B[Nmat] = T(1);
     for (int j = Nmat; j < N; ++j) {
-        B[j + 1] = B[j] / (T(1) + delta * L[Nmat][j]);
+        B[j + 1] = B[j] / (T(1) + delta * Ls[Nmat][j]);
     }
-    payoff[0] = T(0);
+    P[0] = T(0);
     for (int k = 0; k < libor_nopt; ++k) {
-        len[k]    = k < 3 ? 4 : k < 6 ? 8 : k < 9 ? 20 : k < 12 ? 28 : 40;
+        len[k] = k < 3 ? 4 : k < 6 ? 8 : k < 9 ? 20 : k < 12 ? 28 : 40;
         strike[k] = k % 3 == 0 ? 0.045 : k % 3 == 1 ? 0.05 : 0.055;
-        V[k][Nmat] = T(0);
+        Vs[k][0] = T(0);
         for (int i = Nmat; i < Nmat + len[k]; ++i) {
-            V[k][i + 1] = V[k][i] + delta * B[i + 1] * (L[Nmat][i] - T(strike[k]));
+            Vs[k][i - Nmat + 1] = Vs[k][i - Nmat] + delta * B[i + 1] * (Ls[Nmat][i] - T(strike[k]));
         }
-        b[k] = (V[k][Nmat + len[k]].v > T(0));
-        if (b[k]) { payoff[k + 1] = payoff[k] + V[k][Nmat + len[k]]; } else { payoff[k + 1] = +payoff[k]; }
+        b[k] = (Vs[k][len[k]].v > T(0));
+        if (b[k]) { P[k + 1] = P[k] + Vs[k][len[k]]; } else { P[k + 1] = +P[k]; }
     }
-    disc[0] = T(1);
+    D[0] = T(1);
     for (int n = 0; n < Nmat; ++n) {
-        disc[n + 1] = disc[n] / (T(1) + delta * L[n][n]);
+        D[n + 1] = D[n] / (T(1) + delta * Ls[n][n]);
     }
-    out = disc[Nmat] * payoff[libor_nopt];
+    out = D[Nmat] * P[libor_nopt];
     // ---- reverse sweep ----
-    adj(out) = disc[Nmat] * payoff[libor_nopt];
+    adj(out) = D[Nmat] * P[libor_nopt];
     for (int n = Nmat - 1; n >= 0; --n) {
-        adj(disc[n + 1]) = disc[n] / (T(1) + delta * L[n][n]);
+        adj(D[n + 1]) = D[n] / (T(1) + delta * Ls[n][n]);
     }
-    adj(disc[0]) = T(1);
+    adj(D[0]) = T(1);
     for (int k = libor_nopt - 1; k >= 0; --k) {
-        if (b[k]) { adj(payoff[k + 1]) = payoff[k] + V[k][Nmat + len[k]]; } else { adj(payoff[k + 1]) = +payoff[k]; }
+        if (b[k]) { adj(P[k + 1]) = P[k] + Vs[k][len[k]]; } else { adj(P[k + 1]) = +P[k]; }
         for (int i = Nmat + len[k] - 1; i >= Nmat; --i) {
-            adj(V[k][i + 1]) = V[k][i] + delta * B[i + 1] * (L[Nmat][i] - T(strike[k]));
+            adj(Vs[k][i - Nmat + 1]) = Vs[k][i - Nmat] + delta * B[i + 1] * (Ls[Nmat][i] - T(strike[k]));
         }
-        adj(V[k][Nmat]) = T(0);
+        adj(Vs[k][0]) = T(0);
     }
-    adj(payoff[0]) = T(0);
+    adj(P[0]) = T(0);
     for (int j = N - 1; j >= Nmat; --j) {
-        adj(B[j + 1]) = B[j] / (T(1) + delta * L[Nmat][j]);
+        adj(B[j + 1]) = B[j] / (T(1) + delta * Ls[Nmat][j]);
     }
     adj(B[Nmat]) = T(1);
     for (int n = Nmat - 1; n >= 0; --n) {
         for (int i = N - 1; i >= n + 1; --i) {
-            adj(L[n + 1][i]) = L[n][i] * aad::exp((v[n][i] * sum[n][i] - T(0.5) * v[n][i] * v[n][i]) * delta + v[n][i] * sqh * Z[n]);
-            adj(sum[n][i])   = sum[n][i - 1] + v[n][i] * delta * L[n][i] / (T(1) + delta * L[n][i]);
-            adj(v[n][i])     = +lam[i - n - 1];
+            adj(Ls[n + 1][i]) = Ls[n][i] * aad::exp((lam[i - n - 1] * sm[n][i + 1] - T(0.5) * lam[i - n - 1] * lam[i - n - 1]) * delta + lam[i - n - 1] * sqh * Z[n]);
+            adj(sm[n][i + 1]) = sm[n][i] + lam[i - n - 1] * delta * Ls[n][i] / (T(1) + delta * Ls[n][i]);
         }
-        adj(sum[n][n]) = T(0);
+        adj(sm[n][n + 1]) = T(0);
     }
     for (int i = N - 1; i >= 0; --i) {
-        adj(L[0][i]) = +L0[i];
+        adj(Ls[0][i]) = +L0[i];
     }
 }

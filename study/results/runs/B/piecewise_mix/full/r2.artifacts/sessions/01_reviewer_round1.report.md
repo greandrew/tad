@@ -1,39 +1,35 @@
 ## Review: piecewise_mix_adj — APPROVE
 
-**Independent SSA/TBR agree:** yes. Before opening the adjoint I derived, from the forward function alone:
-- **SSA:** `r = hypot(x,y)`, `th = atan2(y,x)`, `lo = min(x,y)`, `hi = max(y,z)`, `d = abs(z - x)`, then `b1 = (x.v <= y.v)` choosing `lo2 = +x | +y`, `b2 = (y.v >= z.v)` choosing `hi2 = +y | +z`, `b3 = (d.v >= r.v)` choosing `e = d - r | T(0)`, and finally `out = r*lo + th*hi2 + d*lo2 + hi*e`.
-- **TBR:** all eight locals are live at the reverse of the final statement. `b1`, `b2` and `b3` are recorded once. Nothing needs storing or snapshotting.
-- **Arguments:** x, y and z are private. The registry `shared` list is `[]`.
-- **Math functions:** `hypot`, `atan2`, `min`, `max` and `abs` all have rows in `partials.md`. Their notes call for these test points: ties at x=y and y=z, `abs` at z=x with sign(0)=+1, the atan2 jump at y=0 with x<0, the undefined point at the origin, and the source-branch kink at d=r.
-
-The adjoint matches this exactly: same statements, same bools, same tie arms (`<=` for the min/`lo2` side, `>=` for the max/`hi2` side), and the same reversed order `out, e, hi2, lo2, d, hi, lo, th, r`.
+**Independent SSA/TBR agree: yes.** My SSA, written before opening the adjoint, matches the adjoint statement for statement. In order: `r` = hypot(x, y), `th` = atan2(y, x), `lo` = min(x, y), `hi` = max(y, z), `d` = abs(z − x). Then `b1`/`lo2` (`+x` | `+y`), `b2`/`hi2` (`+y` | `+z`), `b3`/`e` (`d − r` | `T(0)`), then `out`. The tie conventions `<=`, `>=`, `>=` match the forward function.
+- **TBR:** all 8 locals are live because they are factors in the output statement's partials. There is no external state, so nothing is stored or snapshotted. `b1`–`b3` are recorded bools.
+- **ARGS:** x, y, z are private; `out` is not listed. The adjoint's lines agree with this.
 
 **Rules:** R1 ok · R2 ok · R3 ok · R4 ok · R5 n/a · R6 n/a · R7 ok · R8 ok · R9 ok
-- R1: `lo2`, `hi2` and `e` are assigned once per path; inputs are never assigned; `out` is assigned once.
-- R3: the expression text is identical in both sweeps, and the branch arms are mirrored as blocks under the same bools.
-- R4: the bools are computed from `.v` and not re-evaluated in the reverse sweep.
-- R7: the constant is written `T(0)`.
-- R8: value copies are `+x`, `+y`, `+z`; the grep for bare `ad<T>` on a right-hand side found nothing.
-- R9: no atomic, `__shfl`, `__sync` or `#if` tokens, and no `aad::shared` (none is needed).
-- Signature `(x, y, z, out)` follows DESIGN §4.
-- The body is exactly the TBR block plus the two sweep markers. The TBR block is two lines. The TBR line names locals only, and the ARGS line reads `x private; y private; z private` in signature order with no `out`.
+- **R1:** each local is assigned once on every path, inputs are never assigned, and `out` is assigned once.
+- **R3:** the reverse order is `out, e, hi2, lo2, d, hi, lo, th, r`. The expression text is identical and the branches use the same recorded bools.
+- **R4:** `b1`–`b3` are computed from `.v` and not re-evaluated in the reverse sweep. The library `min`/`max`/`abs` calls need no bool (DESIGN §7).
+- **R7:** the constant arm is written `T(0)`, and `adj(e) = T(0)` consumes ē and pushes nothing, which is correct.
+- **R8:** value copies are written `+x`/`+y`/`+z`, and the two R8 grep patterns find nothing.
+- **R9:** registry `shared = []` and nothing is wrapped. There are no atomic, `__shfl`, `__sync` or `#if` tokens.
+- **Shape:** the body is exactly TBR/ARGS lines, forward marker, reverse marker. The signature `(x, y, z, out)` follows §4.
 
-**Tests (run by me):**
-- The test includes `verify.hpp` and states no tolerance of its own. The file shows no sign of changes: it has only the §9 constants and a fixed random-point count.
-- **Domain:** x ∈ [0.5, 3] keeps random points away from the origin and the atan2 jump. y, z ∈ [-1, 3] reach both arms of every select.
-- **V1 kink points:** there are points 1e-3 (about 55h, where h ≈ 1.8e-5) on both sides of x=y, y=z, z=x and d=r (on both the z>x and z<x sides). I checked that the other predicates at those points are well away from their thresholds. Three points with x<0 cover the other atan2 quadrants.
-- **V2/V3 on-kink points:** exact ties, the triple tie (1,1,1), exact d=r at (3,4,8) and (3,4,-2), and the atan2 cut at (-1,0,0.5).
-- **Aliasing case:** n/a (no index parameters).
-- **Results** from `ctest -R adjoint_piecewise_mix -V`:
-  - V1 max rel err 2.21e-10 over 21 points: pass.
-  - V2 max abs err 4.44e-16: pass.
-  - V3 ok.
-  - 253 of 253 assertions passed.
-- **V4:** n/a, because no CUDA tree was requested.
-- `check_stale.py` reports "registry OK", so the entry is not stale.
+**Math and kink coverage:** every math function used has a row in partials.md, and each row's notes are covered by a test point.
+- hypot and atan2: the origin is excluded, and the atan2 jump has V1 points at y = ±1e-3 plus a V2/V3 point exactly on it.
+- min, max, abs and the source branches: every kink (x=y, y=z, z=x, d=r) has V1 points at ±1e-3, about 83h from the kink and at least 0.2 from the other kinks (I checked each point by hand). V2/V3 also have points exactly on each kink and a triple tie.
+- The test includes `verify.hpp` and states no tolerance of its own. Aliasing is n/a because there are no index parameters.
 
-**Findings:** none.
+**Tests (run by me, host Release build):**
+- V1: max rel err 9.42e-11 over 18 points
+- V2: max abs err 4.44e-16, condition factor 1
+- V3: ok
+- 3/3 test cases and 214/214 assertions passed; `check_stale.py`: registry OK
+- V4 not run: no CUDA tree is configured here.
 
-**Summary for reviewer_notes:** Independent SSA/TBR matches; R1–R9 clean (3 recorded bools, `+x` copies, `T(0)`); tests cover every kink, tie and atan2 cut; V1 2.2e-10, V2 4.4e-16, V3 ok.
+**Findings:**
+1. `src/adjoint/piecewise_mix_adj.hpp:7`, TBR line format (a format finding, not a reason to reject). The `b1` and `b2` items name inputs: "recorded once from x.v, y.v" and "recorded once from y.v, z.v". The TBR line should list locals and external state only. Fix: shorten those two items to `b1 (stmt 6) recorded (R4)` and `b2 (stmt 7) recorded (R4)`. The `b3` item names only locals (`d.v`, `r.v`), so it can stay or be shortened the same way for consistency.
 
-One command was blocked: a `grep` over `DESIGN.md` after a `cd` needed approval, which this session can't give. It didn't matter, because I read the same sections (§3–§7) with the Read tool.
+**Not checked:** two commands were blocked by the permission sandbox (no approval was possible in this session).
+- A `grep` of DESIGN.md: I read the file with the Read tool instead.
+- A timestamp listing of `tests/adjoint/`: this was meant to confirm `verify.hpp` is unmodified. With no git history and no pristine copy, I couldn't verify that beyond seeing that the test includes it and uses only the `AAD_VERIFY_ADJOINT` macro.
+
+**Summary for reviewer_notes:** SSA/TBR independently confirmed; R1–R9 clean; V1 9.4e-11 (18 pts, all 4 kinks + atan2 jump at ±1e-3), V2 4.4e-16, V3 ok; one format finding: TBR items b1/b2 name inputs (x.v/y.v/z.v).

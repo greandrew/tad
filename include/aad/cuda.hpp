@@ -3,8 +3,10 @@
 
 #if defined(__CUDACC__)
 #  define AAD_HD __host__ __device__
+#  define AAD_HOST __host__
 #else
 #  define AAD_HD
+#  define AAD_HOST
 #endif
 
 // Host-only assert: compiled out on device and in NDEBUG builds.

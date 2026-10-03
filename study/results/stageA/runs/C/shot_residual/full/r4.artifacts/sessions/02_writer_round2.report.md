@@ -1,0 +1,22 @@
+## shot_residual_adj
+
+The reviewer's only finding (no test point ran the liquid-core arm, ph_c = 1) is fixed; the adjoint is unchanged. All three cases pass V1, V2 and V3, and the registry entry is back at `review`.
+
+Files: `/tmp/aad-study/C-shot_residual-full-r4/tests/adjoint/test_shot_residual.cpp` (changed), `/tmp/aad-study/C-shot_residual-full-r4/adjoints.toml` (changed: `status = "review"`, then `--update`). `/tmp/aad-study/C-shot_residual-full-r4/src/adjoint/shot_residual_adj.hpp` is unchanged: the forward hash is still `bc60c1f6…`, so the forward text it mirrors has not changed. I re-read it against the forward and the SSA, TBR and ARGS below still hold.
+
+SSA: 1 Mc, 2 Mm, 3 Mtot, 4 Mfit0, 5 b_fit, 6 Mfit, 7 ph_c; 8 core phase table (mmol, V0, gamma0, beta, gammainf), 9 gc, 10 rho_c = eos_density; 11 M1, 12 r1, 13 P1, 14 b_rg, 15 rho_g, 16 Pc_GPa, 17 Pcr, 18 rho_s = eos_density, 19 Vc, 20 gam, 21 dTdV, 22 dPc = eos_dP, 23 dTdP, 24 T1, 25 rho1 = eos_density; 26 yi, 27 ph_i0; 28 gi0, 29 rs_i0, 30 h_i0, 31 me_i0, 32 Oi1/Ci1 = integrate_layer, 33 mi1 Ri1 Pi1 Ti1 (Mprev1, Tprev1 plain); 34 bm, 35 ym, 36 ph_i1; 37 gi1, 38 rs_i1, 39 h_i1, 40 me_i1, 41 Oi2/Ci2 = integrate_layer, 42 mi2 Ri2 Pi2 Ti2 (copies in the other arm); 43 be_i, 44 Mlast_i, 45 rlast_i, 46 Ri3, 47 Pi3, 48 Ti3; 49 ph_s; 50 rho_surf (plain); 51 yo, 52 mo0, 53 h_o0, 54 ph_o0; 55 rs_o0 (constant), 56 me_o0, 57 Oo1/Co1 = integrate_layer, 58 mo1 Ro1 Po1 To1 (Mnext1, Pnext1, Tnext1 plain); 59 bc, 60 yc, 61 ph_o1; 62 go1, 63 rs_o1, 64 h_o1, 65 me_o1, 66 Oo2/Co2 = integrate_layer, 67 mo2 Ro2 Po2 To2 (+ Mnext2, Pnext2, Tnext2); 68 be_o, 69 Mlast_o, 70 Ro3, 71 Po3, 72 To3; 73 F[0..2]. The 13 early returns are the recorded flags ok1…ok13 (R4).
+TBR: all locals are SSA and live at their reverse position. Branches (b_fit, b_rg, bm, be_i, bc, be_o, ok1–ok13) and phase ids (ph_c, ph_i0, ph_i1, ph_s, ph_o0, ph_o1) are recorded once from `.v`. The ctl outputs (Mprev, Tprev, Mnext, Pnext, Tnext) and rho_surf are plain T (R7). The density guesses −1 and rs_o0 are constant `ad<T>`. There is no external in-place state and no loop in this body (the loops are inside integrate_layer).
+Args: Rp: private, Pc: private, Tc: private, M: private, fc: private, F: private (array output slots). Tsurf, P0 and ode_tol are R7 and get no accumulation.
+Depends on: eos_density, eos_dP, integrate_layer
+Tests: V1 max rel err 7.89e-7 (core fit) / 7.04e-7 (mantle fit) / 7.81e-7 (liquid core) | V2 max abs err 1.55e-11 (core fit, cond 142) / 8.88e-15 (mantle fit, cond 1) / 8.83e-11 (liquid core, cond 1.89) | V3 ok (all three cases)
+Status: review
+Judgement calls:
+- **New test case "shot_residual liquid core":** domain Rp [6.25e8, 6.35e8], Pc [3.55e12, 3.65e12], Tc [7900, 8100], M [0.98, 1.02], fc [0.31, 0.34]; Tsurf 300, P0 1e5, ode_tol 1e-10.
+  - Over this domain the melting curve is at most 7328 K, at least 570 K below Tc. The low-pressure liquid bound (Tc − 3020)/110 is at most 46 GPa, far below Pc of 355 GPa or more. Tc < 1e4 holds. All margins are far beyond 10h (h ≈ 0.05 K and 2e7 µbar).
+  - The V1 point is (6.30e8, 3.60e12, 8000, 1, 0.325), 740 K above the curve.
+  - V2/V3 points: that point; Rp 6.0e8 (F far from 0); Rp 5.5e8 (outside-in collapse, the extrapolation path); Tc 7300 (40 K above the curve).
+- **How I checked the new points:** I checked with the primal that ph_c = 1 and F is finite at Pc 3.0–4.0e12 and Tc 7500–9500 for Rp 5e8–8e8 (F collapses to F1 = −1 at Rp ≤ 5.5e8). This used a temporary MESSAGE-only TEST_CASE in the test file, run through ctest and removed before the final run. Running an ad-hoc compiled probe was not permitted.
+- **Mantle-fit M domain widened** from [0.98, 1.02] to [0.93, 1.02] so it covers the M = 0.94 hand points (reviewer note 4). The unit stays 1 and the test still passes. fc = 0.2 stays outside the fc domain on purpose: it is the b_fit arm, so no random point should land there. This is noted in the test header.
+- **No test points on the failure (NaN) paths** (reviewer note 5, not a finding): the drivers cannot check a NaN output.
+- **`reviewer_notes` still holds the previous rejection text:** I only changed `status`, since the main agent owns that field.
+- `python3 tools/check_stale.py` reports "registry OK": no stale or transitive dependents. Nothing committed.

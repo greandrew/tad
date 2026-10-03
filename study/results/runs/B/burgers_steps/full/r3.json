@@ -18,32 +18,35 @@
     "policy": "Opus >= 5.5 or Fable >= 5.1",
     "per_session": [
       "writer r1: claude-opus-5-5",
-      "reviewer r1: claude-opus-5-5"
+      "reviewer r1: claude-opus-5-5",
+      "writer r2: claude-opus-5-5",
+      "reviewer r2: claude-opus-5-5"
     ],
     "observed": [
       "claude-opus-5-5"
     ],
     "effort": "high",
-    "claude_code_version": "2.1.282 (Claude Code)",
+    "claude_code_version": "2.1.283 (Claude Code)",
     "fallbacks": [],
     "pin_ok": true
   },
-  "git_commit": "751fc6e7c6605f753b6da3a7144b156d3c4c44cc",
+  "git_commit": "418a9a1744fd48a78c2623bbf5f233ad96876630",
   "git_dirty": false,
-  "start_time": "2026-09-25T22:14:41Z",
-  "end_time": "2026-09-25T22:19:46Z",
-  "wall_seconds": 304.961,
-  "agent_seconds": 283.733,
+  "start_time": "2026-09-28T11:23:34Z",
+  "end_time": "2026-09-28T11:33:53Z",
+  "wall_seconds": 618.604,
+  "agent_seconds": 577.134,
   "tokens": {
-    "input": 50,
-    "cache_creation": 102331,
-    "cache_read": 848766,
-    "input_total": 951147,
-    "output": 30050
+    "input": 106,
+    "cache_creation": 201934,
+    "cache_read": 2037052,
+    "input_total": 2239092,
+    "output": 58294
   },
-  "cost_usd": 1.380723,
-  "writer_attempts": 1,
+  "cost_usd": 2.8017,
+  "writer_attempts": 2,
   "reviewer_verdicts": [
+    "REJECT",
     "APPROVE"
   ],
   "rule_findings": {
@@ -51,15 +54,15 @@
     "R2": 0,
     "R3": 0,
     "R4": 0,
-    "R5": 1,
+    "R5": 0,
     "R6": 0,
-    "R7": 0,
+    "R7": 2,
     "R8": 0,
     "R9": 0,
     "format": 1,
-    "other": 0
+    "other": 7
   },
-  "v1_max_rel_err": 2.02748e-10,
+  "v1_max_rel_err": 1.73831e-11,
   "v2_max_abs_err": 8.88178e-16,
   "v1_pass": true,
   "v2_pass": true,
@@ -73,8 +76,6 @@
     "settings_file": "/home/andrew/GitHub/tad/study/results/runs/B/burgers_steps/full/r3.artifacts/settings.study.json",
     "denied": [
       "Read(//home/andrew/GitHub/tad/**)",
-      "Read(//home/andrew/GitHub/L-Galaxies-AD/**)",
-      "Read(//home/andrew/GitHub/LGalaxies2020_PublicRepository/**)",
       "Read(//home/andrew/GitHub/CppADCodeGen/**)",
       "Read(//home/andrew/GitHub/cppad.git/**)",
       "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
@@ -82,6 +83,7 @@
       "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
       "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
       "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/Downloads/Magrathea/**)",
       "Read(//home/andrew/.claude/projects/**)",
       "Read(./study/**)",
       "WebFetch",
@@ -95,7 +97,10 @@
       "Bash(scp:*)"
     ],
     "removed_from_snapshot": [
-      "study (study harness and earlier run artefacts)"
+      "study (study harness and earlier run artefacts)",
+      "src/adjoint/burgers_steps_adj.hpp (target adjoint)",
+      "tests/adjoint/test_burgers_steps.cpp (target test)",
+      "tests/cuda/test_device_tierB.cu (mentions burgers_steps_adj)"
     ],
     "leak_check_ok": true,
     "violations": [],
@@ -108,27 +113,27 @@
     "run_dir": "/tmp/aad-study/B-burgers_steps-full-r3",
     "host": "andrew-X399-AORUS-PRO",
     "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-B-burgers-steps-full-r3",
-    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.282-linux-x64/resources/native-binary/claude",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.283-linux-x64/resources/native-binary/claude",
     "variant_file": "study/variants/full.json",
     "artifacts_dir": "study/results/runs/B/burgers_steps/full/r3.artifacts",
-    "adjoint_sha256": "28475f2e42b54c16081b153316ab01b1c772344ce51b97d3cc40ac786c41209d"
+    "adjoint_sha256": "ea5a0c6e0cc565f11b641a48ff7b2b806dd052156807a07befd6f77e31222299"
   },
   "steps": [
     {
-      "session_id": "b709d6cf-005c-46cc-aa9c-3abcba881b88",
-      "start_time": "2026-09-25T22:15:01Z",
-      "end_time": "2026-09-25T22:18:07Z",
-      "duration_ms": 185764,
+      "session_id": "42bb4205-88e9-48d1-aa86-8cfadf9523ee",
+      "start_time": "2026-09-28T11:24:14Z",
+      "end_time": "2026-09-28T11:28:13Z",
+      "duration_ms": 238769,
       "num_turns": 0,
       "is_error": false,
       "subtype": "success",
-      "cost_usd": 0.8648055999999998,
+      "cost_usd": 1.1599964000000003,
       "tokens": {
-        "input": 24,
-        "cache_creation": 69626,
-        "cache_read": 566198,
-        "output": 20167,
-        "input_total": 635848
+        "input": 36,
+        "cache_creation": 87342,
+        "cache_read": 1108612,
+        "output": 25071,
+        "input_total": 1195990
       },
       "exit_code": 0,
       "permission_denials": 5,
@@ -151,27 +156,27 @@
         "input_total": 0
       },
       "writer_claimed": {
-        "v1_max_rel_err": 2.03e-10,
-        "v2_max_abs_err": 8.88e-16,
+        "v1_max_rel_err": 3e-12,
+        "v2_max_abs_err": 6.66e-16,
         "v3": "ok",
         "status": "review"
       }
     },
     {
-      "session_id": "c24fa7d5-3e40-46f8-a0df-8155cdd972ab",
-      "start_time": "2026-09-25T22:18:07Z",
-      "end_time": "2026-09-25T22:19:45Z",
-      "duration_ms": 97969,
+      "session_id": "8873b855-3fba-4f74-9ecf-f5af853f6ef7",
+      "start_time": "2026-09-28T11:28:13Z",
+      "end_time": "2026-09-28T11:30:02Z",
+      "duration_ms": 107990,
       "num_turns": 15,
       "is_error": false,
       "subtype": "success",
-      "cost_usd": 0.5159176,
+      "cost_usd": 0.6289298,
       "tokens": {
-        "input": 26,
-        "cache_creation": 32705,
-        "cache_read": 282568,
-        "output": 9883,
-        "input_total": 315299
+        "input": 24,
+        "cache_creation": 45758,
+        "cache_read": 308749,
+        "output": 10051,
+        "input_total": 354531
       },
       "exit_code": 0,
       "permission_denials": 2,
@@ -187,11 +192,127 @@
       ],
       "pin_ok": true,
       "tokens_result_json": {
-        "input": 26,
-        "cache_creation": 32705,
-        "cache_read": 282568,
-        "output": 9883,
-        "input_total": 315299
+        "input": 24,
+        "cache_creation": 45758,
+        "cache_read": 308749,
+        "output": 10051,
+        "input_total": 354531
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "ok",
+        "R6": "n/a",
+        "R7": "violated",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. src/adjoint/burgers_steps_adj.hpp:30 and :40, R7. J[0] = T(0); makes a constant ad<T>, and its adjoint is only filled at line 38 and then thrown away at line 40. DESIGN.md:206 says \"Anything not differentiated is a plain T, never an ad<T> with a dead adjoint\". This is the same issue that got llsq_term rejected and then fixed.",
+        "- Fix: peel the first term, as llsq_term does. Declare aad::ad<T> J[M];, set J[0] = u[N][0]  u[N][0];, loop for i = 1..M-1 with J[i] = J[i - 1] + u[N][i]  u[N][i];, and end with out = +J[M - 1];.",
+        "- Mirror it in the reverse sweep: adj(out) = +J[M - 1];, then the loop from i = M-1 down to 1, then adj(J[0]) = u[N][0]  u[N][0];.",
+        "- M \u2265 1 is guaranteed because M is an array size. Update the TBR item to say J[i].",
+        "- The tests passing doesn't clear this: a dead-adjoint constant is numerically harmless, so no test can catch it. The rule is a textual one.",
+        "- The gmm_beta and gmm_loglik approvals that let T(0) inits through don't override DESIGN.md.",
+        "2. tests/adjoint/test_burgers_steps.cpp:81, test coverage (not blocking). V1 covers both flux arms, but the closest point to the kink is |a| \u2265 0.05, which is thousands of FD steps (h \u2248 6e-6) away. No V1 point sits just outside the 10h limit. Exact ties are only checked by V2/V3.",
+        "- Fix: add step-0 near-kink V1 points about 100h away on each side. For example, in the mixed case, {0.3, 0.6, -0.3, -0.2995} puts the interface between cells 3 and 0 at a \u2248 +2.5e-4, and {0.2995, 0.6, -0.3, -0.3} gives a \u2248 \u22122.5e-4.",
+        "3. Format and TBR: the TBR and ARGS lines follow the normative format, with no inputs, outputs or continuation lines. burgers_lambda constexpr (R7) is a local item, which is acceptable. There are no format findings.\n\nNot checked: I could not confirm that tests/adjoint/verify.hpp is unmodified, because the directory is not a git repository and I had no reference copy. The test does include it and sets no tolerance of its own."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 2,
+        "R8": 0,
+        "R9": 0,
+        "format": 1,
+        "other": 7
+      }
+    },
+    {
+      "session_id": "c2d55c3f-3ff8-464a-94f2-dd2a51a5bbc3",
+      "start_time": "2026-09-28T11:30:02Z",
+      "end_time": "2026-09-28T11:32:07Z",
+      "duration_ms": 124645,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.543945,
+      "tokens": {
+        "input": 22,
+        "cache_creation": 41820,
+        "cache_read": 370085,
+        "output": 13037,
+        "input_total": 411927
+      },
+      "exit_code": 0,
+      "permission_denials": 3,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 2,
+      "role": "writer",
+      "round": 2,
+      "report_file": "sessions/02_writer_round2.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 3e-12,
+        "v2_max_abs_err": 6.66e-16,
+        "v3": "ok",
+        "status": "review"
+      }
+    },
+    {
+      "session_id": "9d83d004-1d64-42b7-92bd-00cc43931f88",
+      "start_time": "2026-09-28T11:32:07Z",
+      "end_time": "2026-09-28T11:33:53Z",
+      "duration_ms": 105730,
+      "num_turns": 12,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.4688291999999999,
+      "tokens": {
+        "input": 24,
+        "cache_creation": 27014,
+        "cache_read": 249606,
+        "output": 10135,
+        "input_total": 276644
+      },
+      "exit_code": 0,
+      "permission_denials": 2,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 3,
+      "role": "reviewer",
+      "round": 2,
+      "report_file": "sessions/03_reviewer_round2.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 24,
+        "cache_creation": 27014,
+        "cache_read": 249606,
+        "output": 10135,
+        "input_total": 276644
       },
       "verdict": "APPROVE",
       "rules": {
@@ -205,23 +326,21 @@
         "R8": "ok",
         "R9": "ok"
       },
-      "findings": [
-        "1. Format finding (does not block approval), src/adjoint/burgers_steps_adj.hpp:10, TBR block format. The last item on the TBR line, \"no external state written, no snapshot\", is prose rather than a local or external state. Fix: drop it, so the line ends at Js[i] stored per iteration (R5)."
-      ],
+      "findings": [],
       "rule_findings": {
         "R1": 0,
         "R2": 0,
         "R3": 0,
         "R4": 0,
-        "R5": 1,
+        "R5": 0,
         "R6": 0,
         "R7": 0,
         "R8": 0,
         "R9": 0,
-        "format": 1,
+        "format": 0,
         "other": 0
       }
     }
   ],
-  "notes": "adjoints.toml mentions burgers_steps_adj (allowed: documentation); src/forward/tierB/burgers_steps.hpp names burgers_steps_adj in comments only (forward documentation, kept); snapshot prebuilt in 20s before the first session; writer round 1 Judgement calls:"
+  "notes": "adjoints.toml mentions burgers_steps_adj (allowed: documentation); src/forward/tierB/burgers_steps.hpp names burgers_steps_adj in comments only (forward documentation, kept); snapshot prebuilt in 39s before the first session; writer round 1 Judgement calls:; writer round 2 Judgement calls:"
 }

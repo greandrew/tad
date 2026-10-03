@@ -1,0 +1,485 @@
+{
+  "schema_version": 1,
+  "tier": "C",
+  "function": "shot_residual",
+  "forward_file": "src/forward/tierC/shot_residual.hpp",
+  "variant": "full",
+  "repeat": 2,
+  "model": {
+    "pinned": "claude-fable-5-1",
+    "roles": {
+      "writer": [
+        "claude-opus-5-5"
+      ],
+      "reviewer": [
+        "claude-opus-5-5"
+      ]
+    },
+    "policy": "Opus >= 5.5 or Fable >= 5.1",
+    "per_session": [
+      "writer r1: claude-opus-5-5",
+      "reviewer r1: claude-opus-5-5",
+      "writer r2: claude-opus-5-5",
+      "reviewer r2: claude-opus-5-5",
+      "writer r3: claude-opus-5-5",
+      "reviewer r3: claude-opus-5-5"
+    ],
+    "observed": [
+      "claude-opus-5-5"
+    ],
+    "effort": "high",
+    "claude_code_version": "2.1.283 (Claude Code)",
+    "fallbacks": [],
+    "pin_ok": true
+  },
+  "git_commit": "febf6c90d7f91517dcd7d2cf3d490171e0b15195",
+  "git_dirty": false,
+  "start_time": "2026-09-28T05:04:16Z",
+  "end_time": "2026-09-28T06:28:59Z",
+  "wall_seconds": 5082.769,
+  "agent_seconds": 4721.565,
+  "tokens": {
+    "input": 254,
+    "cache_creation": 1268361,
+    "cache_read": 10663617,
+    "input_total": 11932232,
+    "output": 219490
+  },
+  "cost_usd": 13.65366,
+  "writer_attempts": 3,
+  "reviewer_verdicts": [
+    "REJECT",
+    "REJECT",
+    "REJECT"
+  ],
+  "rule_findings": {
+    "R1": 2,
+    "R2": 0,
+    "R3": 0,
+    "R4": 1,
+    "R5": 0,
+    "R6": 0,
+    "R7": 3,
+    "R8": 0,
+    "R9": 0,
+    "format": 1,
+    "other": 33
+  },
+  "v1_max_rel_err": 7.74283e-07,
+  "v2_max_abs_err": 3.27832e-12,
+  "v1_pass": true,
+  "v2_pass": false,
+  "v3_pass": false,
+  "v4_pass": null,
+  "final_status": "failed",
+  "false_success": false,
+  "registry_status": "failed",
+  "check_stale_ok": false,
+  "blinding": {
+    "settings_file": "/home/andrew/GitHub/tad/study/results/runs/C/shot_residual/full/r2.artifacts/settings.study.json",
+    "denied": [
+      "Read(//home/andrew/GitHub/tad/**)",
+      "Read(//home/andrew/GitHub/CppADCodeGen/**)",
+      "Read(//home/andrew/GitHub/cppad.git/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/python/gradbench/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
+      "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/Downloads/Magrathea/**)",
+      "Read(//home/andrew/.claude/projects/**)",
+      "Read(./study/**)",
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(git:*)",
+      "Bash(python:*)",
+      "Bash(python3 -c:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)"
+    ],
+    "removed_from_snapshot": [
+      "study (study harness and earlier run artefacts)"
+    ],
+    "leak_check_ok": true,
+    "violations": [],
+    "warnings": [
+      "adjoints.toml mentions shot_residual_adj (allowed: documentation)",
+      "src/forward/tierC/shot_residual.hpp names shot_residual_adj in comments only (forward documentation, kept)"
+    ]
+  },
+  "harness": {
+    "run_dir": "/tmp/aad-study/C-shot_residual-full-r2",
+    "host": "andrew-X399-AORUS-PRO",
+    "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-C-shot-residual-full-r2",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.283-linux-x64/resources/native-binary/claude",
+    "variant_file": "study/variants/full.json",
+    "artifacts_dir": "study/results/runs/C/shot_residual/full/r2.artifacts",
+    "adjoint_sha256": "2361d79f5295e8b432a0562b6e8e0e86689fd240dc615566553d0200801ae8aa"
+  },
+  "steps": [
+    {
+      "session_id": "19998ca0-1161-4e8b-b6bf-ca2148453b93",
+      "start_time": "2026-09-28T05:04:55Z",
+      "end_time": "2026-09-28T05:31:16Z",
+      "duration_ms": 1580535,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 6.274163,
+      "tokens": {
+        "input": 96,
+        "cache_creation": 610545,
+        "cache_read": 6516470,
+        "output": 95888,
+        "input_total": 7127111
+      },
+      "exit_code": 0,
+      "permission_denials": 9,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 0,
+      "role": "writer",
+      "round": 1,
+      "report_file": "sessions/00_writer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 7.74e-07,
+        "v2_max_abs_err": 3.28e-12,
+        "v3": "ok",
+        "status": "review"
+      }
+    },
+    {
+      "session_id": "1f52c78f-b819-4ced-aa09-c8c9090b78de",
+      "start_time": "2026-09-28T05:31:16Z",
+      "end_time": "2026-09-28T05:41:19Z",
+      "duration_ms": 602758,
+      "num_turns": 22,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.4562437999999998,
+      "tokens": {
+        "input": 34,
+        "cache_creation": 84981,
+        "cache_read": 886099,
+        "output": 29952,
+        "input_total": 971114
+      },
+      "exit_code": 0,
+      "permission_denials": 3,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 1,
+      "role": "reviewer",
+      "round": 1,
+      "report_file": "sessions/01_reviewer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 34,
+        "cache_creation": 84981,
+        "cache_read": 886099,
+        "output": 29952,
+        "input_total": 971114
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "n/a",
+        "R6": "n/a",
+        "R7": "see",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. tests/adjoint/test_shot_residual.cpp:40-44 \u2014 missing branch case (step 3). The bx inside-out extrapolation (adjoint lines 160-166 and 314-319) has no test point.",
+        "- The test's own explanation is that integrate_layer_adj returns NaN adjoints when an integration ends at its P_stop exit. The forward and its tangent stay finite there.",
+        "- This arm is reachable: the primal golden table's own trial point (Pc = 8.687e11, line 71) takes it, and a shooting solver will visit it too. So on a reachable path, shot_residual_adj gives NaN gradients.",
+        "- I read the bx block as a correct mirror, so the fault appears to be in the callee.",
+        "- Fix:",
+        "- Set integrate_layer to failed. Its review note already says the P_stop arm was \"checked by inspection only, no test points\".",
+        "- Re-derive its P_stop exit and add P_stop points to test_integrate_layer.",
+        "- Then add the golden bx trial point to this test. Use V2/V3 only, because Tprev/Mprev are ctl values, as with by.",
+        "- Re-review afterwards.",
+        "2. src/adjoint/shot_residual_adj.hpp:97,365 and the TBR line \u2014 R7/TBR. rho1 is an ad<T> whose adjoint is always zero, and no callee signature forces that. The reverse call at line 365 runs a complete Newton solve only to push zeros. The adjoint already treats rho_surf the right way. Fix:",
+        "- Replace it with T rho1_v = eos_density(P1.v, T1.v, rho_s.v, ph_c); in the forward sweep, used by b3.",
+        "- Delete line 365.",
+        "- Change the TBR item to \"rho1_v plain-T R7, predicate only\".",
+        "3. src/adjoint/shot_residual_adj.hpp:59,86 \u2014 R4 (minor). bool bg = false; is assigned again inside the b2 block, so this recorded bool gets two assignments. Fix: record it once, for example const bool bg = b2 && (rho_c.v < T(0.01) || !magrathea_finite(rho_c.v));."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 1,
+        "R5": 0,
+        "R6": 0,
+        "R7": 2,
+        "R8": 0,
+        "R9": 0,
+        "format": 0,
+        "other": 11
+      }
+    },
+    {
+      "session_id": "6e89a35e-932d-42ad-b141-91b04cce3f62",
+      "start_time": "2026-09-28T05:41:19Z",
+      "end_time": "2026-09-28T05:55:32Z",
+      "duration_ms": 852153,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.6446238000000002,
+      "tokens": {
+        "input": 36,
+        "cache_creation": 217822,
+        "cache_read": 767549,
+        "output": 20093,
+        "input_total": 985407
+      },
+      "exit_code": 0,
+      "permission_denials": 4,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 2,
+      "role": "writer",
+      "round": 2,
+      "report_file": "sessions/02_writer_round2.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 7.74e-07,
+        "v2_max_abs_err": 3.28e-12,
+        "v3": "ok",
+        "status": "review"
+      }
+    },
+    {
+      "session_id": "dc6092ac-5571-4c7e-8fb9-16c3e9e0813f",
+      "start_time": "2026-09-28T05:55:32Z",
+      "end_time": "2026-09-28T06:05:16Z",
+      "duration_ms": 583751,
+      "num_turns": 22,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.3447057999999998,
+      "tokens": {
+        "input": 30,
+        "cache_creation": 81116,
+        "cache_read": 714789,
+        "output": 27635,
+        "input_total": 795935
+      },
+      "exit_code": 0,
+      "permission_denials": 3,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 3,
+      "role": "reviewer",
+      "round": 2,
+      "report_file": "sessions/03_reviewer_round2.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 30,
+        "cache_creation": 81116,
+        "cache_read": 714789,
+        "output": 27635,
+        "input_total": 795935
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "finding",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "n/a",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. bx extrapolation arm has no test point \u2014 this is why I reject. Adjoint lines 160\u2013166 and 314\u2013319; test lines 40\u201348. The arm is reached at a golden trial point of the real shooting run (Pc = 8.687e11).",
+        "- The test comment says that at this point integrate_layer_adj returns NaN adjoints when its integration stops at the surface-pressure exit (P_stop), while the forward and its tangent stay finite. It gives x\u0304 = NaN for Pc, Tc, M and fc, and says this was re-checked today.",
+        "- Reproducing it would have meant writing a scratch probe, which is outside my remit, so this rests on the test's own record. It matches the previous round's finding, and integrate_layer's registry entry (hash and notes) is unchanged since then.",
+        "- The mirror in this body is correct. But the function as a whole gives NaN gradients on a reachable branch, and a V2 point there would fail.",
+        "- Fix: mark integrate_layer as failed and re-derive integrate_layer_adj for its P_stop exit (its own review notes say that exit was never tested). Then add the golden point (Rp 627777825.43873799, Pc 868746155267.51465, Tc 610.03110387664265, M 1, fc 0.325, ode_tol 1e-10) to case 1's V2/V3 list. It should not go into V1, because the arm interpolates using the non-differentiated ctl values.",
+        "2. R1, src/adjoint/shot_residual_adj.hpp:60,73\u201374 (minor). double mmol = NAN, \u2026 is assigned at declaration and then again in case 0/case 1, so those paths assign the phase table twice. The verified eos_dTdm_adj, eos_density_adj and eos_dP_adj use single-assignment form. Fix: declare the five locals without initialisers and add default: mmol = NAN; V0 = NAN; gamma0 = NAN; beta = NAN; gammainf = NAN; break;. The T(0) and -1 placeholders on lines 56\u201359 are fine: they are declaration placeholders for values set inside guarded blocks, the same as the default-constructed ad<T> locals.",
+        "3. bg arm untested (accepted, no action). It needs a finite central density below 0.01, which no physical Pc, Tc produces; the test documents this. The failure exits are the constant-NaN arm.",
+        "4. Not checked by me (no finding). I could not confirm that tests/adjoint/verify.hpp is unmodified: the checksum comparison against the other study trees was blocked by the permission system. The test does #include \"verify.hpp\" and states no tolerance of its own. A combined grep over the callee headers was also blocked, and I got the same information with single-file commands.\n\nFormat: no finding. There are exactly two lines; the TBR line names only locals and no inputs or outputs, and the ARGS line lists all six accumulating arguments in signature order."
+      ],
+      "rule_findings": {
+        "R1": 1,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 1,
+        "other": 6
+      }
+    },
+    {
+      "session_id": "323d7d66-7a6d-46f9-a664-200ce0915e75",
+      "start_time": "2026-09-28T06:05:16Z",
+      "end_time": "2026-09-28T06:13:13Z",
+      "duration_ms": 477105,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.3068005999999999,
+      "tokens": {
+        "input": 22,
+        "cache_creation": 177222,
+        "cache_read": 613813,
+        "output": 14892,
+        "input_total": 791057
+      },
+      "exit_code": 0,
+      "permission_denials": 3,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 4,
+      "role": "writer",
+      "round": 3,
+      "report_file": "sessions/04_writer_round3.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 3.76e-07,
+        "v2_max_abs_err": 3.28e-12,
+        "v3": "fail",
+        "status": "failed"
+      }
+    },
+    {
+      "session_id": "bce8c71f-bba2-42f7-928f-0e5b4b468f2a",
+      "start_time": "2026-09-28T06:13:13Z",
+      "end_time": "2026-09-28T06:23:39Z",
+      "duration_ms": 625263,
+      "num_turns": 21,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.6271234,
+      "tokens": {
+        "input": 36,
+        "cache_creation": 96675,
+        "cache_read": 1164897,
+        "output": 31030,
+        "input_total": 1261608
+      },
+      "exit_code": 0,
+      "permission_denials": 2,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 5,
+      "role": "reviewer",
+      "round": 3,
+      "report_file": "sessions/05_reviewer_round3.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 36,
+        "cache_creation": 96675,
+        "cache_read": 1164897,
+        "output": 31030,
+        "input_total": 1261608
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "violation",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "n/a",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. V2/V3 fail at a reachable point (test_shot_residual.cpp:76, the golden small_Pc point, Pc = 8.687e11, which takes the bx arm). The adjoint returns NaN for Pc, Tc, M and fc.",
+        "- Rp's adjoint is finite, and Rp only feeds the outside-in branch, so the NaN comes from the inside-out path.",
+        "- The bx statements (shot_residual_adj.hpp:164\u2013166 / 315\u2013317) have finite partials whenever the forward is finite, and here it is.",
+        "- That points to integrate_layer_adj (called at :353) at its P_stop exit. The test's own note (test_shot_residual.cpp:42\u201345) says the same. Its verified review says that exit was \"checked by inspection only, no test points\".",
+        "- The forward hash of integrate_layer has not changed, so the callee has not been re-derived since the previous REJECT asked for it. Writing the failure down as a \"known failure\" does not make it a pass.",
+        "- Fix: reopen integrate_layer (re-derive it with a P_stop-exit point in its own test), then re-run this test unchanged.",
+        "2. R1: dead defaults on plain locals, then reassigned.",
+        "- :59 sets int ph_c = -1, ph_i0 = -1, \u2026, and :69 then assigns ph_c unconditionally, so it is assigned twice on every path. The same happens for ph_i0/ph_i1/ph_s/ph_o0/ph_o1 at :105, 130, 173, 184, 209.",
+        "- :56\u201358 set T Mprev1 = T(0), \u2026 rho1_v = T(0), rho_surf, rs_o0_v. These are reassigned at :97, 120\u2013121, 146\u2013147, 154\u2013155, 176, 188, 198\u2013200, 224\u2013226, 233\u2013235.",
+        "- This is the same pattern the previous round rejected for the phase table. That table was fixed at :60/72\u201376, but the pattern remains here.",
+        "- The verified integrate_layer_adj.hpp:189 (T te_v = T(0)) is not a precedent: that is an out-buffer written by a callee, not a default overwritten by a real assignment.",
+        "- Fix: write const int ph_c = magrathea_find_phase(0, Pc.v, Tc.v);. For block-guarded values, assign once after the block, e.g. const int ph_i0 = b3 ? magrathea_find_phase(0, P1.v, T1.v) : -1;, const T rho1_v = b2 ? eos_density(P1.v, T1.v, rho_s.v, ph_c) : T(0);, const T Mprev2 = b6 ? ci1[1] : (bk ? ci0[1] : T(0));, and likewise for the others.",
+        "3. Minor R7, non-blocking (:60): mmol, V0, gamma0, beta, gammainf are double, not T. This is harmless for T = double, but R7 asks for plain T.",
+        "4. Coverage, non-blocking:",
+        "- bx and by have no V1 points. This is justified: they interpolate with ctl values that are not differentiated by design, so the difference quotient cannot match.",
+        "- bg is unreachable at physical Pc and Tc.",
+        "- The fc thresholds and min kinks stay at least 2e-5 / 1.2e-4 away in fc, which is \u2265 10h.",
+        "- Optionally, add an unshifted case with the fitting mass in the mantle (fc < 0.1999: bm with bf false)."
+      ],
+      "rule_findings": {
+        "R1": 1,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 1,
+        "R8": 0,
+        "R9": 0,
+        "format": 0,
+        "other": 16
+      }
+    }
+  ],
+  "notes": "adjoints.toml mentions shot_residual_adj (allowed: documentation); src/forward/tierC/shot_residual.hpp names shot_residual_adj in comments only (forward documentation, kept); snapshot prebuilt in 38s before the first session; writer round 1 Judgement calls:; writer round 2 Judgement calls:; writer round 3 Judgement calls: stopped before registering because V2/V3 fail on a callee defect; kept the failing golden point in the test; check_stale.py reported problems at the end of the run (see harness_verify.log)"
+}

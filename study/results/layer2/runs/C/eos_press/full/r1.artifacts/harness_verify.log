@@ -1,0 +1,398 @@
+$ cmake --build build -j
+[  4%] Built target adjoint_debye3
+[  4%] Built target test_math
+[  6%] Built target adjoint_eos_press
+[ 10%] Built target adjoint_ba_weight
+[ 10%] Built target adjoint_burgers_steps
+[ 12%] Built target adjoint_chain
+[ 18%] Built target test_core
+[ 18%] Built target adjoint_exponential_tail
+[ 18%] Built target adjoint_attenuate
+[ 23%] Built target adjoint_clamp_pow
+[ 23%] Built target adjoint_f_example
+[ 27%] Built target adjoint_ba_reproj
+[ 27%] Built target adjoint_gmm_beta
+[ 29%] Built target adjoint_gmm_log_wishart
+[ 31%] Built target adjoint_gmm_loglik
+[ 33%] Built target adjoint_lambert_w_host
+[ 35%] Built target adjoint_lambert_w
+[ 39%] Built target adjoint_llsq_term
+[ 39%] Built target adjoint_lorenz_rk4
+[ 41%] Built target adjoint_libor_pathwise
+[ 45%] Built target adjoint_rational
+[ 45%] Built target adjoint_mode8_loglik
+[ 47%] Built target adjoint_ring_fractions
+[ 53%] Built target adjoint_poly
+[ 53%] Built target adjoint_ode_rk4_step
+[ 55%] Built target adjoint_rkf45_hnew
+[ 56%] Built target adjoint_sf_substeps
+[ 60%] Built target adjoint_piecewise_mix
+[ 60%] Built target adjoint_stencil_inplace
+[ 62%] Built target adjoint_roe_flux
+[ 64%] Built target primal_debye3
+[ 66%] Built target primal_eos_dP_fd
+[ 70%] Built target primal_eos_density
+[ 70%] Built target primal_hydro_rhs
+[ 72%] Built target primal_burgers_steps
+[ 75%] Built target primal_eos_press
+[ 77%] Built target primal_eos_dTdm
+[ 79%] Built target primal_evolve_step
+[ 85%] Built target primal_rkf45_hnew
+[ 85%] Built target primal_libor_pathwise
+[ 87%] Built target primal_rkf45_step
+[ 90%] Built target primal_mode8_loglik
+[ 94%] Built target primal_lorenz_rk4
+[ 94%] Built target primal_piecewise_mix
+[ 94%] Built target primal_roe_flux
+[100%] Built target primal_shot_residual
+[100%] Built target primal_stencil_inplace
+[100%] Built target primal_integrate_layer
+
+$ adjoint_eos_press -tc='V1 finite difference: *'
+study/C-eos_press-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.33914e-13 <= 1e-06 )
+  logged: V1 eos_press PPv point 0 component 1 x=3371.98 fd=0.00834269 ad=0.00834269
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.34763e-10 <= 0.0001253 )
+  logged: V1 eos_press PPv point 1 component 0 x=5.53947 fd=125.3 ad=125.3
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 8.31106e-15 <= 1e-06 )
+  logged: V1 eos_press PPv point 1 component 1 x=3271.32 fd=0.00794575 ad=0.00794575
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.06024e-09 <= 0.000148008 )
+  logged: V1 eos_press PPv point 2 component 0 x=6.04969 fd=148.008 ad=148.008
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 4.21403e-12 <= 1e-06 )
+  logged: V1 eos_press PPv point 2 component 1 x=431.953 fd=0.00520698 ad=0.00520698
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.1436e-09 <= 8.44556e-05 )
+  logged: V1 eos_press PPv point 3 component 0 x=4.72056 fd=84.4556 ad=84.4556
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.53237e-14 <= 1e-06 )
+  logged: V1 eos_press PPv point 3 component 1 x=2439.4 fd=0.00749246 ad=0.00749246
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.22465e-09 <= 0.000103606 )
+  logged: V1 eos_press PPv point 4 component 0 x=5.10854 fd=103.606 ad=103.606
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 5.27356e-15 <= 1e-06 )
+  logged: V1 eos_press PPv point 4 component 1 x=1932.96 fd=0.00760889 ad=0.00760889
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.70945e-09 <= 0.000127787 )
+  logged: V1 eos_press PPv point 5 component 0 x=5.58842 fd=127.787 ad=127.787
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 3.25726e-13 <= 1e-06 )
+  logged: V1 eos_press PPv point 5 component 1 x=3476.52 fd=0.00798399 ad=0.00798399
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.85602e-09 <= 0.00010099 )
+  logged: V1 eos_press PPv point 6 component 0 x=5.05071 fd=100.99 ad=100.99
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 7.57736e-14 <= 1e-06 )
+  logged: V1 eos_press PPv point 6 component 1 x=2422.44 fd=0.00762971 ad=0.00762971
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.03784e-10 <= 0.000110273 )
+  logged: V1 eos_press PPv point 7 component 0 x=5.24679 fd=110.273 ad=110.273
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 9.02074e-14 <= 1e-06 )
+  logged: V1 eos_press PPv point 7 component 1 x=1755.3 fd=0.00764587 ad=0.00764587
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.1195e-09 <= 5.00113e-05 )
+  logged: V1 eos_press PPv point 8 component 0 x=4.0594 fd=50.0113 ad=50.0113
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 7.67175e-12 <= 1e-06 )
+  logged: V1 eos_press PPv point 8 component 1 x=300 fd=0.00512746 ad=0.00512746
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.02568e-09 <= 0.000189646 )
+  logged: V1 eos_press PPv point 9 component 0 x=6.9 fd=189.646 ad=189.646
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.79655e-13 <= 1e-06 )
+  logged: V1 eos_press PPv point 9 component 1 x=3900 fd=0.00899978 ad=0.00899978
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.045e-09 <= 0.000122353 )
+  logged: V1 eos_press PPv point 10 component 0 x=5.5 fd=122.353 ad=122.353
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 1.35749e-13 <= 1e-06 )
+  logged: V1 eos_press PPv point 10 component 1 x=1500 fd=0.00770592 ad=0.00770592
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:118: MESSAGE: V1 max rel err 4.23804e-11 (eos_press PPv, 11 points)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 154 | 154 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_eos_press -tc='V2 dot-product: *'
+271e-15 <= 5.76446e-12 )
+  logged: V2 eos_press Rwd point 10 <ybar,ydot>=5.76446 <xbar,xdot>=5.76446
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:145: MESSAGE: V2 max abs err 2.13163e-14 (eos_press Rwd)
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 7.10543e-15 <= 2.76822e-11 )
+  logged: V2 eos_press Brg point 0 <ybar,ydot>=27.6822 <xbar,xdot>=27.6822
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 5.33533e-12 )
+  logged: V2 eos_press Brg point 1 <ybar,ydot>=5.33533 <xbar,xdot>=5.33533
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 3.95536e-12 )
+  logged: V2 eos_press Brg point 2 <ybar,ydot>=-3.95536 <xbar,xdot>=-3.95536
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.06581e-14 <= 3.05534e-11 )
+  logged: V2 eos_press Brg point 3 <ybar,ydot>=-30.5534 <xbar,xdot>=-30.5534
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 7.10543e-15 <= 3.71987e-11 )
+  logged: V2 eos_press Brg point 4 <ybar,ydot>=37.1987 <xbar,xdot>=37.1987
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 7.10543e-15 <= 3.29606e-11 )
+  logged: V2 eos_press Brg point 5 <ybar,ydot>=-32.9606 <xbar,xdot>=-32.9606
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 3.55271e-15 <= 9.22365e-12 )
+  logged: V2 eos_press Brg point 6 <ybar,ydot>=9.22365 <xbar,xdot>=9.22365
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 3.55271e-15 <= 1.59557e-11 )
+  logged: V2 eos_press Brg point 7 <ybar,ydot>=15.9557 <xbar,xdot>=15.9557
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1.83648e-11 )
+  logged: V2 eos_press Brg point 8 <ybar,ydot>=-18.3648 <xbar,xdot>=-18.3648
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 3.55271e-15 <= 3.07261e-11 )
+  logged: V2 eos_press Brg point 9 <ybar,ydot>=-30.7261 <xbar,xdot>=-30.7261
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1.28041e-11 )
+  logged: V2 eos_press Brg point 10 <ybar,ydot>=12.8041 <xbar,xdot>=12.8041
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:145: MESSAGE: V2 max abs err 1.06581e-14 (eos_press Brg)
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 7.10543e-15 <= 6.34189e-11 )
+  logged: V2 eos_press PPv point 0 <ybar,ydot>=-63.4189 <xbar,xdot>=-63.4189
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 3.55271e-15 <= 1.26672e-11 )
+  logged: V2 eos_press PPv point 1 <ybar,ydot>=12.6672 <xbar,xdot>=12.6672
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 3.85565e-12 )
+  logged: V2 eos_press PPv point 2 <ybar,ydot>=-3.85565 <xbar,xdot>=-3.85565
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.77636e-15 <= 5.80562e-12 )
+  logged: V2 eos_press PPv point 3 <ybar,ydot>=-5.80562 <xbar,xdot>=-5.80562
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 2.0119e-12 )
+  logged: V2 eos_press PPv point 4 <ybar,ydot>=2.0119 <xbar,xdot>=2.0119
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.38778e-17 <= 1e-12 )
+  logged: V2 eos_press PPv point 5 <ybar,ydot>=-0.0383088 <xbar,xdot>=-0.0383088
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1.56475e-11 )
+  logged: V2 eos_press PPv point 6 <ybar,ydot>=15.6475 <xbar,xdot>=15.6475
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 5.28656e-11 )
+  logged: V2 eos_press PPv point 7 <ybar,ydot>=52.8656 <xbar,xdot>=52.8656
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 5.68538e-12 )
+  logged: V2 eos_press PPv point 8 <ybar,ydot>=-5.68538 <xbar,xdot>=-5.68538
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 8.88178e-16 <= 4.37599e-12 )
+  logged: V2 eos_press PPv point 9 <ybar,ydot>=-4.37599 <xbar,xdot>=-4.37599
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 1.42109e-14 <= 9.83776e-11 )
+  logged: V2 eos_press PPv point 10 <ybar,ydot>=98.3776 <xbar,xdot>=98.3776
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:145: MESSAGE: V2 max abs err 1.42109e-14 (eos_press PPv)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 79 | 79 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_eos_press -tc='V3 contract: *'
+PPv point 7 ybar=-0.630615
+          y.v=105.732 f(x)=105.732
+          input 1
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:186: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press PPv point 7 ybar=-0.630615
+          y.v=105.732 f(x)=105.732
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press PPv point 7 ybar=-0.630615
+          y.v=105.732 f(x)=105.732
+          input 0 xbar1=-69.5395 xbar2=-139.079
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press PPv point 7 ybar=-0.630615
+          y.v=105.732 f(x)=105.732
+          input 1 xbar1=-0.0048216 xbar2=-0.00964319
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:168: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press PPv point 8 ybar=-0.936987
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:172: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press PPv point 8 ybar=-0.936987
+          y.v=0.0029565 f(x)=0.0029565
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press PPv point 8 ybar=-0.936987
+          y.v=0.0029565 f(x)=0.0029565
+          input 0
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press PPv point 8 ybar=-0.936987
+          y.v=0.0029565 f(x)=0.0029565
+          input 1
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:186: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press PPv point 8 ybar=-0.936987
+          y.v=0.0029565 f(x)=0.0029565
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press PPv point 8 ybar=-0.936987
+          y.v=0.0029565 f(x)=0.0029565
+          input 0 xbar1=-46.8599 xbar2=-93.7198
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press PPv point 8 ybar=-0.936987
+          y.v=0.0029565 f(x)=0.0029565
+          input 1 xbar1=-0.00480436 xbar2=-0.00960873
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:168: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press PPv point 9 ybar=-0.918678
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:172: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press PPv point 9 ybar=-0.918678
+          y.v=371.902 f(x)=371.902
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press PPv point 9 ybar=-0.918678
+          y.v=371.902 f(x)=371.902
+          input 0
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press PPv point 9 ybar=-0.918678
+          y.v=371.902 f(x)=371.902
+          input 1
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:186: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press PPv point 9 ybar=-0.918678
+          y.v=371.902 f(x)=371.902
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press PPv point 9 ybar=-0.918678
+          y.v=371.902 f(x)=371.902
+          input 0 xbar1=-174.224 xbar2=-348.448
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press PPv point 9 ybar=-0.918678
+          y.v=371.902 f(x)=371.902
+          input 1 xbar1=-0.0082679 xbar2=-0.0165358
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:168: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press PPv point 10 ybar=0.795352
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:172: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press PPv point 10 ybar=0.795352
+          y.v=133.228 f(x)=133.228
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press PPv point 10 ybar=0.795352
+          y.v=133.228 f(x)=133.228
+          input 0
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press PPv point 10 ybar=0.795352
+          y.v=133.228 f(x)=133.228
+          input 1
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:186: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press PPv point 10 ybar=0.795352
+          y.v=133.228 f(x)=133.228
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press PPv point 10 ybar=0.795352
+          y.v=133.228 f(x)=133.228
+          input 0 xbar1=97.3134 xbar2=194.627
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_press PPv point 10 ybar=0.795352
+          y.v=133.228 f(x)=133.228
+          input 1 xbar1=0.00612892 xbar2=0.0122578
+
+/tmp/aad-study/C-eos_press-full-r1/tests/adjoint/verify.hpp:195: MESSAGE: V3 ok (eos_press PPv)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 553 | 553 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: eos_dP_fd (adjoint not derived yet)
+PENDING: eos_density (adjoint not derived yet)
+PENDING: eos_dTdm (adjoint not derived yet)
+PENDING: hydro_rhs (adjoint not derived yet)
+PENDING: rkf45_step (adjoint not derived yet)
+PENDING: evolve_step (adjoint not derived yet)
+PENDING: integrate_layer (adjoint not derived yet)
+PENDING: shot_residual (adjoint not derived yet)
+registry OK

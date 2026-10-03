@@ -44,4 +44,10 @@ if(AAD_CUDA)
     target_link_libraries(${target} PRIVATE aad::aad doctest)
     add_test(NAME ${target} COMMAND ${target})
   endforeach()
+  # nvcc 13.0's NVVM at -O2/-O3 builds kernels of the Tier C EOS-chain adjoints that fault when an ad<double>
+  # leaf lives in global memory (host builds of the same code are clean under ASan, UBSan and valgrind; -G,
+  # -Xcicc -O0/-O1 run them): the Tier C device test is built without device optimisation.
+  if(TARGET cuda_test_device_tierC)
+    target_compile_options(cuda_test_device_tierC PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-G>)
+  endif()
 endif()

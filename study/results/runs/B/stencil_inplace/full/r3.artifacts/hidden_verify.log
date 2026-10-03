@@ -2,453 +2,427 @@ $ g++ -std=c++20 -O2 -Wall -Wextra -I/tmp/aad-study/hidden-B-stencil_inplace-ful
 
 
 $ hidden_stencil_inplace -tc='hidden V1: *' -r=xml
-
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 7 component 19 x=1.25 fd=0.296875 ad=0.296875
-        </Info>
-      </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+ype="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          5.86696e-12 &lt;= 1e-06
+          1.60028e-16 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 7 component 20 x=1.5625 fd=0.0625 ad=0.0625
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 7 component 22 x=4 fd=-0.00183105 ad=-0.00183105 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          4.92487e-13 &lt;= 1e-06
+          6.52148e-16 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 7 component 21 x=4 fd=-0.00119019 ad=-0.00119019
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 7 component 23 x=4 fd=-0.000732422 ad=-0.000732422 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          1.3218e-12 &lt;= 1e-06
+          8.18356e-16 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 7 component 22 x=4 fd=-0.00183105 ad=-0.00183105
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 7 component 24 x=4 fd=-0.00292969 ad=-0.00292969 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          1.62036e-13 &lt;= 1e-06
+          1.53523e-16 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 7 component 23 x=4 fd=-0.000732422 ad=-0.000732422
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 7 component 25 x=4 fd=-0.00585938 ad=-0.00585938 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          1.18528e-12 &lt;= 1e-06
+          5.45571e-16 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 7 component 24 x=4 fd=-0.00292969 ad=-0.00292969
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 7 component 26 x=4 fd=-0.00195312 ad=-0.00195312 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          5.37136e-13 &lt;= 1e-06
+          8.93383e-17 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 7 component 25 x=4 fd=-0.00585937 ad=-0.00585938
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 7 component 27 x=4 fd=-0.00512695 ad=-0.00512695 tangent rounding r=1.38778e-17
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          1.79046e-13 &lt;= 1e-06
+          7.07767e-16 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 7 component 26 x=4 fd=-0.00195312 ad=-0.00195312
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 7 component 28 x=4 fd=-0.0185547 ad=-0.0185547 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          6.99172e-13 &lt;= 1e-06
+          1.96024e-16 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 7 component 27 x=4 fd=-0.00512695 ad=-0.00512695
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 7 component 29 x=4 fd=-0.00390625 ad=-0.00390625 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          1.04921e-12 &lt;= 1e-06
+          0 &lt;= 1.125e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 7 component 28 x=4 fd=-0.0185547 ad=-0.0185547
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 0 x=0.125 fd=0 ad=0 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          3.58091e-13 &lt;= 1e-06
+          3.26735e-15 &lt;= 1.125e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 7 component 29 x=4 fd=-0.00390625 ad=-0.00390625
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 1 x=0.3125 fd=0.00366211 ad=0.00366211 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          0 &lt;= 1e-06
+          6.5347e-15 &lt;= 1.125e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 0 x=0.125 fd=0 ad=0
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 2 x=0.625 fd=0.00732422 ad=0.00732422 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          2.66845e-11 &lt;= 1e-06
+          3.26735e-15 &lt;= 1.125e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 1 x=0.3125 fd=0.00366211 ad=0.00366211
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 3 x=0.3125 fd=0.00366211 ad=0.00366211 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          1.67676e-11 &lt;= 1e-06
+          4.83467e-15 &lt;= 1.125e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 2 x=0.625 fd=0.00732422 ad=0.00732422
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 4 x=0.5 fd=0.0146484 ad=0.0146484 tangent rounding r=1.38778e-17
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          2.66845e-11 &lt;= 1e-06
+          3.00801e-15 &lt;= 1.125e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 3 x=0.3125 fd=0.00366211 ad=0.00366211
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 5 x=0.8125 fd=0.0234375 ad=0.0234375 tangent rounding r=6.93889e-18
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          3.20044e-12 &lt;= 1e-06
+          6.5347e-15 &lt;= 1.125e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 4 x=0.5 fd=0.0146484 ad=0.0146484
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 6 x=0.625 fd=0.00732422 ad=0.00732422 tangent rounding r=1.38778e-17
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          5.01327e-12 &lt;= 1e-06
+          3.00801e-15 &lt;= 1.125e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 5 x=0.8125 fd=0.0234375 ad=0.0234375
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 7 x=0.8125 fd=0.0234375 ad=0.0234375 tangent rounding r=2.77556e-17
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          1.67676e-11 &lt;= 1e-06
+          2.98372e-15 &lt;= 1.125e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 6 x=0.625 fd=0.00732422 ad=0.00732422
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 8 x=1.125 fd=0.0390625 ad=0.0390625 tangent rounding r=2.77556e-17
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          5.01327e-12 &lt;= 1e-06
+          9.41087e-15 &lt;= 1.125e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 7 x=0.8125 fd=0.0234375 ad=0.0234375
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 9 x=0.0625 fd=0.00952148 ad=0.00952148 tangent rounding r=1.38778e-17
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          2.36818e-11 &lt;= 1e-06
+          9.12465e-16 &lt;= 1.125e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 8 x=1.125 fd=0.0390625 ad=0.0390625
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 10 x=0.25 fd=0.019043 ad=0.019043 tangent rounding r=5.55112e-17
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          1.12529e-11 &lt;= 1e-06
+          3.00801e-15 &lt;= 1.125e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 9 x=0.0625 fd=0.00952148 ad=0.00952148
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 11 x=0.5625 fd=0.0234375 ad=0.0234375 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          2.25385e-11 &lt;= 1e-06
+          3.94823e-15 &lt;= 1.125e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 10 x=0.25 fd=0.019043 ad=0.019043
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 12 x=1.0625 fd=0.0234375 ad=0.0234375 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          5.01327e-12 &lt;= 1e-06
+          2.01228e-15 &lt;= 1.125e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 11 x=0.5625 fd=0.0234375 ad=0.0234375
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 13 x=1.25 fd=0.0820312 ad=0.0820312 tangent rounding r=4.16334e-17
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          2.26482e-11 &lt;= 1e-06
+          2.88658e-15 &lt;= 1.125e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 12 x=1.0625 fd=0.0234375 ad=0.0234375
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 14 x=1.5625 fd=0.28125 ad=0.28125 tangent rounding r=5.55112e-17
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          1.0886e-11 &lt;= 1e-06
+          9.41087e-15 &lt;= 1.125e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 13 x=1.25 fd=0.0820312 ad=0.0820312
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 15 x=0.0625 fd=0.00952148 ad=0.00952148 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          8.80046e-12 &lt;= 1e-06
+          9.12465e-16 &lt;= 1.125e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 14 x=1.5625 fd=0.28125 ad=0.28125
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 16 x=0.25 fd=0.019043 ad=0.019043 tangent rounding r=1.38778e-17
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          1.12529e-11 &lt;= 1e-06
+          3.00801e-15 &lt;= 1.125e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 15 x=0.0625 fd=0.00952148 ad=0.00952148
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 17 x=0.5625 fd=0.0234375 ad=0.0234375 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          2.25385e-11 &lt;= 1e-06
+          3.94823e-15 &lt;= 1.125e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 16 x=0.25 fd=0.019043 ad=0.019043
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 18 x=1.0625 fd=0.0234375 ad=0.0234375 tangent rounding r=5.55112e-17
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          5.01327e-12 &lt;= 1e-06
+          2.01228e-15 &lt;= 1.125e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 17 x=0.5625 fd=0.0234375 ad=0.0234375
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 19 x=1.25 fd=0.0820312 ad=0.0820312 tangent rounding r=2.77556e-17
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          2.26482e-11 &lt;= 1e-06
+          2.88658e-15 &lt;= 1.125e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 18 x=1.0625 fd=0.0234375 ad=0.0234375
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 20 x=1.5625 fd=0.28125 ad=0.28125 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          1.0886e-11 &lt;= 1e-06
+          3.0607e-16 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 19 x=1.25 fd=0.0820312 ad=0.0820312
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 21 x=4 fd=-0.000595093 ad=-0.000595093 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          8.80046e-12 &lt;= 1e-06
+          6.12141e-16 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 20 x=1.5625 fd=0.28125 ad=0.28125
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 22 x=4 fd=-0.00119019 ad=-0.00119019 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          2.46244e-13 &lt;= 1e-06
+          1.3043e-15 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 21 x=4 fd=-0.000595093 ad=-0.000595093
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 23 x=4 fd=-0.00146484 ad=-0.00146484 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          4.92487e-13 &lt;= 1e-06
+          6.12141e-16 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 22 x=4 fd=-0.00119019 ad=-0.00119019
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 24 x=4 fd=-0.00119019 ad=-0.00119019 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          3.24072e-13 &lt;= 1e-06
+          9.72313e-16 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 23 x=4 fd=-0.00146484 ad=-0.00146484
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 25 x=4 fd=-0.00292969 ad=-0.00292969 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          4.92487e-13 &lt;= 1e-06
+          9.84456e-16 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 24 x=4 fd=-0.00119019 ad=-0.00119019
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 26 x=4 fd=-0.00512695 ad=-0.00512695 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          6.48145e-13 &lt;= 1e-06
+          1.3043e-15 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 25 x=4 fd=-0.00292969 ad=-0.00292969
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 27 x=4 fd=-0.00146484 ad=-0.00146484 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          6.99172e-13 &lt;= 1e-06
+          9.84456e-16 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 26 x=4 fd=-0.00512695 ad=-0.00512695
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 28 x=4 fd=-0.00512695 ad=-0.00512695 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="348">
         <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
         </Original>
         <Expanded>
-          3.24072e-13 &lt;= 1e-06
+          1.3288e-15 &lt;= 1e-06
         </Expanded>
         <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 27 x=4 fd=-0.00146484 ad=-0.00146484
+          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 29 x=4 fd=-0.0175781 ad=-0.0175781 tangent rounding r=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
-        <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
-        </Original>
-        <Expanded>
-          6.99172e-13 &lt;= 1e-06
-        </Expanded>
-        <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 28 x=4 fd=-0.00512695 ad=-0.00512695
-        </Info>
-      </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="260">
-        <Original>
-          err &lt;= tol::v1_rel * std::max(1.0, std::fabs(fd))
-        </Original>
-        <Expanded>
-          3.44483e-12 &lt;= 1e-06
-        </Expanded>
-        <Info>
-          V1 hidden:stencil_inplace&lt;2,3> point 9 output 8 component 29 x=4 fd=-0.0175781 ad=-0.0175781
-        </Info>
-      </Expression>
-      <Message type="WARNING" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="264">
+      <Message type="WARNING" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="352">
         <Text>
-          V1 max rel err 2.66845e-11 (hidden:stencil_inplace&lt;2,3>, 10 points, 9 outputs)
+          V1 max rel err 9.93303e-15 (hidden:stencil_inplace&lt;2,3>, 10 points, 9 outputs)
         </Text>
       </Message>
       <OverallResultsAsserts successes="2700" failures="0" test_case_success="true"/>
@@ -467,119 +441,119 @@ $ hidden_stencil_inplace -tc='hidden V2: *' -r=xml
   <TestSuite>
     <TestCase name="hidden V1: stencil_inplace&lt;4,4>" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierB/test_stencil_inplace.cpp" line="13" skipped="true"/>
     <TestCase name="hidden V2: stencil_inplace&lt;4,4>" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierB/test_stencil_inplace.cpp" line="13">
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
         <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
         </Original>
         <Expanded>
           0 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:stencil_inplace&lt;4,4> point 0 &lt;ybar,ydot>=-0.0871737 &lt;xbar,xdot>=-0.0871737
+          V2 hidden:stencil_inplace&lt;4,4> point 0 &lt;ybar,ydot>=-0.0871737 &lt;xbar,xdot>=-0.0871737 tangent rounding d=1.11022e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
         <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
         </Original>
         <Expanded>
-          8.32667e-17 &lt;= 1e-12
+          0 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:stencil_inplace&lt;4,4> point 1 &lt;ybar,ydot>=-0.18362 &lt;xbar,xdot>=-0.18362
+          V2 hidden:stencil_inplace&lt;4,4> point 1 &lt;ybar,ydot>=-0.630891 &lt;xbar,xdot>=-0.630891 tangent rounding d=4.44089e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
         <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          7.63278e-17 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:stencil_inplace&lt;4,4> point 2 &lt;ybar,ydot>=0.0178658 &lt;xbar,xdot>=0.0178658 tangent rounding d=5.55112e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
+        <Original>
+          err &lt;= bound * scale
         </Original>
         <Expanded>
           1.11022e-16 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:stencil_inplace&lt;4,4> point 2 &lt;ybar,ydot>=0.448798 &lt;xbar,xdot>=0.448798
+          V2 hidden:stencil_inplace&lt;4,4> point 3 &lt;ybar,ydot>=-0.639048 &lt;xbar,xdot>=-0.639048 tangent rounding d=2.22045e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
         <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          1.11022e-16 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:stencil_inplace&lt;4,4> point 4 &lt;ybar,ydot>=0.865723 &lt;xbar,xdot>=0.865723 tangent rounding d=2.22045e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          3.33067e-16 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:stencil_inplace&lt;4,4> point 5 &lt;ybar,ydot>=0.61491 &lt;xbar,xdot>=0.61491 tangent rounding d=3.33067e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
+        <Original>
+          err &lt;= bound * scale
         </Original>
         <Expanded>
           2.77556e-17 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:stencil_inplace&lt;4,4> point 3 &lt;ybar,ydot>=0.202775 &lt;xbar,xdot>=0.202775
+          V2 hidden:stencil_inplace&lt;4,4> point 6 &lt;ybar,ydot>=0.192205 &lt;xbar,xdot>=0.192205 tangent rounding d=1.38778e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
         <Original>
-          err &lt;= tol::v2_abs * scale
-        </Original>
-        <Expanded>
-          3.33067e-16 &lt;= 1e-12
-        </Expanded>
-        <Info>
-          V2 hidden:stencil_inplace&lt;4,4> point 4 &lt;ybar,ydot>=-0.617571 &lt;xbar,xdot>=-0.617571
-        </Info>
-      </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
-        <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
         </Original>
         <Expanded>
           5.55112e-17 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:stencil_inplace&lt;4,4> point 5 &lt;ybar,ydot>=0.391305 &lt;xbar,xdot>=0.391305
+          V2 hidden:stencil_inplace&lt;4,4> point 7 &lt;ybar,ydot>=-0.218101 &lt;xbar,xdot>=-0.218101 tangent rounding d=1.11022e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
         <Original>
-          err &lt;= tol::v2_abs * scale
-        </Original>
-        <Expanded>
-          2.498e-16 &lt;= 1e-12
-        </Expanded>
-        <Info>
-          V2 hidden:stencil_inplace&lt;4,4> point 6 &lt;ybar,ydot>=0.156633 &lt;xbar,xdot>=0.156633
-        </Info>
-      </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
-        <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
         </Original>
         <Expanded>
           1.11022e-16 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:stencil_inplace&lt;4,4> point 7 &lt;ybar,ydot>=0.35241 &lt;xbar,xdot>=0.35241
+          V2 hidden:stencil_inplace&lt;4,4> point 8 &lt;ybar,ydot>=-0.145616 &lt;xbar,xdot>=-0.145616 tangent rounding d=2.498e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
         <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
         </Original>
         <Expanded>
-          8.32667e-17 &lt;= 1e-12
+          1.38778e-17 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:stencil_inplace&lt;4,4> point 8 &lt;ybar,ydot>=0.204379 &lt;xbar,xdot>=0.204379
+          V2 hidden:stencil_inplace&lt;4,4> point 9 &lt;ybar,ydot>=0.107102 &lt;xbar,xdot>=0.107102 tangent rounding d=1.66533e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
-        <Original>
-          err &lt;= tol::v2_abs * scale
-        </Original>
-        <Expanded>
-          3.33067e-16 &lt;= 1e-12
-        </Expanded>
-        <Info>
-          V2 hidden:stencil_inplace&lt;4,4> point 9 &lt;ybar,ydot>=-0.714051 &lt;xbar,xdot>=-0.714051
-        </Info>
-      </Expression>
-      <Message type="WARNING" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="291">
+      <Message type="WARNING" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="397">
         <Text>
-          V2 max abs err 3.33067e-16 (hidden:stencil_inplace&lt;4,4>)
+          V2 max abs err 3.33067e-16 (hidden:stencil_inplace&lt;4,4>, condition factor 1)
         </Text>
       </Message>
       <OverallResultsAsserts successes="10" failures="0" test_case_success="true"/>
@@ -587,119 +561,119 @@ $ hidden_stencil_inplace -tc='hidden V2: *' -r=xml
     <TestCase name="hidden V3: stencil_inplace&lt;4,4>" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierB/test_stencil_inplace.cpp" line="13" skipped="true"/>
     <TestCase name="hidden V1: stencil_inplace&lt;1,1>" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierB/test_stencil_inplace.cpp" line="14" skipped="true"/>
     <TestCase name="hidden V2: stencil_inplace&lt;1,1>" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierB/test_stencil_inplace.cpp" line="14">
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
         <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
         </Original>
         <Expanded>
           2.77556e-17 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:stencil_inplace&lt;1,1> point 0 &lt;ybar,ydot>=-0.082301 &lt;xbar,xdot>=-0.082301
+          V2 hidden:stencil_inplace&lt;1,1> point 0 &lt;ybar,ydot>=-0.082301 &lt;xbar,xdot>=-0.082301 tangent rounding d=2.77556e-17
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
         <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
         </Original>
         <Expanded>
           0 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:stencil_inplace&lt;1,1> point 1 &lt;ybar,ydot>=0.0322324 &lt;xbar,xdot>=0.0322324
+          V2 hidden:stencil_inplace&lt;1,1> point 1 &lt;ybar,ydot>=-0.10652 &lt;xbar,xdot>=-0.10652 tangent rounding d=1.38778e-17
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
         <Original>
-          err &lt;= tol::v2_abs * scale
-        </Original>
-        <Expanded>
-          2.77556e-17 &lt;= 1e-12
-        </Expanded>
-        <Info>
-          V2 hidden:stencil_inplace&lt;1,1> point 2 &lt;ybar,ydot>=0.159261 &lt;xbar,xdot>=0.159261
-        </Info>
-      </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
-        <Original>
-          err &lt;= tol::v2_abs * scale
-        </Original>
-        <Expanded>
-          2.77556e-17 &lt;= 1e-12
-        </Expanded>
-        <Info>
-          V2 hidden:stencil_inplace&lt;1,1> point 3 &lt;ybar,ydot>=0.167434 &lt;xbar,xdot>=0.167434
-        </Info>
-      </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
-        <Original>
-          err &lt;= tol::v2_abs * scale
-        </Original>
-        <Expanded>
-          0 &lt;= 1e-12
-        </Expanded>
-        <Info>
-          V2 hidden:stencil_inplace&lt;1,1> point 4 &lt;ybar,ydot>=0.0472546 &lt;xbar,xdot>=0.0472546
-        </Info>
-      </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
-        <Original>
-          err &lt;= tol::v2_abs * scale
-        </Original>
-        <Expanded>
-          0 &lt;= 1e-12
-        </Expanded>
-        <Info>
-          V2 hidden:stencil_inplace&lt;1,1> point 5 &lt;ybar,ydot>=-0.0390612 &lt;xbar,xdot>=-0.0390612
-        </Info>
-      </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
-        <Original>
-          err &lt;= tol::v2_abs * scale
-        </Original>
-        <Expanded>
-          1.04083e-17 &lt;= 1e-12
-        </Expanded>
-        <Info>
-          V2 hidden:stencil_inplace&lt;1,1> point 6 &lt;ybar,ydot>=-0.0187339 &lt;xbar,xdot>=-0.0187339
-        </Info>
-      </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
-        <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
         </Original>
         <Expanded>
           1.38778e-17 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:stencil_inplace&lt;1,1> point 7 &lt;ybar,ydot>=0.102935 &lt;xbar,xdot>=0.102935
+          V2 hidden:stencil_inplace&lt;1,1> point 2 &lt;ybar,ydot>=0.0505185 &lt;xbar,xdot>=0.0505185 tangent rounding d=3.46945e-17
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
         <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          5.55112e-17 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:stencil_inplace&lt;1,1> point 3 &lt;ybar,ydot>=-0.257046 &lt;xbar,xdot>=-0.257046 tangent rounding d=5.55112e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          6.93889e-18 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:stencil_inplace&lt;1,1> point 4 &lt;ybar,ydot>=-0.0586666 &lt;xbar,xdot>=-0.0586666 tangent rounding d=2.08167e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
+        <Original>
+          err &lt;= bound * scale
         </Original>
         <Expanded>
           1.73472e-18 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:stencil_inplace&lt;1,1> point 8 &lt;ybar,ydot>=0.00956019 &lt;xbar,xdot>=0.00956019
+          V2 hidden:stencil_inplace&lt;1,1> point 5 &lt;ybar,ydot>=-0.00997916 &lt;xbar,xdot>=-0.00997916 tangent rounding d=3.46945e-18
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
         <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
         </Original>
         <Expanded>
-          2.77556e-17 &lt;= 1e-12
+          0 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:stencil_inplace&lt;1,1> point 9 &lt;ybar,ydot>=0.216675 &lt;xbar,xdot>=0.216675
+          V2 hidden:stencil_inplace&lt;1,1> point 6 &lt;ybar,ydot>=0.0550422 &lt;xbar,xdot>=0.0550422 tangent rounding d=0
         </Info>
       </Expression>
-      <Message type="WARNING" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="291">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          0 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:stencil_inplace&lt;1,1> point 7 &lt;ybar,ydot>=-0.215114 &lt;xbar,xdot>=-0.215114 tangent rounding d=5.55112e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          1.38778e-17 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:stencil_inplace&lt;1,1> point 8 &lt;ybar,ydot>=0.101729 &lt;xbar,xdot>=0.101729 tangent rounding d=1.38778e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          6.93889e-18 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:stencil_inplace&lt;1,1> point 9 &lt;ybar,ydot>=0.0538583 &lt;xbar,xdot>=0.0538583 tangent rounding d=6.93889e-18
+        </Info>
+      </Expression>
+      <Message type="WARNING" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="397">
         <Text>
-          V2 max abs err 2.77556e-17 (hidden:stencil_inplace&lt;1,1>)
+          V2 max abs err 5.55112e-17 (hidden:stencil_inplace&lt;1,1>, condition factor 1)
         </Text>
       </Message>
       <OverallResultsAsserts successes="10" failures="0" test_case_success="true"/>
@@ -707,119 +681,119 @@ $ hidden_stencil_inplace -tc='hidden V2: *' -r=xml
     <TestCase name="hidden V3: stencil_inplace&lt;1,1>" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierB/test_stencil_inplace.cpp" line="14" skipped="true"/>
     <TestCase name="hidden V1: stencil_inplace&lt;2,3>" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierB/test_stencil_inplace.cpp" line="15" skipped="true"/>
     <TestCase name="hidden V2: stencil_inplace&lt;2,3>" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierB/test_stencil_inplace.cpp" line="15">
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
         <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
         </Original>
         <Expanded>
           1.38778e-17 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:stencil_inplace&lt;2,3> point 0 &lt;ybar,ydot>=-0.117153 &lt;xbar,xdot>=-0.117153
+          V2 hidden:stencil_inplace&lt;2,3> point 0 &lt;ybar,ydot>=-0.117153 &lt;xbar,xdot>=-0.117153 tangent rounding d=1.38778e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
         <Original>
-          err &lt;= tol::v2_abs * scale
-        </Original>
-        <Expanded>
-          8.32667e-17 &lt;= 1e-12
-        </Expanded>
-        <Info>
-          V2 hidden:stencil_inplace&lt;2,3> point 1 &lt;ybar,ydot>=0.17661 &lt;xbar,xdot>=0.17661
-        </Info>
-      </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
-        <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
         </Original>
         <Expanded>
           1.11022e-16 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:stencil_inplace&lt;2,3> point 2 &lt;ybar,ydot>=-0.781873 &lt;xbar,xdot>=-0.781873
+          V2 hidden:stencil_inplace&lt;2,3> point 1 &lt;ybar,ydot>=0.323459 &lt;xbar,xdot>=0.323459 tangent rounding d=1.11022e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
         <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
         </Original>
         <Expanded>
-          6.93889e-18 &lt;= 1e-12
+          1.52656e-16 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:stencil_inplace&lt;2,3> point 3 &lt;ybar,ydot>=0.00799681 &lt;xbar,xdot>=0.00799681
+          V2 hidden:stencil_inplace&lt;2,3> point 2 &lt;ybar,ydot>=-0.11946 &lt;xbar,xdot>=-0.11946 tangent rounding d=1.66533e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
         <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
         </Original>
         <Expanded>
-          2.77556e-17 &lt;= 1e-12
+          3.46945e-18 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:stencil_inplace&lt;2,3> point 4 &lt;ybar,ydot>=0.0902965 &lt;xbar,xdot>=0.0902965
+          V2 hidden:stencil_inplace&lt;2,3> point 3 &lt;ybar,ydot>=-0.0279097 &lt;xbar,xdot>=-0.0279097 tangent rounding d=1.17961e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
         <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
         </Original>
         <Expanded>
-          2.77556e-17 &lt;= 1e-12
+          8.32667e-17 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:stencil_inplace&lt;2,3> point 5 &lt;ybar,ydot>=-0.148416 &lt;xbar,xdot>=-0.148416
+          V2 hidden:stencil_inplace&lt;2,3> point 4 &lt;ybar,ydot>=-0.201145 &lt;xbar,xdot>=-0.201145 tangent rounding d=8.32667e-17
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
         <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
         </Original>
         <Expanded>
-          1.38778e-16 &lt;= 1e-12
+          2.22045e-16 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:stencil_inplace&lt;2,3> point 6 &lt;ybar,ydot>=0.24593 &lt;xbar,xdot>=0.24593
+          V2 hidden:stencil_inplace&lt;2,3> point 5 &lt;ybar,ydot>=-0.851675 &lt;xbar,xdot>=-0.851675 tangent rounding d=3.33067e-16
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
         <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          8.32667e-17 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:stencil_inplace&lt;2,3> point 6 &lt;ybar,ydot>=0.184306 &lt;xbar,xdot>=0.184306 tangent rounding d=2.77556e-17
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          2.22045e-16 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:stencil_inplace&lt;2,3> point 7 &lt;ybar,ydot>=-0.782224 &lt;xbar,xdot>=-0.782224 tangent rounding d=4.44089e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
+        <Original>
+          err &lt;= bound * scale
         </Original>
         <Expanded>
           0 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:stencil_inplace&lt;2,3> point 7 &lt;ybar,ydot>=-0.276332 &lt;xbar,xdot>=-0.276332
+          V2 hidden:stencil_inplace&lt;2,3> point 8 &lt;ybar,ydot>=-0.230796 &lt;xbar,xdot>=-0.230796 tangent rounding d=8.32667e-17
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="395">
         <Original>
-          err &lt;= tol::v2_abs * scale
+          err &lt;= bound * scale
         </Original>
         <Expanded>
-          4.16334e-17 &lt;= 1e-12
+          2.77556e-17 &lt;= 1e-12
         </Expanded>
         <Info>
-          V2 hidden:stencil_inplace&lt;2,3> point 8 &lt;ybar,ydot>=0.112964 &lt;xbar,xdot>=0.112964
+          V2 hidden:stencil_inplace&lt;2,3> point 9 &lt;ybar,ydot>=-0.237693 &lt;xbar,xdot>=-0.237693 tangent rounding d=8.32667e-17
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="289">
-        <Original>
-          err &lt;= tol::v2_abs * scale
-        </Original>
-        <Expanded>
-          1.94289e-16 &lt;= 1e-12
-        </Expanded>
-        <Info>
-          V2 hidden:stencil_inplace&lt;2,3> point 9 &lt;ybar,ydot>=-0.0796614 &lt;xbar,xdot>=-0.0796614
-        </Info>
-      </Expression>
-      <Message type="WARNING" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="291">
+      <Message type="WARNING" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="397">
         <Text>
-          V2 max abs err 1.94289e-16 (hidden:stencil_inplace&lt;2,3>)
+          V2 max abs err 2.22045e-16 (hidden:stencil_inplace&lt;2,3>, condition factor 1)
         </Text>
       </Message>
       <OverallResultsAsserts successes="10" failures="0" test_case_success="true"/>
@@ -836,7 +810,7 @@ fo>
           slot 15 io=false .v=0.0625 expected=0.0625
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="323">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="429">
         <Original>
           slot_ok
         </Original>
@@ -850,7 +824,7 @@ fo>
           slot 16 io=false .v=0.25 expected=0.25
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="323">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="429">
         <Original>
           slot_ok
         </Original>
@@ -864,7 +838,7 @@ fo>
           slot 17 io=false .v=0.5625 expected=0.5625
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="323">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="429">
         <Original>
           slot_ok
         </Original>
@@ -878,7 +852,7 @@ fo>
           slot 18 io=false .v=1.0625 expected=1.0625
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="323">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="429">
         <Original>
           slot_ok
         </Original>
@@ -892,7 +866,7 @@ fo>
           slot 19 io=false .v=1.25 expected=1.25
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="323">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="429">
         <Original>
           slot_ok
         </Original>
@@ -906,7 +880,7 @@ fo>
           slot 20 io=false .v=1.5625 expected=1.5625
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="323">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="429">
         <Original>
           slot_ok
         </Original>
@@ -920,7 +894,7 @@ fo>
           slot 21 io=false .v=4 expected=4
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="323">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="429">
         <Original>
           slot_ok
         </Original>
@@ -934,7 +908,7 @@ fo>
           slot 22 io=false .v=4 expected=4
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="323">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="429">
         <Original>
           slot_ok
         </Original>
@@ -948,7 +922,7 @@ fo>
           slot 23 io=false .v=4 expected=4
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="323">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="429">
         <Original>
           slot_ok
         </Original>
@@ -962,7 +936,7 @@ fo>
           slot 24 io=false .v=4 expected=4
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="323">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="429">
         <Original>
           slot_ok
         </Original>
@@ -976,7 +950,7 @@ fo>
           slot 25 io=false .v=4 expected=4
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="323">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="429">
         <Original>
           slot_ok
         </Original>
@@ -990,7 +964,7 @@ fo>
           slot 26 io=false .v=4 expected=4
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="323">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="429">
         <Original>
           slot_ok
         </Original>
@@ -1004,7 +978,7 @@ fo>
           slot 27 io=false .v=4 expected=4
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="323">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="429">
         <Original>
           slot_ok
         </Original>
@@ -1018,7 +992,7 @@ fo>
           slot 28 io=false .v=4 expected=4
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="323">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="429">
         <Original>
           slot_ok
         </Original>
@@ -1032,7 +1006,7 @@ fo>
           slot 29 io=false .v=4 expected=4
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1046,7 +1020,7 @@ fo>
           slot 0 io=true xbar1=0 xbar2=0
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1060,7 +1034,7 @@ fo>
           slot 1 io=true xbar1=-0.0514817 xbar2=-0.0514817
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1074,7 +1048,7 @@ fo>
           slot 2 io=true xbar1=-0.120048 xbar2=-0.120048
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1088,7 +1062,7 @@ fo>
           slot 3 io=true xbar1=-0.0514817 xbar2=-0.0514817
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1102,7 +1076,7 @@ fo>
           slot 4 io=true xbar1=-0.205927 xbar2=-0.205927
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1116,7 +1090,7 @@ fo>
           slot 5 io=true xbar1=-0.210789 xbar2=-0.210789
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1130,7 +1104,7 @@ fo>
           slot 6 io=true xbar1=-0.0858788 xbar2=-0.0858788
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1144,7 +1118,7 @@ fo>
           slot 7 io=true xbar1=-0.0741124 xbar2=-0.0741124
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1158,7 +1132,7 @@ fo>
           slot 8 io=true xbar1=-0.218224 xbar2=-0.218224
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1172,7 +1146,7 @@ fo>
           slot 9 io=false xbar1=-0.320884 xbar2=-0.641769
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1186,7 +1160,7 @@ fo>
           slot 10 io=false xbar1=0.0552115 xbar2=0.110423
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1200,7 +1174,7 @@ fo>
           slot 11 io=false xbar1=0.144841 xbar2=0.289683
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1214,7 +1188,7 @@ fo>
           slot 12 io=false xbar1=-0.403365 xbar2=-0.806729
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1228,7 +1202,7 @@ fo>
           slot 13 io=false xbar1=-0.425477 xbar2=-0.850954
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1242,7 +1216,7 @@ fo>
           slot 14 io=false xbar1=-0.289045 xbar2=-0.578091
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1256,7 +1230,7 @@ fo>
           slot 15 io=false xbar1=-0.320884 xbar2=-0.641769
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1270,7 +1244,7 @@ fo>
           slot 16 io=false xbar1=-0.422783 xbar2=-0.845566
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1284,7 +1258,7 @@ fo>
           slot 17 io=false xbar1=-0.403365 xbar2=-0.806729
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1298,7 +1272,7 @@ fo>
           slot 18 io=false xbar1=0.144841 xbar2=0.289683
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1312,7 +1286,7 @@ fo>
           slot 19 io=false xbar1=-0.238157 xbar2=-0.476313
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1326,7 +1300,7 @@ fo>
           slot 20 io=false xbar1=-0.289045 xbar2=-0.578091
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1340,7 +1314,7 @@ fo>
           slot 21 io=false xbar1=0.0200553 xbar2=0.0401105
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1354,7 +1328,7 @@ fo>
           slot 22 io=false xbar1=0.0264239 xbar2=0.0528479
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1368,7 +1342,7 @@ fo>
           slot 23 io=false xbar1=0.0252103 xbar2=0.0504206
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1382,7 +1356,7 @@ fo>
           slot 24 io=false xbar1=-0.00345072 xbar2=-0.00690144
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1396,7 +1370,7 @@ fo>
           slot 25 io=false xbar1=0.0211428 xbar2=0.0422856
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1410,7 +1384,7 @@ fo>
           slot 26 io=false xbar1=0.0265923 xbar2=0.0531846
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1424,7 +1398,7 @@ fo>
           slot 27 io=false xbar1=-0.00905258 xbar2=-0.0181052
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1438,7 +1412,7 @@ fo>
           slot 28 io=false xbar1=0.0148848 xbar2=0.0297696
         </Info>
       </Expression>
-      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="333">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="439">
         <Original>
           doubled
         </Original>
@@ -1452,7 +1426,7 @@ fo>
           slot 29 io=false xbar1=0.0180653 xbar2=0.0361307
         </Info>
       </Expression>
-      <Message type="WARNING" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="337">
+      <Message type="WARNING" filename="/tmp/aad-study/hidden-B-stencil_inplace-full-r3/tests/adjoint/verify.hpp" line="443">
         <Text>
           V3 ok (hidden:stencil_inplace&lt;2,3>)
         </Text>

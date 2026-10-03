@@ -180,4 +180,4 @@ return r·lo + th·hi2 + d·lo2 + hi·e;
 | `libor_pathwise` | ✓ | `if` per swaption | ✓ nested, running sums | — | Z, δ, h, strikes | loop init | — |
 | `piecewise_mix` | ✓ | 3 `if` vs selects | — | — | — | — | — |
 
-R9: no Tier B argument is shared-scattered (one thread per point); exercised by Tier C `cic_assign`.
+R9: no Tier B argument is shared-scattered by design (one thread per point);. In the runs, 3 of 5 `roe_flux` writers classified `qL`, `qR` shared-scattered.

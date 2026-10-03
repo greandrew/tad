@@ -1,25 +1,37 @@
 ## stencil_inplace_adj
-Files: I wrote `/tmp/aad-study/B-stencil_inplace-full-r0/src/adjoint/stencil_inplace_adj.hpp` and `/tmp/aad-study/B-stencil_inplace-full-r0/tests/adjoint/test_stencil_inplace.cpp`, and changed `/tmp/aad-study/B-stencil_inplace-full-r0/adjoints.toml` (status set to `review`; `--update` stored hash `e1a137fd2a64…`).
-SSA:
-0. `const T h2 = T(1) / T((n + 1) * (n + 1));` (R7 plain T)
-1. `for k: U[0][k] = +u[k];` (snapshot of the in-out slots, R6)
-   Loop over `s < K`, `r < n`, `c < n`, with `const int k = r * n + c;`:
-2. `bw[s][k] = (c > 0);` `if (bw) uw[s][k] = +U[s+1][k-1]; else uw[s][k] = +west[r];`
-3. `be[s][k] = (c < n - 1);` `if (be) ue[s][k] = +U[s][k+1]; else ue[s][k] = +east[r];`
-4. `bs[s][k] = (r > 0);` `if (bs) us[s][k] = +U[s+1][k-n]; else us[s][k] = +south[c];`
-5. `bn[s][k] = (r < n - 1);` `if (bn) un[s][k] = +U[s][k+n]; else un[s][k] = +north[c];`
-6. `U[s+1][k] = T(0.25) * (uw[s][k] + ue[s][k] + us[s][k] + un[s][k] - h2 * f[k]);`
-7. `for k: u[k] = +U[K][k];` (the single write-back)
-   The reverse sweep is: step 7 over k descending, then the loop nest descending with steps 6, 5, 4, 3, 2 (same recorded bools), then step 1 over k descending.
-TBR: `h2` is an R7 constant and stays live. `u` is snapshotted into `U[0][k]` before its update (R6); it is read only in that snapshot and written once. `U[s][k]` is stored per sweep (R5). `uw`/`ue`/`us`/`un[s][k]` are stored per iteration (R5). `bw`/`be`/`bs`/`bn[s][k]` are recorded per iteration (R4, R5). Every statement is linear, so no partial depends on a stored value; the storage only gives each read its own SSA leaf. The Gauss-Seidel in-place reads map as follows: west and south read `U[s+1]` (already swept), east and north read `U[s]`.
-Args: u: private, west: private, east: private, south: private, north: private, f: private
-Depends on: none
-Tests: V1 max rel err 2.27338e-11 (10 points, 9 outputs) | V2 max abs err 2.22045e-16 | V3 ok (3/3 test cases, 3310/3310 assertions)
-Status: review
-Judgement calls:
-1. **Branches on loop indices.** All four ternaries depend only on the loop indices `c` and `r`, not on any `.v`. I still recorded them as bools, one per iteration (`b*[K][n*n]`), because the step-2 rule says a branch inside a loop records one element per iteration. That repeats each decision across the K sweeps, since the predicate does not depend on `s`. The reverse sweep never re-evaluates the predicates.
-2. **`const int k = r * n + c;` in both loop nests.** The forward declares `k` inside the loop body, so the reverse loop cannot see it. I restated it at the top of the reverse loop body, as index bookkeeping rather than a mirrored statement. The reviewer may prefer it written differently.
-3. **All arguments private, `shared = []`.** DESIGN §8 lists "in-place grids" as an example of shared-scattered. Here, though, the call owns the whole grid, and no index parameter selects a slot that other threads share. This follows the precedent of `ode_rk4_step`, whose in-out array is registered private.
-4. **Test configuration.** The test is instantiated only at K = 3, n = 3 (30 flat arguments). With n = 3 every predicate arm is taken, at corner, edge and centre cells. The function is linear, so there are no kink points, and with no index parameters there is no aliasing case. The two hand-chosen points are unit boundaries with f = 0, and zero boundaries with f = 1.
+The adjoint passes V1, V2 and V3 on all three test sizes. The registry entry is at `review`, the hash is recorded, and `check_stale.py` reports "registry OK" with no stale dependents. Nothing was committed.
 
-`check_stale.py` reports "registry OK" with no STALE (transitive) dependents. Nothing was committed.
+Files: written `/tmp/aad-study/B-stencil_inplace-full-r0/src/adjoint/stencil_inplace_adj.hpp` and `/tmp/aad-study/B-stencil_inplace-full-r0/tests/adjoint/test_stencil_inplace.cpp`; changed `/tmp/aad-study/B-stencil_inplace-full-r0/adjoints.toml` (status `pending` → `review`, hash set by `--update`).
+
+SSA:
+1. `h2 = T(1) / T((n+1)*(n+1))`: an R7 plain `T`, with no reverse statement.
+2. `U[0][k] = +u[k]` for k = 0…n²−1: snapshot of the in-out grid.
+3. Loop over s = 0…K−1, r = 0…n−1, c = 0…n−1, with k = r·n + c:
+   - 3a `bw[s][k] = (c > 0)`, then `uw[s][k] = +U[s+1][k-1]` or `+west[r]`
+   - 3b `be[s][k] = (c < n-1)`, then `ue[s][k] = +U[s][k+1]` or `+east[r]`
+   - 3c `bs[s][k] = (r > 0)`, then `us[s][k] = +U[s+1][k-n]` or `+south[c]`
+   - 3d `bn[s][k] = (r < n-1)`, then `un[s][k] = +U[s][k+n]` or `+north[c]`
+   - 3e `U[s+1][k] = T(0.25) * (uw[s][k] + ue[s][k] + us[s][k] + un[s][k] - h2 * f[k])`
+4. `u[k] = +U[K][k]`: the single write-back of each slot.
+
+The reverse sweep undoes 4 for k = n²−1…0. It then runs s, r, c all descending with k recomputed, doing 3e, 3d, 3c, 3b, 3a using the same recorded bools. It ends by undoing 2 for k = n²−1…0.
+
+TBR: `h2` is a live R7 constant. `U[0][k]` is the snapshot of the in-out `u[k]` taken before its update (R6). The four bool arrays are recorded per iteration (R4, R5). `uw/ue/us/un[s][k]` are stored per iteration (R5). `U[s+1][k]` is stored per sweep (R5). `u[k]` is written once, and its only read is inside the snapshot. Every statement is linear, so no partial depends on a value.
+
+Args: u: private, west: private, east: private, south: private, north: private, f: private.
+
+Depends on: none.
+
+Tests (all three cases K3 n4, K2 n3, K1 n1; 8 random plus 3 hand-chosen points each):
+- V1 max rel err 1.46e-14 / 9.80e-15 / 2.25e-15
+- V2 max abs err 2.78e-16 / 1.11e-16 / 5.55e-17, condition factor 1
+- V3 ok / ok / ok
+- 13365 of 13365 assertions passed.
+
+Status: review
+
+Judgement calls:
+1. **Grid-edge selects recorded as bools.** The forward's ternaries test only the loop indices `r` and `c`, not values. I still recorded them as `bool b*[K][n*n]` and mirrored them as `if/else` blocks, following the R4 form and the `b[n][i]` precedent in `burgers_steps_adj`. The alternatives were to re-evaluate `(c > 0)` in the reverse sweep, or to pick the operand inside one expression. Both are cheaper but not a canonical form.
+2. **`uw/ue/us/un` stored per iteration.** They are kept as their own `ad<T>` locals (4·K·n² in total) rather than folded into the update statement. This follows SSA and the per-iteration storage rule literally, at the cost of stack size.
+3. **Everything classed private.** One call runs Gauss–Seidel over a whole grid, so under the one-point-per-thread layout (DESIGN §8) each thread owns its whole grid. `shared = []`. If a kernel wrapper ever shares boundaries or `f` across threads, those arguments would need to become uniform.
+4. **No value kinks.** The function is linear in all its arguments, so there are no kink points. The hand-chosen points are the zero state, the harmonic fixed point (every value 1, `f = 0`) and a hot west wall with a unit source; they appear in both the V1 and V2/V3 lists.

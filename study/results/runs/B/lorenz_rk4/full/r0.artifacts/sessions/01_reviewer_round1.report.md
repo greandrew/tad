@@ -1,36 +1,38 @@
 ## Review: lorenz_rk4_adj — APPROVE
 
-**Independent SSA/TBR agree:** yes. Before opening the adjoint I derived the same structure from the forward alone:
-- **State per step:** `x/y/z[N+1]` with `x[0] = +x0` and the same for y and z.
-- **Stage locals:** all 21 (k1x…k4z, x2…z4) stored per iteration as `[N]` arrays. Reverse partials such as `x2[n]*(rho - z2[n])` need that step's values.
-- **Constants:** `h` is a plain `T`. There are no branches, no snapshots and no shared leaves.
-- **Math functions:** none (only `+ - * /`), so partials.md needs no rows and there are no kink test points.
-- **ARGS:** x0/y0/z0 private. I had sigma/rho/beta as either private or uniform; the writer chose uniform, which fits §8's "one value read by all threads". The registry `shared` list is `[]` and the body has no `aad::shared`, which agree.
+I found no rule violations, and all three host tests pass (V1, V2, V3). I approve the adjoint as written; nothing needs changing.
+
+**Independent SSA/TBR agree: yes** (no differences). I wrote down my own analysis from the forward function before reading the adjoint, and the adjoint matches it:
+- **SSA:** the loop-carried state is stored as `x[N+1]`, `y[N+1]`, `z[N+1]`, starting from `x[0] = +x0` etc. Each of the 21 per-step values (`k1x`…`k4z`, `x2`…`z4`) has its own array of size `[N]`. `h` is a plain `T` constant, and the output is `out = +z[N]`.
+- **TBR:** the reverse sweep needs the stored state and the stage values (`x2`…`z4`) at each step. There is no external state, so nothing needs a snapshot.
+- **Math:** only `+ − * /`, dividing only by the constant `T(6)`. There are no library math functions, so no `partials.md` rows apply and there are no kinks or domain limits to test.
+- **Arguments:** `x0`, `y0` and `z0` are private. `sigma`, `rho` and `beta` could be private or uniform; the writer chose uniform, which is valid. The registry's `shared` list is empty, which is correct.
 
 **Rules:** R1 ok · R2 ok · R3 ok · R4 n/a · R5 ok · R6 n/a · R7 ok · R8 ok · R9 ok
-- **R1:** every array element is assigned once. Inputs are never assigned and `out` is assigned once (line 68).
-- **R2:** each left-hand side is a distinct element, e.g. `x[n + 1]` computed from `x[n]`.
-- **R3:** I compared all 24 loop statements (lines 43–66 against 72–95) plus `out` and x0/y0/z0 (lines 38–40, 68 against 70, 97–99). The text is identical, the order is exactly reversed, and the reverse loop runs `N-1 … 0`.
-- **R5:** the trip count is the template parameter `N` and the loop index is an `int`.
-- **R7:** literals are `T(0.5)`, `T(2)` and `T(6)`. `h` is `const T`, and `lorenz_dt` is a `constexpr` scalar, which §8 allows.
-- **R8:** no bare `ad<T>` on any right-hand side; copies are written `+x0` and `+z[N]`.
-- **R9:** none of `atomic`, `__shfl`, `__sync` or `#if` appear.
-- **Initial adjoints:** default-constructed arrays start with `.a == 0`, because `T a{}` is set in `ad.hpp:25`.
-- **Body shape:** the TBR block, then `// ---- forward sweep ----`, then `// ---- reverse sweep ----`, with nothing else.
-- **Signature:** six `ad<T>&` inputs in forward order, then the trailing `ad<T>& out` (DESIGN.md §4).
-- **TBR/ARGS format:** exactly two lines. TBR names only locals (`lorenz_dt`, `h`, the stored arrays) and no inputs. ARGS lists the six inputs in signature order and leaves out `out`.
+- **Body shape:** the body is exactly the two-line TBR/ARGS block, then `// ---- forward sweep ----`, then `// ---- reverse sweep ----`. The comments on lines 1–4 sit outside the function.
+- **R1 / R2:** every array element is assigned once, the inputs are never assigned, and `out` is assigned once. No statement reads the element it writes (`x[n+1]` reads only `x[n]`).
+- **R3 (mirror):** I checked all 24 loop statements, the three initialisations and the output by eye. The reverse sweep (lines 71–100) is the forward sweep (lines 40–69) in reverse order with identical expression text. My mechanical diff of this was blocked, as noted above.
+- **R5:** the loop has a fixed trip count `N` (a template parameter), keeps storage for every step, and the reverse loop runs `N-1 … 0` with no exit test.
+- **R7:** constants are written `T(0.5)`, `T(2)`, `T(6)` and `const T h`; `lorenz_dt` is a `constexpr` scalar.
+- **R8:** value copies use `+x0`, `+z[N]` and so on, and no statement copies a bare `ad<T>`.
+- **R9:** there are no atomics, warp intrinsics or `#if` lines, and no `aad::shared` calls, which matches the empty `shared` list.
+- **Signature:** `template <int N, class T>`, with the six inputs in forward order and a trailing `ad<T>& out`.
+- **TBR/ARGS format:** exactly two lines. The TBR line names only locals, and the ARGS line lists all six inputs in signature order and leaves out `out`.
 
-**Tests (run by me, `ctest -R adjoint_lorenz_rk4 -V`, 440/440 assertions passed):**
-- **V1:** max relative error 6.67e-7 for N=32 and 6.3e-11 for N=1, on 10 points each.
-- **V2:** max absolute error 2.2e-15 for N=32 and 1.1e-16 for N=1.
-- **V3:** ok for both N=32 and N=1.
-- **Registry:** `check_stale.py` reports "registry OK" and lists lorenz_rk4 neither as stale nor as pending.
-- **Test file:** it includes `verify.hpp` unmodified (last changed 2026-09-23, before this session) and states no tolerance of its own. Its domain is the chaotic regime, where RK4 with dt = 0.025 is stable. There are no kinks, and it needs no aliasing case because no argument is an index. It adds two hand-chosen points: the classical parameters from (1, 1, 1), and a point on the attractor.
+**Tests (run by me with `ctest -R adjoint_lorenz_rk4 -V`):**
+
+| Check | N = 32 | N = 1 |
+|---|---|---|
+| V1 max rel err (11 points) | 1.21e-9 | 2.06e-14 |
+| V2 max abs err (condition factor 1) | 1.55e-15 | 1.11e-16 |
+| V3 | ok | ok |
+
+- All 516 assertions pass, and `tools/check_stale.py` reports "registry OK".
+- The test includes `verify.hpp` and sets no tolerance of its own. The domain covers the classical chaotic regime, and the hand-chosen points include the classical start, a point near a fixed point, `rho = 0.5` and the origin.
+- No kink points or aliasing case are needed, since there are no branches, kinks or index parameters.
+- I didn't run the device test (V4) because no CUDA build trees were in scope for this review.
 
 **Findings:** none.
+- One minor point that doesn't count as a finding: the TBR line lists `h` ("plain-T R7 constant … never reassigned"). That is allowed because `h` is a local, but it isn't needed.
 
-One non-blocking observation: V1 for N=32 passes at 6.67e-7 against a 1e-6 limit, only about a 1.5× margin. V2 agrees to 2e-15, so the gap is finite-difference truncation error along the chaotic trajectory, not an adjoint error. If the domain is widened or N is raised, this is the first check likely to fail.
-
-**Access note:** two read-only commands were blocked by permissions: a DESIGN.md section extract and a `sha256sum` of `verify.hpp`. I read DESIGN.md with the Read tool instead, and used the file timestamp in place of the hash.
-
-**Summary for reviewer_notes:** Independent SSA/TBR match; mirror verified line by line (per-iteration storage for x/y/z and all 21 RK4 stage locals, R7 h); R1–R9 clean; V1 6.7e-7 (N=32, FD-limited), V2 2.2e-15, V3 ok for N=32 and N=1.
+**Summary for reviewer_notes:** Fixed RK4 loop with every step stored as SSA arrays; the reverse sweep mirrors the forward exactly; R1–R9 clean; V1 1.2e-9 / V2 1.6e-15 / V3 ok for N = 32 and N = 1; sigma, rho and beta classed uniform.

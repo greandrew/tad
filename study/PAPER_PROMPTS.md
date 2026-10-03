@@ -67,8 +67,7 @@ seven registered functions.*
 
 Purpose: comparability. Reviewers will expect numbers on known problems against known tools.
 Weakness to state in the paper: these problems and their hand-written derivatives are public,
-so strong results here are necessary but not sufficient. Tier C carries the contamination-free
-claim.
+so strong results here are necessary but not sufficient.
 
 ### Session A1 — integrate with GradBench
 
@@ -120,8 +119,8 @@ dependencies; sizes are template parameters (compile-time trip counts, R5).
 Amendments):* the agentic layer (`.claude/`, DESIGN.md) is frozen from Tier A through Tier D; each
 function has an experimenter-written **hidden test** that no derivation session can read; R4 is
 exercised only by source-level `if`s, since library `abs`/`min`/`max` need no recorded `bool`
-(DESIGN.md §7); R9 is exercised in Tier C (`cic_assign`), not here, because with one thread per
-point no Tier B argument is shared-scattered.
+(DESIGN.md §7); R9 is not exercised by design, because with one thread per point no Tier B
+argument is shared-scattered.
 
 ### Session B1 — forward functions and hidden tests
 
@@ -131,7 +130,7 @@ point no Tier B argument is shared-scattered.
 > double-precision reference you also write. Record in PROTOCOL.md which rule(s) each is
 > designed to exercise — R1–R3 by all; R2 wherever the natural source overwrites a variable;
 > R7 for every constant; R8 for every loop-state initialisation and snapshot (`+x`); R9 by none
-> (deferred to Tier C, say why).
+> (say why).
 >
 > Every branch meant to exercise R4 is a source-level `if` on a comparison of values; a library
 > `aad::abs`/`min`/`max` call is a select that needs no recorded `bool` (DESIGN.md §7) and does
@@ -222,89 +221,196 @@ point no Tier B argument is shared-scattered.
 >    reviewer finding × runtime ratio versus each baseline (host) × adjoint/primal ratio
 >    (host, device), plus the spread over the five repeats.
 
-**Gate B:** each rule R1–R8 is exercised by at least one function, and the table says that R9 is
-exercised in Tier C (`cic_assign`) and why not here; for each rule you can point to at least one
+**Gate B:** each rule R1–R8 is exercised by at least one function, and the table says why R9 is
+not exercised here; for each rule you can point to at least one
 reviewer finding or explain why none occurred; every repeat has a hidden-test result.
 
 ---
 
-## Tier C — unpublished domain code (contamination-free)
+## Tier C — MAGRATHEA (existing published code, contamination-free)
 
-Purpose: the headline result. No hand-written or tapeless adjoint of these functions exists, so
-the agent cannot be reproducing memorised derivative code. State in the paper that the *forward*
-sources of L-Galaxies and MLAPM may be public, and that an operator-overloading port of L-Galaxies
-differentiated with CoDiPack exists (`~/GitHub/L-Galaxies-AD`): the agents cannot read it (deny
-list), and the claim is about the hand-derived adjoint code, not about differentiability.
+Purpose: the headline result. Tier C takes an existing, published astrophysical C++ application —
+MAGRATHEA, the planetary interior structure code (Huang, Rice & Steffen 2022; v2: Rice et al.
+2026; MIT licence), pinned at `Huang-CL/Magrathea@4c560f36d2734f6b63ae5118d4074e0c255b59f0` — and
+makes its likelihood differentiable with agent-written adjoints: θ → EOS → root solves → adaptive
+RKF integration → shooting → R_planet → log 𝓛 → ∇θ log 𝓛. The experimenter's brief is
+`study/tierC_brief.md` (verbatim); this section maps it onto the study harness. No parameter
+derivative of MAGRATHEA exists (confirmed in C1), so the agents cannot be reproducing derivative
+code. Unlike Tiers A and B, the forward functions are *extracted* from an existing code, not
+written from a specification: the claim is that a conventional scientific code acquires correct
+derivatives with limited intervention.
 
-### Session C1 — extract forward functions
+**How the brief maps onto the study.**
+- *AD technology.* The study's derivative is the `aad` adjoint, written per registered function by
+  `adjoint-writer` and approved by `adjoint-reviewer` (layer 2, `full`), five repeats each. CoDiPack
+  and Enzyme, applied by the experimenter to the same extracted headers, are the baselines — the
+  brief's "keep the AD technology replaceable".
+- *Validation names.* The brief's V1–V3 are not DESIGN.md's. Brief V1 (primal equivalence) is the
+  **primal regression test** against unmodified MAGRATHEA; brief V2 (finite differences with an
+  h-sweep) is DESIGN V1 per function plus the domain-level h-sweep; brief V3 (directional
+  derivative) is the domain-level directional check. DESIGN V2 (dot product against `dual<T>`) and
+  V3 (contract) apply to every function as usual. The report uses DESIGN's names and says which
+  brief item each covers.
+- *Loops.* MAGRATHEA's loops are adaptive: RKF step control, EOS inversions, the shooting
+  iteration, phase-boundary searches. Layer 2's R5 (amendment of 2026-09-26) is what makes them
+  expressible: *bounded* where MAGRATHEA has a cap, *host-only* (`AAD_HOST`, `std::deque` storage)
+  where it has none. Tier C is host-only unless C1 finds a function that fits the device; V4 then
+  applies to that function only, and R9 is "not planned" unless C1 finds a shared-scattered argument.
+- *GSL.* GSL routines on the differentiated path (ODE driver, root finders, interpolation) take
+  `double*` callbacks and are opaque to a templated adjoint. Each is replaced by a templated
+  function implementing **the same algorithm** (coefficients, step control, tolerances, iteration
+  order), checked against GSL in the primal regression; GSL stays in the reference build.
+- *Shooting solve (decided 2026-09-26).* The radius is a component of the converged root of the
+  3-unknown shooting problem F(Rp, Pc, Tc; θ) = 0. The agents derive F (the shot residual) and
+  everything below it; the experimenter's `log_likelihood_gradient` applies the implicit-function
+  rule (a 3×3 solve with Jᵀ at the solution) instead of differentiating GSL `hybrids`' iterations.
+  The Brent radius bracket only supplies the starting guess and is not differentiated.
+- *Tolerances.* At MAGRATHEA's defaults R is noisy at ≈ 3e-9 relative, which finite differences
+  cannot resolve; the nominal configuration tightens the fit and ODE tolerances
+  (`study/tierC_assessment.md`).
+- *Stages.* Stage A (two-layer core/mantle, θ = (M, f_core)) is the Tier C derivation target.
+  Stage B (three layers, θ = (M, f_core, f_mantle), TRAPPIST-1 f after Rice et al. 2025) reuses the
+  Stage A functions plus the hydrosphere EOS; it is a C3 extension, run only if Stage A passes Gate C.
+- *Science demonstration* (MAP by L-BFGS against Mode 8's Metropolis–Hastings; TRAPPIST-1 f) is the
+  experimenter's domain-level work after the runs, not part of any blinded session.
 
-> Using the L-Galaxies sources at `~/GitHub/LGalaxies2020_Yates2023` (Yates 2023) and the MLAPM
-> sources at <MLAPM path — not found under ~/GitHub; give it before the session>, first check
-> that every directory holding these sources or their AD ports is in `study/denied_paths.txt`:
-> `LGalaxies2020_Yates2023`, `LGalaxies2020_PublicRepository` and its backup copy
-> `LGalaxies2020_PublicRepository.backup-20260906-local-oracle`, `L-Galaxies-AD`, and MLAPM.
->
-> Two decisions come before any code, and I approve them:
-> - **In-out arguments through composite calls.** `galaxy_step` updates galaxy state in place
->   through the three recipes, and `leapfrog_kdk` updates particle state; DESIGN.md §4 leaves
->   in-out arguments through a composite call unspecified and the reviewer rejects them.
->   Propose either the DESIGN.md change (with the matching `aad-semantics` update and a test)
->   or a shape of these functions that avoids it.
-> - **Overlap with development fixtures.** The repository already holds L-Galaxies-derived
->   fixtures (`sf_substeps`, `ring_fractions`, `exponential_tail`, `attenuate`, …). For each
->   Tier C function, say whether it reuses or replaces a fixture; a reused fixture has its
->   worked example stripped by the harness (PROTOCOL.md §2).
->
-> Then extract the following into `src/forward/tierC/` as self-contained forward functions,
-> generic in the scalar type, sizes as template parameters, using aad:: math, with
-> AAD-FORWARD markers, registered as `pending`. Preserve the original numerics exactly — no
-> simplification, no reformulation — and write a regression test that compares each extracted
-> function against the original C code on at least 1,000 inputs sampled from real simulation
-> states (bitwise for double where the operation order is preserved; otherwise report the max
-> relative difference and why).
->
-> MLAPM:
-> - `pair_force_softened` — softened pairwise gravitational acceleration as implemented in MLAPM.
-> - `cic_assign` — cloud-in-cell mass assignment of a fixed small particle set to a fixed small grid (in-place accumulation → R6; on device the grid cells are shared-scattered → R9, `aad::shared`).
-> - `mg_smooth` — one red-black Gauss–Seidel smoothing sweep of the multigrid Poisson solver on a fixed small patch.
-> - `leapfrog_kdk` — one kick-drift-kick step for a fixed small particle set using `pair_force_softened`.
->
-> L-Galaxies (Yates 2023 version):
-> - `cooling_recipe` — the hot-gas cooling rate calculation, including its table interpolation.
-> - `star_formation_recipe` — the star formation law with its threshold.
-> - `sn_feedback_recipe` — supernova feedback reheating and ejection.
-> - `galaxy_step` — one timestep of a single galaxy calling the three recipes in model order.
->
-> Each forward's Doxygen block states its intended device use: what one thread computes (one
-> particle, one cell, one galaxy, one interface), and which arguments neighbouring threads share
-> (shared-scattered) or all threads share (uniform). Without it the writer's ARGS classification is a
-> guess (Tier B: `roe_flux` writers split 3 shared-scattered / 2 private, all approved).
->
-> For each, list: inputs to differentiate, inputs held constant (R7), branches, loops, in-place
-> updates, calls to other registered functions (dependencies), and any table lookups. Table
-> lookups with piecewise-linear interpolation are differentiable in the interpolation weights;
-> record that as the convention in partials.md. Show me the list before extracting code.
-> Commit when done.
+### Session C1 — assessment, extraction and hidden tests
 
-### Session C2 — derivation runs and scientific check
+> Tier C is MAGRATHEA at `~/Downloads/Magrathea` (commit `4c560f36d2734f6b63ae5118d4074e0c255b59f0`,
+> recorded in PROTOCOL.md §13); the brief is `study/tierC_brief.md`. `~/Downloads` is denied to
+> every derivation session; you, the experimenter, read MAGRATHEA to extract the functions. The
+> repository assessment is in `study/tierC_assessment.md` — check it against the code before relying
+> on it.
+>
+> Start from `study/tierC_assessment.md` (call graph, LOC, GSL use, audit, counts, a 12-function
+> decomposition). Answer the brief's §18 questions 1–13 from the code and from experiments, and produce its
+> deliverables 1–3 (assessment, scientific definition, differentiability audit) in
+> `study/tierC_spec.md`, in the pattern of `study/tierB_spec.md`. Five decisions come before any
+> code, and I approve them:
+> - **Decomposition.** The Stage A path split into 4–8 registered forward functions plus composites
+>   (e.g. EOS density inversion, the ODE right-hand side, one RKF step with its error estimate, a
+>   layer integration, the shooting/fit, radius, log-likelihood), each small enough for one
+>   derivation run. Say which loops are fixed, bounded or host-only (R5) and why.
+> - **In-out arguments through composite calls.** DESIGN.md §4 leaves them unspecified and the
+>   reviewer rejects them. The assessment's decomposition avoids them (layer state as outputs into
+>   the next call's inputs); confirm, or propose the DESIGN.md change with its `aad-semantics`
+>   update and a test.
+> - **Phase choice.** MAGRATHEA picks an EOS phase at each (P, T); R4 records a `bool`. Say whether
+>   a phase choice is recorded as an `int` (a DESIGN clarification) or as `bool`s.
+> - **Extraction rule.** Each forward function is MAGRATHEA's code templated on the scalar type
+>   with the least change: no reformulation, same operation order where possible, GSL calls on the
+>   path replaced by templated equivalents of the same algorithm. List every change.
+> - **Nominal points and branches.** The nominal parameter points (Earth-like, and a neighbourhood)
+>   stay on one phase branch and one set of iteration counts under V1 perturbations; record
+>   N_iterations, N_ODE steps and N_EOS evaluations at nominal and perturbed points (brief §8).
+>   Where a count changes inside the V1 stencil, say whether the change is below V1's resolution
+>   (DESIGN §9) or move the point.
+> - **Overlap with development fixtures.** Say whether any function reuses a fixture
+>   (`lambert_w` is a Newton solve); a reused fixture's worked example is stripped (PROTOCOL §2).
+>
+> Then extract the functions into `src/forward/tierC/` (AAD markers, `AAD_HOST` or `AAD_HD`, sizes
+> and caps as template parameters, MAGRATHEA's MIT notice kept), registered `pending`. Each
+> forward's Doxygen block states its device use (or "host-only"). Write the primal regression test
+> `tests/primal/test_magrathea_<name>.cpp` against unmodified MAGRATHEA built with GSL: bitwise for
+> `double` where the operation order is preserved, otherwise the max relative difference and why;
+> plus the whole Stage A radius against MAGRATHEA's own run (R_planet, R_core, P(r), ρ(r)) at the
+> nominal points. Write a hidden test per function under `study/hidden_tests/tierC/`, as in Tier B
+> (default and smallest instantiations; V2/V3 on branch and count changes; V1 only where the
+> iteration counts are stable), check that the `dual<double>` derivative passes each hidden V1
+> point, and freeze them (sha256 in PROTOCOL.md) before the first run. Show me the decisions and
+> the hidden-test points before extracting code. Commit when done.
 
-> The runner does not derive dependencies. Run the six leaf functions first with
-> `study/run_batch.sh C full 5 ...`. Then install the lowest verified repeat of each dependency
-> of `leapfrog_kdk` and `galaxy_step` verbatim from its artefacts (registry entry `verified`),
-> commit, and run the two composites with `study/run_batch.sh` — the procedure used for
-> `gmm_loglik` in Tier A. Do not intervene between runs. Then, as a domain-level check beyond
-> V1–V3, compute for `galaxy_step` the gradient of final stellar mass with respect to the star
-> formation efficiency, SN feedback efficiency and cooling normalisation at 20 galaxies drawn
-> from Millennium-II trees, and compare with central finite differences on the original C code.
-> First confirm where the Millennium-II trees are on disk; if they are not available, say so
-> and propose a substitute (for example galaxy states dumped from an L-Galaxies run) before
-> proceeding. Time every host comparison as the Tier B matrix does (`study/baselines/tierB/run_baselines.sh`):
-> g++ and clang at `-O2` and `-O3`, ratios formed within one build. Produce `study/results/tierC.md` (generated by a script) with the same columns as
-> Tier B plus the domain-level comparison, and flag every judgement call the writer or reviewer
-> reported.
+### Session C2 — derivation runs, domain checks and performance
 
-**Gate C:** all eight functions verified; the domain-level gradients agree with finite
-differences on the original C to the expected FD accuracy; judgement calls reviewed by you.
+> Run the leaf functions with `study/run_batch.sh C full 5 ...`, install the lowest verified repeat
+> of each dependency verbatim, commit, then the composites, leaves first (PROTOCOL §7). Do not
+> intervene between runs and do not edit tracked files while a batch runs. Run
+> `study/hidden_verify.py --tier C` on every repeat.
+>
+> Domain level, with the installed adjoints assembled into `log_likelihood_gradient(θ)` returning
+> the objective and the gradient (brief §6), the shooting solve differentiated by the implicit-
+> function rule in that assembly code:
+> (1) primal: the assembled forward equals unmodified MAGRATHEA at the nominal points;
+> (2) finite differences at the tightened tolerances: per parameter an h-sweep over h = 1e-2 … 1e-10 (relative), showing the
+> truncation and cancellation regimes and the AD gradient at the plateau (figure), plus a robust
+> relative error; (3) directional derivatives along ≥ 5 random directions; (4) N_iterations,
+> N_ODE steps and N_EOS evaluations at every point used; (5) MAP by L-BFGS from ≥ 3 starts,
+> compared with Mode 8's Metropolis–Hastings run (fixed seed) on the same data, with Mode 8's double
+> counting of the mass constraint corrected in the comparison copy and stated.
+>
+> Performance: T_grad / T_primal for one evaluation, against a centred-difference gradient
+> (2 N_p primal calls); peak memory (the `std::deque` storage of the host-only loops); CoDiPack and
+> Enzyme on the same headers where they differentiate correctly (gradient checked first), on the
+> g++/clang × `-O2`/`-O3` matrix. Produce `study/results/tierC.md` from a script with the Tier B
+> columns plus the domain checks, the counts and the performance table, and flag every judgement
+> call the writer or reviewer reported.
+
+**Gate C:** every Stage A function verified; every repeat passes its hidden test; the assembled
+forward matches MAGRATHEA at the nominal points; the AD gradient sits on the finite-difference
+plateau for every parameter and every directional check agrees; L-BFGS reaches the region Mode 8's
+chain finds; judgement calls reviewed by you. Stage B (C4: three layers, TRAPPIST-1 f) only after
+Gate C.
+
+*Status 2026-09-29: C1 and C2's derivations are done (all 12 functions verified; hidden 60/60;
+∇θ log 𝓛 from the agents' adjoints validated at 18 points, `study/results/tierC.md`). The functions differ
+from C1's plan (`eos_dP` replaced `eos_dP_fd`; `evolve_step` added) and the layer is 4 — see
+`study/HANDOFF.md`. C3 completes Stage A.*
+
+*Status 2026-09-29 (C3): Stage A complete — inference, performance, baselines and V4 in `study/results/tierC.md`; every Gate C
+item holds except the experimenter's review of the C3 judgement calls. V4 amendment of 2026-09-29 (PROTOCOL).*
+
+### Session C3 — complete Tier C Stage A
+
+> Read `study/HANDOFF.md`, `study/tierC_spec.md` and `study/results/tierC.md` first. Branch `Paper_TierC`;
+> start from a clean tree. The installed Tier C adjoints and `study/tierC/grad/` (`log_likelihood_gradient`)
+> are the objects under test; do not re-derive anything and do not change the frozen layer (`.claude/`,
+> DESIGN.md, `include/aad/`, `tests/adjoint/verify.hpp`) without asking me for an amendment.
+>
+> 1. **Inference demonstration (brief §10).** Make a comparison copy of Mode 8's sampler in `study/tierC/`
+>    with the mass double-count corrected (the chain's target is L·N(M_obs, σ_M) in the original; the
+>    copy samples the stated posterior — say exactly what you changed). With the TRAPPIST-1 f observations
+>    of `run/mode8.cfg` (M = 1.039 ± 0.031, R = 1.045 ± 0.013), two layers, the tightened tolerances and fixed
+>    seeds: (a) run the corrected Metropolis–Hastings chain long enough for a stable posterior mean and
+>    covariance (report ESS); (b) find the MAP by L-BFGS (or BFGS) on −log p = −log 𝓛 − log prior using
+>    `log_likelihood_gradient`, from ≥ 3 starts, in an unconstrained parameterisation of f_core ∈ (0, 1)
+>    (logit) rather than clipping; report iterations, function and gradient evaluations, wall time and the
+>    optimum; (c) compare the MAP with the chain's mode and the local curvature (Hessian by central
+>    differences of the AD gradient) with the chain's covariance. Also report the original (uncorrected)
+>    chain's result, to show what the double count does. Plot the chain with the MAP marked.
+> 2. **Performance (brief §13, PROTOCOL §8).** On the installed adjoints: `study/bench`-style host timing of
+>    each Tier C function (adjoint / primal, median of 20 after 3 warm-ups) and of the whole gradient
+>    (T_grad / T_primal, against a centred-difference gradient), every verified repeat timed for the three
+>    composites; peak memory of the host-only adjoints (`std::deque` storage). Baselines on the same
+>    forward headers, gradients checked against aad's first: CoDiPack (tape; record tape size) and Enzyme
+>    where it differentiates the function correctly, on the g++/clang × `-O2`/`-O3` matrix, ratios within one
+>    build. If Enzyme or CoDiPack cannot handle a host-only function (templates, `std::deque`, the GSL
+>    driver), say why and time what they can. Discuss the 10× cost of `shot_residual_adj` (recompute at every
+>    composite call) with a measurement of where the time goes.
+> 3. **V4** for the `AAD_HD` Tier C functions (`debye3`, `rkf45_hnew`, `mode8_loglik`, `eos_press`,
+>    `eos_dP`, `eos_density`, `eos_dTdm`, `hydro_rhs`, `rkf45_step`) in `tests/cuda/test_device_tierC.cu`,
+>    gating on `build-cuda-nofmad` and reporting the default-FMA tree with its condition factors.
+> 4. **Report and gate.** Extend `study/tierC_report.py` with the inference, performance, baseline and V4
+>    sections; regenerate `study/results/tierC.md`; check Gate C item by item and tell me which items hold.
+>    Record judgement calls. Commit per step; update `study/HANDOFF.md` at the end.
+
+### Session C4 — Stage B, TRAPPIST-1 f (after Gate C)
+
+*The session prompt with C3's lessons is `study/C4_PROMPT.md` (2026-09-29); the text below is the paper-level description.*
+
+> Stage B of the brief: three layers (core, mantle, hydrosphere), no atmosphere, θ = (M, f_core, f_mantle)
+> with f_water = 1 − f_core − f_mantle (and a logit/softmax parameterisation for optimisation), following
+> Rice et al. (2025): `water_legacy` hydrosphere (analytic EOS: Valencia water, Feistel & Wagner Ice Ih,
+> Bezacier Ice VI/VII, Grande Ice X; its `Ice_Dummy` region flagged), 218 K surface, `study/tierC_assessment.md`
+> §8. Plan first and stop at a checkpoint: the new forward functions (hydrosphere EOS and phase diagram,
+> changes to `shot_residual` for a third layer), which existing functions change (and so which installed
+> adjoints become stale and must be re-derived), the massless-layer branch at f_water → 0, the tolerances
+> Stage B needs (assessment: fit 1e-12 / ODE 1e-14, ≈ 20 s per solve — say whether that is acceptable for
+> V1 and for inference), and the hidden-test design. Run the forward-code audit (`study/auditor/`) on the
+> new functions first if I have approved it by then. Then extract, test against MAGRATHEA, freeze hidden
+> tests, run the derivations leaves first with `study/run_tierC.sh`, validate the three-parameter gradient
+> as in C2, and repeat the C3 inference on TRAPPIST-1 f, comparing the water mass fraction with Rice et al.
+> (16.2 % ± 9.9 % with broad core fraction; 6.9 % ± 2.0 % with an Earth-like mantle-to-core ratio) and
+> stating every difference in model assumptions.
 
 ---
 
@@ -328,7 +434,7 @@ generator, and what reviewers will probe hardest.
 > (M1) change a constant; (M2) change an operator or math function; (M3) insert a new
 > intermediate statement; (M4) add a branch; (M5) change a loop bound or add loop-carried
 > state; (M6) turn an out-of-place update into an in-place one; (M7) add a call to another
-> registered function (respecting the Tier C decision on in-out arguments through calls);
+> registered function;
 > (M8) a comment-only or whitespace-only change (control: must NOT be reported stale).
 >
 > For 10 functions drawn across Tiers A–C and all 8 mutation classes, for 3 repeats each:
@@ -353,8 +459,8 @@ generator, and what reviewers will probe hardest.
 >   function using the aad library" and access to the headers.
 >
 > Show me the diff between each variant and `full`, and a cost and time estimate, before running
-> anything (at Tier A rates: 5 variants × 14 functions × 5 repeats = 350 runs, roughly $450 and
-> more than a day of sequential runs). Then, for all Tier B and Tier C functions, run every
+> anything (at Tier A–B rates, about $1.30 per run: 5 variants × 5 repeats = 25 runs per function; Tier C's
+> composites cost more). Then, for all Tier B and Tier C functions, run every
 > variant for r = 0..4 with `study/run_batch.sh`, composites after their dependencies. In
 > ablation runs, the final verification is always done by the harness with the `full`
 > verify-adjoint, independent of what the variant's agents report, so false claims of success

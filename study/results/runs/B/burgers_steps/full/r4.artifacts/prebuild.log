@@ -5,80 +5,173 @@ $ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DAAD_BENCH=OFF
 -- Check for working CXX compiler: /usr/bin/c++ - skipped
 -- Detecting CXX compile features
 -- Detecting CXX compile features - done
--- Configuring done (0.4s)
+-- Configuring done (0.5s)
 -- Generating done (0.1s)
 -- Build files have been written to: /tmp/aad-study/B-burgers_steps-full-r4/build
 
 $ cmake --build build -j
-[  2%] Building CXX object tests/CMakeFiles/test_math.dir/test_math.cpp.o
-[  4%] Building CXX object tests/CMakeFiles/adjoint_ba_weight.dir/adjoint/test_ba_weight.cpp.o
-[  6%] Building CXX object tests/CMakeFiles/test_core.dir/test_core.cpp.o
-[ 10%] Building CXX object tests/CMakeFiles/adjoint_gmm_log_wishart.dir/adjoint/test_gmm_log_wishart.cpp.o
-[ 10%] Building CXX object tests/CMakeFiles/adjoint_attenuate.dir/adjoint/test_attenuate.cpp.o
-[ 12%] Building CXX object tests/CMakeFiles/adjoint_ba_reproj.dir/adjoint/test_ba_reproj.cpp.o
-[ 14%] Building CXX object tests/CMakeFiles/adjoint_exponential_tail.dir/adjoint/test_exponential_tail.cpp.o
-[ 16%] Building CXX object tests/CMakeFiles/adjoint_chain.dir/adjoint/test_chain.cpp.o
-[ 18%] Building CXX object tests/CMakeFiles/adjoint_gmm_beta.dir/adjoint/test_gmm_beta.cpp.o
-[ 22%] Building CXX object tests/CMakeFiles/adjoint_poly.dir/adjoint/test_poly.cpp.o
-[ 22%] Building CXX object tests/CMakeFiles/adjoint_clamp_pow.dir/adjoint/test_clamp_pow.cpp.o
-[ 25%] Building CXX object tests/CMakeFiles/adjoint_f_example.dir/adjoint/test_f_example.cpp.o
-[ 29%] Building CXX object tests/CMakeFiles/adjoint_rational.dir/adjoint/test_rational.cpp.o
-[ 29%] Building CXX object tests/CMakeFiles/adjoint_gmm_loglik.dir/adjoint/test_gmm_loglik.cpp.o
-[ 31%] Building CXX object tests/CMakeFiles/adjoint_llsq_term.dir/adjoint/test_llsq_term.cpp.o
-[ 35%] Building CXX object tests/CMakeFiles/adjoint_sf_substeps.dir/adjoint/test_sf_substeps.cpp.o
-[ 37%] Building CXX object tests/CMakeFiles/adjoint_ode_rk4_step.dir/adjoint/test_ode_rk4_step.cpp.o
-[ 39%] Building CXX object tests/CMakeFiles/primal_libor_pathwise.dir/primal/test_libor_pathwise.cpp.o
-[ 41%] Building CXX object tests/CMakeFiles/primal_burgers_steps.dir/primal/test_burgers_steps.cpp.o
-[ 43%] Building CXX object tests/CMakeFiles/primal_lorenz_rk4.dir/primal/test_lorenz_rk4.cpp.o
-[ 43%] Building CXX object tests/CMakeFiles/adjoint_ring_fractions.dir/adjoint/test_ring_fractions.cpp.o
-[ 45%] Building CXX object tests/CMakeFiles/primal_roe_flux.dir/primal/test_roe_flux.cpp.o
-[ 47%] Building CXX object tests/CMakeFiles/primal_stencil_inplace.dir/primal/test_stencil_inplace.cpp.o
-[ 50%] Building CXX object tests/CMakeFiles/primal_piecewise_mix.dir/primal/test_piecewise_mix.cpp.o
-[ 52%] Linking CXX executable primal_piecewise_mix
-[ 52%] Built target primal_piecewise_mix
-[ 54%] Linking CXX executable primal_roe_flux
-[ 54%] Built target primal_roe_flux
-[ 56%] Linking CXX executable primal_lorenz_rk4
-[ 56%] Built target primal_lorenz_rk4
-[ 58%] Linking CXX executable primal_stencil_inplace
+[  1%] Building CXX object tests/CMakeFiles/test_math.dir/test_math.cpp.o
+[  1%] Building CXX object tests/CMakeFiles/adjoint_attenuate.dir/adjoint/test_attenuate.cpp.o
+[  2%] Building CXX object tests/CMakeFiles/test_core.dir/test_core.cpp.o
+[  3%] Building CXX object tests/CMakeFiles/adjoint_chain.dir/adjoint/test_chain.cpp.o
+[  3%] Building CXX object tests/CMakeFiles/adjoint_debye3.dir/adjoint/test_debye3.cpp.o
+[  4%] Building CXX object tests/CMakeFiles/adjoint_eos_dP.dir/adjoint/test_eos_dP.cpp.o
+[  6%] Building CXX object tests/CMakeFiles/adjoint_ba_reproj.dir/adjoint/test_ba_reproj.cpp.o
+[  6%] Building CXX object tests/CMakeFiles/adjoint_ba_weight.dir/adjoint/test_ba_weight.cpp.o
+[  7%] Building CXX object tests/CMakeFiles/adjoint_eos_dTdm.dir/adjoint/test_eos_dTdm.cpp.o
+[  8%] Building CXX object tests/CMakeFiles/adjoint_clamp_pow.dir/adjoint/test_clamp_pow.cpp.o
+[  9%] Building CXX object tests/CMakeFiles/adjoint_eos_density.dir/adjoint/test_eos_density.cpp.o
+[ 10%] Building CXX object tests/CMakeFiles/adjoint_eos_press.dir/adjoint/test_eos_press.cpp.o
+[ 11%] Building CXX object tests/CMakeFiles/adjoint_gmm_beta.dir/adjoint/test_gmm_beta.cpp.o
+[ 12%] Building CXX object tests/CMakeFiles/adjoint_f_example.dir/adjoint/test_f_example.cpp.o
+[ 13%] Building CXX object tests/CMakeFiles/adjoint_evolve_step.dir/adjoint/test_evolve_step.cpp.o
+[ 13%] Building CXX object tests/CMakeFiles/adjoint_exponential_tail.dir/adjoint/test_exponential_tail.cpp.o
+[ 14%] Building CXX object tests/CMakeFiles/adjoint_gmm_log_wishart.dir/adjoint/test_gmm_log_wishart.cpp.o
+[ 14%] Building CXX object tests/CMakeFiles/adjoint_gmm_loglik.dir/adjoint/test_gmm_loglik.cpp.o
+[ 15%] Building CXX object tests/CMakeFiles/adjoint_hydro_rhs.dir/adjoint/test_hydro_rhs.cpp.o
+[ 16%] Building CXX object tests/CMakeFiles/adjoint_libor_pathwise.dir/adjoint/test_libor_pathwise.cpp.o
+[ 17%] Building CXX object tests/CMakeFiles/adjoint_lambert_w.dir/adjoint/test_lambert_w.cpp.o
+[ 17%] Building CXX object tests/CMakeFiles/adjoint_lambert_w_host.dir/adjoint/test_lambert_w_host.cpp.o
+[ 18%] Building CXX object tests/CMakeFiles/adjoint_llsq_term.dir/adjoint/test_llsq_term.cpp.o
+[ 19%] Building CXX object tests/CMakeFiles/adjoint_integrate_layer.dir/adjoint/test_integrate_layer.cpp.o
+[ 21%] Building CXX object tests/CMakeFiles/adjoint_lorenz_rk4.dir/adjoint/test_lorenz_rk4.cpp.o
+[ 21%] Building CXX object tests/CMakeFiles/adjoint_mode8_loglik.dir/adjoint/test_mode8_loglik.cpp.o
+[ 21%] Building CXX object tests/CMakeFiles/adjoint_piecewise_mix.dir/adjoint/test_piecewise_mix.cpp.o
+[ 22%] Building CXX object tests/CMakeFiles/adjoint_ode_rk4_step.dir/adjoint/test_ode_rk4_step.cpp.o
+[ 23%] Building CXX object tests/CMakeFiles/adjoint_poly.dir/adjoint/test_poly.cpp.o
+[ 24%] Building CXX object tests/CMakeFiles/adjoint_rational.dir/adjoint/test_rational.cpp.o
+[ 25%] Building CXX object tests/CMakeFiles/adjoint_rkf45_hnew.dir/adjoint/test_rkf45_hnew.cpp.o
+[ 26%] Building CXX object tests/CMakeFiles/adjoint_ring_fractions.dir/adjoint/test_ring_fractions.cpp.o
+[ 27%] Building CXX object tests/CMakeFiles/adjoint_roe_flux.dir/adjoint/test_roe_flux.cpp.o
+[ 27%] Building CXX object tests/CMakeFiles/adjoint_rkf45_step.dir/adjoint/test_rkf45_step.cpp.o
+[ 28%] Building CXX object tests/CMakeFiles/adjoint_sf_substeps.dir/adjoint/test_sf_substeps.cpp.o
+[ 29%] Building CXX object tests/CMakeFiles/adjoint_shot_residual.dir/adjoint/test_shot_residual.cpp.o
+[ 30%] Building CXX object tests/CMakeFiles/adjoint_stencil_inplace.dir/adjoint/test_stencil_inplace.cpp.o
+[ 31%] Building CXX object tests/CMakeFiles/primal_burgers_steps.dir/primal/test_burgers_steps.cpp.o
+[ 32%] Building CXX object tests/CMakeFiles/primal_debye3.dir/primal/test_debye3.cpp.o
+[ 33%] Building CXX object tests/CMakeFiles/primal_eos_dP.dir/primal/test_eos_dP.cpp.o
+[ 34%] Building CXX object tests/CMakeFiles/primal_eos_dTdm.dir/primal/test_eos_dTdm.cpp.o
+[ 35%] Building CXX object tests/CMakeFiles/primal_eos_press.dir/primal/test_eos_press.cpp.o
+[ 36%] Building CXX object tests/CMakeFiles/primal_eos_density.dir/primal/test_eos_density.cpp.o
+[ 37%] Building CXX object tests/CMakeFiles/primal_hydro_rhs.dir/primal/test_hydro_rhs.cpp.o
+[ 38%] Building CXX object tests/CMakeFiles/primal_evolve_step.dir/primal/test_evolve_step.cpp.o
+[ 39%] Building CXX object tests/CMakeFiles/primal_integrate_layer.dir/primal/test_integrate_layer.cpp.o
+[ 40%] Building CXX object tests/CMakeFiles/primal_libor_pathwise.dir/primal/test_libor_pathwise.cpp.o
+[ 41%] Building CXX object tests/CMakeFiles/primal_mode8_loglik.dir/primal/test_mode8_loglik.cpp.o
+[ 42%] Building CXX object tests/CMakeFiles/primal_lorenz_rk4.dir/primal/test_lorenz_rk4.cpp.o
+[ 43%] Building CXX object tests/CMakeFiles/primal_piecewise_mix.dir/primal/test_piecewise_mix.cpp.o
+[ 44%] Building CXX object tests/CMakeFiles/primal_rkf45_hnew.dir/primal/test_rkf45_hnew.cpp.o
+[ 45%] Building CXX object tests/CMakeFiles/primal_rkf45_step.dir/primal/test_rkf45_step.cpp.o
+[ 46%] Building CXX object tests/CMakeFiles/primal_roe_flux.dir/primal/test_roe_flux.cpp.o
+[ 47%] Building CXX object tests/CMakeFiles/primal_shot_residual.dir/primal/test_shot_residual.cpp.o
+[ 48%] Building CXX object tests/CMakeFiles/primal_stencil_inplace.dir/primal/test_stencil_inplace.cpp.o
+[ 49%] Linking CXX executable primal_mode8_loglik
+[ 50%] Linking CXX executable primal_debye3
+[ 50%] Built target primal_mode8_loglik
+[ 50%] Built target primal_debye3
+[ 51%] Linking CXX executable primal_piecewise_mix
+[ 52%] Linking CXX executable primal_roe_flux
+[ 53%] Linking CXX executable primal_rkf45_hnew
+[ 53%] Built target primal_piecewise_mix
+[ 53%] Built target primal_roe_flux
+[ 54%] Linking CXX executable primal_eos_press
+[ 54%] Linking CXX executable primal_libor_pathwise
+[ 55%] Linking CXX executable adjoint_ba_weight
+[ 55%] Built target primal_rkf45_hnew
+[ 56%] Linking CXX executable adjoint_lambert_w_host
+[ 57%] Linking CXX executable primal_eos_dP
+[ 58%] Linking CXX executable primal_hydro_rhs
+[ 59%] Linking CXX executable adjoint_f_example
 [ 60%] Linking CXX executable adjoint_clamp_pow
-[ 62%] Linking CXX executable primal_libor_pathwise
-[ 64%] Linking CXX executable adjoint_exponential_tail
-[ 66%] Linking CXX executable adjoint_ba_weight
-[ 68%] Linking CXX executable adjoint_f_example
-[ 70%] Linking CXX executable adjoint_poly
-[ 70%] Built target primal_stencil_inplace
-[ 70%] Built target adjoint_clamp_pow
-[ 72%] Linking CXX executable adjoint_chain
-[ 72%] Built target primal_libor_pathwise
-[ 72%] Built target adjoint_exponential_tail
-[ 75%] Linking CXX executable adjoint_attenuate
-[ 75%] Built target adjoint_ba_weight
-[ 75%] Built target adjoint_f_example
-[ 75%] Built target adjoint_poly
-[ 77%] Linking CXX executable primal_burgers_steps
-[ 79%] Linking CXX executable adjoint_rational
-[ 79%] Built target adjoint_attenuate
-[ 81%] Linking CXX executable adjoint_gmm_log_wishart
-[ 81%] Built target adjoint_chain
-[ 83%] Linking CXX executable adjoint_ode_rk4_step
-[ 83%] Built target adjoint_rational
-[ 83%] Built target adjoint_gmm_log_wishart
-[ 83%] Built target primal_burgers_steps
-[ 85%] Linking CXX executable adjoint_ring_fractions
-[ 85%] Built target adjoint_ode_rk4_step
-[ 87%] Linking CXX executable adjoint_ba_reproj
-[ 87%] Built target adjoint_ring_fractions
-[ 87%] Built target adjoint_ba_reproj
-[ 89%] Linking CXX executable adjoint_sf_substeps
-[ 89%] Built target adjoint_sf_substeps
-[ 91%] Linking CXX executable adjoint_llsq_term
-[ 91%] Built target adjoint_llsq_term
-[ 93%] Linking CXX executable adjoint_gmm_loglik
-[ 93%] Built target adjoint_gmm_loglik
-[ 95%] Linking CXX executable adjoint_gmm_beta
-[ 97%] Linking CXX executable test_core
-[ 97%] Built target adjoint_gmm_beta
-[ 97%] Built target test_core
-[100%] Linking CXX executable test_math
-[100%] Built target test_math
+[ 60%] Linking CXX executable primal_eos_density
+[ 61%] Linking CXX executable adjoint_attenuate
+[ 61%] Built target primal_libor_pathwise
+[ 62%] Linking CXX executable primal_stencil_inplace
+[ 62%] Built target primal_eos_press
+[ 62%] Built target adjoint_ba_weight
+[ 63%] Linking CXX executable adjoint_exponential_tail
+[ 63%] Built target adjoint_clamp_pow
+[ 63%] Built target adjoint_lambert_w_host
+[ 64%] Linking CXX executable primal_eos_dTdm
+[ 65%] Linking CXX executable primal_lorenz_rk4
+[ 65%] Built target primal_eos_dP
+[ 65%] Built target primal_hydro_rhs
+[ 65%] Built target adjoint_f_example
+[ 66%] Linking CXX executable adjoint_chain
+[ 67%] Linking CXX executable adjoint_mode8_loglik
+[ 67%] Built target primal_eos_density
+[ 67%] Built target adjoint_attenuate
+[ 68%] Linking CXX executable adjoint_poly
+[ 69%] Linking CXX executable adjoint_rational
+[ 69%] Built target adjoint_exponential_tail
+[ 69%] Built target primal_stencil_inplace
+[ 69%] Built target adjoint_chain
+[ 69%] Built target primal_lorenz_rk4
+[ 70%] Linking CXX executable adjoint_gmm_log_wishart
+[ 70%] Built target primal_eos_dTdm
+[ 71%] Linking CXX executable primal_burgers_steps
+[ 71%] Built target adjoint_mode8_loglik
+[ 71%] Built target adjoint_poly
+[ 72%] Linking CXX executable adjoint_ba_reproj
+[ 73%] Linking CXX executable adjoint_ring_fractions
+[ 74%] Linking CXX executable adjoint_lambert_w
+[ 74%] Built target adjoint_rational
+[ 74%] Linking CXX executable primal_rkf45_step
+[ 74%] Built target primal_burgers_steps
+[ 75%] Linking CXX executable adjoint_debye3
+[ 75%] Built target adjoint_gmm_log_wishart
+[ 75%] Built target adjoint_ring_fractions
+[ 75%] Built target adjoint_debye3
+[ 75%] Built target adjoint_ba_reproj
+[ 75%] Built target primal_rkf45_step
+[ 75%] Built target adjoint_lambert_w
+[ 76%] Linking CXX executable primal_evolve_step
+[ 77%] Linking CXX executable adjoint_ode_rk4_step
+[ 78%] Linking CXX executable adjoint_eos_press
+[ 79%] Linking CXX executable adjoint_rkf45_hnew
+[ 80%] Linking CXX executable adjoint_sf_substeps
+[ 81%] Linking CXX executable adjoint_piecewise_mix
+[ 81%] Built target adjoint_eos_press
+[ 82%] Linking CXX executable adjoint_llsq_term
+[ 83%] Linking CXX executable primal_integrate_layer
+[ 83%] Built target adjoint_rkf45_hnew
+[ 83%] Built target adjoint_ode_rk4_step
+[ 83%] Built target primal_evolve_step
+[ 83%] Built target adjoint_sf_substeps
+[ 83%] Built target adjoint_piecewise_mix
+[ 83%] Built target primal_integrate_layer
+[ 84%] Linking CXX executable primal_shot_residual
+[ 84%] Built target adjoint_llsq_term
+[ 84%] Built target primal_shot_residual
+[ 85%] Linking CXX executable adjoint_eos_dP
+[ 85%] Built target adjoint_eos_dP
+[ 86%] Linking CXX executable adjoint_eos_dTdm
+[ 86%] Built target adjoint_eos_dTdm
+[ 87%] Linking CXX executable adjoint_roe_flux
+[ 88%] Linking CXX executable adjoint_eos_density
+[ 88%] Built target adjoint_roe_flux
+[ 88%] Built target adjoint_eos_density
+[ 89%] Linking CXX executable adjoint_gmm_loglik
+[ 89%] Built target adjoint_gmm_loglik
+[ 90%] Linking CXX executable adjoint_hydro_rhs
+[ 91%] Linking CXX executable adjoint_lorenz_rk4
+[ 91%] Built target adjoint_hydro_rhs
+[ 91%] Built target adjoint_lorenz_rk4
+[ 92%] Linking CXX executable adjoint_gmm_beta
+[ 92%] Built target adjoint_gmm_beta
+[ 93%] Linking CXX executable test_core
+[ 93%] Built target test_core
+[ 94%] Linking CXX executable adjoint_rkf45_step
+[ 94%] Built target adjoint_rkf45_step
+[ 95%] Linking CXX executable adjoint_evolve_step
+[ 95%] Built target adjoint_evolve_step
+[ 96%] Linking CXX executable adjoint_stencil_inplace
+[ 96%] Built target adjoint_stencil_inplace
+[ 97%] Linking CXX executable adjoint_libor_pathwise
+[ 97%] Built target adjoint_libor_pathwise
+[ 98%] Linking CXX executable test_math
+[ 98%] Built target test_math
+[ 99%] Linking CXX executable adjoint_integrate_layer
+[ 99%] Built target adjoint_integrate_layer
+[100%] Linking CXX executable adjoint_shot_residual
+[100%] Built target adjoint_shot_residual

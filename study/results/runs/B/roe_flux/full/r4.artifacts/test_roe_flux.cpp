@@ -8,88 +8,76 @@
 
 #include <type_traits>
 
-// roe_flux(qL[3], qR[3], F[3]): two pure-input primitive states (rho, u, p) and a pure output array F[3].
-// The `_io` drivers take a flat argument list: arguments 0-2 are qL, 3-5 qR (inputs), 6-8 the F slots
-// (io mask true, written once and never read, so their pre-state is ignored and their adjoint on exit is 0).
-// Kinks: the contact wave s2 = |ut| at ut = 0; the Harten switches |l1| >= delta and |l3| >= delta
-// (l1 = ut - ct, l3 = ut + ct, delta = 0.2 ct), i.e. ut = +-0.8 ct and ut = +-1.2 ct.
-// Random domain: rho in [0.5, 1.2], u in [0.2, 0.5], p in [0.8, 1.5] on both sides. Then ut in [0.2, 0.5]
-// (convex combination) and ct^2 >= min(cL^2, cR^2) >= 1.4 * 0.8 / 1.2, ct >= 0.966, so |l1| - delta =
-// 0.8 ct - ut >= 0.27, |l3| - delta >= 0.97, ut >= 0.2: every predicate is far (>> 10h) from its threshold,
-// and the random points take the |l1|, |l3| arms with ut > 0.
-// Hand-chosen V1 points (margins computed in closed form, all >= 0.005 >> 10h ~ 6e-5 in u):
-//   sonic 1-wave (Harten fix on s1): qL = (1, 1.10, 1), qR = (0.9, 1.25, 0.95): ut = 1.173, ct = 1.200, |l1| - delta = -0.21;
-//   sonic 3-wave (Harten fix on s3): the mirror with u -> -u;
-//   subsonic with ut < 0 (abs arm -l2); supersonic right (l1 > 0) and left (l3 < 0);
-//   either side of the contact kink: ut = +-0.0057;
-//   either side of each Harten switch, with qL = (1, u, 1), qR = (0.9, u, 0.95) so ut = u, ct = 1.1991 and the
-//   wave strengths are nonzero: thresholds u = +-0.9593 and u = +-1.4389, points u = +-0.94, +-0.98, +-1.42, +-1.46
-//   (margins ~0.02).
-// V2/V3 extra points: the same, plus ut = 0 exactly (contact kink), a point numerically on the l1 switch
-// (identical states rho = p = 1, u = 0.8 sqrt(1.4)), and identical states (all jumps zero).
+// roe_flux(qL[3], qR[3], F[3]): six differentiated inputs (rho, u, p on each side) and three pure output
+// slots. The `_io` drivers take a flat argument list: 0-2 qL, 3-5 qR, 6-8 the F slots (io mask true); the
+// lambdas pack them into C arrays for the call and unpack afterwards. F is written once and never read, so
+// its pre-state is ignored (domain [0, 1] arbitrary) and its adjoint on exit is 0 whatever the seed.
+// Domain: rho, p in [0.5, 2], u in [0.05, 0.3]. Then ct^2 >= 0.4 * 3.5 * min(p/rho) = 0.35 (Jensen on the
+// Roe-averaged H), ct >= 0.59, so 0 < 0.05 <= ut <= 0.3 < 0.8 ct: at every random point both acoustic waves
+// are outside the Harten fix (|l1| - delta = 0.8 ct - ut >= 0.17, l3 > delta) and the contact |l2| is on its
+// positive side, all >> 10h (h <= 6.06e-6 * 2 for rho, p; 1.8e-6 for u).
+// Hand-chosen V1 points (margins computed from the Roe averages, all >= 0.09 >> 10h): negative subsonic
+// (ut ~ -0.15), l1 in the fix with l1 < 0 (ut = 1.101, ct = 1.199, |l1| = 0.098 < delta = 0.240), its mirror
+// l3 in the fix with l3 > 0, l1 in the fix with l1 > 0 (|l1| = 0.142 < delta = 0.237), supersonic both
+// ways (|l1| or |l3| ~ 1.2 >> delta), a strong pressure jump with ut ~ 0.017 (|l2| side kept).
+// V2/V3 extra: the V1 points plus ut == 0 exactly (the |l2| kink: uL = uR = 0, and a symmetric pair with
+// rhoL = rhoR, uL = -uR) and a point next to the l1 fix threshold (uL = uR = 0.8 sqrt(1.4), rhoL = rhoR,
+// pL = pR, so ut = u, ct ~ sqrt(1.4)).
 static const aad::verify::io_spec<9> roe_flux_spec{
     "roe_flux",
     {false, false, false, false, false, false, true, true, true},
-    {{0.5, 1.2}, {0.2, 0.5}, {0.8, 1.5}, {0.5, 1.2}, {0.2, 0.5}, {0.8, 1.5}, {0.0, 1.0}, {0.0, 1.0}, {0.0, 1.0}},
-    {   // V1 extra points (rhoL, uL, pL, rhoR, uR, pR, then 3 ignored slots)
-        {1.0,  1.10, 1.0, 0.9,  1.25, 0.95, 0, 0, 0},   // sonic 1-wave, s1 fix arm
-        {1.0, -1.10, 1.0, 0.9, -1.25, 0.95, 0, 0, 0},   // sonic 3-wave, s3 fix arm
-        {1.2, -0.40, 1.1, 0.8, -0.20, 0.90, 0, 0, 0},   // subsonic, ut < 0
-        {1.0,  2.50, 1.0, 0.8,  2.20, 0.70, 0, 0, 0},   // supersonic, l1 > 0
-        {1.0, -2.50, 1.0, 0.8, -2.20, 0.70, 0, 0, 0},   // supersonic, l3 < 0
-        {1.0,  0.03, 1.0, 0.9, -0.02, 0.95, 0, 0, 0},   // contact kink, ut = +0.0057
-        {1.0, -0.03, 1.0, 0.9,  0.02, 0.95, 0, 0, 0},   // contact kink, ut = -0.0057
-        {1.0,  0.94, 1.0, 0.9,  0.94, 0.95, 0, 0, 0},   // l1 switch at 0.8 ct: abs arm
-        {1.0,  0.98, 1.0, 0.9,  0.98, 0.95, 0, 0, 0},   // l1 switch at 0.8 ct: fix arm
-        {1.0,  1.42, 1.0, 0.9,  1.42, 0.95, 0, 0, 0},   // l1 switch at 1.2 ct: fix arm
-        {1.0,  1.46, 1.0, 0.9,  1.46, 0.95, 0, 0, 0},   // l1 switch at 1.2 ct: abs arm (l1 > 0)
-        {1.0, -0.94, 1.0, 0.9, -0.94, 0.95, 0, 0, 0},   // l3 switch at -0.8 ct: abs arm
-        {1.0, -0.98, 1.0, 0.9, -0.98, 0.95, 0, 0, 0},   // l3 switch at -0.8 ct: fix arm
-        {1.0, -1.42, 1.0, 0.9, -1.42, 0.95, 0, 0, 0},   // l3 switch at -1.2 ct: fix arm
-        {1.0, -1.46, 1.0, 0.9, -1.46, 0.95, 0, 0, 0},   // l3 switch at -1.2 ct: abs arm (l3 < 0)
+    {{0.5, 2.0}, {0.05, 0.3}, {0.5, 2.0}, {0.5, 2.0}, {0.05, 0.3}, {0.5, 2.0},
+     {0.0, 1.0}, {0.0, 1.0}, {0.0, 1.0}},
+    {   // V1 extra points (rL, uL, pL, rR, uR, pR, F[0..2] ignored)
+        {1.0, -0.2, 1.0, 0.8, -0.1, 0.9, 0, 0, 0},      // negative subsonic, contact on the negative side
+        {1.0, 1.15, 1.0, 0.9, 1.05, 0.95, 0, 0, 0},     // l1 in the Harten fix, l1 < 0
+        {0.9, -1.05, 0.95, 1.0, -1.15, 1.0, 0, 0, 0},   // l3 in the Harten fix, l3 > 0
+        {1.0, 1.3, 1.0, 1.0, 1.35, 1.0, 0, 0, 0},       // l1 in the Harten fix, l1 > 0
+        {1.0, 2.5, 1.0, 0.8, 2.3, 0.9, 0, 0, 0},        // supersonic right-moving, l1 > delta
+        {0.8, -2.3, 0.9, 1.0, -2.5, 1.0, 0, 0, 0},      // supersonic left-moving, l3 < -delta
+        {2.0, 0.02, 3.0, 0.5, 0.01, 0.4, 0, 0, 0},      // strong pressure/density jump, ut ~ 0.017
     },
     {   // V2/V3 extra points
-        {1.0,  1.10, 1.0, 0.9,  1.25, 0.95, 0, 0, 0},
-        {1.0, -1.10, 1.0, 0.9, -1.25, 0.95, 0, 0, 0},
-        {1.2, -0.40, 1.1, 0.8, -0.20, 0.90, 0, 0, 0},
-        {1.0,  2.50, 1.0, 0.8,  2.20, 0.70, 0, 0, 0},
-        {1.0, -2.50, 1.0, 0.8, -2.20, 0.70, 0, 0, 0},
-        {1.0,  0.03, 1.0, 0.9, -0.02, 0.95, 0, 0, 0},
-        {1.0, -0.03, 1.0, 0.9,  0.02, 0.95, 0, 0, 0},
-        {1.0,  0.94, 1.0, 0.9,  0.94, 0.95, 0, 0, 0},
-        {1.0,  0.98, 1.0, 0.9,  0.98, 0.95, 0, 0, 0},
-        {1.0,  1.42, 1.0, 0.9,  1.42, 0.95, 0, 0, 0},
-        {1.0,  1.46, 1.0, 0.9,  1.46, 0.95, 0, 0, 0},
-        {1.0, -0.94, 1.0, 0.9, -0.94, 0.95, 0, 0, 0},
-        {1.0, -0.98, 1.0, 0.9, -0.98, 0.95, 0, 0, 0},
-        {1.0, -1.42, 1.0, 0.9, -1.42, 0.95, 0, 0, 0},
-        {1.0, -1.46, 1.0, 0.9, -1.46, 0.95, 0, 0, 0},
-        {1.0,  0.0,  1.0, 0.9,  0.0,  0.95, 0, 0, 0},                     // ut = 0 exactly (contact kink)
-        {1.0,  0.9465727652959386, 1.0, 1.0, 0.9465727652959386, 1.0, 0, 0, 0},   // on the l1 switch (u = 0.8 sqrt(1.4))
-        {0.8,  0.3,  1.2, 0.8,  0.3,  1.2,  0, 0, 0},                     // identical states, zero jumps
+        {1.0, 0.0, 1.0, 0.8, 0.0, 0.9, 0, 0, 0},        // ut == 0 exactly: |l2| kink
+        {1.0, 0.2, 1.0, 1.0, -0.2, 1.0, 0, 0, 0},       // ut == 0 exactly, symmetric velocities
+        {1.0, 0.9465736, 1.0, 1.0, 0.9465736, 1.0, 0, 0, 0},   // next to the l1 fix threshold ut = 0.8 ct
+        {1.0, -0.2, 1.0, 0.8, -0.1, 0.9, 0, 0, 0},
+        {1.0, 1.15, 1.0, 0.9, 1.05, 0.95, 0, 0, 0},
+        {0.9, -1.05, 0.95, 1.0, -1.15, 1.0, 0, 0, 0},
+        {1.0, 1.3, 1.0, 1.0, 1.35, 1.0, 0, 0, 0},
+        {1.0, 2.5, 1.0, 0.8, 2.3, 0.9, 0, 0, 0},
+        {0.8, -2.3, 0.9, 1.0, -2.5, 1.0, 0, 0, 0},
+        {2.0, 0.02, 3.0, 0.5, 0.01, 0.4, 0, 0, 0},
     },
 };
 
-// Pack the flat slots into qL[], qR[], F[], call, unpack (struct copies carry .v and .a both ways; test code only).
-template <class S, class... A>
-static void roe_flux_pack(S& a0, A&... a) {
-    static_assert(sizeof...(a) + 1 == 9);
-    static_assert((std::is_same_v<S, A> && ...));
-    S* p[9] = {&a0, &a...};
-    S qL[3];
-    S qR[3];
-    S F[3];
-    for (int i = 0; i < 3; ++i) { qL[i] = *p[i]; qR[i] = *p[3 + i]; F[i] = *p[6 + i]; }
-    if constexpr (std::is_same_v<S, aad::ad<double>>) {
-        roe_flux_adj(qL, qR, F);
-    } else {
-        roe_flux(qL, qR, F);
-    }
-    for (int i = 0; i < 3; ++i) { *p[i] = qL[i]; *p[3 + i] = qR[i]; *p[6 + i] = F[i]; }
-}
+// Forward on double / long double / dual: pack the 9 flat slots into the array parameters, call, unpack F.
+static constexpr auto roe_flux_flat = [](auto& a0, auto&... rest) {
+    static_assert(sizeof...(rest) == 8);
+    using S = std::remove_reference_t<decltype(a0)>;
+    S* p[9] = {&a0, &rest...};
+    S qL[3], qR[3], F[3];
+    for (int i = 0; i < 3; ++i) qL[i] = *p[i];
+    for (int i = 0; i < 3; ++i) qR[i] = *p[3 + i];
+    for (int i = 0; i < 3; ++i) F[i] = *p[6 + i];
+    roe_flux(qL, qR, F);
+    for (int i = 0; i < 3; ++i) *p[6 + i] = F[i];
+};
 
-static constexpr auto roe_flux_flat     = [](auto&... a) { roe_flux_pack(a...); };   // double / dual<double>
-static constexpr auto roe_flux_adj_flat = [](auto&... a) { roe_flux_pack(a...); };   // ad<double>
+// Adjoint: the same packing on ad<double> (struct copies carry .v and .a both ways; test code only).
+static constexpr auto roe_flux_adj_flat = [](aad::ad<double>& a0, auto&... rest) {
+    static_assert(sizeof...(rest) == 8);
+    static_assert((std::is_same_v<std::remove_reference_t<decltype(rest)>, aad::ad<double>> && ...));
+    aad::ad<double>* p[9] = {&a0, &rest...};
+    aad::ad<double> qL[3], qR[3], F[3];
+    for (int i = 0; i < 3; ++i) qL[i] = *p[i];
+    for (int i = 0; i < 3; ++i) qR[i] = *p[3 + i];
+    for (int i = 0; i < 3; ++i) F[i] = *p[6 + i];
+    roe_flux_adj(qL, qR, F);
+    for (int i = 0; i < 3; ++i) *p[i] = qL[i];
+    for (int i = 0; i < 3; ++i) *p[3 + i] = qR[i];
+    for (int i = 0; i < 3; ++i) *p[6 + i] = F[i];
+};
 
 TEST_CASE("V1 finite difference: roe_flux") {
     ::aad::verify::v1_io(roe_flux_spec, roe_flux_flat, roe_flux_adj_flat);

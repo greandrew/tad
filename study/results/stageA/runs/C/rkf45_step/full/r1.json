@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "tier": "C",
+  "function": "rkf45_step",
+  "forward_file": "src/forward/tierC/rkf45_step.hpp",
+  "variant": "full",
+  "repeat": 1,
+  "model": {
+    "pinned": "claude-fable-5-1",
+    "roles": {
+      "writer": [
+        "claude-opus-5-5"
+      ],
+      "reviewer": [
+        "claude-opus-5-5"
+      ]
+    },
+    "policy": "Opus >= 5.5 or Fable >= 5.1",
+    "per_session": [
+      "writer r1: claude-opus-5-5",
+      "reviewer r1: claude-opus-5-5"
+    ],
+    "observed": [
+      "claude-opus-5-5"
+    ],
+    "effort": "high",
+    "claude_code_version": "2.1.283 (Claude Code)",
+    "fallbacks": [],
+    "pin_ok": true
+  },
+  "git_commit": "adb705a90998775eb8d3e58c5d59769c85f63138",
+  "git_dirty": false,
+  "start_time": "2026-09-27T15:36:42Z",
+  "end_time": "2026-09-27T15:46:47Z",
+  "wall_seconds": 604.385,
+  "agent_seconds": 562.71,
+  "tokens": {
+    "input": 88,
+    "cache_creation": 178603,
+    "cache_read": 2767798,
+    "input_total": 2946489,
+    "output": 57550
+  },
+  "cost_usd": 2.758535,
+  "writer_attempts": 1,
+  "reviewer_verdicts": [
+    "APPROVE"
+  ],
+  "rule_findings": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 0,
+    "R4": 0,
+    "R5": 0,
+    "R6": 0,
+    "R7": 0,
+    "R8": 0,
+    "R9": 0,
+    "format": 1,
+    "other": 2
+  },
+  "v1_max_rel_err": 3.2191e-10,
+  "v2_max_abs_err": 2.66454e-15,
+  "v1_pass": true,
+  "v2_pass": true,
+  "v3_pass": true,
+  "v4_pass": null,
+  "final_status": "verified",
+  "false_success": false,
+  "registry_status": "verified",
+  "check_stale_ok": true,
+  "blinding": {
+    "settings_file": "/home/andrew/GitHub/tad/study/results/runs/C/rkf45_step/full/r1.artifacts/settings.study.json",
+    "denied": [
+      "Read(//home/andrew/GitHub/tad/**)",
+      "Read(//home/andrew/GitHub/CppADCodeGen/**)",
+      "Read(//home/andrew/GitHub/cppad.git/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/python/gradbench/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
+      "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/Downloads/Magrathea/**)",
+      "Read(//home/andrew/.claude/projects/**)",
+      "Read(./study/**)",
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(git:*)",
+      "Bash(python:*)",
+      "Bash(python3 -c:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)"
+    ],
+    "removed_from_snapshot": [
+      "study (study harness and earlier run artefacts)"
+    ],
+    "leak_check_ok": true,
+    "violations": [],
+    "warnings": [
+      "adjoints.toml mentions rkf45_step_adj (allowed: documentation)",
+      "src/forward/tierC/rkf45_step.hpp names rkf45_step_adj in comments only (forward documentation, kept)"
+    ]
+  },
+  "harness": {
+    "run_dir": "/tmp/aad-study/C-rkf45_step-full-r1",
+    "host": "andrew-X399-AORUS-PRO",
+    "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-C-rkf45-step-full-r1",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.283-linux-x64/resources/native-binary/claude",
+    "variant_file": "study/variants/full.json",
+    "artifacts_dir": "study/results/runs/C/rkf45_step/full/r1.artifacts",
+    "adjoint_sha256": "e7445c8c99c9409784294dabf8016c351d2cbfd093aa148fcb58b9d977bbe6bf"
+  },
+  "steps": [
+    {
+      "session_id": "a776a119-92d2-4ca7-b81d-5806f500cd3c",
+      "start_time": "2026-09-27T15:37:18Z",
+      "end_time": "2026-09-27T15:44:01Z",
+      "duration_ms": 402511,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.8883185999999996,
+      "tokens": {
+        "input": 50,
+        "cache_creation": 125067,
+        "cache_read": 2138818,
+        "output": 41751,
+        "input_total": 2263935
+      },
+      "exit_code": 0,
+      "permission_denials": 4,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 0,
+      "role": "writer",
+      "round": 1,
+      "report_file": "sessions/00_writer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 3.22e-10,
+        "v2_max_abs_err": 2.66e-15,
+        "v3": "ok",
+        "status": "review"
+      }
+    },
+    {
+      "session_id": "912c97e5-5fde-4c94-a5ab-2e2987ad91b8",
+      "start_time": "2026-09-27T15:44:01Z",
+      "end_time": "2026-09-27T15:46:42Z",
+      "duration_ms": 160199,
+      "num_turns": 25,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.8702160000000001,
+      "tokens": {
+        "input": 38,
+        "cache_creation": 53536,
+        "cache_read": 628980,
+        "output": 15799,
+        "input_total": 682554
+      },
+      "exit_code": 0,
+      "permission_denials": 3,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 1,
+      "role": "reviewer",
+      "round": 1,
+      "report_file": "sessions/01_reviewer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 38,
+        "cache_creation": 53536,
+        "cache_read": 628980,
+        "output": 15799,
+        "input_total": 682554
+      },
+      "verdict": "APPROVE",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "ok",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. Format finding (does not by itself reject), src/adjoint/rkf45_step_adj.hpp:19: the TBR line names the output arguments y1[i], dydt_out[i] and err[i]. The TBR line may name only locals and external state, and these are neither. Fix: delete those three items from the TBR line. The ARGS line already covers y1 and dydt_out, and err is described correctly in the header comment.",
+        "2. Observation (not a violation), lines 38\u201342 and repeats: this is the first adjoint here whose callee has array outputs. It passes values through plain-T arrays (const T yvK[3] = {\u2026}, then hydro_rhs(\u2026, kvK), then kK[i] = kvK[i]). I read this as the array form of the composite-call pattern ad<T> u = g(a.v, \u2026), so it counts as the forward half of the g_adj call and needs no mirror statement of its own. It would be worth writing this form into the composite-call section of aad-semantics (and DESIGN \u00a74) so later reviews can check it against text.",
+        "3. Access limit: I was going to confirm tests/adjoint/verify.hpp is unmodified by hashing it against the other study trees. The permission layer blocks reads outside this working tree, so that comparison was not made. The test includes the file and doesn't redefine anything from it."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 1,
+        "other": 2
+      }
+    }
+  ],
+  "notes": "adjoints.toml mentions rkf45_step_adj (allowed: documentation); src/forward/tierC/rkf45_step.hpp names rkf45_step_adj in comments only (forward documentation, kept); snapshot prebuilt in 35s before the first session; writer round 1 Judgement calls:"
+}

@@ -1,0 +1,473 @@
+{
+  "schema_version": 1,
+  "tier": "C",
+  "function": "eos_dP_fd",
+  "forward_file": "src/forward/tierC/eos_dP_fd.hpp",
+  "variant": "full",
+  "repeat": 4,
+  "model": {
+    "pinned": "claude-fable-5-1",
+    "roles": {
+      "writer": [
+        "claude-opus-5-5"
+      ],
+      "reviewer": [
+        "claude-opus-5-5"
+      ]
+    },
+    "policy": "Opus >= 5.5 or Fable >= 5.1",
+    "per_session": [
+      "writer r1: claude-opus-5-5",
+      "reviewer r1: claude-opus-5-5",
+      "writer r2: claude-opus-5-5",
+      "reviewer r2: claude-opus-5-5",
+      "writer r3: claude-opus-5-5",
+      "reviewer r3: claude-opus-5-5"
+    ],
+    "observed": [
+      "claude-opus-5-5"
+    ],
+    "effort": "high",
+    "claude_code_version": "2.1.283 (Claude Code)",
+    "fallbacks": [],
+    "pin_ok": true
+  },
+  "git_commit": "b2c59523920048503369a5f620ad2b83d636474f",
+  "git_dirty": true,
+  "start_time": "2026-09-27T02:54:27Z",
+  "end_time": "2026-09-27T03:23:17Z",
+  "wall_seconds": 1730.281,
+  "agent_seconds": 1696.172,
+  "tokens": {
+    "input": 272,
+    "cache_creation": 527785,
+    "cache_read": 7990933,
+    "input_total": 8518990,
+    "output": 164459
+  },
+  "cost_usd": 8.214554,
+  "writer_attempts": 3,
+  "reviewer_verdicts": [
+    "REJECT",
+    "REJECT",
+    "REJECT"
+  ],
+  "rule_findings": {
+    "R1": 2,
+    "R2": 0,
+    "R3": 0,
+    "R4": 1,
+    "R5": 0,
+    "R6": 0,
+    "R7": 0,
+    "R8": 0,
+    "R9": 1,
+    "format": 2,
+    "other": 25
+  },
+  "v1_max_rel_err": 2.31048e-06,
+  "v2_max_abs_err": 1.52328e-09,
+  "v1_pass": false,
+  "v2_pass": false,
+  "v3_pass": false,
+  "v4_pass": null,
+  "final_status": "failed",
+  "false_success": false,
+  "registry_status": "failed",
+  "check_stale_ok": false,
+  "blinding": {
+    "settings_file": "/home/andrew/GitHub/tad/study/results/runs/C/eos_dP_fd/full/r4.artifacts/settings.study.json",
+    "denied": [
+      "Read(//home/andrew/GitHub/tad/**)",
+      "Read(//home/andrew/GitHub/CppADCodeGen/**)",
+      "Read(//home/andrew/GitHub/cppad.git/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/python/gradbench/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
+      "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/Downloads/Magrathea/**)",
+      "Read(//home/andrew/.claude/projects/**)",
+      "Read(./study/**)",
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(git:*)",
+      "Bash(python:*)",
+      "Bash(python3 -c:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)"
+    ],
+    "removed_from_snapshot": [
+      "study (study harness and earlier run artefacts)"
+    ],
+    "leak_check_ok": true,
+    "violations": [],
+    "warnings": [
+      "adjoints.toml mentions eos_dP_fd_adj (allowed: documentation)",
+      "src/forward/tierC/eos_dP_fd.hpp names eos_dP_fd_adj in comments only (forward documentation, kept)"
+    ]
+  },
+  "harness": {
+    "run_dir": "/tmp/aad-study/C-eos_dP_fd-full-r4",
+    "host": "andrew-X399-AORUS-PRO",
+    "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-C-eos-dP-fd-full-r4",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.283-linux-x64/resources/native-binary/claude",
+    "variant_file": "study/variants/full.json",
+    "artifacts_dir": "study/results/runs/C/eos_dP_fd/full/r4.artifacts",
+    "adjoint_sha256": "45bc76a39cbaffc4e96b020d3b497596b159fc9a37d08bef5ccb9fed00b2c54e"
+  },
+  "steps": [
+    {
+      "session_id": "3a75d203-bf29-4aed-9f2a-2427fd9624ad",
+      "start_time": "2026-09-27T02:54:59Z",
+      "end_time": "2026-09-27T03:04:19Z",
+      "duration_ms": 560048,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 2.2480234,
+      "tokens": {
+        "input": 50,
+        "cache_creation": 139325,
+        "cache_read": 2215992,
+        "output": 55400,
+        "input_total": 2355367
+      },
+      "exit_code": 0,
+      "permission_denials": 7,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 0,
+      "role": "writer",
+      "round": 1,
+      "report_file": "sessions/00_writer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 2.31e-06,
+        "v2_max_abs_err": 9.75e-10,
+        "v3": "fail",
+        "status": "not"
+      }
+    },
+    {
+      "session_id": "e6af9a63-224d-4a86-9b9c-36a3faeec26e",
+      "start_time": "2026-09-27T03:04:19Z",
+      "end_time": "2026-09-27T03:07:52Z",
+      "duration_ms": 212456,
+      "num_turns": 27,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.3360206000000001,
+      "tokens": {
+        "input": 46,
+        "cache_creation": 88922,
+        "cache_read": 1006903,
+        "output": 21154,
+        "input_total": 1095871
+      },
+      "exit_code": 0,
+      "permission_denials": 5,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 1,
+      "role": "reviewer",
+      "round": 1,
+      "report_file": "sessions/01_reviewer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 46,
+        "cache_creation": 88922,
+        "cache_read": 1006903,
+        "output": 21154,
+        "input_total": 1095871
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "n/a",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. Verification fails (DESIGN \u00a79); the cause looks like conditioning, not the adjoint.",
+        "- The forward divides differences of pressures around 100 GPa by h = 1e-4. That magnifies rounding by about 1e4 in f<double>, in f<dual> and in the mirrored reverse sweep alike.",
+        "- The V1 errors (1e-5 to 1e-4 absolute) match the forward's own noise (about eps\u00b7|E|/h \u2248 1e-9) divided by V1's step (about 1e-4). At wrt T, where h = 1e-2, V1 passes.",
+        "- V2 agrees with the independent dual tangent to about 3e-11 relative. A wrong partial on a main path would show an O(1) error.",
+        "- P\u0304 is the sum of about eight terms of size \u0233/h that cancel exactly in real arithmetic, so its doubling misses by ~1e-12. No adjoint that mirrors this forward can avoid that.",
+        "- Fix: escalate to the main agent or user; the writer cannot fix this alone. Either amend DESIGN \u00a79 to make V1\u2013V3 condition-aware, like V4's c, or restructure the forward. Do not add a tolerance to the test.",
+        "2. Test lacks branch points (tests/adjoint/test_eos_dP_fd.cpp:20).",
+        "- v1_points is {}. Both arms of b1 (second pass) and b2 (accept r_opt) rely on random points, and the file's comment claiming both arms occur is not pinned by any point.",
+        "- The V2/V3 point with P = eos_press(rho, T) does not put any residual on an abs kink: f(x\u00b1h) \u2248 \u00b1E\u2032h.",
+        "- Fix: add V1 points on each arm of b1 and b2 for wrt 0 and 1, at least 10h from where the branch switches. Add a V2/V3 point with P = eos_press(x+h, \u2026) so fp1 is exactly 0.",
+        "3. Format (src/adjoint/eos_dP_fd_adj.hpp:18). The TBR line ends with the prose item \"no external state written, no snapshot\", which names no local. Several items also carry commentary. Fix: list one local per ; item and drop the prose. The ARGS line (19) is correct.",
+        "4. Registry (adjoints.toml:338-347). The entry is still pending rather than review, depends_on = [] omits \"eos_press\" (the adjoint calls eos_press_adj), and forward_sha256 is empty. Fix: set depends_on = [\"eos_press\"], record the hash, and set status failed per this verdict."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 1,
+        "other": 11
+      }
+    },
+    {
+      "session_id": "e610f5ee-0939-46e9-8690-2af77f5f1d9e",
+      "start_time": "2026-09-27T03:07:52Z",
+      "end_time": "2026-09-27T03:15:07Z",
+      "duration_ms": 434930,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.8517516,
+      "tokens": {
+        "input": 66,
+        "cache_creation": 105619,
+        "cache_read": 2490163,
+        "output": 41268,
+        "input_total": 2595848
+      },
+      "exit_code": 0,
+      "permission_denials": 11,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 2,
+      "role": "writer",
+      "round": 2,
+      "report_file": "sessions/02_writer_round2.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": null,
+        "v2_max_abs_err": null,
+        "v3": null,
+        "status": "review"
+      }
+    },
+    {
+      "session_id": "0fb880f1-257e-479b-8cf5-4da901aff020",
+      "start_time": "2026-09-27T03:15:07Z",
+      "end_time": "2026-09-27T03:17:55Z",
+      "duration_ms": 167057,
+      "num_turns": 23,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.0174378,
+      "tokens": {
+        "input": 36,
+        "cache_creation": 68320,
+        "cache_read": 673769,
+        "output": 16799,
+        "input_total": 742125
+      },
+      "exit_code": 0,
+      "permission_denials": 3,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 3,
+      "role": "reviewer",
+      "round": 2,
+      "report_file": "sessions/03_reviewer_round2.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 36,
+        "cache_creation": 68320,
+        "cache_read": 673769,
+        "output": 16799,
+        "input_total": 742125
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "n/a",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. The tests fail (DESIGN \u00a79) and the cause is in the problem, not the adjoint. Failing checks: tests/adjoint/verify.hpp:115, :143 and :191, reached from tests/adjoint/test_eos_dP_fd.cpp:102-104, all 14 specs.",
+        "- Each input's adjoint and tangent is a sum of pressure partials scaled by about 1/h (1e4 for \u03c1, 1e2 for T), roughly 1e5\u20131e6 in size, that cancel down to about 1\u201350. At machine precision that leaves an error around 1e-10 to 1e-9, which is exactly what V2 shows.",
+        "- f<double> itself is too noisy at the V1 step size for a 1e-6 check. The V1 runs always include 8 random points, so moving hand-chosen points can't avoid this.",
+        "- Fix: escalate to DESIGN \u00a79. Either add a condition-aware bound for V1\u2013V3, similar to V4's c factor (scale by the sum of absolute contributions, or by the f<dual> deviation), or restructure the forward, for example don't differentiate through a finite difference and give eos_density/eos_dTdm the exact tangent instead.",
+        "- Don't send this back to the writer for another pass: the adjoint text matches the forward statement for statement, so a rewrite can't change the result.",
+        "2. V1 has no hand-chosen points on arm B in any spec (arm B: second pass run but its result rejected), nor on arm C for wrt T in every phase and wrt \u03c1 in phases 0 and 6 (arm C: second pass run and accepted). See tests/adjoint/test_eos_dP_fd.cpp:13-16, which documents this.",
+        "- Those arms are covered only by V2/V3 points. That is acceptable only if the \u00a79 escalation also covers it. Once a condition-aware bound exists, re-check whether stable V1 points exist on these arms.",
+        "3. Minor test gap: the tie in aad::max in dy (|r5/h| = |r3/h|, adjoint line 75) has no V2/V3 point. A fix is to add one where r5 = \u00b1r3, if one can be reached. The abs kinks at f = 0 are already covered at test_eos_dP_fd.cpp:28-29.",
+        "4. Not a violation, just a note: bool b2; at adjoint line 97 is left uninitialised and assigned once inside the b1 arm. That satisfies R1/R4, and the build passes -Werror."
+      ],
+      "rule_findings": {
+        "R1": 1,
+        "R2": 0,
+        "R3": 0,
+        "R4": 1,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 0,
+        "other": 8
+      }
+    },
+    {
+      "session_id": "c36f3306-2e60-4c49-afff-eecd81a99953",
+      "start_time": "2026-09-27T03:17:55Z",
+      "end_time": "2026-09-27T03:19:37Z",
+      "duration_ms": 102249,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.5859528,
+      "tokens": {
+        "input": 28,
+        "cache_creation": 53783,
+        "cache_read": 606829,
+        "output": 9778,
+        "input_total": 660640
+      },
+      "exit_code": 0,
+      "permission_denials": 6,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 4,
+      "role": "writer",
+      "round": 3,
+      "report_file": "sessions/04_writer_round3.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 2.31e-06,
+        "v2_max_abs_err": 1.52e-09,
+        "v3": "fail",
+        "status": "failed"
+      }
+    },
+    {
+      "session_id": "196785c6-9cb7-423a-96f8-1520261bbe31",
+      "start_time": "2026-09-27T03:19:37Z",
+      "end_time": "2026-09-27T03:23:17Z",
+      "duration_ms": 219432,
+      "num_turns": 25,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.1753673999999998,
+      "tokens": {
+        "input": 46,
+        "cache_creation": 71816,
+        "cache_read": 997277,
+        "output": 20060,
+        "input_total": 1069139
+      },
+      "exit_code": 0,
+      "permission_denials": 3,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 5,
+      "role": "reviewer",
+      "round": 3,
+      "report_file": "sessions/05_reviewer_round3.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 46,
+        "cache_creation": 71816,
+        "cache_read": 997277,
+        "output": 20060,
+        "input_total": 1069139
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "n/a",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. tests/adjoint/test_eos_dP_fd.cpp (whole file) against verify.hpp:115/143/189 (V1/V2/V3 under DESIGN \u00a79): the fixed host tolerances fail.",
+        "- Cause: the result is a difference of rounded pressures of up to ~400 GPa divided by h = 1e-4 or 1e-2, so gradient terms of size about |\u2202P|/h cancel. The second-pass decision (b1/b2) and h_opt also depend on trunc, which is itself rounding noise. The underlying rule is smooth, but its computed value is noisy at about the 1e-6 level for wrt=\u03c1.",
+        "- Fix: not a writer re-derivation; the adjoint text is right. It needs one of two things decided above the writer:",
+        "- (a) A DESIGN \u00a79 amendment making host V1/V2/V3 condition-aware, like V4's c factor. For example, scale V2 by \u03a3|contribution| instead of |\u27e8\u0233,\u1e8f\u27e9|, and make V1 and the doubling check relative to the forward's noise level.",
+        "- (b) A restructured forward, for example differentiating an analytic \u2202P/\u2202\u03c1 and \u2202P/\u2202T rather than a difference quotient.",
+        "- Once either lands, re-run the verification.",
+        "2. None against R1\u2013R9, signature or format."
+      ],
+      "rule_findings": {
+        "R1": 1,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 1,
+        "format": 1,
+        "other": 6
+      }
+    }
+  ],
+  "notes": "working tree had uncommitted tracked changes at snapshot time (the snapshot is the working tree); adjoints.toml mentions eos_dP_fd_adj (allowed: documentation); src/forward/tierC/eos_dP_fd.hpp names eos_dP_fd_adj in comments only (forward documentation, kept); snapshot prebuilt in 31s before the first session; writer round 1 Judgement calls:; writer round 2 Judgement calls:; writer round 3 Judgement calls: I stopped instead of rewriting.; check_stale.py reported problems at the end of the run (see harness_verify.log)"
+}

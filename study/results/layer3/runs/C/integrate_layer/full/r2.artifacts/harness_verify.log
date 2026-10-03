@@ -1,0 +1,352 @@
+$ cmake --build build -j
+[  4%] Built target adjoint_ba_reproj
+[  4%] Built target test_math
+[  7%] Built target test_core
+[ 10%] Built target adjoint_chain
+[ 11%] Built target adjoint_burgers_steps
+[ 13%] Built target adjoint_ba_weight
+[ 17%] Built target adjoint_debye3
+[ 17%] Built target adjoint_eos_dP
+[ 18%] Built target adjoint_clamp_pow
+[ 18%] Built target adjoint_attenuate
+[ 20%] Built target adjoint_eos_density
+[ 22%] Built target adjoint_eos_dTdm
+[ 23%] Built target adjoint_eos_press
+[ 25%] Built target adjoint_evolve_step
+[ 27%] Built target adjoint_f_example
+[ 28%] Built target adjoint_gmm_log_wishart
+[ 30%] Built target adjoint_exponential_tail
+[ 32%] Built target adjoint_hydro_rhs
+[ 35%] Built target adjoint_lambert_w_host
+[ 35%] Built target adjoint_gmm_loglik
+[ 37%] Built target adjoint_integrate_layer
+[ 39%] Built target adjoint_gmm_beta
+[ 41%] Built target adjoint_lambert_w
+[ 43%] Built target adjoint_libor_pathwise
+[ 48%] Built target adjoint_llsq_term
+[ 48%] Built target adjoint_ode_rk4_step
+[ 48%] Built target adjoint_mode8_loglik
+[ 50%] Built target adjoint_poly
+[ 54%] Built target adjoint_rkf45_hnew
+[ 54%] Built target adjoint_rational
+[ 55%] Built target adjoint_lorenz_rk4
+[ 61%] Built target adjoint_ring_fractions
+[ 61%] Built target adjoint_roe_flux
+[ 61%] Built target adjoint_rkf45_step
+[ 63%] Built target adjoint_sf_substeps
+[ 65%] Built target adjoint_stencil_inplace
+[ 69%] Built target primal_burgers_steps
+[ 70%] Built target primal_debye3
+[ 73%] Built target primal_eos_density
+[ 75%] Built target primal_eos_dTdm
+[ 75%] Built target primal_eos_press
+[ 79%] Built target primal_integrate_layer
+[ 79%] Built target primal_eos_dP
+[ 82%] Built target primal_evolve_step
+[ 82%] Built target primal_libor_pathwise
+[ 84%] Built target primal_lorenz_rk4
+[ 85%] Built target primal_hydro_rhs
+[ 87%] Built target primal_mode8_loglik
+[ 89%] Built target adjoint_piecewise_mix
+[ 91%] Built target primal_piecewise_mix
+[ 93%] Built target primal_rkf45_hnew
+[ 96%] Built target primal_shot_residual
+[ 96%] Built target primal_rkf45_step
+[ 98%] Built target primal_roe_flux
+[100%] Built target primal_stencil_inplace
+
+$ adjoint_integrate_layer -tc='V1 finite difference: *'
+ CHECK( 9.42637e-11 <= 1e-06 )
+  logged: V1 integrate_layer mantle in PPv-Brg point 7 output 10 component 6 x=2.03756 fd=-0.626703 ad=-0.626703 tangent rounding r=1.11022e-16
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 integrate_layer mantle in PPv-Brg point 7 output 10 component 7 x=1.20375 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.0134e-06 )
+  logged: V1 integrate_layer mantle in PPv-Brg point 7 output 10 component 8 x=0.147495 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.0134e-06 )
+  logged: V1 integrate_layer mantle in PPv-Brg point 7 output 10 component 9 x=0.00106701 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.0134e-06 )
+  logged: V1 integrate_layer mantle in PPv-Brg point 7 output 10 component 10 x=0.619577 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.0134e-06 )
+  logged: V1 integrate_layer mantle in PPv-Brg point 7 output 10 component 11 x=0.812289 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.11055e-08 <= 1e-06 )
+  logged: V1 integrate_layer mantle in PPv-Brg point 7 output 11 component 0 x=1.54636 fd=0.067089 ad=0.067089 tangent rounding r=8.32667e-17
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 4.13871e-10 <= 1e-06 )
+  logged: V1 integrate_layer mantle in PPv-Brg point 7 output 11 component 1 x=1.21712 fd=0.156396 ad=0.156396 tangent rounding r=3.60822e-16
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.47724e-08 <= 1e-06 )
+  logged: V1 integrate_layer mantle in PPv-Brg point 7 output 11 component 2 x=1.39724 fd=0.0260913 ad=0.0260913 tangent rounding r=2.498e-16
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.73116e-08 <= 1e-06 )
+  logged: V1 integrate_layer mantle in PPv-Brg point 7 output 11 component 3 x=0.871484 fd=0.931614 ad=0.931614 tangent rounding r=1.33227e-15
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 4.70344e-08 <= 1.11564e-06 )
+  logged: V1 integrate_layer mantle in PPv-Brg point 7 output 11 component 4 x=0.685275 fd=4.70344e-08 ad=4.28968e-14 tangent rounding r=4.01917e-16
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 3.00488e-40 <= 1.08279e-06 )
+  logged: V1 integrate_layer mantle in PPv-Brg point 7 output 11 component 5 x=0.749649 fd=0 ad=3.00488e-40 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 9.53761e-12 <= 1e-06 )
+  logged: V1 integrate_layer mantle in PPv-Brg point 7 output 11 component 6 x=2.03756 fd=-0.102441 ad=-0.102441 tangent rounding r=4.16334e-17
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 integrate_layer mantle in PPv-Brg point 7 output 11 component 7 x=1.20375 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 integrate_layer mantle in PPv-Brg point 7 output 11 component 8 x=0.147495 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 integrate_layer mantle in PPv-Brg point 7 output 11 component 9 x=0.00106701 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 integrate_layer mantle in PPv-Brg point 7 output 11 component 10 x=0.619577 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 integrate_layer mantle in PPv-Brg point 7 output 11 component 11 x=0.812289 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:352: MESSAGE: V1 max rel err 4.21592e-08 (integrate_layer mantle in PPv-Brg, 8 points, 4 outputs)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 2976 | 2976 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_integrate_layer -tc='V2 dot-product: *'
+ integrate_layer mantle out point 6 <ybar,ydot>=2.13162 <xbar,xdot>=2.13162 tangent rounding d=4.16668e-16
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 8.32667e-17 <= 1e-12 )
+  logged: V2 integrate_layer mantle out point 7 <ybar,ydot>=0.0976421 <xbar,xdot>=0.0976421 tangent rounding d=2.35922e-15
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.77636e-15 <= 5.10485e-12 )
+  logged: V2 integrate_layer mantle out point 8 <ybar,ydot>=5.10485 <xbar,xdot>=5.10485 tangent rounding d=6.95948e-16
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 1.37668e-14 (integrate_layer mantle out, condition factor 1)
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1.38918e-12 )
+  logged: V2 integrate_layer mantle in PPv point 0 <ybar,ydot>=-1.38918 <xbar,xdot>=-1.38918 tangent rounding d=1.59838e-16
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.77556e-17 <= 1e-12 )
+  logged: V2 integrate_layer mantle in PPv point 1 <ybar,ydot>=0.030236 <xbar,xdot>=0.030236 tangent rounding d=1.66533e-16
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.55112e-17 <= 1e-12 )
+  logged: V2 integrate_layer mantle in PPv point 2 <ybar,ydot>=-0.153889 <xbar,xdot>=-0.153889 tangent rounding d=3.33067e-16
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle in PPv point 3 <ybar,ydot>=-0.894734 <xbar,xdot>=-0.894734 tangent rounding d=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.55112e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle in PPv point 4 <ybar,ydot>=0.648427 <xbar,xdot>=0.648427 tangent rounding d=3.33067e-16
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.38778e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle in PPv point 5 <ybar,ydot>=0.191182 <xbar,xdot>=0.191182 tangent rounding d=1.38778e-16
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.94289e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle in PPv point 6 <ybar,ydot>=0.0852895 <xbar,xdot>=0.0852895 tangent rounding d=5.55112e-17
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.22045e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle in PPv point 7 <ybar,ydot>=-0.627418 <xbar,xdot>=-0.627418 tangent rounding d=4.44089e-16
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 5.55112e-16 (integrate_layer mantle in PPv, condition factor 1)
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle in PPv-Brg point 0 <ybar,ydot>=-0.294835 <xbar,xdot>=-0.294835 tangent rounding d=3.33067e-16
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.77556e-17 <= 1e-12 )
+  logged: V2 integrate_layer mantle in PPv-Brg point 1 <ybar,ydot>=-0.136049 <xbar,xdot>=-0.136049 tangent rounding d=3.88578e-16
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.66533e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle in PPv-Brg point 2 <ybar,ydot>=0.271757 <xbar,xdot>=0.271757 tangent rounding d=9.99201e-16
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.77556e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle in PPv-Brg point 3 <ybar,ydot>=-0.263746 <xbar,xdot>=-0.263746 tangent rounding d=3.88578e-16
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.82867e-16 <= 1e-12 )
+  logged: V2 integrate_layer mantle in PPv-Brg point 4 <ybar,ydot>=0.151072 <xbar,xdot>=0.151072 tangent rounding d=1.08247e-15
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.11022e-15 <= 1e-12 )
+  logged: V2 integrate_layer mantle in PPv-Brg point 5 <ybar,ydot>=-0.171459 <xbar,xdot>=-0.171459 tangent rounding d=3.33067e-16
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.44089e-16 <= 1.13749e-12 )
+  logged: V2 integrate_layer mantle in PPv-Brg point 6 <ybar,ydot>=1.13749 <xbar,xdot>=1.13749 tangent rounding d=1.95206e-16
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 integrate_layer mantle in PPv-Brg point 7 <ybar,ydot>=0.722106 <xbar,xdot>=0.722106 tangent rounding d=4.44089e-16
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 1.11022e-15 (integrate_layer mantle in PPv-Brg, condition factor 1)
+
+===============================================================================
+[doctest] test cases:  1 |  0 passed | 1 failed | 2 skipped
+[doctest] assertions: 79 | 78 passed | 1 failed |
+[doctest] Status: FAILURE!
+
+$ adjoint_integrate_layer -tc='V3 contract: *'
+( true )
+  logged: V3 integrate_layer mantle in PPv-Brg point 7
+          slot 0 io=false .v=1.54636 expected=1.54636
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle in PPv-Brg point 7
+          slot 1 io=false .v=1.21712 expected=1.21712
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle in PPv-Brg point 7
+          slot 2 io=false .v=1.39724 expected=1.39724
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle in PPv-Brg point 7
+          slot 3 io=false .v=0.871484 expected=0.871484
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle in PPv-Brg point 7
+          slot 4 io=false .v=0.685275 expected=0.685275
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle in PPv-Brg point 7
+          slot 5 io=false .v=0.749649 expected=0.749649
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle in PPv-Brg point 7
+          slot 6 io=false .v=2.03756 expected=2.03756
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle in PPv-Brg point 7
+          slot 7 io=false .v=1.20375 expected=1.20375
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle in PPv-Brg point 7
+          slot 8 io=true .v=2.03756 expected=2.03756
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle in PPv-Brg point 7
+          slot 9 io=true .v=1.46728 expected=1.46728
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle in PPv-Brg point 7
+          slot 10 io=true .v=1.0134 expected=1.0134
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle in PPv-Brg point 7
+          slot 11 io=true .v=0.812093 expected=0.812093
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle in PPv-Brg point 7
+          slot 0 io=false xbar1=0.636453 xbar2=1.27291
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle in PPv-Brg point 7
+          slot 1 io=false xbar1=0.616553 xbar2=1.23311
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle in PPv-Brg point 7
+          slot 2 io=false xbar1=0.894939 xbar2=1.78988
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle in PPv-Brg point 7
+          slot 3 io=false xbar1=0.746205 xbar2=1.49241
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle in PPv-Brg point 7
+          slot 4 io=false xbar1=4.04768e-14 xbar2=8.09536e-14
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle in PPv-Brg point 7
+          slot 5 io=false xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle in PPv-Brg point 7
+          slot 6 io=false xbar1=0.051754 xbar2=0.103508
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle in PPv-Brg point 7
+          slot 7 io=false xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle in PPv-Brg point 7
+          slot 8 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle in PPv-Brg point 7
+          slot 9 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle in PPv-Brg point 7
+          slot 10 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 integrate_layer mantle in PPv-Brg point 7
+          slot 11 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-integrate_layer-full-r2/tests/adjoint/verify.hpp:443: MESSAGE: V3 ok (integrate_layer mantle in PPv-Brg)
+
+===============================================================================
+[doctest] test cases:    1 |    0 passed | 1 failed | 2 skipped
+[doctest] assertions: 1896 | 1890 passed | 6 failed |
+[doctest] Status: FAILURE!
+
+$ python3 tools/check_stale.py
+PENDING: shot_residual (adjoint not derived yet)
+FAILED: integrate_layer (REJECT: the adjoint mirrors the forward exactly (R1–R9 ok, V1 ≤9.6e-7 on 7 cases, V2 ≤1.7e-10) but ctest fails, with V2/V3 NaN at "core in freeze" point 8 (bad-function retry), apparently from evolve_step_adj reversing a failed rkf45 attempt (reopen evolve_step); Newton min/max clamp has no test point; TBR line lists out/ctl and an empty closing item (format).)

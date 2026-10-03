@@ -1,39 +1,48 @@
 ## Review: libor_pathwise_adj — APPROVE
 
-**Independent SSA/TBR agree:** yes. I did my own analysis before opening the adjoint and it matches:
-- **Signature:** `libor_pathwise_adj<Nmat, T>(ad<T> (&L0)[Nmat+40], ad<T> (&lam)[Nmat+39], const T (&Z)[Nmat], ad<T>& out)`. Z is R7 data and keeps its forward type.
-- **SSA:** rates are stored per step as `L[n][i]`. Each read is at the rate's last version: `L[n][n]` when discounting, `L[Nmat][i]` at expiry. `v[n][i]` and `sum[n][i]` are stored per iteration. `B`, `V[k][i]`, `payoff[k]` and `disc[n]` are loop-carried and stored.
-- **Branches:** there are 15 recorded bools `b[k]` taken from `.v`. The missing else arm becomes `payoff[k+1] = +payoff[k]`.
-- **No R6:** the body writes no external state.
-- **ARGS:** L0 and lam are uniform (calibration parameters read by every path). Z receives no accumulation, and `shared = []`.
-- **Math:** `exp` is differentiated and has no kink. `sqrt` is applied only to the constant `delta`. The division `1/(1+δL)` needs L > −4, which the domain [0.03, 0.07] respects. The one kink is the source-level `V_k > 0`, and the test covers it.
+I passed the adjoint, and the test run agrees. There are two small non-blocking findings. One check could not be done: the program to confirm the kink distance at the V1 points was blocked (details below).
 
-**Rules:** R1 ok · R2 ok · R3 ok · R4 ok · R5 ok · R6 n/a · R7 ok · R8 ok · R9 ok
-- **R1:** each element of `L[n+1][i]` (i>n), `v`, `sum`, `B`, `V`, `payoff` and `disc` is assigned once. Elements that are never assigned are never read. Inputs are only read through `+L0[i]` and `+lam[...]`, and `out` is assigned once.
-- **R3:** the reverse sweep mirrors lines 32–61 statement for statement with identical expression text (38↔83, 39↔82, 44↔77, 52↔71, 55↔69, 59↔65, 61↔63). Loops run backwards and the if/else uses the same `b[k]`.
-- **R5:** trip counts depend only on `Nmat`, the constexpr `N` and `len[k]`. `len[k]` is a plain `int` computed from the loop index, not from data.
-- **R8:** the grep for `= x;` / `= x[..];` found only `for` loop counters and the constexpr `libor_nopt`. All value copies are written `+x`.
-- **R9:** no `atomic`, `__shfl`, `__sync`, `#if` or `aad::shared`, which is consistent with `shared = []`.
-- **Body shape:** exactly two comment lines (TBR, ARGS), then the forward sweep marker, then the reverse sweep marker. The TBR line lists locals only. The ARGS line is `L0 uniform; lam uniform` in signature order, with no output and no Z.
+Independent SSA/TBR agree: **yes**. I wrote down my own analysis from the forward alone before opening the adjoint:
+- **Rates:** the in-place rates `L[i]` need a stored row per step. `Ls[n][i]` is the rate after n steps; the step-n update reads `Ls[n][i]` (before the step) for i ≥ n+1. The discount reads the frozen rate `Ls[n][n]`, and the swaptions read `Ls[Nmat][j]` for j ≥ Nmat.
+- **Running sums:** stored per (n, i) as `sm[n][i+1]`. The exp argument reads the already-updated sum, and the adjoint's line 38 does too.
+- **Other stored values:** `B[j]` per j, `Vs[k][m]` per (k, m), `P[k]` per k and `D[n]` per n.
+- **Payoff branch:** the `V > 0` test is recorded once per k in `b[k]` from `.v`. Its else arm is `P[k+1] = +P[k]`, which satisfies R1 and R8.
+- **Constants:** `delta` and `sqh` are plain `T` (R7). `Z` is R7.
+- **Arguments:** `L0` and `lam` are uniform (calibration inputs read by every path), and none is shared-scattered. The registry has `shared = []` and the adjoint wraps nothing.
+- **Math used:** `exp`, which uses the cached value and has no kink or domain note. `sqrt` is applied only to the constant `delta`, so it has no partial. Division has no guard issue (1 + δL > 0 on the domain). The only kink is the source-level `V_k > 0` select.
 
-**Tests (run by me):** `cmake --build build -j`, then `ctest -R adjoint_libor_pathwise -V`. Nmat = 1, 4 and 40 were each run with 8 random points plus 2 hand-chosen V1 points:
-- V1 max relative error: 7.0e-11 / 2.0e-10 / 7.7e-10
-- V2 max absolute error: 2.2e-16 / 6.2e-15 / 1.8e-15
-- V3: ok for all three
-- 9930 of 9930 assertions passed, and `check_stale.py` reports "registry OK".
+The adjoint matches all of this statement by statement. I checked that every value is fully adjoined before its adjoint is consumed (for example, `Ls[n+1][i]` is last read at step n+1, in the B/V loops and in the D loop, and all of those come earlier in the reverse sweep).
 
-The kink test points hold up:
-- **V1 points:** lam = 0 with L0 = 0.05 ± 5e-4 flat. This puts the strike-0.05 swaptions about 5e-4 × annuity (≈ 1e-4 to 6e-4) on each side of zero. The steps are h ≈ 4e-7 (L0) and 1.8e-6 (lam), so the ≥ 10h margin holds.
-- **V2/V3 points:** one sits exactly on the kink, where the else arm is taken. The other is the paper's test point.
-- **Aliasing case:** not needed, because no indices are parameters.
+Rules: R1 ok · R2 ok · R3 ok · R4 ok · R5 ok (all loops fixed-count from the template parameter `Nmat`, each reversed from n−1 down to 0) · R6 n/a (no external state written) · R7 ok · R8 ok (the grep hits on lines 37/82 are binary expressions, not bare copies) · R9 ok (no device primitives, no `aad::shared`, which matches `shared = []`)
 
-**Findings:** none that block approval. Three observations, none needing a fix:
-1. **Constant-start accumulators** (`src/adjoint/libor_pathwise_adj.hpp:35,42,46,50,57`): `sum[n][n]`, `B[Nmat]`, `payoff[0]`, `V[k][Nmat]` and `disc[0]` are `ad<T>` values started from `T(0)`/`T(1)`, so their adjoints are dead. This is the R5 loop-storage form and matches the verified `gmm_beta` adjoint, so I did not treat it as an R7 violation. If the project wants R7 read strictly, it should be clarified in DESIGN.md, not fixed here.
-2. **`double strike[]`** (`libor_pathwise_adj.hpp:27`): this keeps the forward's `double` type and is only ever used as `T(strike[k])`. It is fine.
-3. **Device memory:** at Nmat = 40 the stored arrays come to roughly 175 KB of local memory per thread. That is within CUDA's per-thread limit but heavy for V4 or a kernel wrapper. It is a performance note, not a rule issue.
+- **Signature:** `(ad L0[N], ad lam[N-1], const T Z[Nmat], ad& out)` follows DESIGN §4.
+- **Body layout:** exactly the TBR/ARGS block, `// ---- forward sweep ----`, `// ---- reverse sweep ----`.
+- **ARGS line:** `L0 uniform; lam uniform` matches my classification. `Z` (not accumulated) and `out` (the scalar return) are correctly left off.
+- **Test file:** includes `verify.hpp` and sets no tolerance of its own.
+  - `verify.hpp` has no function-specific content, and its timestamp (Sep 27) is older than the adjoint and test (Sep 28).
+  - Domains: L0 ∈ [0.03, 0.07], lam ∈ [0.1, 0.3].
+  - V1 hand points: the paper's case and a sloped curve with humped volatility, each with 2–15 of the 15 swaptions in the money, so both sides of the kink are covered.
+  - V2/V3 points: exactly on the kink, V_k = 0, using lam = 0.
+  - Cases: Nmat = 1, 8 and 40.
+  - Aliasing case: not applicable, since no index is a parameter.
 
-**Two checks I could not complete (both commands needed approval and were denied):**
-- **verify.hpp provenance:** I wanted to compare its hash against the sibling study copies. I could only confirm that its tolerance constants match DESIGN §9 (1e-6, 1e-12, 1e-14, 1e-14, 8 random points) and that the test declares no tolerance of its own.
-- **Combined build-and-test command:** this one was blocked too, so I re-ran the steps as separate simple commands and all the results above come from those runs.
+Tests (run by me after a full rebuild):
 
-**Summary for reviewer_notes:** Exact mirror, SSA per-step storage of L/sum/v and recorded b[k] for V_k>0; ARGS L0/lam uniform; V1 ≤7.7e-10, V2 ≤6.2e-15, V3 ok for Nmat 1/4/40 with kink points on both sides (lam=0, L0=0.05±5e-4).
+| Check | Nmat = 40 | Nmat = 1 | Nmat = 8 |
+|---|---|---|---|
+| V1 max rel err (10 points each) | 1.72e-13 | 6.17e-14 | 5.74e-14 |
+| V2 max abs err (condition factor 1) | 2.2e-15 | 1.6e-15 | 7.1e-15 |
+| V3 | ok | ok | ok |
+
+- All 11,534 assertions passed, and `check_stale.py` reports "registry OK".
+- V4 (device) was not run: the only build tree is the host tree.
+
+Findings:
+1. **src/adjoint/libor_pathwise_adj.hpp:14 — format finding (not a rule violation).** The last TBR item, `no external state written, no snapshot`, names no local or external state; it is prose. Fix: drop that item. The TBR line should list only stored locals.
+2. **tests/adjoint/test_libor_pathwise.cpp:22 — test documentation.** The comment says the V1 clearance min_k |V_k| ≥ 3.4e-5 is "checked at every V1 point", but no code does that check. I tried to confirm it with a throwaway program in /tmp that recomputes V_k at the exact V1 points. It was blocked because it needed permission approval, which this session can't grant.
+   - The V1 results rule out any kink being crossed within ±h: a crossing would give an error of about 1e-2, and the worst seen is 1.7e-13.
+   - They do not prove the full 10h margin.
+   - Fix: either assert min_k |V_k| against 10h in the test, or change the comment to "verified offline".
+3. **Note, not a finding:** the adjoint's stack use grows as about 2·(Nmat+1)·(Nmat+40)·sizeof(ad<T>). That is about 105 KB per thread at Nmat = 40, and about 310 KB at the paper's Nmat = 80. On the host this is fine, but a device run will need a raised per-thread stack limit, so keep it in mind for V4.
+
+Summary for reviewer_notes: `Independent SSA/TBR/ARGS agree (per-step rate rows Ls, per-(n,i) sums, recorded payoff bools; L0/lam uniform); R1–R9 ok; V1 ≤1.7e-13, V2 ≤7e-15, V3 ok for Nmat=1/8/40; minor: TBR prose item, test's kink-clearance claim not asserted in code.`

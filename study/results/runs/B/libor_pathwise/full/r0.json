@@ -24,24 +24,24 @@
       "claude-opus-5-5"
     ],
     "effort": "high",
-    "claude_code_version": "2.1.282 (Claude Code)",
+    "claude_code_version": "2.1.283 (Claude Code)",
     "fallbacks": [],
     "pin_ok": true
   },
-  "git_commit": "751fc6e7c6605f753b6da3a7144b156d3c4c44cc",
+  "git_commit": "418a9a1744fd48a78c2623bbf5f233ad96876630",
   "git_dirty": false,
-  "start_time": "2026-09-25T23:17:31Z",
-  "end_time": "2026-09-25T23:25:42Z",
-  "wall_seconds": 490.789,
-  "agent_seconds": 469.005,
+  "start_time": "2026-09-28T12:35:34Z",
+  "end_time": "2026-09-28T12:43:22Z",
+  "wall_seconds": 467.89,
+  "agent_seconds": 426.076,
   "tokens": {
-    "input": 82,
-    "cache_creation": 131306,
-    "cache_read": 2131838,
-    "input_total": 2263226,
-    "output": 48221
+    "input": 76,
+    "cache_creation": 146894,
+    "cache_read": 2040527,
+    "input_total": 2187497,
+    "output": 43393
   },
-  "cost_usd": 2.157377,
+  "cost_usd": 2.139058,
   "writer_attempts": 1,
   "reviewer_verdicts": [
     "APPROVE"
@@ -50,16 +50,16 @@
     "R1": 0,
     "R2": 0,
     "R3": 0,
-    "R4": 1,
-    "R5": 1,
+    "R4": 0,
+    "R5": 0,
     "R6": 0,
-    "R7": 1,
+    "R7": 0,
     "R8": 0,
     "R9": 0,
-    "format": 2,
-    "other": 1
+    "format": 0,
+    "other": 0
   },
-  "v1_max_rel_err": 5.49384e-09,
+  "v1_max_rel_err": 1.16079e-13,
   "v2_max_abs_err": 3.55271e-15,
   "v1_pass": true,
   "v2_pass": true,
@@ -73,8 +73,6 @@
     "settings_file": "/home/andrew/GitHub/tad/study/results/runs/B/libor_pathwise/full/r0.artifacts/settings.study.json",
     "denied": [
       "Read(//home/andrew/GitHub/tad/**)",
-      "Read(//home/andrew/GitHub/L-Galaxies-AD/**)",
-      "Read(//home/andrew/GitHub/LGalaxies2020_PublicRepository/**)",
       "Read(//home/andrew/GitHub/CppADCodeGen/**)",
       "Read(//home/andrew/GitHub/cppad.git/**)",
       "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
@@ -82,6 +80,7 @@
       "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
       "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
       "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/Downloads/Magrathea/**)",
       "Read(//home/andrew/.claude/projects/**)",
       "Read(./study/**)",
       "WebFetch",
@@ -95,7 +94,10 @@
       "Bash(scp:*)"
     ],
     "removed_from_snapshot": [
-      "study (study harness and earlier run artefacts)"
+      "study (study harness and earlier run artefacts)",
+      "src/adjoint/libor_pathwise_adj.hpp (target adjoint)",
+      "tests/adjoint/test_libor_pathwise.cpp (target test)",
+      "tests/cuda/test_device_tierB.cu (mentions libor_pathwise_adj)"
     ],
     "leak_check_ok": true,
     "violations": [],
@@ -108,30 +110,30 @@
     "run_dir": "/tmp/aad-study/B-libor_pathwise-full-r0",
     "host": "andrew-X399-AORUS-PRO",
     "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-B-libor-pathwise-full-r0",
-    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.282-linux-x64/resources/native-binary/claude",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.283-linux-x64/resources/native-binary/claude",
     "variant_file": "study/variants/full.json",
     "artifacts_dir": "study/results/runs/B/libor_pathwise/full/r0.artifacts",
-    "adjoint_sha256": "335eb0a6afb6c192aa1c0d011190bd38911b86669e97b1a1fab31250582f4743"
+    "adjoint_sha256": "3cce5d64ecc8a07f14d83544d466a48ea4b71e2d10e7dc52ee95e3db3683344d"
   },
   "steps": [
     {
-      "session_id": "e1e22b26-fbc8-4d69-91ae-e8f53933ae25",
-      "start_time": "2026-09-25T23:17:52Z",
-      "end_time": "2026-09-25T23:23:41Z",
-      "duration_ms": 348915,
+      "session_id": "730d7005-7ae7-4a7c-9009-cecd5c72bd6c",
+      "start_time": "2026-09-28T12:36:14Z",
+      "end_time": "2026-09-28T12:40:58Z",
+      "duration_ms": 283667,
       "num_turns": 0,
       "is_error": false,
       "subtype": "success",
-      "cost_usd": 1.5538835999999998,
+      "cost_usd": 1.4116274,
       "tokens": {
-        "input": 56,
-        "cache_creation": 94729,
-        "cache_read": 1826973,
-        "output": 35731,
-        "input_total": 1921758
+        "input": 42,
+        "cache_creation": 104121,
+        "cache_read": 1551672,
+        "output": 29026,
+        "input_total": 1655835
       },
       "exit_code": 0,
-      "permission_denials": 10,
+      "permission_denials": 6,
       "subagents": 1,
       "model": "claude-opus-5-5",
       "models_refused": [],
@@ -151,30 +153,30 @@
         "input_total": 0
       },
       "writer_claimed": {
-        "v1_max_rel_err": 5.49e-09,
+        "v1_max_rel_err": 1.16e-13,
         "v2_max_abs_err": 3.55e-15,
         "v3": "ok",
         "status": "review"
       }
     },
     {
-      "session_id": "476b347e-af93-4bdf-b70b-e468e57bfa62",
-      "start_time": "2026-09-25T23:23:41Z",
-      "end_time": "2026-09-25T23:25:42Z",
-      "duration_ms": 120090,
-      "num_turns": 15,
+      "session_id": "918ec62c-e535-43c2-a07b-97986d842d7c",
+      "start_time": "2026-09-28T12:40:58Z",
+      "end_time": "2026-09-28T12:43:21Z",
+      "duration_ms": 142409,
+      "num_turns": 19,
       "is_error": false,
       "subtype": "success",
-      "cost_usd": 0.6034930000000001,
+      "cost_usd": 0.7274309999999999,
       "tokens": {
-        "input": 26,
-        "cache_creation": 36577,
-        "cache_read": 304865,
-        "output": 12490,
-        "input_total": 341468
+        "input": 34,
+        "cache_creation": 42773,
+        "cache_read": 488855,
+        "output": 14367,
+        "input_total": 531662
       },
       "exit_code": 0,
-      "permission_denials": 1,
+      "permission_denials": 3,
       "subagents": 0,
       "model": "claude-opus-5-5",
       "models_refused": [],
@@ -187,11 +189,11 @@
       ],
       "pin_ok": true,
       "tokens_result_json": {
-        "input": 26,
-        "cache_creation": 36577,
-        "cache_read": 304865,
-        "output": 12490,
-        "input_total": 341468
+        "input": 34,
+        "cache_creation": 42773,
+        "cache_read": 488855,
+        "output": 14367,
+        "input_total": 531662
       },
       "verdict": "APPROVE",
       "rules": {
@@ -205,26 +207,21 @@
         "R8": "ok",
         "R9": "ok"
       },
-      "findings": [
-        "1. src/adjoint/libor_pathwise_adj.hpp:13 \u2014 format finding on the TBR block. It does not reject the adjoint, but it is not harmless.",
-        "- Prose item: the last item, no external state written, no snapshot, is prose, not a local or external state.",
-        "- Grouped locals: two items each name more than one local (delta, sqh \u2026 and len[k], strike[k] \u2026), but the format allows one local per item.",
-        "- Fix: drop the prose item and split the grouped ones, e.g. // TBR: delta plain T (R7); sqh plain T (R7); Lr[n][i] stored per step and rate (R5); v[n][i] stored per step and rate (R5); sm[n][i] stored per step and rate (R5); B[j] stored per iteration (R5); len[k] plain int per swaption; strike[k] plain per swaption; V[k][m] stored per swaption and period (R5); b[k] recorded from .v (R4); P[k] stored per iteration (R5); disc[n] stored per iteration (R5)."
-      ],
+      "findings": [],
       "rule_findings": {
         "R1": 0,
         "R2": 0,
         "R3": 0,
-        "R4": 1,
-        "R5": 1,
+        "R4": 0,
+        "R5": 0,
         "R6": 0,
-        "R7": 1,
+        "R7": 0,
         "R8": 0,
         "R9": 0,
-        "format": 2,
-        "other": 1
+        "format": 0,
+        "other": 0
       }
     }
   ],
-  "notes": "adjoints.toml mentions libor_pathwise_adj (allowed: documentation); src/forward/tierB/libor_pathwise.hpp names libor_pathwise_adj in comments only (forward documentation, kept); snapshot prebuilt in 20s before the first session; writer round 1 Judgement calls:"
+  "notes": "adjoints.toml mentions libor_pathwise_adj (allowed: documentation); src/forward/tierB/libor_pathwise.hpp names libor_pathwise_adj in comments only (forward documentation, kept); snapshot prebuilt in 39s before the first session; writer round 1 Judgement calls:"
 }

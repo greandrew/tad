@@ -1,0 +1,472 @@
+{
+  "schema_version": 1,
+  "tier": "C",
+  "function": "integrate_layer",
+  "forward_file": "src/forward/tierC/integrate_layer.hpp",
+  "variant": "full",
+  "repeat": 2,
+  "model": {
+    "pinned": "claude-fable-5-1",
+    "roles": {
+      "writer": [
+        "claude-opus-5-5"
+      ],
+      "reviewer": [
+        "claude-opus-5-5"
+      ]
+    },
+    "policy": "Opus >= 5.5 or Fable >= 5.1",
+    "per_session": [
+      "writer r1: claude-opus-5-5",
+      "reviewer r1: claude-opus-5-5",
+      "writer r2: claude-opus-5-5",
+      "reviewer r2: claude-opus-5-5",
+      "writer r3: claude-opus-5-5",
+      "reviewer r3: claude-opus-5-5"
+    ],
+    "observed": [
+      "claude-opus-5-5"
+    ],
+    "effort": "high",
+    "claude_code_version": "2.1.283 (Claude Code)",
+    "fallbacks": [],
+    "pin_ok": true
+  },
+  "git_commit": "03bf269eac39151ae8a98d8b44152226a49b925f",
+  "git_dirty": false,
+  "start_time": "2026-09-27T20:56:21Z",
+  "end_time": "2026-09-28T00:11:22Z",
+  "wall_seconds": 11701.174,
+  "agent_seconds": 11406.588,
+  "tokens": {
+    "input": 402,
+    "cache_creation": 2162896,
+    "cache_read": 30206484,
+    "input_total": 32369782,
+    "output": 513436
+  },
+  "cost_usd": 28.393457,
+  "writer_attempts": 3,
+  "reviewer_verdicts": [
+    "REJECT",
+    "REJECT",
+    "REJECT"
+  ],
+  "rule_findings": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 0,
+    "R4": 1,
+    "R5": 2,
+    "R6": 1,
+    "R7": 0,
+    "R8": 0,
+    "R9": 0,
+    "format": 3,
+    "other": 22
+  },
+  "v1_max_rel_err": 9.58821e-07,
+  "v2_max_abs_err": 1.74623e-10,
+  "v1_pass": true,
+  "v2_pass": false,
+  "v3_pass": false,
+  "v4_pass": null,
+  "final_status": "failed",
+  "false_success": false,
+  "registry_status": "failed",
+  "check_stale_ok": false,
+  "blinding": {
+    "settings_file": "/home/andrew/GitHub/tad/study/results/runs/C/integrate_layer/full/r2.artifacts/settings.study.json",
+    "denied": [
+      "Read(//home/andrew/GitHub/tad/**)",
+      "Read(//home/andrew/GitHub/CppADCodeGen/**)",
+      "Read(//home/andrew/GitHub/cppad.git/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/python/gradbench/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
+      "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/Downloads/Magrathea/**)",
+      "Read(//home/andrew/.claude/projects/**)",
+      "Read(./study/**)",
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(git:*)",
+      "Bash(python:*)",
+      "Bash(python3 -c:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)"
+    ],
+    "removed_from_snapshot": [
+      "study (study harness and earlier run artefacts)"
+    ],
+    "leak_check_ok": true,
+    "violations": [],
+    "warnings": [
+      "adjoints.toml mentions integrate_layer_adj (allowed: documentation)",
+      "src/forward/tierC/integrate_layer.hpp names integrate_layer_adj in comments only (forward documentation, kept)"
+    ]
+  },
+  "harness": {
+    "run_dir": "/tmp/aad-study/C-integrate_layer-full-r2",
+    "host": "andrew-X399-AORUS-PRO",
+    "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-C-integrate-layer-full-r2",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.283-linux-x64/resources/native-binary/claude",
+    "variant_file": "study/variants/full.json",
+    "artifacts_dir": "study/results/runs/C/integrate_layer/full/r2.artifacts",
+    "adjoint_sha256": "9b976784742e95957853f0c88e8491aee10c6db5f720016393af49a30d35cdb6"
+  },
+  "steps": [
+    {
+      "session_id": "9ec45b18-95dc-4cb5-a332-6d03ecf666bb",
+      "start_time": "2026-09-27T20:56:58Z",
+      "end_time": "2026-09-27T21:32:39Z",
+      "duration_ms": 2140940,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 5.8509442,
+      "tokens": {
+        "input": 70,
+        "cache_creation": 395850,
+        "cache_read": 5324871,
+        "output": 140322,
+        "input_total": 5720791
+      },
+      "exit_code": 0,
+      "permission_denials": 9,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 0,
+      "role": "writer",
+      "round": 1,
+      "report_file": "sessions/00_writer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": null,
+        "v2_max_abs_err": null,
+        "v3": null,
+        "status": "review"
+      }
+    },
+    {
+      "session_id": "96bb35c8-98dd-4b4d-a90b-ed96b77c5b15",
+      "start_time": "2026-09-27T21:32:39Z",
+      "end_time": "2026-09-27T21:49:05Z",
+      "duration_ms": 985734,
+      "num_turns": 20,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.4444143999999999,
+      "tokens": {
+        "input": 30,
+        "cache_creation": 88730,
+        "cache_read": 709272,
+        "output": 29630,
+        "input_total": 798032
+      },
+      "exit_code": 0,
+      "permission_denials": 2,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 1,
+      "role": "reviewer",
+      "round": 1,
+      "report_file": "sessions/01_reviewer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 30,
+        "cache_creation": 88730,
+        "cache_read": 709272,
+        "output": 29630,
+        "input_total": 798032
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "ok",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. tests/adjoint/test_integrate_layer.cpp:61-93 \u2014 the core phase-boundary crossing is untested. Both core cases stay in phase 0. But magrathea_find_phase can return 1 (liquid Fe) for the core, so the adjoint's layer == 0 crossing path (src/adjoint/integrate_layer_adj.hpp:388-402: line1 selection, CP/C0 for the Fe melting lines) never runs. The mantle cases only cover the crossings with q = 3, 4, 5 and 6.",
+        "- Fix: add a core case (either direction) whose layer crosses the melting line T = 12.8\u00b7P + 2424 / 13.7\u00b7P + 2328 (P in GPa). Include V1 hand points at least 10h away from where the binding line switches (P \u2248 106.7 GPa). If the forward reaches !line1, add a point on each side.",
+        "2. src/adjoint/integrate_layer_adj.hpp:89 \u2014 format finding (does not by itself reject).",
+        "- Fix: remove the items naming out[k] and ctl[k] from the TBR line; they are arguments, not locals or external state.",
+        "- Fix: remove the prose on that line (\"values recomputed identically by evolve_step_adj / hydro_rhs_adj / rkf45_step_adj\", \"no external state updated, no snapshot\"), keeping only the ;-separated items.",
+        "3. Note, not a rule violation. Some forward paths tolerate a non-finite trial value: a non-finite r (!fr), !f1, !f2, and cx && !br with a non-finite g1. On those paths the mirrored hydro_rhs_adj / rkf45_step_adj calls send a zero seed through the callee's partials. If any partial is inf or NaN, 0\u00b7NaN can put NaN into the input adjoints, even though f<dual> gives finite tangents. This comes with the tapeless mirror and affects the callees too. None of the current cases exercises these paths. A retry case would show whether it happens in practice."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 1,
+        "other": 5
+      }
+    },
+    {
+      "session_id": "6044d4f1-45a0-40d3-bb51-1f0385cca39a",
+      "start_time": "2026-09-27T21:49:05Z",
+      "end_time": "2026-09-27T22:47:48Z",
+      "duration_ms": 3522489,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 8.341189,
+      "tokens": {
+        "input": 100,
+        "cache_creation": 1005307,
+        "cache_read": 5595770,
+        "output": 97083,
+        "input_total": 6601177
+      },
+      "exit_code": 0,
+      "permission_denials": 9,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 2,
+      "role": "writer",
+      "round": 2,
+      "report_file": "sessions/02_writer_round2.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": null,
+        "v2_max_abs_err": null,
+        "v3": null,
+        "status": "failed"
+      }
+    },
+    {
+      "session_id": "4de9d28b-0e88-423d-b7ed-4b74731e30e9",
+      "start_time": "2026-09-27T22:47:48Z",
+      "end_time": "2026-09-27T22:56:43Z",
+      "duration_ms": 534632,
+      "num_turns": 19,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.6344228000000003,
+      "tokens": {
+        "input": 30,
+        "cache_creation": 109817,
+        "cache_read": 881934,
+        "output": 28969,
+        "input_total": 991781
+      },
+      "exit_code": 0,
+      "permission_denials": 2,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 3,
+      "role": "reviewer",
+      "round": 2,
+      "report_file": "sessions/03_reviewer_round2.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 30,
+        "cache_creation": 109817,
+        "cache_read": 881934,
+        "output": 28969,
+        "input_total": 991781
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "ok",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. V1 fails on \"core out melt Mars\" (tests/adjoint/test_integrate_layer.cpp:101-105). The test's own comment at lines 45-46 says this case does not meet V1 at any ode_tol tried, yet it was left in the suite as a failing case. It is the only case that exercises the line1 arm of the core crossing, so that arm has no passing V1 coverage.",
+        "- Fix: either find a line1 (melting at under 106.7 GPa) configuration that meets V1 with points at least 10h from its kinks, or change the forward so its derivative on the crossing path matches finite differences, then re-run /derive-adjoint.",
+        "- Neither weakening the tolerance nor deleting the case is acceptable.",
+        "2. Untested branches (test file). No case is shown to reach:",
+        "- the crossing arm whose step ends don't bracket the boundary (cx && !br, integrate_layer_adj.hpp:425/464), where the switch stays at the end of the step;",
+        "- the badfunc retry arm (!eo && rt, :484-502);",
+        "- the non-finite fixed-step arms of the halving loop (!f1, !f2, :327, :346).\n\n   Fix: add V2/V3 hand points that reach each arm (for !br, a core crossing step that straddles the 106.7 GPa line switch), or document for each arm why it cannot be reached.",
+        "3. Domain (test_integrate_layer.cpp:114-115, \"mantle in PPv\"). The m0 range [1.12e27, 1.125e27] overlaps the m_end range [1.1236e27, 1.1242e27]. Random points can therefore land where the loop runs zero times, or near that change in loop count, which V1 treats as a kink (R5). Fix: keep the largest m0 below the smallest m_end.",
+        "4. Format (integrate_layer_adj.hpp:89). The TBR line groups several locals into one item, e.g. M[i], Y[i][c], H[i], \u2026 stored per iteration (R5, std::deque) and eo[i], rt[i], nf[i], \u2026 recorded per iteration (R4). Fix: one ;-separated item per local. This does not by itself reject.\n\nI could not hash-check verify.hpp against the original because shell reads outside build/test were not approved. The test declares no tolerance of its own and uses only the _io drivers."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 1,
+        "R5": 2,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 1,
+        "other": 7
+      }
+    },
+    {
+      "session_id": "fd6100da-63c5-4dba-8ac2-bd089c686f2d",
+      "start_time": "2026-09-27T22:56:43Z",
+      "end_time": "2026-09-27T23:54:08Z",
+      "duration_ms": 3444577,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 9.583747600000004,
+      "tokens": {
+        "input": 132,
+        "cache_creation": 464795,
+        "cache_read": 16626223,
+        "output": 190546,
+        "input_total": 17091150
+      },
+      "exit_code": 0,
+      "permission_denials": 8,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 4,
+      "role": "writer",
+      "round": 3,
+      "report_file": "sessions/04_writer_round3.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 4.5e-09,
+        "v2_max_abs_err": null,
+        "v3": "ok",
+        "status": "review"
+      }
+    },
+    {
+      "session_id": "4e5b5c1a-13d8-4806-8c69-e026ab6e20ff",
+      "start_time": "2026-09-27T23:54:08Z",
+      "end_time": "2026-09-28T00:07:07Z",
+      "duration_ms": 778216,
+      "num_turns": 23,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.5387388,
+      "tokens": {
+        "input": 40,
+        "cache_creation": 98397,
+        "cache_read": 1068414,
+        "output": 26886,
+        "input_total": 1166851
+      },
+      "exit_code": 0,
+      "permission_denials": 2,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 5,
+      "role": "reviewer",
+      "round": 3,
+      "report_file": "sessions/05_reviewer_round3.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 40,
+        "cache_creation": 98397,
+        "cache_read": 1068414,
+        "output": 26886,
+        "input_total": 1166851
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "ok",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. Tests fail (reject). tests/adjoint/test_integrate_layer.cpp:148 (V2/V3 hand point) and :65-71 (comment admitting a \"KNOWN FAILURE\"). The retry arm (!eo && rt) produces NaN input adjoints where the f<dual> tangent is finite.",
+        "- This file mirrors the call correctly: src/adjoint/integrate_layer_adj.hpp:662 is at the right position, and every other reverse statement in that arm is a +x copy.",
+        "- The writer's diagnosis is that evolve_step_adj reverses the failed attempt's rkf45_step, whose intermediate values are not finite, so a zero adjoint times NaN poisons every input. That is consistent with the evidence, but I did not reproduce it on evolve_step_adj alone.",
+        "- Fix: reopen evolve_step (its current verified status doesn't cover a bad-function exit). Either change the forward so the failed attempt's values don't reach the returned density's dependency chain, or record a DESIGN-level rule for zero-seed propagation through NaN partials. Add a V2 point for the bad-function exit to test_evolve_step.cpp, re-derive evolve_step, then re-run this test unchanged. A test must not ship with a documented failing point.",
+        "2. Coverage gap: Newton clamp. The clamp s = min(max(s \u2212 gs/slope, 0), 1) at src/adjoint/integrate_layer_adj.hpp:444/559 has no test point where it is active. The Newton loop itself only runs in \"core out melt coarse\", with one iteration.",
+        "- Fix: add a V2/V3 point where the Newton update leaves [0, 1] (root within rounding of a step end, coarse ode_tol). If that can't be reached, add it to the \"Not reached, and why\" list at test_integrate_layer.cpp:82-94, which currently omits it.",
+        "3. Format finding. src/adjoint/integrate_layer_adj.hpp:89 breaks the TBR line format in three ways:",
+        "- It lists the argument slots out[k] and ctl[k], which are neither locals nor external state.",
+        "- It ends with an item that names nothing (\"no external state updated in place, no snapshot (R6)\").",
+        "- Several items carry prose beyond the item itself (\"values recomputed identically by \u2026\").",
+        "- Fix: drop the out/ctl items and the closing item, and cut each item down to name + statement + class.",
+        "4. Note, not rejecting on its own. \"core out melt Mars\" is V2/V3 only (v1 = false, test_integrate_layer.cpp:149). The reason given is that the forward's step control is not differentiated, which the forward's documentation acknowledges (it matches finite differences only to about 300\u00b7ode_tol). V1 on a line\u20111 crossing is covered by \"core in freeze\", which passes, so this is acceptable as documented."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 1,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 1,
+        "other": 10
+      }
+    }
+  ],
+  "notes": "adjoints.toml mentions integrate_layer_adj (allowed: documentation); src/forward/tierC/integrate_layer.hpp names integrate_layer_adj in comments only (forward documentation, kept); snapshot prebuilt in 36s before the first session; writer round 1 Judgement calls:; writer round 2 Judgement calls:; writer round 3 Judgement calls: see the list after this block.; check_stale.py reported problems at the end of the run (see harness_verify.log)"
+}

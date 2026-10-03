@@ -1,48 +1,38 @@
 ## Review: stencil_inplace_adj — APPROVE
 
-I recommend APPROVE: the adjoint matches my own derivation, all nine rules pass, and all nine tests pass on the build I ran. The only issue is a format finding on the TBR line (line 13), which doesn't block approval.
+**Independent SSA/TBR agree:** yes. Before opening the adjoint, I derived the same structure from the forward:
+- The in-out grid is copied into `U[0][k] = +u[k]` before any update (R6).
+- Each sweep writes new locals `U[s+1][k] = T(0.25)*(W+E+S+N - h2*f[k])`. West and south neighbours come from `U[s+1]`, east and north from `U[s]`, and cells on the edge read the boundary arrays.
+- `u[k]` is written once at the end, `h2` is a plain `T` (R7), and the loops are fixed.
+- Every statement is linear, so no partial needs a stored value; the storage is there only because R1/R6 require it.
+- No math functions are used, so there are no partials.md rows and no kinks.
+- All arguments are private, which matches `shared = []`.
 
-**Independent SSA/TBR agree: yes.**
-- **Storage:** the grid is updated in place and each sweep depends on the previous one. I expected a snapshot of `u` into `w[0]`, one stored copy of the grid per sweep (`w[K+1][n*n]`, R5), and a single final write `u[k] = +w[K][k]`. The adjoint does exactly this.
-- **Values needed in reverse:** every statement is linear, so no stored value is needed to compute a partial. The storage exists only because each local must be assigned once (R1/R5).
-- **Constants:** `h2` is a plain `T` and the literal is `T(0.25)` (R7).
-- **Arguments:** `u` is in-out, and `west`, `east`, `south`, `north` and `f` are pure inputs. All are private, which matches the ARGS line and the registry's `shared = []`.
-- **Math functions:** none (only `+ - *`), so partials.md needs no rows and there are no kinks.
-- **Differences:** the writer added identity locals (`uw`/`ue`/`us`/`un`) and recorded bools for the four neighbour choices. Those choices depend only on loop indices, so the bools aren't strictly needed. Both additions are valid single-assignment code and are mirrored exactly, so they aren't findings.
+The one difference is that the writer also stores the neighbour picks as locals `uw/ue/us/un[s][k]`. That is allowed, but it is extra storage the TBR analysis doesn't need (4·K·n² `ad<T>`).
 
-**Rules:** R1 ok · R2 ok · R3 ok · R4 ok · R5 ok · R6 ok · R7 ok · R8 ok · R9 ok
-- **R1/R2:** every element of `w`, `uw`/`ue`/`us`/`un` and the bools is assigned once. Inputs are never assigned, and each `u[k]` is written once (line 42). No left-hand side appears on its own right-hand side.
-- **R3:** the reverse sweep mirrors the forward sweep in reverse order with identical expression text:
-  - it starts with `adj(u[k])` (line 44) and ends with the mirror of the snapshot (line 56);
-  - the loops over s, r and c all run backwards;
-  - within each cell the order is `w`, then `un`, `us`, `ue`, `uw`, each taking the same recorded bool;
-  - every stored value's adjoint is fully collected before it is consumed.
-- **R4:** the neighbour choices depend on indices, not values; they are recorded once and never recomputed in the reverse sweep.
-- **R5:** `K` and `n` are template parameters, and the grid values are stored per sweep and cell.
-- **R6:** `u` appears on a right-hand side only in its snapshot (line 26) and that line's mirror (line 56).
-- **R8:** the grep for bare `ad<T>` on a right-hand side found nothing; every copy is written `+x`.
-- **R9:** no atomic, `__shfl`, `__sync` or `#if` tokens, and no `aad::shared`, which is correct for an empty `shared` list.
-- **Signature:** `<int K, int n, class T>`, with every array parameter kept in place as `ad<T> (&)[N]`. `const` is dropped so the inputs can accumulate, which is correct.
+**Rules:** R1 ok · R2 ok · R3 ok · R4 n/a · R5 ok · R6 ok · R7 ok · R8 ok · R9 ok
+- **R3:** the reverse sweep is the exact mirror. The write-back loop is reversed first, then the per-cell order `U`, `un`, `us`, `ue`, `uw` inside reversed `s`/`r`/`c` loops, then the snapshot is mirrored last. Each `adj()` is only reached after every statement that reads that value has been reversed.
+- **R4 n/a:** the predicates `c>0`, `c<n-1`, `r>0`, `r<n-1` depend only on loop indices. They are control conditions like loop bounds, not value branches, so checking them again in the reverse sweep is sound.
+- **R6:** `u[k]` appears on a right-hand side only in its snapshot (line 24) and that snapshot's mirror (line 58).
+- **R8:** every value copy uses `+x`.
+- **R9:** no atomics or `#if`, and no `aad::shared`, which is consistent with `shared = []`.
+- **Signature:** the argument order `(u, west, east, south, north, f)` and the template order `<K, n, T>` match the forward. The adjoint is `AAD_HD` like the forward.
+- **ARGS line:** it lists all six arguments in signature order, all private, and has no scalar output.
 
-**Tests (run by me):**
+**Tests (run by me after building the tree):**
+- **V1** max relative error: 7.97e-15 (K3 n3), 5.94e-15 (K2 n4), 6.40e-15 (K4 n2), 2.25e-15 (K1 n1).
+- **V2** max absolute error: 2.2e-16, 5.0e-16, 1.1e-16, 5.6e-17, condition factor 1 in every case.
+- **V3:** ok for all four cases.
+- 14432 of 14432 assertions passed, and `check_stale.py` reports "registry OK".
+- The test includes `verify.hpp` and sets no tolerance of its own. With no git history here, I couldn't diff `verify.hpp` against a baseline.
+- The domains are fine for a linear function. There are no kinks, and indices aren't parameters, so no aliasing case is needed.
+- The hand-chosen points are the zero state, the sweep's fixed point and a checkerboard. The smallest case, K1 n1, puts every neighbour on the boundary.
+- V4 was not run: no device tree.
 
-| Case | V1 max rel err | V2 max abs err | V3 |
-|---|---|---|---|
-| `<1,1>` | 1.4e-11 | 5.6e-17 | ok |
-| `<2,3>` | 1.9e-11 | 1.4e-16 | ok |
-| `<3,4>` | 3.0e-11 | 2.2e-16 | ok |
-
-That is 9/9 test cases and 9720 assertions passed.
-- The test includes `verify.hpp` and sets no tolerance of its own. I didn't check that `verify.hpp` itself is unmodified; I only confirmed the test doesn't override anything in it.
-- The domain has no constraints to respect.
-- Every branch arm is reached through the grid sizes: n=1 takes all four boundary arms, and n=3 and n=4 take corner, edge and interior cells.
-- There are no kinks, and no aliasing case is needed because no index is a parameter.
+**Blocked commands:** two bash commands were denied (no approval is available in this session): a registry grep that used `cd`, and a combined grep/stale-check that used a shell variable. They weren't needed: I read the registry entry with an absolute-path grep, did the R8/R9 checks by reading all 60 lines of the adjoint, and ran the stale check on its own.
 
 **Findings:**
-1. `src/adjoint/stencil_inplace_adj.hpp:13`, TBR line format (doesn't block approval). Two problems:
-   - It groups several locals into one item (`uw[s][k], ue[s][k], us[s][k], un[s][k] stored per iteration` and `bw…bn recorded per iteration`).
-   - It ends with a prose item (`every partial is constant (…), so no value is needed at a reverse position`) that names no local or external state.
+1. **Format finding** at `src/adjoint/stencil_inplace_adj.hpp:14` (TBR block format). The item "all statements linear, no partial reads a value" is a comment, not a local or external state. The item "u[k] in-out slots, read only in their snapshot and written once" repeats the snapshot item. **Fix:** make the line `// TBR: h2 R7 constant; U[0][k] snapshot of u[k] before its update (R6); U[s][k] stored per sweep (R5); uw[s][k], ue[s][k], us[s][k], un[s][k] stored per sweep (R5)`. This does not by itself reject.
+2. **Note, not a rule violation:** the neighbour locals `uw/ue/us/un` could be dropped by putting the neighbour choice directly in the update expression. That would save 4·K·n² `ad<T>` of stack, which matters on device for larger `K` and `n`. No change is required.
 
-   **Fix:** give each local its own `;`-separated item (e.g. `uw[s][k] stored per iteration (R5); ue[s][k] stored per iteration (R5); …`) and delete the trailing prose item.
-
-**Summary for reviewer_notes:** Independent SSA/TBR agree (per-sweep w storage with R6 snapshot of u, linear partials, all arguments private); R1–R9 clean with an exact mirror; V1 ≤ 3.0e-11, V2 ≤ 2.2e-16, V3 ok on <1,1>, <2,3>, <3,4>; one TBR-line format finding (grouped uw/ue/us/un and bool items plus a trailing prose item at line 13).
+**Summary for reviewer_notes:** Correct mirror of the in-place Gauss–Seidel stencil (snapshot U[0], per-sweep U[s], one write-back), rules R1–R9 ok, V1 ≤ 8e-15, V2 ≤ 5e-16, V3 ok on four (K,n) cases; one format finding: the TBR line has a comment item that names no local.

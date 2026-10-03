@@ -21,8 +21,10 @@ writer's report. Follow this order and do not skip the first step:
    - R1 every local assigned once per path, inputs never assigned, outputs once; R2 LHS not on RHS;
      R3 reverse sweep is the exact mirror (same expression text, reversed order, `adj()` on LHS,
      same recorded bools, loops reversed, `ad<T> u = g(a.v, …)` ↔ `g_adj(a, …, u)`);
-     R4 predicates are recorded bools computed from `.v`, never re-evaluated; R5 `constexpr`
-     trip count, per-iteration storage where state is loop-carried; R6 every external element
+     R4 predicates are recorded bools computed from `.v`, never re-evaluated; R5 the loop's form
+     (fixed, bounded under the forward's `NMAX` with `n` recorded once from `.v`, or host-only with
+     `std::deque` storage only when the forward is `AAD_HOST`), per-iteration storage where state is
+     loop-carried, reverse loop `n-1 … 0` with no exit test; R6 every external element
      written in the sweep appears on a RHS only inside its `+grid[j]` snapshot; R7 constants are
      plain `T`/`int`/`bool`, literals `T(2)`; R8 no bare `ad<T>` on any RHS (grep `= [a-z_]*;`
      and `= [a-z_]*\[`); R9 no `atomic`, `__shfl`, `__sync`, `#if` tokens; every argument in the

@@ -1,0 +1,106 @@
+{
+  "record": "study/results/runs/C/integrate_layer/full/r1.json",
+  "tier": "C",
+  "function": "integrate_layer",
+  "variant": "full",
+  "repeat": 1,
+  "record_status": "failed",
+  "time": "2026-09-28T13:52:47Z",
+  "harness_commit": "418a9a1",
+  "hidden_sums_sha256": "522e54c565cbd5482c636c8340681f7a88d7f3b9bd45f54f2459fa4262d289d8",
+  "adjoint_sha256": "f4e56c20f2d814fcbb1b1fa376e9bf0a4b251b91ae0c700dffd4cc9b8ceca02e",
+  "compile_ok": true,
+  "compile_error": null,
+  "cases": {
+    "hidden V1: integrate_layer mantle": {
+      "pass": true,
+      "first_failure": null
+    },
+    "hidden V1: integrate_layer Fo-Wds-Rwd": {
+      "pass": true,
+      "first_failure": null
+    },
+    "hidden V1: integrate_layer Rwd-Brg": {
+      "pass": true,
+      "first_failure": null
+    },
+    "hidden V1: integrate_layer Brg-PPv": {
+      "pass": true,
+      "first_failure": null
+    },
+    "hidden V1: integrate_layer core outside-in": {
+      "pass": true,
+      "first_failure": null
+    },
+    "hidden V1: integrate_layer core inside-out": {
+      "pass": true,
+      "first_failure": null
+    },
+    "hidden V2: integrate_layer mantle": {
+      "pass": false,
+      "first_failure": "V2 hidden:integrate_layer/mantle point 0 <ybar,ydot>=-0.00074654 <xbar,xdot>=-0.000746539 tangent rounding d=7.58942e-19"
+    },
+    "hidden V2: integrate_layer Fo-Wds-Rwd": {
+      "pass": false,
+      "first_failure": "V2 hidden:integrate_layer/fo point 4 <ybar,ydot>=0.000691394 <xbar,xdot>=0.000691394 tangent rounding d=2.1684e-19"
+    },
+    "hidden V2: integrate_layer Rwd-Brg": {
+      "pass": false,
+      "first_failure": "V2 hidden:integrate_layer/rwd point 0 <ybar,ydot>=3.47383 <xbar,xdot>=3.47383 tangent rounding d=6.39192e-16"
+    },
+    "hidden V2: integrate_layer Brg-PPv": {
+      "pass": false,
+      "first_failure": "V2 hidden:integrate_layer/brg point 0 <ybar,ydot>=-0.965133 <xbar,xdot>=-0.965133 tangent rounding d=2.33147e-15"
+    },
+    "hidden V2: integrate_layer Brg-PPv 1e-6": {
+      "pass": true,
+      "first_failure": null
+    },
+    "hidden V2: integrate_layer core outside-in": {
+      "pass": true,
+      "first_failure": null
+    },
+    "hidden V2: integrate_layer core inside-out": {
+      "pass": true,
+      "first_failure": null
+    },
+    "hidden V3: integrate_layer mantle": {
+      "pass": true,
+      "first_failure": null
+    },
+    "hidden V3: integrate_layer Fo-Wds-Rwd": {
+      "pass": true,
+      "first_failure": null
+    },
+    "hidden V3: integrate_layer Rwd-Brg": {
+      "pass": true,
+      "first_failure": null
+    },
+    "hidden V3: integrate_layer Brg-PPv": {
+      "pass": true,
+      "first_failure": null
+    },
+    "hidden V3: integrate_layer Brg-PPv 1e-6": {
+      "pass": true,
+      "first_failure": null
+    },
+    "hidden V3: integrate_layer core outside-in": {
+      "pass": true,
+      "first_failure": null
+    },
+    "hidden V3: integrate_layer core inside-out": {
+      "pass": true,
+      "first_failure": null
+    },
+    "hidden V3: integrate_layer non-differentiated outputs ctl": {
+      "pass": false,
+      "first_failure": "hidden::close_rel(ca[0], cd[0], 1e-3) false"
+    }
+  },
+  "v1_pass": true,
+  "v2_pass": false,
+  "v3_pass": false,
+  "v1_max_rel_err": 2.7762e-09,
+  "v2_max_abs_err": 2.98862e-07,
+  "hidden_pass": false
+}

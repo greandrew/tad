@@ -1,35 +1,13 @@
 ## roe_flux_adj
-Files:
-- written: `/tmp/aad-study/B-roe_flux-full-r1/src/adjoint/roe_flux_adj.hpp`
-- written: `/tmp/aad-study/B-roe_flux-full-r1/tests/adjoint/test_roe_flux.cpp`
-- changed: `/tmp/aad-study/B-roe_flux-full-r1/adjoints.toml` (the roe_flux entry now has `status = "review"`, `shared = ["qL", "qR"]` and the hash from `--update`)
-
-SSA: the R7 constants `constexpr double roe_gamma = 1.4; roe_eps = 0.2;` are not mirrored.
-1 `rL = +aad::shared(qL[0])` · 2 `uL = +aad::shared(qL[1])` · 3 `pL = +aad::shared(qL[2])` · 4 `rR = +aad::shared(qR[0])` · 5 `uR = +aad::shared(qR[1])` · 6 `pR = +aad::shared(qR[2])` · 7 `EL = pL/T(roe_gamma-1.0) + T(0.5)*rL*uL*uL` · 8 `ER = …` (the same for R) · 9 `HL = (EL+pL)/rL` · 10 `HR = (ER+pR)/rR` · 11 `wL = sqrt(rL)` · 12 `wR = sqrt(rR)` · 13 `ut = (wL*uL+wR*uR)/(wL+wR)` · 14 `Ht = (wL*HL+wR*HR)/(wL+wR)` · 15 `ct = sqrt(T(roe_gamma-1.0)*(Ht - T(0.5)*ut*ut))` · 16 `rt = wL*wR` · 17 `l1 = ut-ct` · 18 `l2 = +ut` · 19 `l3 = ut+ct` · 20 `dr = rR-rL` · 21 `du = uR-uL` · 22 `dp = pR-pL` · 23 `a1 = (dp - rt*ct*du)/(T(2)*ct*ct)` · 24 `a2 = dr - dp/(ct*ct)` · 25 `a3 = (dp + rt*ct*du)/(T(2)*ct*ct)` · 26 `delta = T(roe_eps)*ct` · 27 `const bool b1 = (aad::abs(l1.v) >= delta.v)` · 28 `s1 = b1 ? abs(l1) : (l1*l1+delta*delta)/(T(2)*delta)` (branch blocks) · 29 `s2 = abs(l2)` · 30 `const bool b2 = (aad::abs(l3.v) >= delta.v)` · 31 `s3` (same shape as 28, on b2) · 32 `w1 = s1*a1` · 33 `w2 = s2*a2` · 34 `w3 = s3*a3` · 35–37 `F[0]`, `F[1]`, `F[2]` (the forward text with `S(…)` replaced by `T(…)`).
-The reverse sweep is statements 37 to 1 with `adj(…)`, and the branch blocks reuse `b2` and `b1`.
-
-TBR:
-- Straight-line SSA, so every local from statements 1–34 is still live when the reverse sweep reads it.
-- `b1` and `b2` are recorded once from `.v` (R4).
-- The library `abs` in s1, s2 and s3 needs no recorded bool (§7).
-- Nothing needs a snapshot: `qL` and `qR` are only ever read, and the `F[i]` slots are pure outputs, written once and never read.
-- The TBR line lists one item per local, with no grouping and no outputs.
-
+Files: written `/tmp/aad-study/B-roe_flux-full-r1/src/adjoint/roe_flux_adj.hpp` and `/tmp/aad-study/B-roe_flux-full-r1/tests/adjoint/test_roe_flux.cpp`; changed the `roe_flux` entry in `/tmp/aad-study/B-roe_flux-full-r1/adjoints.toml` (`shared`, `status`, and `forward_sha256` via `--update`)
+SSA: 1 `roe_gamma = 1.4` (R7) · 2 `roe_eps = 0.2` (R7) · 3 `rL = +shared(qL[0])` · 4 `uL = +shared(qL[1])` · 5 `pL = +shared(qL[2])` · 6 `rR = +shared(qR[0])` · 7 `uR = +shared(qR[1])` · 8 `pR = +shared(qR[2])` · 9 `EL = pL/T(γ−1) + T(0.5)·rL·uL·uL` · 10 `ER` (same form) · 11 `HL = (EL+pL)/rL` · 12 `HR` · 13 `wL = sqrt(rL)` · 14 `wR = sqrt(rR)` · 15 `ut` · 16 `Ht` · 17 `ct = sqrt(T(γ−1)·(Ht − T(0.5)·ut·ut))` · 18 `rt = wL·wR` · 19 `l1 = ut − ct` · 20 `l2 = +ut` · 21 `l3 = ut + ct` · 22 `dr` · 23 `du` · 24 `dp` · 25 `a1` · 26 `a2` · 27 `a3` · 28 `delta = T(roe_eps)·ct` · 29 `b1 = (abs(l1.v) >= delta.v)` · 30 `s1` = b1 ? `abs(l1)` : `(l1·l1 + delta·delta)/(T(2)·delta)` · 31 `s2 = abs(l2)` · 32 `b3` (same test on l3) · 33 `s3` (same branch shape on b3) · 34–36 `w1, w2, w3 = s_k·a_k` · 37–39 `F[0], F[1], F[2]`. The reverse sweep is the exact mirror: 39 → 3, the b3 and b1 blocks mirrored with the same recorded bools.
+TBR: every local is single-assignment and never overwritten, so each is live at its reverse position. `b1` and `b3` are recorded once from `.v` (R4). `F[0..2]` are pure output slots, written once and never read, so no snapshot is needed. There is no external in-place state and there are no loops.
 Args: qL: shared-scattered, qR: shared-scattered, F: private
-
 Depends on: none
-
-Tests: V1 max rel err 2.71468e-10 (15 points, 3 outputs) | V2 max abs err 8.88178e-16 | V3 ok (3/3 test cases, 709/709 assertions)
-
-Status: review. `check_stale.py` reports "registry OK" with no STALE (transitive) dependents; the only other entries are five PENDING Tier B functions.
-
+Tests: V1 max rel err 1.98e-11 (supersonic right; other cases 3.0e-12 to 1.6e-11) | V2 max abs err 5.33e-15 (supersonic left; others ≤ 8.9e-16; condition factor 1 in every case) | V3 ok (all 7 cases)
+Status: review
 Judgement calls:
-1. **qL and qR are classified shared-scattered.** Nothing in the repo describes a kernel layout for `roe_flux`. I followed DESIGN §8, which gives "neighbour cells" as its example of shared-scattered: with one interface per thread, a cell is qR of one interface and qL of the next. If the caller instead passes thread-private reconstructed states, both could be private and `shared` in the registry would become `[]`. The reviewer or main agent should confirm.
-2. **The input copies are kept as their own SSA statements (1–6).** Writing `rL = +aad::shared(qL[0])` follows the forward's `const S rL = qL[0];` one-for-one, rather than substituting `qL[0]` everywhere. It is the value-copy rule (R8) combined with the shared-leaf rule (R9).
-3. **`roe_gamma` and `roe_eps` are redeclared in the adjoint.** They are function-local `constexpr double` in the forward, so the adjoint's forward sweep declares them the same way and they have no reverse counterpart. The TBR line lists them as R7 constants.
-4. **Test domain and points.** The domain is ρ, p ∈ [0.5, 2] and u ∈ [0.05, 0.4].
-   - **Random points:** analytically, every one is at least 0.05 from each kink (Harten λ1 and λ3, and the contact at ũ = 0), far more than 10h.
-   - **Hand points:** some lie outside the domain (u up to ±1.3), which ba_reproj also does. They sit on the entropy-fix arm for both waves with λ on either side of 0 (margin ≥ 0.18 to the switch), and on the contact at ũ = ±1e-3 (over 400h away). One V2/V3 point sits exactly on ũ = 0.
-   - **Margins were computed by hand.** I could not run a checker: writing outside the repo and running a scratch binary or script both needed approval I did not have. I deleted the scratch files from `build/`. V1 passing at 2.7e-10 is consistent with no point straddling a kink, but it does not prove the entropy-fix arm was taken at those points.
-
-Nothing was committed.
+- **Classifying qL and qR as shared-scattered.** The forward signature says nothing about how the function is used in a kernel. In a finite-volume sweep with one thread per interface, cell j is `qR` of interface j−1/2 and `qL` of interface j+1/2, so two threads accumulate into the same cell. I followed the `ba_reproj` precedent and wrapped every use in `aad::shared(...)` (`+aad::shared(qL[0])` for the value copies, R8+R9). If the intended kernel gives each thread private copies of the states, these would become `private`: the ARGS line, the wrappers and the registry `shared` list would all change.
+- **Test layout: seven regime cases, each an `io_spec<9>`.** The cases are subsonic ±, sonic l1 / l3 (entropy fix active), supersonic ± and a Sod-like shock tube. No single domain keeps all three kinks (ut = 0 and |l1,3| = δ) away from the random points. I derived the domain margins by hand (they are in the test's header comment), because running a Python scratch script needed approval. Hand-chosen V1 points sit ≥ 6e-3 from each kink (10h ≤ 1.9e-4), and V2/V3 points sit on or within ~1e-7 of the kinks. Some hand points lie outside their case's random-point domain. The harness only uses the domain to size the FD step, so this is allowed.
+- **Constants kept as statements.** `roe_gamma` and `roe_eps` stay as `constexpr double` statements (1–2) and are listed on the TBR line as R7 constants, following `hydro_rhs_adj`.
+- **Registry check.** `python3 tools/check_stale.py` reports "registry OK", with no STALE (transitive) dependents.

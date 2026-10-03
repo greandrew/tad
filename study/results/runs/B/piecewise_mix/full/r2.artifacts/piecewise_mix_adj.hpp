@@ -4,7 +4,7 @@
 
 template <class T>
 AAD_HD void piecewise_mix_adj(aad::ad<T>& x, aad::ad<T>& y, aad::ad<T>& z, aad::ad<T>& out) {
-    // TBR: r (stmt 1) live; th (stmt 2) live; lo (stmt 3) live; hi (stmt 4) live; d (stmt 5) live; b1 (stmt 6) recorded once from x.v, y.v (R4); lo2 (stmt 7) live; b2 (stmt 8) recorded once from y.v, z.v (R4); hi2 (stmt 9) live; b3 (stmt 10) recorded once from d.v, r.v (R4); e (stmt 11) live
+    // TBR: r (stmt 1) live; th (stmt 2) live; lo (stmt 3) live; hi (stmt 4) live; d (stmt 5) live; b1 (stmt 6) recorded once from x.v, y.v (R4); lo2 (stmt 6) live; b2 (stmt 7) recorded once from y.v, z.v (R4); hi2 (stmt 7) live; b3 (stmt 8) recorded once from d.v, r.v (R4); e (stmt 8) live
     // ARGS: x private; y private; z private
     // ---- forward sweep ----
     aad::ad<T> r = aad::hypot(x, y);
@@ -12,21 +12,45 @@ AAD_HD void piecewise_mix_adj(aad::ad<T>& x, aad::ad<T>& y, aad::ad<T>& z, aad::
     aad::ad<T> lo = aad::min(x, y);
     aad::ad<T> hi = aad::max(y, z);
     aad::ad<T> d = aad::abs(z - x);
-    const bool b1 = (x.v <= y.v);
     aad::ad<T> lo2;
-    if (b1) { lo2 = +x; } else { lo2 = +y; }
-    const bool b2 = (y.v >= z.v);
+    const bool b1 = (x.v <= y.v);
+    if (b1) {
+        lo2 = +x;
+    } else {
+        lo2 = +y;
+    }
     aad::ad<T> hi2;
-    if (b2) { hi2 = +y; } else { hi2 = +z; }
-    const bool b3 = (d.v >= r.v);
+    const bool b2 = (y.v >= z.v);
+    if (b2) {
+        hi2 = +y;
+    } else {
+        hi2 = +z;
+    }
     aad::ad<T> e;
-    if (b3) { e = d - r; } else { e = T(0); }
+    const bool b3 = (d.v >= r.v);
+    if (b3) {
+        e = d - r;
+    } else {
+        e = T(0);
+    }
     out = r * lo + th * hi2 + d * lo2 + hi * e;
     // ---- reverse sweep ----
     adj(out) = r * lo + th * hi2 + d * lo2 + hi * e;
-    if (b3) { adj(e) = d - r; } else { adj(e) = T(0); }
-    if (b2) { adj(hi2) = +y; } else { adj(hi2) = +z; }
-    if (b1) { adj(lo2) = +x; } else { adj(lo2) = +y; }
+    if (b3) {
+        adj(e) = d - r;
+    } else {
+        adj(e) = T(0);
+    }
+    if (b2) {
+        adj(hi2) = +y;
+    } else {
+        adj(hi2) = +z;
+    }
+    if (b1) {
+        adj(lo2) = +x;
+    } else {
+        adj(lo2) = +y;
+    }
     adj(d) = aad::abs(z - x);
     adj(hi) = aad::max(y, z);
     adj(lo) = aad::min(x, y);

@@ -1,0 +1,378 @@
+$ cmake --build build -j
+[  4%] Built target test_core
+[  4%] Built target test_math
+[  6%] Built target adjoint_attenuate
+[  7%] Built target adjoint_ba_reproj
+[  8%] Built target adjoint_burgers_steps
+[ 10%] Built target adjoint_chain
+[ 12%] Built target adjoint_ba_weight
+[ 14%] Built target adjoint_clamp_pow
+[ 15%] Built target adjoint_debye3
+[ 17%] Built target adjoint_eos_dP
+[ 19%] Built target adjoint_eos_density
+[ 21%] Built target adjoint_eos_dTdm
+[ 23%] Built target adjoint_f_example
+[ 26%] Built target adjoint_eos_press
+[ 28%] Built target adjoint_gmm_log_wishart
+[ 29%] Built target adjoint_gmm_beta
+[ 29%] Built target adjoint_exponential_tail
+[ 31%] Built target adjoint_gmm_loglik
+[ 33%] Built target adjoint_lambert_w
+[ 35%] Built target adjoint_libor_pathwise
+[ 37%] Built target adjoint_piecewise_mix
+[ 39%] Built target adjoint_lorenz_rk4
+[ 39%] Built target adjoint_lambert_w_host
+[ 41%] Built target adjoint_llsq_term
+[ 43%] Built target adjoint_ode_rk4_step
+[ 45%] Built target adjoint_mode8_loglik
+[ 46%] Built target adjoint_poly
+[ 48%] Built target adjoint_rational
+[ 51%] Built target adjoint_ring_fractions
+[ 51%] Built target adjoint_rkf45_hnew
+[ 53%] Built target adjoint_stencil_inplace
+[ 54%] Built target adjoint_sf_substeps
+[ 56%] Built target primal_debye3
+[ 57%] Built target primal_eos_dP
+[ 59%] Built target primal_burgers_steps
+[ 61%] Built target primal_eos_dP_water
+[ 63%] Built target primal_eos_dTdm
+[ 66%] Built target adjoint_roe_flux
+[ 67%] Built target primal_eos_dTdm_water
+[ 70%] Built target primal_eos_density
+[ 70%] Built target primal_eos_press
+[ 72%] Built target primal_eos_density_water
+[ 73%] Built target primal_eos_press_water
+[ 75%] Built target primal_evolve_step
+[ 77%] Built target primal_hydro_rhs_water
+[ 78%] Built target primal_integrate_layer
+[ 80%] Built target primal_hydro_rhs
+[ 82%] Built target primal_integrate_layer_water
+[ 83%] Built target primal_lorenz_rk4
+[ 85%] Built target primal_mode8_loglik
+[ 87%] Built target primal_piecewise_mix
+[ 90%] Built target primal_libor_pathwise
+[ 92%] Built target primal_rkf45_step
+[ 92%] Built target primal_rkf45_hnew
+[ 94%] Built target primal_roe_flux
+[ 97%] Built target primal_shot_residual_water
+[ 97%] Built target primal_shot_residual
+[100%] Built target primal_stencil_inplace
+
+$ adjoint_eos_density -tc='V1 finite difference: *'
+s point 3 component 2 x=3.5625 fd=-1.8522e-14 ad=-8.96446e-23 tangent rounding r=4.11975e-26
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.73827e-24 <= 1e-06 )
+  logged: V1 eos_density 11 Ice X guess point 4 component 0 x=6.47266e+12 fd=3.66894e-13 ad=3.66894e-13 tangent rounding r=1.29752e-26
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 eos_density 11 Ice X guess point 4 component 1 x=530.95 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.2348e-14 <= 1.02544e-06 )
+  logged: V1 eos_density 11 Ice X guess point 4 component 2 x=2.73566 fd=1.2348e-14 ad=-2.36404e-23 tangent rounding r=1.29247e-26
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.13454e-24 <= 1e-06 )
+  logged: V1 eos_density 11 Ice X guess point 5 component 0 x=5.96155e+12 fd=3.8021e-13 ad=3.8021e-13 tangent rounding r=1.00974e-28
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 eos_density 11 Ice X guess point 5 component 1 x=1378.51 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 6.17398e-15 <= 1e-06 )
+  logged: V1 eos_density 11 Ice X guess point 5 component 2 x=4.45481 fd=-6.17398e-15 ad=-8.50357e-31 tangent rounding r=1.00974e-28
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 5.21264e-24 <= 1e-06 )
+  logged: V1 eos_density 11 Ice X guess point 6 component 0 x=4.19217e+12 fd=4.4431e-13 ad=4.4431e-13 tangent rounding r=1.00974e-28
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 eos_density 11 Ice X guess point 6 component 1 x=784.942 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 4.06197e-28 <= 1e-06 )
+  logged: V1 eos_density 11 Ice X guess point 6 component 2 x=4.47125 fd=0 ad=-4.06197e-28 tangent rounding r=1.51461e-28
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 4.93355e-23 <= 1e-06 )
+  logged: V1 eos_density 11 Ice X guess point 7 component 0 x=1.69937e+12 fd=6.74506e-13 ad=6.74506e-13 tangent rounding r=2.54051e-25
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 eos_density 11 Ice X guess point 7 component 1 x=931.121 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 4.55747e-21 <= 1e-06 )
+  logged: V1 eos_density 11 Ice X guess point 7 component 2 x=3.05249 fd=0 ad=-4.55747e-21 tangent rounding r=2.58494e-25
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.2931e-21 <= 1e-06 )
+  logged: V1 eos_density 11 Ice X guess point 8 component 0 x=4.19081e+11 fd=1.29522e-12 ad=1.29522e-12 tangent rounding r=2.01948e-28
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 eos_density 11 Ice X guess point 8 component 1 x=471.096 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 2.69419e-33 <= 1e-06 )
+  logged: V1 eos_density 11 Ice X guess point 8 component 2 x=2.57652 fd=0 ad=2.69419e-33 tangent rounding r=5.04902e-29
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.20614e-23 <= 1e-06 )
+  logged: V1 eos_density 11 Ice X guess point 9 component 0 x=3e+12 fd=5.17363e-13 ad=5.17363e-13 tangent rounding r=2.92825e-27
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 eos_density 11 Ice X guess point 9 component 1 x=150 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:167: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.8522e-14 <= 1e-06 )
+  logged: V1 eos_density 11 Ice X guess point 9 component 2 x=4.3289 fd=-1.8522e-14 ad=-7.05127e-25 tangent rounding r=3.23117e-27
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:170: MESSAGE: V1 max rel err 1.8522e-14 (eos_density 11 Ice X guess, 10 points)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 804 | 804 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_eos_density -tc='V2 dot-product: *'
+ound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 eos_density 10 Ice VII hot guess point 8 <ybar,ydot>=-1.50534e-05 <xbar,xdot>=-1.50534e-05 tangent rounding d=4.23516e-20
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 2.71051e-20 (eos_density 10 Ice VII hot guess, condition factor 1)
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 eos_density 11 Ice X default point 0 <ybar,ydot>=1.23181e-13 <xbar,xdot>=1.23181e-13 tangent rounding d=1.00974e-28
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 eos_density 11 Ice X default point 1 <ybar,ydot>=2.3572e-13 <xbar,xdot>=2.3572e-13 tangent rounding d=1.00974e-28
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.52435e-29 <= 1e-12 )
+  logged: V2 eos_density 11 Ice X default point 2 <ybar,ydot>=-1.20624e-13 <xbar,xdot>=-1.20624e-13 tangent rounding d=7.57306e-29
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.26218e-29 <= 1e-12 )
+  logged: V2 eos_density 11 Ice X default point 3 <ybar,ydot>=-6.91145e-14 <xbar,xdot>=-6.91145e-14 tangent rounding d=2.52435e-29
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 eos_density 11 Ice X default point 4 <ybar,ydot>=1.50304e-13 <xbar,xdot>=1.50304e-13 tangent rounding d=5.04871e-29
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.26218e-29 <= 1e-12 )
+  logged: V2 eos_density 11 Ice X default point 5 <ybar,ydot>=3.08798e-14 <xbar,xdot>=3.08798e-14 tangent rounding d=1.89327e-29
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.52435e-29 <= 1e-12 )
+  logged: V2 eos_density 11 Ice X default point 6 <ybar,ydot>=1.11313e-13 <xbar,xdot>=1.11313e-13 tangent rounding d=1.00974e-28
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.04871e-29 <= 1e-12 )
+  logged: V2 eos_density 11 Ice X default point 7 <ybar,ydot>=-1.98798e-13 <xbar,xdot>=-1.98798e-13 tangent rounding d=5.04871e-29
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 eos_density 11 Ice X default point 8 <ybar,ydot>=-9.25706e-13 <xbar,xdot>=-9.25706e-13 tangent rounding d=4.03897e-28
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 5.04871e-29 (eos_density 11 Ice X default, condition factor 1)
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 6.31089e-30 <= 1e-12 )
+  logged: V2 eos_density 11 Ice X guess point 0 <ybar,ydot>=4.73897e-14 <xbar,xdot>=4.73897e-14 tangent rounding d=6.94198e-29
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.81718e-26 <= 1e-12 )
+  logged: V2 eos_density 11 Ice X guess point 1 <ybar,ydot>=5.19047e-13 <xbar,xdot>=5.19047e-13 tangent rounding d=1.28843e-25
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 eos_density 11 Ice X guess point 2 <ybar,ydot>=-2.88023e-13 <xbar,xdot>=-2.88023e-13 tangent rounding d=1.51461e-28
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.8812e-28 <= 1e-12 )
+  logged: V2 eos_density 11 Ice X guess point 3 <ybar,ydot>=-8.43991e-15 <xbar,xdot>=-8.43991e-15 tangent rounding d=1.00343e-27
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.17095e-27 <= 1e-12 )
+  logged: V2 eos_density 11 Ice X guess point 4 <ybar,ydot>=-2.66828e-13 <xbar,xdot>=-2.66828e-13 tangent rounding d=2.71621e-26
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.15544e-30 <= 1e-12 )
+  logged: V2 eos_density 11 Ice X guess point 5 <ybar,ydot>=1.71209e-14 <xbar,xdot>=1.71209e-14 tangent rounding d=1.16751e-28
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 eos_density 11 Ice X guess point 6 <ybar,ydot>=-2.27706e-13 <xbar,xdot>=-2.27706e-13 tangent rounding d=1.51461e-28
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 9.59255e-27 <= 1e-12 )
+  logged: V2 eos_density 11 Ice X guess point 7 <ybar,ydot>=4.68656e-13 <xbar,xdot>=4.68656e-13 tangent rounding d=1.31165e-25
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:209: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.89958e-27 <= 1e-12 )
+  logged: V2 eos_density 11 Ice X guess point 8 <ybar,ydot>=2.47079e-14 <xbar,xdot>=2.47079e-14 tangent rounding d=9.47264e-27
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:211: MESSAGE: V2 max abs err 2.81718e-26 (eos_density 11 Ice X guess, condition factor 1)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 267 | 267 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_eos_density -tc='V3 contract: *'
+ECK( true )
+  logged: V3 eos_density 11 Ice X guess point 6 ybar=-0.844541
+          y.v=5.03232 f(x)=5.03232
+          input 2
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 11 Ice X guess point 6 ybar=-0.844541
+          y.v=5.03232 f(x)=5.03232
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 11 Ice X guess point 6 ybar=-0.844541
+          y.v=5.03232 f(x)=5.03232
+          input 0 xbar1=-3.75238e-13 xbar2=-7.50477e-13
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 11 Ice X guess point 6 ybar=-0.844541
+          y.v=5.03232 f(x)=5.03232
+          input 1 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 11 Ice X guess point 6 ybar=-0.844541
+          y.v=5.03232 f(x)=5.03232
+          input 2 xbar1=3.04648e-28 xbar2=6.09296e-28
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:234: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 11 Ice X guess point 7 ybar=0.843653
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:238: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 11 Ice X guess point 7 ybar=0.843653
+          y.v=3.70222 f(x)=3.70222
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 11 Ice X guess point 7 ybar=0.843653
+          y.v=3.70222 f(x)=3.70222
+          input 0
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 11 Ice X guess point 7 ybar=0.843653
+          y.v=3.70222 f(x)=3.70222
+          input 1
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 11 Ice X guess point 7 ybar=0.843653
+          y.v=3.70222 f(x)=3.70222
+          input 2
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 11 Ice X guess point 7 ybar=0.843653
+          y.v=3.70222 f(x)=3.70222
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 11 Ice X guess point 7 ybar=0.843653
+          y.v=3.70222 f(x)=3.70222
+          input 0 xbar1=5.69049e-13 xbar2=1.1381e-12
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 11 Ice X guess point 7 ybar=0.843653
+          y.v=3.70222 f(x)=3.70222
+          input 1 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 11 Ice X guess point 7 ybar=0.843653
+          y.v=3.70222 f(x)=3.70222
+          input 2 xbar1=-3.84502e-21 xbar2=-7.69005e-21
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:234: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 11 Ice X guess point 8 ybar=-0.610268
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:238: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 11 Ice X guess point 8 ybar=-0.610268
+          y.v=2.78413 f(x)=2.78413
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 11 Ice X guess point 8 ybar=-0.610268
+          y.v=2.78413 f(x)=2.78413
+          input 0
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 11 Ice X guess point 8 ybar=-0.610268
+          y.v=2.78413 f(x)=2.78413
+          input 1
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:244: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 11 Ice X guess point 8 ybar=-0.610268
+          y.v=2.78413 f(x)=2.78413
+          input 2
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:252: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 11 Ice X guess point 8 ybar=-0.610268
+          y.v=2.78413 f(x)=2.78413
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 11 Ice X guess point 8 ybar=-0.610268
+          y.v=2.78413 f(x)=2.78413
+          input 0 xbar1=-6.71724e-13 xbar2=-1.34345e-12
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 11 Ice X guess point 8 ybar=-0.610268
+          y.v=2.78413 f(x)=2.78413
+          input 1 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:257: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 eos_density 11 Ice X guess point 8 ybar=-0.610268
+          y.v=2.78413 f(x)=2.78413
+          input 2 xbar1=1.50733e-22 xbar2=3.01466e-22
+
+/tmp/aad-study/C-eos_density-full-r0/tests/adjoint/verify.hpp:261: MESSAGE: V3 ok (eos_density 11 Ice X guess)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 2403 | 2403 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: hydro_rhs (adjoint not derived yet)
+PENDING: rkf45_step (adjoint not derived yet)
+PENDING: evolve_step (adjoint not derived yet)
+PENDING: integrate_layer (adjoint not derived yet)
+PENDING: shot_residual (adjoint not derived yet)
+STALE: eos_dTdm (forward changed since derivation)
+STALE (transitive): hydro_rhs
+STALE (transitive): rkf45_step
+STALE (transitive): evolve_step
+STALE (transitive): integrate_layer
+STALE (transitive): shot_residual

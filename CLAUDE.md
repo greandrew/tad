@@ -33,8 +33,10 @@ mirrored per the canonical forms (DESIGN.md §3–§5, `.claude/skills/aad-seman
 - API docs: `cmake --build build --target docs` → `build/docs/html/index.html`, warnings in `build/doxygen-warnings.txt` (target exists only if CMake found Doxygen)
 
 ## Conventions
-- C++20, `-Wall -Wextra -Werror`, headers only under `include/`, `AAD_HD` on every function.
-- No allocation, virtuals, exceptions, `thread_local`, or globals in `include/` or `src/`.
+- C++20, `-Wall -Wextra -Werror`, headers only under `include/`, `AAD_HD` on every function except
+  host-only ones (`AAD_HOST`, DESIGN.md R5).
+- No allocation, virtuals, exceptions, `thread_local`, or globals in `include/` or `src/`; the one
+  exception is a host-only adjoint's `std::deque` loop storage (R5).
 - Math via `aad::sin(...)` etc., never bare `std::` in forward or adjoint functions.
 - Tests use doctest (`tests/doctest.h`), one executable per adjoint, registered with ctest as `adjoint_<name>`.
 - Commits: `feat(core)`, `feat(math)`, `adj(<name>)`, `test(<name>)`, `fix`, `docs`, `agents`.

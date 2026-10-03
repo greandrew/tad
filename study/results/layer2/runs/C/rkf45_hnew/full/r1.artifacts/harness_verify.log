@@ -1,0 +1,393 @@
+$ cmake --build build -j
+[  4%] Built target adjoint_ba_reproj
+[  4%] Built target test_core
+[  6%] Built target test_math
+[ 12%] Built target adjoint_attenuate
+[ 13%] Built target adjoint_clamp_pow
+[ 13%] Built target adjoint_burgers_steps
+[ 17%] Built target adjoint_exponential_tail
+[ 17%] Built target adjoint_chain
+[ 20%] Built target adjoint_ba_weight
+[ 22%] Built target adjoint_f_example
+[ 25%] Built target adjoint_gmm_loglik
+[ 27%] Built target adjoint_gmm_beta
+[ 34%] Built target adjoint_llsq_term
+[ 34%] Built target adjoint_lambert_w
+[ 36%] Built target adjoint_lorenz_rk4
+[ 36%] Built target adjoint_lambert_w_host
+[ 40%] Built target adjoint_libor_pathwise
+[ 40%] Built target adjoint_gmm_log_wishart
+[ 43%] Built target adjoint_piecewise_mix
+[ 46%] Built target adjoint_ode_rk4_step
+[ 46%] Built target adjoint_poly
+[ 48%] Built target adjoint_rational
+[ 53%] Built target adjoint_roe_flux
+[ 53%] Built target adjoint_rkf45_hnew
+[ 55%] Built target adjoint_ring_fractions
+[ 57%] Built target adjoint_sf_substeps
+[ 61%] Built target primal_debye3
+[ 62%] Built target adjoint_stencil_inplace
+[ 65%] Built target primal_burgers_steps
+[ 66%] Built target primal_eos_dP_fd
+[ 68%] Built target primal_eos_press
+[ 71%] Built target primal_eos_density
+[ 75%] Built target primal_evolve_step
+[ 73%] Built target primal_eos_dTdm
+[ 77%] Built target primal_piecewise_mix
+[ 81%] Built target primal_libor_pathwise
+[ 82%] Built target primal_integrate_layer
+[ 84%] Built target primal_mode8_loglik
+[ 86%] Built target primal_rkf45_step
+[ 88%] Built target primal_hydro_rhs
+[ 91%] Built target primal_roe_flux
+[ 93%] Built target primal_rkf45_hnew
+[ 98%] Built target primal_stencil_inplace
+[ 98%] Built target primal_lorenz_rk4
+[100%] Built target primal_shot_residual
+
+$ adjoint_rkf45_hnew -tc='V1 finite difference: *'
+ponent 6 x=4.87406e-14 fd=0 ad=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 2.32414e-12 <= 1e-06 )
+  logged: V1 rkf45_hnew tiny state point 5 component 0 x=0.589871 fd=0.509292 ad=0.509292
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 rkf45_hnew tiny state point 5 component 1 x=9.78365e-07 fd=0 ad=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 rkf45_hnew tiny state point 5 component 2 x=-2.88924e-07 fd=0 ad=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 7.75299e-05 <= 0.323251 )
+  logged: V1 rkf45_hnew tiny state point 5 component 3 x=8.5872e-08 fd=323251 ad=323251
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 rkf45_hnew tiny state point 5 component 4 x=4.15409e-14 fd=0 ad=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 rkf45_hnew tiny state point 5 component 5 x=-3.17969e-14 fd=0 ad=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 29.5063 <= 1.87569e+06 )
+  logged: V1 rkf45_hnew tiny state point 5 component 6 x=3.20327e-14 fd=-1.87569e+12 ad=-1.87569e+12
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 4.60854e-13 <= 1e-06 )
+  logged: V1 rkf45_hnew tiny state point 6 component 0 x=0.297149 fd=0.52854 ad=0.52854
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 7.09764e-06 <= 0.0953976 )
+  logged: V1 rkf45_hnew tiny state point 6 component 1 x=2.29265e-07 fd=95397.6 ad=95397.6
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 rkf45_hnew tiny state point 6 component 2 x=-7.41561e-07 fd=0 ad=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 rkf45_hnew tiny state point 6 component 3 x=7.24946e-07 fd=0 ad=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 34.0256 <= 666371 )
+  logged: V1 rkf45_hnew tiny state point 6 component 4 x=4.71375e-14 fd=-6.66371e+11 ad=-6.66371e+11
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 rkf45_hnew tiny state point 6 component 5 x=-4.58886e-14 fd=0 ad=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 rkf45_hnew tiny state point 6 component 6 x=2.45917e-14 fd=0 ad=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 7.45959e-13 <= 1e-06 )
+  logged: V1 rkf45_hnew tiny state point 7 component 0 x=0.211932 fd=0.536846 ad=0.536846
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 rkf45_hnew tiny state point 7 component 1 x=2.62825e-07 fd=0 ad=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 6.17238e-06 <= 0.0742859 )
+  logged: V1 rkf45_hnew tiny state point 7 component 2 x=-2.06316e-07 fd=-74285.9 ad=-74285.9
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 rkf45_hnew tiny state point 7 component 3 x=5.9291e-07 fd=0 ad=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 rkf45_hnew tiny state point 7 component 4 x=4.39058e-14 fd=0 ad=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 18.7777 <= 560973 )
+  logged: V1 rkf45_hnew tiny state point 7 component 5 x=-4.05634e-14 fd=5.60973e+11 ad=5.60973e+11
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:115: SUCCESS: CHECK( err <= tol::v1_rel * std::max(1.0, std::fabs(fd)) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 rkf45_hnew tiny state point 7 component 6 x=4.19184e-14 fd=0 ad=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:118: MESSAGE: V1 max rel err 3.65857e-10 (rkf45_hnew tiny state, 8 points)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 434 | 434 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_rkf45_hnew -tc='V2 dot-product: *'
+  values: CHECK( 6.93889e-18 <= 1e-12 )
+  logged: V2 rkf45_hnew decrease clamped point 5 <ybar,ydot>=0.0503021 <xbar,xdot>=0.0503021
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 rkf45_hnew decrease clamped point 6 <ybar,ydot>=-0.0211492 <xbar,xdot>=-0.0211492
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 rkf45_hnew decrease clamped point 7 <ybar,ydot>=0.125044 <xbar,xdot>=0.125044
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 rkf45_hnew decrease clamped point 8 <ybar,ydot>=-0.0181967 <xbar,xdot>=-0.0181967
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:145: MESSAGE: V2 max abs err 2.77556e-17 (rkf45_hnew decrease clamped)
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 rkf45_hnew increase clamped point 0 <ybar,ydot>=-0.927832 <xbar,xdot>=-0.927832
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 rkf45_hnew increase clamped point 1 <ybar,ydot>=-0.0883989 <xbar,xdot>=-0.0883989
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1.74547e-12 )
+  logged: V2 rkf45_hnew increase clamped point 2 <ybar,ydot>=1.74547 <xbar,xdot>=1.74547
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 rkf45_hnew increase clamped point 3 <ybar,ydot>=-0.90926 <xbar,xdot>=-0.90926
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 2.49814e-12 )
+  logged: V2 rkf45_hnew increase clamped point 4 <ybar,ydot>=-2.49814 <xbar,xdot>=-2.49814
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 rkf45_hnew increase clamped point 5 <ybar,ydot>=-0.0874296 <xbar,xdot>=-0.0874296
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 rkf45_hnew increase clamped point 6 <ybar,ydot>=0.000325261 <xbar,xdot>=0.000325261
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1e-12 )
+  logged: V2 rkf45_hnew increase clamped point 7 <ybar,ydot>=-0.294947 <xbar,xdot>=-0.294947
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 2.20861e-12 )
+  logged: V2 rkf45_hnew increase clamped point 8 <ybar,ydot>=2.20861 <xbar,xdot>=2.20861
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:145: MESSAGE: V2 max abs err 0 (rkf45_hnew increase clamped)
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 1.1247 )
+  logged: V2 rkf45_hnew tiny state point 0 <ybar,ydot>=1.1247e+12 <xbar,xdot>=1.1247e+12
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 0.559972 )
+  logged: V2 rkf45_hnew tiny state point 1 <ybar,ydot>=5.59972e+11 <xbar,xdot>=5.59972e+11
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0.00012207 <= 0.378113 )
+  logged: V2 rkf45_hnew tiny state point 2 <ybar,ydot>=-3.78113e+11 <xbar,xdot>=-3.78113e+11
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 9.53674e-07 <= 0.00704896 )
+  logged: V2 rkf45_hnew tiny state point 3 <ybar,ydot>=7.04896e+09 <xbar,xdot>=7.04896e+09
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 3.05176e-05 <= 0.217726 )
+  logged: V2 rkf45_hnew tiny state point 4 <ybar,ydot>=2.17726e+11 <xbar,xdot>=2.17726e+11
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 3.05176e-05 <= 0.258791 )
+  logged: V2 rkf45_hnew tiny state point 5 <ybar,ydot>=-2.58791e+11 <xbar,xdot>=-2.58791e+11
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 6.10352e-05 <= 0.351983 )
+  logged: V2 rkf45_hnew tiny state point 6 <ybar,ydot>=-3.51983e+11 <xbar,xdot>=-3.51983e+11
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 0.0220645 )
+  logged: V2 rkf45_hnew tiny state point 7 <ybar,ydot>=2.20645e+10 <xbar,xdot>=2.20645e+10
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:143: SUCCESS: CHECK( err <= tol::v2_abs * scale ) is correct!
+  values: CHECK( 0 <= 0.0665997 )
+  logged: V2 rkf45_hnew tiny state point 8 <ybar,ydot>=6.65997e+10 <xbar,xdot>=6.65997e+10
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:145: MESSAGE: V2 max abs err 0.00012207 (rkf45_hnew tiny state)
+
+===============================================================================
+[doctest] test cases:  1 |  1 passed | 0 failed | 2 skipped
+[doctest] assertions: 63 | 63 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_rkf45_hnew -tc='V3 contract: *'
+992
+          y.v=0.113775 f(x)=0.113775
+          input 1 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew tiny state point 7 ybar=0.955992
+          y.v=0.113775 f(x)=0.113775
+          input 2 xbar1=-71016.8 xbar2=-142034
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew tiny state point 7 ybar=0.955992
+          y.v=0.113775 f(x)=0.113775
+          input 3 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew tiny state point 7 ybar=0.955992
+          y.v=0.113775 f(x)=0.113775
+          input 4 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew tiny state point 7 ybar=0.955992
+          y.v=0.113775 f(x)=0.113775
+          input 5 xbar1=5.36286e+11 xbar2=1.07257e+12
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew tiny state point 7 ybar=0.955992
+          y.v=0.113775 f(x)=0.113775
+          input 6 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:168: SUCCESS: CHECK( consumed ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew tiny state point 8 ybar=-0.811201
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:172: SUCCESS: CHECK( value_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew tiny state point 8 ybar=-0.811201
+          y.v=0.0411575 f(x)=0.0411575
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew tiny state point 8 ybar=-0.811201
+          y.v=0.0411575 f(x)=0.0411575
+          input 0
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew tiny state point 8 ybar=-0.811201
+          y.v=0.0411575 f(x)=0.0411575
+          input 1
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew tiny state point 8 ybar=-0.811201
+          y.v=0.0411575 f(x)=0.0411575
+          input 2
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew tiny state point 8 ybar=-0.811201
+          y.v=0.0411575 f(x)=0.0411575
+          input 3
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew tiny state point 8 ybar=-0.811201
+          y.v=0.0411575 f(x)=0.0411575
+          input 4
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew tiny state point 8 ybar=-0.811201
+          y.v=0.0411575 f(x)=0.0411575
+          input 5
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:178: SUCCESS: CHECK( input_unchanged ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew tiny state point 8 ybar=-0.811201
+          y.v=0.0411575 f(x)=0.0411575
+          input 6
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:186: SUCCESS: CHECK( consumed2 ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew tiny state point 8 ybar=-0.811201
+          y.v=0.0411575 f(x)=0.0411575
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew tiny state point 8 ybar=-0.811201
+          y.v=0.0411575 f(x)=0.0411575
+          input 0 xbar1=-0.33387 xbar2=-0.667739
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew tiny state point 8 ybar=-0.811201
+          y.v=0.0411575 f(x)=0.0411575
+          input 1 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew tiny state point 8 ybar=-0.811201
+          y.v=0.0411575 f(x)=0.0411575
+          input 2 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew tiny state point 8 ybar=-0.811201
+          y.v=0.0411575 f(x)=0.0411575
+          input 3 xbar1=-66773.9 xbar2=-133548
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew tiny state point 8 ybar=-0.811201
+          y.v=0.0411575 f(x)=0.0411575
+          input 4 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew tiny state point 8 ybar=-0.811201
+          y.v=0.0411575 f(x)=0.0411575
+          input 5 xbar1=0 xbar2=0
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:191: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 rkf45_hnew tiny state point 8 ybar=-0.811201
+          y.v=0.0411575 f(x)=0.0411575
+          input 6 xbar1=1.33548e+11 xbar2=2.67096e+11
+
+/tmp/aad-study/C-rkf45_hnew-full-r1/tests/adjoint/verify.hpp:195: MESSAGE: V3 ok (rkf45_hnew tiny state)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 1071 | 1071 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: debye3 (adjoint not derived yet)
+PENDING: eos_press (adjoint not derived yet)
+PENDING: eos_dP_fd (adjoint not derived yet)
+PENDING: eos_density (adjoint not derived yet)
+PENDING: eos_dTdm (adjoint not derived yet)
+PENDING: hydro_rhs (adjoint not derived yet)
+PENDING: rkf45_step (adjoint not derived yet)
+PENDING: evolve_step (adjoint not derived yet)
+PENDING: integrate_layer (adjoint not derived yet)
+PENDING: shot_residual (adjoint not derived yet)
+PENDING: mode8_loglik (adjoint not derived yet)
+registry OK

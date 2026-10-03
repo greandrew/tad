@@ -1,0 +1,363 @@
+$ cmake --build build -j
+[  2%] Built target test_core
+[  3%] Built target adjoint_attenuate
+[  5%] Built target adjoint_ba_reproj
+[  7%] Built target adjoint_burgers_steps
+[  9%] Built target adjoint_ba_weight
+[ 12%] Built target test_math
+[ 13%] Built target adjoint_chain
+[ 15%] Built target adjoint_debye3
+[ 19%] Built target adjoint_clamp_pow
+[ 19%] Built target adjoint_eos_dP
+[ 21%] Built target adjoint_eos_density
+[ 23%] Built target adjoint_exponential_tail
+[ 26%] Built target adjoint_eos_dTdm
+[ 27%] Built target adjoint_eos_press
+[ 28%] Built target adjoint_f_example
+[ 30%] Built target adjoint_gmm_log_wishart
+[ 32%] Built target adjoint_gmm_beta
+[ 34%] Built target adjoint_gmm_loglik
+[ 36%] Built target adjoint_lambert_w_host
+[ 38%] Built target adjoint_libor_pathwise
+[ 42%] Built target adjoint_lambert_w
+[ 42%] Built target adjoint_hydro_rhs
+[ 44%] Built target adjoint_llsq_term
+[ 45%] Built target adjoint_lorenz_rk4
+[ 49%] Built target adjoint_mode8_loglik
+[ 49%] Built target adjoint_ode_rk4_step
+[ 51%] Built target adjoint_piecewise_mix
+[ 55%] Built target adjoint_sf_substeps
+[ 55%] Built target adjoint_ring_fractions
+[ 57%] Built target adjoint_poly
+[ 59%] Built target adjoint_rkf45_hnew
+[ 61%] Built target adjoint_rational
+[ 63%] Built target adjoint_roe_flux
+[ 68%] Built target primal_eos_dP
+[ 68%] Built target primal_burgers_steps
+[ 68%] Built target adjoint_stencil_inplace
+[ 70%] Built target primal_eos_dTdm
+[ 73%] Built target primal_debye3
+[ 74%] Built target primal_eos_press
+[ 77%] Built target primal_evolve_step
+[ 78%] Built target primal_eos_density
+[ 80%] Built target primal_lorenz_rk4
+[ 86%] Built target primal_hydro_rhs
+[ 86%] Built target primal_integrate_layer
+[ 86%] Built target primal_mode8_loglik
+[ 88%] Built target primal_piecewise_mix
+[ 91%] Built target primal_roe_flux
+[ 91%] Built target primal_libor_pathwise
+[ 93%] Built target primal_shot_residual
+[ 95%] Built target primal_rkf45_hnew
+[ 98%] Built target primal_rkf45_step
+[100%] Built target primal_stencil_inplace
+
+$ adjoint_hydro_rhs -tc='V1 finite difference: *'
+_rhs-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 hydro_rhs 0 Fe hcp centre out point 8 output 8 component 1 x=0.5 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 hydro_rhs 0 Fe hcp centre out point 8 output 8 component 2 x=4.37636e+12 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 hydro_rhs 0 Fe hcp centre out point 8 output 8 component 3 x=608.932 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 hydro_rhs 0 Fe hcp centre out point 8 output 8 component 4 x=170 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 hydro_rhs 0 Fe hcp centre out point 8 output 8 component 5 x=14.7923 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 hydro_rhs 0 Fe hcp centre out point 8 output 8 component 6 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 hydro_rhs 0 Fe hcp centre out point 8 output 8 component 7 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 hydro_rhs 0 Fe hcp centre out point 8 output 8 component 8 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1e-06 )
+  logged: V1 hydro_rhs 0 Fe hcp centre out point 8 output 8 component 9 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 162643 )
+  logged: V1 hydro_rhs 0 Fe hcp centre out point 8 output 9 component 0 x=80 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.80714e+07 )
+  logged: V1 hydro_rhs 0 Fe hcp centre out point 8 output 9 component 1 x=0.5 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 1.94272e-11 <= 1.80714e-06 )
+  logged: V1 hydro_rhs 0 Fe hcp centre out point 8 output 9 component 2 x=4.37636e+12 fd=0.887959 ad=0.887959 tangent rounding r=8.53738e-09
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0.00778117 <= 4066.07 )
+  logged: V1 hydro_rhs 0 Fe hcp centre out point 8 output 9 component 3 x=608.932 fd=-6.50804e+07 ad=-6.50804e+07 tangent rounding r=1.49012e-08
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 81321.4 )
+  logged: V1 hydro_rhs 0 Fe hcp centre out point 8 output 9 component 4 x=170 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0.00393725 <= 813214 )
+  logged: V1 hydro_rhs 0 Fe hcp centre out point 8 output 9 component 5 x=14.7923 fd=0.00393725 ad=5.42391e-12 tangent rounding r=1.49012e-08
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.62643e+07 )
+  logged: V1 hydro_rhs 0 Fe hcp centre out point 8 output 9 component 6 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.62643e+07 )
+  logged: V1 hydro_rhs 0 Fe hcp centre out point 8 output 9 component 7 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.62643e+07 )
+  logged: V1 hydro_rhs 0 Fe hcp centre out point 8 output 9 component 8 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:348: SUCCESS: CHECK( err <= std::max(tol::v1_rel * ref, tol::v2_cond * r) ) is correct!
+  values: CHECK( 0 <= 1.62643e+07 )
+  logged: V1 hydro_rhs 0 Fe hcp centre out point 8 output 9 component 9 x=0 fd=0 ad=0 tangent rounding r=0
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:352: MESSAGE: V1 max rel err 3.37462e-09 (hydro_rhs 0 Fe hcp centre out, 9 points, 4 outputs)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 7200 | 7200 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_hydro_rhs -tc='V2 dot-product: *'
+SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 7.45058e-09 <= 4.21398e-05 )
+  logged: V2 hydro_rhs 0 Fe hcp centre in point 1 <ybar,ydot>=-4.21398e+07 <xbar,xdot>=-4.21398e+07 tangent rounding d=3.53612e-16
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 5.96046e-08 <= 0.000431345 )
+  logged: V2 hydro_rhs 0 Fe hcp centre in point 2 <ybar,ydot>=4.31345e+08 <xbar,xdot>=4.31345e+08 tangent rounding d=4.1455e-16
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.72529e-09 <= 2.25787e-05 )
+  logged: V2 hydro_rhs 0 Fe hcp centre in point 3 <ybar,ydot>=2.25787e+07 <xbar,xdot>=2.25787e+07 tangent rounding d=3.29982e-16
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.86265e-09 <= 1.16968e-05 )
+  logged: V2 hydro_rhs 0 Fe hcp centre in point 4 <ybar,ydot>=-1.16968e+07 <xbar,xdot>=-1.16968e+07 tangent rounding d=1.59244e-15
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.65661e-10 <= 2.04877e-06 )
+  logged: V2 hydro_rhs 0 Fe hcp centre in point 5 <ybar,ydot>=2.04877e+06 <xbar,xdot>=2.04877e+06 tangent rounding d=2.27289e-16
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 9.31323e-10 <= 5.33178e-06 )
+  logged: V2 hydro_rhs 0 Fe hcp centre in point 6 <ybar,ydot>=5.33178e+06 <xbar,xdot>=5.33178e+06 tangent rounding d=1.74674e-16
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.72529e-09 <= 1.74927e-05 )
+  logged: V2 hydro_rhs 0 Fe hcp centre in point 7 <ybar,ydot>=1.74927e+07 <xbar,xdot>=1.74927e+07 tangent rounding d=4.25925e-16
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 7.45058e-09 <= 4.98417e-05 )
+  logged: V2 hydro_rhs 0 Fe hcp centre in point 8 <ybar,ydot>=-4.98417e+07 <xbar,xdot>=-4.98417e+07 tangent rounding d=2.9897e-16
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 37.0496 )
+  logged: V2 hydro_rhs 0 Fe hcp centre in point 9 <ybar,ydot>=3.70496e+13 <xbar,xdot>=3.70496e+13 tangent rounding d=2.10866e-16
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 5.96046e-08 (hydro_rhs 0 Fe hcp centre in, condition factor 1)
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0 <= 5.27023e-06 )
+  logged: V2 hydro_rhs 0 Fe hcp centre out point 0 <ybar,ydot>=5.27023e+06 <xbar,xdot>=5.27023e+06 tangent rounding d=5.30142e-16
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 4.47035e-08 <= 9.17157e-05 )
+  logged: V2 hydro_rhs 0 Fe hcp centre out point 1 <ybar,ydot>=-9.17157e+07 <xbar,xdot>=-9.17157e+07 tangent rounding d=3.24943e-16
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 9.31323e-10 <= 6.91306e-06 )
+  logged: V2 hydro_rhs 0 Fe hcp centre out point 2 <ybar,ydot>=-6.91306e+06 <xbar,xdot>=-6.91306e+06 tangent rounding d=2.02079e-15
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.72529e-09 <= 7.43023e-06 )
+  logged: V2 hydro_rhs 0 Fe hcp centre out point 3 <ybar,ydot>=-7.43023e+06 <xbar,xdot>=-7.43023e+06 tangent rounding d=2.13082e-15
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 1.49012e-08 <= 0.000109463 )
+  logged: V2 hydro_rhs 0 Fe hcp centre out point 4 <ybar,ydot>=-1.09463e+08 <xbar,xdot>=-1.09463e+08 tangent rounding d=1.08903e-15
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 7.45058e-09 <= 3.1524e-05 )
+  logged: V2 hydro_rhs 0 Fe hcp centre out point 5 <ybar,ydot>=3.1524e+07 <xbar,xdot>=3.1524e+07 tangent rounding d=5.90866e-16
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.23517e-08 <= 3.89259e-05 )
+  logged: V2 hydro_rhs 0 Fe hcp centre out point 6 <ybar,ydot>=3.89259e+07 <xbar,xdot>=3.89259e+07 tangent rounding d=1.91404e-16
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 3.72529e-09 <= 2.26978e-05 )
+  logged: V2 hydro_rhs 0 Fe hcp centre out point 7 <ybar,ydot>=2.26978e+07 <xbar,xdot>=2.26978e+07 tangent rounding d=3.28251e-16
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 2.23517e-08 <= 4.51436e-05 )
+  logged: V2 hydro_rhs 0 Fe hcp centre out point 8 <ybar,ydot>=4.51436e+07 <xbar,xdot>=4.51436e+07 tangent rounding d=4.95125e-16
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:395: SUCCESS: CHECK( err <= bound * scale ) is correct!
+  values: CHECK( 0.0078125 <= 46.3947 )
+  logged: V2 hydro_rhs 0 Fe hcp centre out point 9 <ybar,ydot>=-4.63947e+13 <xbar,xdot>=-4.63947e+13 tangent rounding d=1.68392e-16
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:397: MESSAGE: V2 max abs err 0.0078125 (hydro_rhs 0 Fe hcp centre out, condition factor 1)
+
+===============================================================================
+[doctest] test cases:   1 |   1 passed | 0 failed | 2 skipped
+[doctest] assertions: 164 | 164 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ adjoint_hydro_rhs -tc='V3 contract: *'
+ubled ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 0 Fe hcp centre out point 8
+          slot 5 io=false xbar1=0 xbar2=0
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 0 Fe hcp centre out point 8
+          slot 6 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 0 Fe hcp centre out point 8
+          slot 7 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 0 Fe hcp centre out point 8
+          slot 8 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 0 Fe hcp centre out point 8
+          slot 9 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 0 Fe hcp centre out point 9
+          slot 0 io=false .v=80 expected=80
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 0 Fe hcp centre out point 9
+          slot 1 io=false .v=1 expected=1
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 0 Fe hcp centre out point 9
+          slot 2 io=false .v=7.43269e+12 expected=7.43269e+12
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 0 Fe hcp centre out point 9
+          slot 3 io=false .v=707.08 expected=707.08
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 0 Fe hcp centre out point 9
+          slot 4 io=false .v=170 expected=170
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 0 Fe hcp centre out point 9
+          slot 5 io=false .v=16.8829 expected=16.8829
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 0 Fe hcp centre out point 9
+          slot 6 io=true .v=-4.82146 expected=-4.82146
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 0 Fe hcp centre out point 9
+          slot 7 io=true .v=513.226 expected=513.226
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 0 Fe hcp centre out point 9
+          slot 8 io=true .v=1.61863e+13 expected=1.61863e+13
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:429: SUCCESS: CHECK( slot_ok ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 0 Fe hcp centre out point 9
+          slot 9 io=true .v=1.85828e+13 expected=1.85828e+13
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 0 Fe hcp centre out point 9
+          slot 0 io=false xbar1=1.21289e+11 xbar2=2.42578e+11
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 0 Fe hcp centre out point 9
+          slot 1 io=false xbar1=4.36641e+13 xbar2=8.73282e+13
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 0 Fe hcp centre out point 9
+          slot 2 io=false xbar1=1.00247 xbar2=2.00495
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 0 Fe hcp centre out point 9
+          slot 3 io=false xbar1=-1.54805e+10 xbar2=-3.09611e+10
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 0 Fe hcp centre out point 9
+          slot 4 io=false xbar1=-1.21289e+11 xbar2=-2.42578e+11
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 0 Fe hcp centre out point 9
+          slot 5 io=false xbar1=-2.84906e-08 xbar2=-5.69811e-08
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 0 Fe hcp centre out point 9
+          slot 6 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 0 Fe hcp centre out point 9
+          slot 7 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 0 Fe hcp centre out point 9
+          slot 8 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:439: SUCCESS: CHECK( doubled ) is correct!
+  values: CHECK( true )
+  logged: V3 hydro_rhs 0 Fe hcp centre out point 9
+          slot 9 io=true xbar1=0 xbar2=0
+
+/tmp/aad-study/C-hydro_rhs-full-r2/tests/adjoint/verify.hpp:443: MESSAGE: V3 ok (hydro_rhs 0 Fe hcp centre out)
+
+===============================================================================
+[doctest] test cases:    1 |    1 passed | 0 failed | 2 skipped
+[doctest] assertions: 3280 | 3280 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+$ python3 tools/check_stale.py
+PENDING: rkf45_step (adjoint not derived yet)
+PENDING: evolve_step (adjoint not derived yet)
+PENDING: integrate_layer (adjoint not derived yet)
+PENDING: shot_residual (adjoint not derived yet)
+registry OK

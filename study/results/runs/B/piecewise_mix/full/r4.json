@@ -24,24 +24,24 @@
       "claude-opus-5-5"
     ],
     "effort": "high",
-    "claude_code_version": "2.1.282 (Claude Code)",
+    "claude_code_version": "2.1.283 (Claude Code)",
     "fallbacks": [],
     "pin_ok": true
   },
-  "git_commit": "751fc6e7c6605f753b6da3a7144b156d3c4c44cc",
+  "git_commit": "418a9a1744fd48a78c2623bbf5f233ad96876630",
   "git_dirty": false,
-  "start_time": "2026-09-26T00:12:30Z",
-  "end_time": "2026-09-26T00:16:04Z",
-  "wall_seconds": 214.408,
-  "agent_seconds": 192.818,
+  "start_time": "2026-09-28T13:35:16Z",
+  "end_time": "2026-09-28T13:39:18Z",
+  "wall_seconds": 241.38,
+  "agent_seconds": 200.045,
   "tokens": {
-    "input": 48,
-    "cache_creation": 100435,
-    "cache_read": 916733,
-    "input_total": 1017216,
-    "output": 19457
+    "input": 52,
+    "cache_creation": 90613,
+    "cache_read": 815321,
+    "input_total": 905986,
+    "output": 18685
   },
-  "cost_usd": 1.197611,
+  "cost_usd": 1.096354,
   "writer_attempts": 1,
   "reviewer_verdicts": [
     "APPROVE"
@@ -50,17 +50,17 @@
     "R1": 0,
     "R2": 0,
     "R3": 0,
-    "R4": 1,
+    "R4": 0,
     "R5": 0,
     "R6": 0,
     "R7": 0,
     "R8": 0,
     "R9": 0,
-    "format": 1,
+    "format": 0,
     "other": 0
   },
-  "v1_max_rel_err": 2.0658e-10,
-  "v2_max_abs_err": 4.44089e-16,
+  "v1_max_rel_err": 3.35575e-10,
+  "v2_max_abs_err": 2.22045e-16,
   "v1_pass": true,
   "v2_pass": true,
   "v3_pass": true,
@@ -73,8 +73,6 @@
     "settings_file": "/home/andrew/GitHub/tad/study/results/runs/B/piecewise_mix/full/r4.artifacts/settings.study.json",
     "denied": [
       "Read(//home/andrew/GitHub/tad/**)",
-      "Read(//home/andrew/GitHub/L-Galaxies-AD/**)",
-      "Read(//home/andrew/GitHub/LGalaxies2020_PublicRepository/**)",
       "Read(//home/andrew/GitHub/CppADCodeGen/**)",
       "Read(//home/andrew/GitHub/cppad.git/**)",
       "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
@@ -82,6 +80,7 @@
       "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
       "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
       "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/Downloads/Magrathea/**)",
       "Read(//home/andrew/.claude/projects/**)",
       "Read(./study/**)",
       "WebFetch",
@@ -95,7 +94,10 @@
       "Bash(scp:*)"
     ],
     "removed_from_snapshot": [
-      "study (study harness and earlier run artefacts)"
+      "study (study harness and earlier run artefacts)",
+      "src/adjoint/piecewise_mix_adj.hpp (target adjoint)",
+      "tests/adjoint/test_piecewise_mix.cpp (target test)",
+      "tests/cuda/test_device_tierB.cu (mentions piecewise_mix_adj)"
     ],
     "leak_check_ok": true,
     "violations": [],
@@ -108,30 +110,30 @@
     "run_dir": "/tmp/aad-study/B-piecewise_mix-full-r4",
     "host": "andrew-X399-AORUS-PRO",
     "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-B-piecewise-mix-full-r4",
-    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.282-linux-x64/resources/native-binary/claude",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.283-linux-x64/resources/native-binary/claude",
     "variant_file": "study/variants/full.json",
     "artifacts_dir": "study/results/runs/B/piecewise_mix/full/r4.artifacts",
-    "adjoint_sha256": "7d87b54a5808cb0690ca1262c29ffb9c3ca5751e6ad0c9264cf8e297cf119fe4"
+    "adjoint_sha256": "b5411d601f82eab3c3e82fa28b73da437b4adb3f26ef53ca8f12316e704b1fd2"
   },
   "steps": [
     {
-      "session_id": "dceff329-309c-4d3d-b4a8-07d937fbfc5e",
-      "start_time": "2026-09-26T00:12:51Z",
-      "end_time": "2026-09-26T00:14:43Z",
-      "duration_ms": 111896,
+      "session_id": "4c3a87b3-6094-4c8e-ab9b-1207223cde7d",
+      "start_time": "2026-09-28T13:35:57Z",
+      "end_time": "2026-09-28T13:37:41Z",
+      "duration_ms": 104311,
       "num_turns": 0,
       "is_error": false,
       "subtype": "success",
-      "cost_usd": 0.6587825999999999,
+      "cost_usd": 0.5848061999999998,
       "tokens": {
-        "input": 30,
-        "cache_creation": 59516,
-        "cache_read": 711013,
-        "output": 10944,
-        "input_total": 770559
+        "input": 26,
+        "cache_creation": 55174,
+        "cache_read": 533261,
+        "output": 10109,
+        "input_total": 588461
       },
       "exit_code": 0,
-      "permission_denials": 3,
+      "permission_denials": 2,
       "subagents": 1,
       "model": "claude-opus-5-5",
       "models_refused": [],
@@ -151,30 +153,30 @@
         "input_total": 0
       },
       "writer_claimed": {
-        "v1_max_rel_err": 2.0658e-10,
-        "v2_max_abs_err": 4.44089e-16,
+        "v1_max_rel_err": 3.35575e-10,
+        "v2_max_abs_err": 2.22045e-16,
         "v3": "ok",
         "status": "review"
       }
     },
     {
-      "session_id": "81449da6-f82e-4d19-a7d7-7e0ee3494dc0",
-      "start_time": "2026-09-26T00:14:43Z",
-      "end_time": "2026-09-26T00:16:04Z",
-      "duration_ms": 80922,
-      "num_turns": 14,
+      "session_id": "7cb18f0d-a58f-4d3b-ae37-5fdcd3ecf5ce",
+      "start_time": "2026-09-28T13:37:41Z",
+      "end_time": "2026-09-28T13:39:17Z",
+      "duration_ms": 95734,
+      "num_turns": 16,
       "is_error": false,
       "subtype": "success",
-      "cost_usd": 0.5388280000000001,
+      "cost_usd": 0.5115480000000001,
       "tokens": {
-        "input": 18,
-        "cache_creation": 40919,
-        "cache_read": 205720,
-        "output": 8513,
-        "input_total": 246657
+        "input": 26,
+        "cache_creation": 35439,
+        "cache_read": 282060,
+        "output": 8576,
+        "input_total": 317525
       },
       "exit_code": 0,
-      "permission_denials": 1,
+      "permission_denials": 2,
       "subagents": 0,
       "model": "claude-opus-5-5",
       "models_refused": [],
@@ -187,11 +189,11 @@
       ],
       "pin_ok": true,
       "tokens_result_json": {
-        "input": 18,
-        "cache_creation": 40919,
-        "cache_read": 205720,
-        "output": 8513,
-        "input_total": 246657
+        "input": 26,
+        "cache_creation": 35439,
+        "cache_read": 282060,
+        "output": 8576,
+        "input_total": 317525
       },
       "verdict": "APPROVE",
       "rules": {
@@ -205,23 +207,21 @@
         "R8": "ok",
         "R9": "ok"
       },
-      "findings": [
-        "1. Format finding (does not block approval) \u2014 src/adjoint/piecewise_mix_adj.hpp:7, TBR line format. The items for b1, b2 and b3 name the inputs they are computed from (recorded once from x.v, y.v (R4), \u2026 y.v, z.v \u2026). The TBR line should name only locals and external state, and the commas inside an item read like extra items. Fix: shorten them to b1 (stmt 6) recorded (R4), and the same for b2 and b3. The ARGS line (line 8) follows the format."
-      ],
+      "findings": [],
       "rule_findings": {
         "R1": 0,
         "R2": 0,
         "R3": 0,
-        "R4": 1,
+        "R4": 0,
         "R5": 0,
         "R6": 0,
         "R7": 0,
         "R8": 0,
         "R9": 0,
-        "format": 1,
+        "format": 0,
         "other": 0
       }
     }
   ],
-  "notes": "adjoints.toml mentions piecewise_mix_adj (allowed: documentation); src/forward/tierB/piecewise_mix.hpp names piecewise_mix_adj in comments only (forward documentation, kept); snapshot prebuilt in 20s before the first session; writer round 1 Judgement calls:"
+  "notes": "adjoints.toml mentions piecewise_mix_adj (allowed: documentation); src/forward/tierB/piecewise_mix.hpp names piecewise_mix_adj in comments only (forward documentation, kept); snapshot prebuilt in 40s before the first session; writer round 1 Judgement calls:"
 }

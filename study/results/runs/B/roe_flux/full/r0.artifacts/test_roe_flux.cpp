@@ -8,47 +8,50 @@
 
 #include <type_traits>
 
-// roe_flux(qL[3], qR[3], F[3]): six differentiated inputs (rho, u, p left and right) and three pure output
-// slots. The `_io` drivers take a flat argument list: arguments 0-2 are qL, 3-5 qR, 6-8 the F slots (io mask
-// true); the lambdas pack them into C arrays for the call and unpack afterwards. The F slots are written once
-// and never read, so their pre-state is ignored (domain [0, 1] is arbitrary) and their adjoint on exit is 0.
-// Domain: rho, p in [0.2, 2] (sqrt(rho) and the Roe sound speed ct stay real and >= 0.37), u in [-1.5, 1.5].
-// Branches and kinks: b1 flips at |ut - ct| = delta, b2 at |ut + ct| = delta (delta = 0.2 ct; the Harten
-// fix is C1 there but not C2), and s2 = |ut| has a kink at ut = 0. For equal states rho = p = 1, ct = sqrt(1.4)
-// and delta = 0.2366 whatever u, so the hand points below place each predicate analytically:
-// u = +-1.2 puts one acoustic wave inside the Harten arm (|l| ~ 0.02, margin ~ 0.2 >> 10h ~ 1e-4);
-// rho ~ 2, p ~ 0.2 (ct ~ 0.37) with |u| ~ 1 makes the flow supersonic (then arm with l1 > 0, or l3 < 0);
-// u = +-1e-3 keeps ut ~ 100h from the |l2| kink on each side (h = 6.06e-6 * 1.5 = 9.1e-6 for u).
-// On-flip points go in V2/V3 only: ut = 0 exactly (Sod shock tube, equal u = 0), and u = +-0.8 sqrt(1.4),
-// +-1.2 sqrt(1.4) with rho = p = 1, which put |l1| or |l3| on delta up to rounding.
+// roe_flux(qL[3], qR[3], F[3]): six differentiated inputs and three pure output slots. The `_io` drivers take a
+// flat argument list: arguments 0-2 are qL = (rho, u, p) left, 3-5 qR right, 6-8 the F slots (io mask true); the
+// lambdas pack them into C arrays for the call and unpack afterwards. The F slots are written once and never read,
+// so their pre-state is ignored (domain [0, 1] is arbitrary) and their adjoint on exit is 0 whatever the seed.
+// Domain: rho, p in [0.1, 2] (sqrt and the divisions by rho need rho > 0; Roe ct^2 > 0 needs p > 0), u in
+// [-1.5, 1.5], which reaches past the Roe sound speed (ct = sqrt(1.4 p / rho) for a uniform state) so both arms of
+// both Harten branches occur. Kinks: b1 flips at |l1| == delta, b2 at |l3| == delta, abs(l1)/abs(l3) at l = 0
+// (inside the fix arm, not a kink of s1/s3 there), s2 = |ut| at ut == 0. V1 step h_i = eps^(1/3) * max(|x_i|, D_i)
+// with D = 2 (rho, p) or 1.5 (u): h <= 1.2e-5, 10h <= 1.2e-4. Every random point and every V1 hand point keeps
+// b1, b2 and sign(ut) unchanged under a +-10h perturbation of each input (checked when the points were chosen).
+// V1 hand points: uniform states in the abs arm (u = 0.9) and in the wave-1 fix arm (u = 1.0: |l1| = 0.183 <
+// delta = 0.237); non-uniform wave-1 and wave-3 fix arms; ut = 2.9e-3 near the contact kink; a Sod-like jump with
+// small velocity; supersonic flow (l1 > delta); strong density/pressure jump. V2/V3 points sit on the kinks:
+// ut == 0 exactly (uniform at rest, Sod tube at rest), and uniform states with u = 0.8 ct, 1.2 ct, -0.8 ct
+// (|l1| == delta or |l3| == delta up to rounding), plus the V1 hand points.
 static const aad::verify::io_spec<9> roe_flux_spec{
     "roe_flux",
     {false, false, false, false, false, false, true, true, true},
-    {{0.2, 2.0}, {-1.5, 1.5}, {0.2, 2.0}, {0.2, 2.0}, {-1.5, 1.5}, {0.2, 2.0}, {0.0, 1.0}, {0.0, 1.0}, {0.0, 1.0}},
+    {{0.1, 2.0}, {-1.5, 1.5}, {0.1, 2.0}, {0.1, 2.0}, {-1.5, 1.5}, {0.1, 2.0}, {0.0, 1.0}, {0.0, 1.0}, {0.0, 1.0}},
     {   // V1 extra points (qL[0..2], qR[0..2], F[0..2] ignored)
-        {1.0, 1.2, 1.0, 1.1, 1.2, 0.9, 0, 0, 0},       // l1 in the Harten arm (b1 false), l3 then arm
-        {1.0, -1.2, 1.0, 1.1, -1.2, 0.9, 0, 0, 0},     // l3 in the Harten arm (b2 false), l1 then arm
-        {2.0, 1.0, 0.2, 1.8, 0.9, 0.25, 0, 0, 0},      // supersonic right-moving: l1 > delta (then arm, l1 > 0)
-        {2.0, -1.0, 0.2, 1.8, -0.9, 0.25, 0, 0, 0},    // supersonic left-moving: l3 < -delta (then arm, l3 < 0)
-        {1.0, 1e-3, 1.0, 1.2, 1e-3, 0.9, 0, 0, 0},     // ut = +1e-3, right of the |l2| kink
-        {1.0, -1e-3, 1.0, 1.2, -1e-3, 0.9, 0, 0, 0},   // ut = -1e-3, left of the |l2| kink
-        {0.3, 0.5, 1.8, 1.9, -0.4, 0.3, 0, 0, 0},      // strong jumps in all three variables
+        {1.0, 0.9, 1.0, 1.0, 0.9, 1.0, 0, 0, 0},          // uniform, b1 abs arm
+        {1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0, 0, 0},          // uniform, b1 fix arm
+        {1.0, 1.1, 1.0, 0.8, 1.2, 0.9, 0, 0, 0},          // non-uniform, b1 fix arm
+        {1.0, -1.0, 1.0, 1.2, -1.1, 1.1, 0, 0, 0},        // non-uniform, b2 fix arm
+        {1.0, 0.01, 1.2, 0.8, -0.005, 0.9, 0, 0, 0},      // ut small positive, near the |ut| kink
+        {1.0, 0.05, 1.0, 0.125, 0.05, 0.1, 0, 0, 0},      // Sod-like jump, small velocity
+        {0.3, 1.4, 0.2, 0.5, 1.3, 0.4, 0, 0, 0},          // supersonic: l1 > delta
+        {1.5, -0.3, 1.8, 0.2, 0.4, 0.15, 0, 0, 0},        // strong density/pressure jump
     },
     {   // V2/V3 extra points
-        {1.0, 0.0, 1.0, 0.125, 0.0, 0.1, 0, 0, 0},     // Sod shock tube: ut = 0 exactly, on the |l2| kink
-        {1.0, 0.9465727652959386, 1.0, 1.0, 0.9465727652959386, 1.0, 0, 0, 0},     // l1 = -delta (flip of b1)
-        {1.0, 1.4198591479439078, 1.0, 1.0, 1.4198591479439078, 1.0, 0, 0, 0},     // l1 = +delta (flip of b1)
-        {1.0, -0.9465727652959386, 1.0, 1.0, -0.9465727652959386, 1.0, 0, 0, 0},   // l3 = +delta (flip of b2)
-        {1.0, -1.4198591479439078, 1.0, 1.0, -1.4198591479439078, 1.0, 0, 0, 0},   // l3 = -delta (flip of b2)
-        {1.0, 1.2, 1.0, 1.1, 1.2, 0.9, 0, 0, 0},
-        {1.0, -1.2, 1.0, 1.1, -1.2, 0.9, 0, 0, 0},
-        {2.0, 1.0, 0.2, 1.8, 0.9, 0.25, 0, 0, 0},
-        {2.0, -1.0, 0.2, 1.8, -0.9, 0.25, 0, 0, 0},
-        {0.3, 0.5, 1.8, 1.9, -0.4, 0.3, 0, 0, 0},
+        {1.0, 0.0, 1.0, 1.0, 0.0, 1.0, 0, 0, 0},                                    // at rest: ut == 0 exactly
+        {1.0, 0.0, 1.0, 0.125, 0.0, 0.1, 0, 0, 0},                                  // Sod tube: ut == 0 exactly
+        {1.0, 0.9465727652959385, 1.0, 1.0, 0.9465727652959385, 1.0, 0, 0, 0},      // u = 0.8 sqrt(1.4): |l1| == delta
+        {1.0, 1.4198591479439077, 1.0, 1.0, 1.4198591479439077, 1.0, 0, 0, 0},      // u = 1.2 sqrt(1.4): l1 == delta
+        {1.0, -0.9465727652959385, 1.0, 1.0, -0.9465727652959385, 1.0, 0, 0, 0},    // u = -0.8 sqrt(1.4): |l3| == delta
+        {1.0, 0.9, 1.0, 1.0, 0.9, 1.0, 0, 0, 0},
+        {1.0, 1.1, 1.0, 0.8, 1.2, 0.9, 0, 0, 0},
+        {1.0, -1.0, 1.0, 1.2, -1.1, 1.1, 0, 0, 0},
+        {1.0, 0.05, 1.0, 0.125, 0.05, 0.1, 0, 0, 0},
+        {1.5, -0.3, 1.8, 0.2, 0.4, 0.15, 0, 0, 0},
     },
 };
 
-// Forward on double / dual<double>: pack the 9 flat slots into the array parameters, call, unpack F.
+// Forward on double / dual<double> / long double: pack the 9 flat slots into the array parameters, call, unpack F.
 static constexpr auto roe_flux_flat = [](auto& a0, auto&... rest) {
     static_assert(sizeof...(rest) == 8);
     using S = std::remove_reference_t<decltype(a0)>;

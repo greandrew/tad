@@ -1,43 +1,36 @@
 ## Review: burgers_steps_adj — APPROVE
 
-I recommend approving: the adjoint follows every rule and all tests pass. There are no findings, only two minor notes below.
+**Independent SSA/TBR agree:** yes. Before reading the adjoint, I worked out the SSA myself from the forward: `u` stored per step as `U[N+1][M]`, fluxes as `F[N][M]`, the upwind predicate as recorded bools `b[N][M]` from `.v`, and the running sum as `Js[M+1]`. The wave speed `a` is only used in the predicate, so it is a plain `T` and is not differentiated. There is no external state and `u0` is private. No math-library functions are used (only `+ − *` and `>=`), so there are no `partials.md` rows to check. The one kink is `a = ½(u_i + u_{i+1}) = 0` at each interface and each step. The adjoint matches all of this.
 
-**Independent SSA/TBR agree:** yes, with one difference. I expected the sum `J` to start from a stored zero (`js[0] = T(0)`). The adjoint instead starts it from the first term, `js[0] = u[N][0]*u[N][0]`. That gives the same value exactly (`0 + x² == x²`, and x² is never −0). It avoids storing a constant in an `ad<T>`, which fits R7, and the reverse sweep mirrors it exactly. Everything else matches what I wrote down before reading the adjoint:
-- the state `u[N+1][M]` is stored per step;
-- `F[N][M]` is stored per step;
-- `b[N][M]` records each branch decision from `.v`, and the wave speed `a` is never an `ad<T>`;
-- no external state is written, so no snapshots are needed;
-- ARGS is `u0 private`, and the return output `J` is correctly left off;
-- the only math is `+ - *`, so no partials.md rows or domain notes apply.
+**Rules:** R1 ok R2 ok R3 ok R4 ok R5 ok R6 n/a R7 ok R8 ok R9 ok (`shared = []`; no wrapping, atomics or `#if`)
 
-**Rules:** R1 ok · R2 ok · R3 ok · R4 ok · R5 ok · R6 n/a · R7 ok · R8 ok · R9 ok (the registry lists no `shared` arguments and nothing is wrapped).
-- **Body shape:** the body is exactly the TBR/ARGS lines followed by the forward and reverse sweep markers.
-- **R3:** each reverse statement repeats its forward text exactly (lines 19↔40, 23↔37, 25↔35, 27↔33, 28↔32, 29↔31). Within each step, the update loop is undone before the flux loop, and all loops run backwards.
-- **R4:** the reverse sweep uses the recorded `b[n][i]` and never re-evaluates the predicate.
-- **R8:** the only value copies are `+u0[i]` and `+js[M-1]`; there are no bare `ad<T>` copies.
-- **Signature:** `<int N, int M, class T>`, `ad<T> (&u0)[M]`, trailing `ad<T>& J`. This matches DESIGN.md §4.
-- **Format:** exactly two lines, `// TBR:` and `// ARGS:`, both in the normative format.
+- **Structure:** the body is exactly the TBR/ARGS block, then `// ---- forward sweep ----` (lines 14–43), then `// ---- reverse sweep ----` (lines 44–66), with nothing else.
+- **Signature (§4):** `burgers_steps_adj<N,M,T>(ad<T> (&u0)[M], ad<T>& out)` with `AAD_HD`, which matches the forward. The return value becomes the trailing output.
+- **R3 (mirror):** the reverse sweep runs `out`, then `Js` from `M-1…0`, then `Js[0]`, then steps `N-1…0`. Within each step it undoes the update loop before the flux loop, both reversed, and uses the same recorded `b[n][i]`. Finally it undoes the `U[0][i] = +u0[i]` copies. Every mirrored statement has the same expression text as its forward counterpart.
+- **R4:** `b` uses `T(0.5)*(U[n][i].v + U[n][ip].v) >= T(0)`, which matches the forward's rounding, and the predicate is never re-evaluated.
+- **R8:** grepping for `= name;` and `= name[` found only expression right-hand sides. Value copies are written `+u0[i]` and `+Js[M]`.
+- **Format:** there are exactly two comment lines. The TBR line names only locals, and the ARGS line reads `u0 private` and correctly leaves out `out`.
 
-**Test file:** it includes `verify.hpp` and sets no tolerance of its own. The random domains are [0.2, 0.9] and [−0.9, −0.2]. Within these the upwind scheme stays in range and |a| ≥ 0.2 at every step, which also respects the stability limit |u| ≤ 1.
-- **V1 points in both branches:** a mixed-sign point and its mirror image, plus period-2 data that takes the `a ≥ 0` branch with a negative `u_i` and the `a < 0` branch with a positive `u_{i+1}`. I hand-checked step 0 and step 1 of the mixed-sign point; the smallest |a| is 0.1 and then 0.075, far above 10h ≈ 5.5e-5.
-- **V2/V3 points on the kink:** points with `a == 0` exactly at every interface, one with it at a single interface, and all zeros.
-- **Periodic index overlap:** M = 2 (neighbour indices `ip == im`) and M = 1 (`i == ip == im`). The indices are not parameters, so these cases cover it.
+**Tests (run by me with `ctest -R burgers_steps`):**
 
-**Tests (as run by me, host build):**
-| Case | V1 max rel err | V2 max abs err | V3 |
-|---|---|---|---|
-| N=5 M=6 positive | 2.2e-10 | 4.4e-16 | ok |
-| N=5 M=6 negative | 1.6e-10 | 1.4e-16 | ok |
-| N=3 M=2 positive | 7.9e-11 | 2.8e-16 | ok |
-| N=3 M=2 negative | 1.6e-11 | 2.2e-16 | ok |
-| N=2 M=1 | 3.3e-12 | 2.8e-17 | ok |
+| Check | N4 M6 right-moving | N4 M6 left-moving | N2 M4 | N1 M1 |
+|---|---|---|---|---|
+| V1 max rel err | 2.5e-11 | 2.4e-11 | 3.2e-11 | 2.0e-15 |
+| V2 max abs err | 3.3e-16 | 2.2e-16 | 4.4e-16 | 5.6e-17 |
+| V3 | ok | ok | ok | ok |
 
-All 729 assertions pass, and `check_stale.py` reports the registry OK with burgers_steps not stale. I did not run V4 (the device tests) because there is no CUDA tree.
+- 640/640 assertions pass, and the primal test also passes.
+- The test includes `verify.hpp` and sets no tolerance of its own.
+- Both branches are covered: the right and left domains each force one branch everywhere. By hand I checked the two mixed V1 points: both take both branches at every step. Their minimum `|a|` is 0.0765 and 0.065, as the test comments claim, which is far more than 10h (about 6e-6).
+- The exact-tie points `{±0.5}` and the stationary shock are in V2/V3 only, which is correct because V1 can't be run on a kink.
+- N1 M1 covers the periodic index-aliasing case (`ip == im == i`).
 
-**Could not check:** comparing `verify.hpp` against other study copies was blocked by the permission system, so I could not prove it is byte-for-byte unmodified. The tolerances in it match DESIGN.md §9 (1e-6, 1e-12, 1e-14, 1e-14), and the test uses them without overrides.
+**Findings:** none.
 
-**Findings:** none. Two notes that don't block approval:
-1. `src/adjoint/burgers_steps_adj.hpp:16`: `F[N][M]` is a zero-size array when N = 0, so the adjoint only compiles for N ≥ 1, while the forward function accepts N = 0. The header comment (line 5) documents this; no current use has N = 0.
-2. `src/adjoint/burgers_steps_adj.hpp:11`: the TBR item "u[0][i] value copy of u0[i]" mentions the input `u0`, but only to say where the local came from. It does not list `u0` as a TBR item, so I don't count it as a format finding.
+**Not checked:** two Bash commands were denied because they needed approval that this session can't give:
+- A small Python script to simulate the hand points. I did the arithmetic by hand instead; the numbers above come from that.
+- A combined configure/build/test command. Running the build and `ctest` as separate plain commands worked; the build was already up to date, so no files were recompiled.
 
-**Summary for reviewer_notes:** Independent SSA/TBR agree (u, F, b stored per step; J sum starts from the first term); R1–R9 and TBR/ARGS format ok; V1 ≤ 2.3e-10, V2 ≤ 4.5e-16, V3 ok across M=6/2/1 including a == 0 tie points; N ≥ 1 required (documented).
+I also couldn't confirm that `verify.hpp` is unmodified: the directory is not a git repo, I found no clean copy to compare against, and the registry stores no hash for it. The device test (V4) was not run.
+
+**Summary for reviewer_notes:** Independent SSA agrees (U[N+1][M], F[N][M], b[N][M] recorded from .v, Js[M+1]; u0 private); R1–R9 clean, exact mirror; V1 ≤3.2e-11, V2 ≤4.4e-16, V3 ok on 4 configs incl. both-arm hand points ≥0.065 from kink, ties in V2/V3, N1M1 aliasing.

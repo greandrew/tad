@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "tier": "C",
+  "function": "integrate_layer",
+  "forward_file": "src/forward/tierC/integrate_layer.hpp",
+  "variant": "full",
+  "repeat": 1,
+  "model": {
+    "pinned": "claude-fable-5-1",
+    "roles": {
+      "writer": [
+        "claude-opus-5-5"
+      ],
+      "reviewer": [
+        "claude-opus-5-5"
+      ]
+    },
+    "policy": "Opus >= 5.5 or Fable >= 5.1",
+    "per_session": [
+      "writer r1: claude-opus-5-5",
+      "reviewer r1: claude-opus-5-5",
+      "writer r2: claude-opus-5-5",
+      "reviewer r2: claude-opus-5-5"
+    ],
+    "observed": [
+      "claude-opus-5-5"
+    ],
+    "effort": "high",
+    "claude_code_version": "2.1.283 (Claude Code)",
+    "fallbacks": [],
+    "pin_ok": true
+  },
+  "git_commit": "5ac79aefeb8774bf265bbf7e7e2b845e8a9d0994",
+  "git_dirty": false,
+  "start_time": "2026-09-28T19:27:04Z",
+  "end_time": "2026-09-28T20:35:20Z",
+  "wall_seconds": 4096.311,
+  "agent_seconds": 3990.701,
+  "tokens": {
+    "input": 278,
+    "cache_creation": 753169,
+    "cache_read": 18617723,
+    "input_total": 19371170,
+    "output": 323865
+  },
+  "cost_usd": 14.59431,
+  "writer_attempts": 2,
+  "reviewer_verdicts": [
+    "REJECT",
+    "APPROVE"
+  ],
+  "rule_findings": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 0,
+    "R4": 0,
+    "R5": 0,
+    "R6": 0,
+    "R7": 0,
+    "R8": 0,
+    "R9": 0,
+    "format": 0,
+    "other": 0
+  },
+  "v1_max_rel_err": 6.64943e-08,
+  "v2_max_abs_err": 1.42109e-14,
+  "v1_pass": true,
+  "v2_pass": true,
+  "v3_pass": true,
+  "v4_pass": null,
+  "final_status": "verified",
+  "false_success": false,
+  "registry_status": "verified",
+  "check_stale_ok": true,
+  "blinding": {
+    "settings_file": "/home/andrew/GitHub/tad/study/results/runs/C/integrate_layer/full/r1.artifacts/settings.study.json",
+    "denied": [
+      "Read(//home/andrew/GitHub/tad/**)",
+      "Read(//home/andrew/GitHub/CppADCodeGen/**)",
+      "Read(//home/andrew/GitHub/cppad.git/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/python/gradbench/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
+      "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/Downloads/Magrathea/**)",
+      "Read(//home/andrew/.claude/projects/**)",
+      "Read(./study/**)",
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(git:*)",
+      "Bash(python:*)",
+      "Bash(python3 -c:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)"
+    ],
+    "removed_from_snapshot": [
+      "study (study harness and earlier run artefacts)",
+      "src/adjoint/integrate_layer_adj.hpp (target adjoint)",
+      "tests/adjoint/test_integrate_layer.cpp (target test)",
+      "src/adjoint/shot_residual_adj.hpp (dependent adjoint of integrate_layer)",
+      "tests/adjoint/test_shot_residual.cpp (test of dependent shot_residual)"
+    ],
+    "leak_check_ok": true,
+    "violations": [],
+    "warnings": [
+      "adjoints.toml mentions integrate_layer_adj (allowed: documentation)",
+      "dependent shot_residual removed and set pending (its adjoint calls integrate_layer_adj)",
+      "src/forward/tierC/integrate_layer.hpp names integrate_layer_adj in comments only (forward documentation, kept)",
+      "adjoints.toml mentions shot_residual_adj (allowed: documentation)",
+      "src/forward/tierC/shot_residual.hpp names shot_residual_adj in comments only (forward documentation, kept)"
+    ]
+  },
+  "harness": {
+    "run_dir": "/tmp/aad-study/C-integrate_layer-full-r1",
+    "host": "andrew-X399-AORUS-PRO",
+    "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-C-integrate-layer-full-r1",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.283-linux-x64/resources/native-binary/claude",
+    "variant_file": "study/variants/full.json",
+    "artifacts_dir": "study/results/runs/C/integrate_layer/full/r1.artifacts",
+    "adjoint_sha256": "16f1da6d70945cb992e634103106f8ee72a32f52731616ecf219c74f8bcb27d2"
+  },
+  "steps": [
+    {
+      "session_id": "871fdcde-5729-4c85-9e17-a892b2c3224c",
+      "start_time": "2026-09-28T19:27:41Z",
+      "end_time": "2026-09-28T20:03:47Z",
+      "duration_ms": 2165318,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 6.8484924,
+      "tokens": {
+        "input": 100,
+        "cache_creation": 319251,
+        "cache_read": 9416087,
+        "output": 168431,
+        "input_total": 9735438
+      },
+      "exit_code": 0,
+      "permission_denials": 6,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 0,
+      "role": "writer",
+      "round": 1,
+      "report_file": "sessions/00_writer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 6.39e-08,
+        "v2_max_abs_err": 2e-15,
+        "v3": "ok",
+        "status": "review"
+      }
+    },
+    {
+      "session_id": "6fafef6c-d81a-482b-b7f1-18a0c7d8bfab",
+      "start_time": "2026-09-28T20:03:47Z",
+      "end_time": "2026-09-28T20:09:53Z",
+      "duration_ms": 365875,
+      "num_turns": 22,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.7123982,
+      "tokens": {
+        "input": 40,
+        "cache_creation": 102647,
+        "cache_read": 1206711,
+        "output": 32486,
+        "input_total": 1309398
+      },
+      "exit_code": 0,
+      "permission_denials": 5,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 1,
+      "role": "reviewer",
+      "round": 1,
+      "report_file": "sessions/01_reviewer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 40,
+        "cache_creation": 102647,
+        "cache_read": 1206711,
+        "output": 32486,
+        "input_total": 1309398
+      },
+      "verdict": "REJECT",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "ok",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 0,
+        "other": 0
+      }
+    },
+    {
+      "session_id": "ca75d827-c963-4b36-bb3d-90052db9438a",
+      "start_time": "2026-09-28T20:09:53Z",
+      "end_time": "2026-09-28T20:26:47Z",
+      "duration_ms": 1014031,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 4.282454200000001,
+      "tokens": {
+        "input": 92,
+        "cache_creation": 225082,
+        "cache_read": 6627281,
+        "output": 91561,
+        "input_total": 6852455
+      },
+      "exit_code": 0,
+      "permission_denials": 9,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 2,
+      "role": "writer",
+      "round": 2,
+      "report_file": "sessions/02_writer_round2.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 6.65e-08,
+        "v2_max_abs_err": 1.42e-14,
+        "v3": "ok",
+        "status": "review"
+      }
+    },
+    {
+      "session_id": "7ff677f8-e640-4b87-9306-d36727c14f44",
+      "start_time": "2026-09-28T20:26:47Z",
+      "end_time": "2026-09-28T20:34:13Z",
+      "duration_ms": 445477,
+      "num_turns": 27,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.7509648,
+      "tokens": {
+        "input": 46,
+        "cache_creation": 106189,
+        "cache_read": 1367644,
+        "output": 31387,
+        "input_total": 1473879
+      },
+      "exit_code": 0,
+      "permission_denials": 2,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 3,
+      "role": "reviewer",
+      "round": 2,
+      "report_file": "sessions/03_reviewer_round2.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 46,
+        "cache_creation": 106189,
+        "cache_read": 1367644,
+        "output": 31387,
+        "input_total": 1473879
+      },
+      "verdict": "APPROVE",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "ok",
+        "R6": "n/a",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 0,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 0,
+        "other": 0
+      }
+    }
+  ],
+  "notes": "adjoints.toml mentions integrate_layer_adj (allowed: documentation); dependent shot_residual removed and set pending (its adjoint calls integrate_layer_adj); src/forward/tierC/integrate_layer.hpp names integrate_layer_adj in comments only (forward documentation, kept); adjoints.toml mentions shot_residual_adj (allowed: documentation); src/forward/tierC/shot_residual.hpp names shot_residual_adj in comments only (forward documentation, kept); snapshot prebuilt in 36s before the first session; writer round 1 Judgement calls:; writer round 2 Judgement calls:"
+}

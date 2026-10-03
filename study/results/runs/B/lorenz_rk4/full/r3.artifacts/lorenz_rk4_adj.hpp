@@ -1,14 +1,14 @@
 // src/adjoint/lorenz_rk4_adj.hpp — adjoint of src/forward/tierB/lorenz_rk4.hpp::lorenz_rk4 (derived via derive-adjoint).
-// Scalar-return function of six differentiated pure inputs; N (trip count) is a template parameter (R5).
-// The forward's loop-carried x, y, z are the per-iteration arrays x[n], y[n], z[n] (x[0] = +x0, ...); every
-// per-step stage value is stored per iteration. The step h = 0.025 is not differentiated (R7, plain T).
+// The forward's in-place state x, y, z is SSA-renamed per step: x[n], y[n], z[n] is the state after n steps (R5, fixed
+// trip count N); every RK4 stage quantity is its own local per step. The step h is an R7 constant; the return value is
+// the trailing ad<T>& output.
 #pragma once
 #include <aad/aad.hpp>
 
 template <int N, class T>
 AAD_HD void lorenz_rk4_adj(aad::ad<T>& x0, aad::ad<T>& y0, aad::ad<T>& z0, aad::ad<T>& sigma, aad::ad<T>& rho,
                            aad::ad<T>& beta, aad::ad<T>& out) {
-    // TBR: x[n] (stmts 1, 26) stored per iteration (R5); y[n] (stmts 2, 27) stored per iteration (R5); z[n] (stmts 3, 28) stored per iteration (R5); h (stmt 4) plain T (R7), live; k1x[n] (stmt 5) stored per iteration (R5); k1y[n] (stmt 6) stored per iteration (R5); k1z[n] (stmt 7) stored per iteration (R5); x2[n] (stmt 8) stored per iteration (R5); y2[n] (stmt 9) stored per iteration (R5); z2[n] (stmt 10) stored per iteration (R5); k2x[n] (stmt 11) stored per iteration (R5); k2y[n] (stmt 12) stored per iteration (R5); k2z[n] (stmt 13) stored per iteration (R5); x3[n] (stmt 14) stored per iteration (R5); y3[n] (stmt 15) stored per iteration (R5); z3[n] (stmt 16) stored per iteration (R5); k3x[n] (stmt 17) stored per iteration (R5); k3y[n] (stmt 18) stored per iteration (R5); k3z[n] (stmt 19) stored per iteration (R5); x4[n] (stmt 20) stored per iteration (R5); y4[n] (stmt 21) stored per iteration (R5); z4[n] (stmt 22) stored per iteration (R5); k4x[n] (stmt 23) stored per iteration (R5); k4y[n] (stmt 24) stored per iteration (R5); k4z[n] (stmt 25) stored per iteration (R5)
+    // TBR: lorenz_dt, h R7 constants; x[n], y[n], z[n] stored per step (R5); k1x..k1z[n], x2..z2[n], k2x..k2z[n], x3..z3[n], k3x..k3z[n], x4..z4[n], k4x..k4z[n] stored per step (R5); no external state written, no snapshot
     // ARGS: x0 private; y0 private; z0 private; sigma uniform; rho uniform; beta uniform
     // ---- forward sweep ----
     constexpr double lorenz_dt = 0.025;

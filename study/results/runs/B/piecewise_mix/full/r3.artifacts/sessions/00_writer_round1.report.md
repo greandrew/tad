@@ -1,30 +1,27 @@
 ## piecewise_mix_adj
-Files: written `/tmp/aad-study/B-piecewise_mix-full-r3/src/adjoint/piecewise_mix_adj.hpp` and `/tmp/aad-study/B-piecewise_mix-full-r3/tests/adjoint/test_piecewise_mix.cpp`; changed `/tmp/aad-study/B-piecewise_mix-full-r3/adjoints.toml` (entry `piecewise_mix`: status `pending` → `review`, `forward_sha256` set by `--update` to dd4cd5760067…)
+Files: `/tmp/aad-study/B-piecewise_mix-full-r3/src/adjoint/piecewise_mix_adj.hpp` (new), `/tmp/aad-study/B-piecewise_mix-full-r3/tests/adjoint/test_piecewise_mix.cpp` (new), `/tmp/aad-study/B-piecewise_mix-full-r3/adjoints.toml` (entry changed from `pending` to `review`; hash stored by `check_stale.py --update piecewise_mix`)
 SSA:
 1. `r = hypot(x, y)`
 2. `th = atan2(y, x)`
 3. `lo = min(x, y)`
 4. `hi = max(y, z)`
 5. `d = abs(z - x)`
-6. `b1 = (x.v <= y.v)`
-7. `lo2 = b1 ? +x : +y`
-8. `b2 = (y.v >= z.v)`
-9. `hi2 = b2 ? +y : +z`
-10. `b3 = (d.v >= r.v)`
-11. `e = b3 ? d - r : T(0)`
-12. `out = r*lo + th*hi2 + d*lo2 + hi*e`
+6. `b1 = (x.v <= y.v)`; `lo2 = +x` | `lo2 = +y`
+7. `b2 = (y.v >= z.v)`; `hi2 = +y` | `hi2 = +z`
+8. `b3 = (d.v >= r.v)`; `e = d - r` | `e = T(0)`
+9. `out = r*lo + th*hi2 + d*lo2 + hi*e`
 
-Reverse sweep: statements 12 → 1 with `adj()` on the left-hand side. The three branches are mirrored as blocks on the same b1/b2/b3; `adj(e) = T(0)` sits in the else arm.
-TBR: every local (r, th, lo, hi, d, lo2, hi2, e) is assigned once and still live at its reverse position. b1, b2 and b3 are each recorded once from `.v` values (R4). The `min`/`max`/`abs` selects are library calls, so they need no recorded bool. There is no external state, no loop and no snapshot.
-Args: x: private, y: private, z: private (`shared = []`)
-Depends on: none
-Tests: V1 max rel err 8.0086e-11 (22 points) | V2 max abs err 4.44089e-16 | V3 ok. The ctest `adjoint_piecewise_mix` passes (3 test cases, 246 assertions). `check_stale.py`: registry OK, exit 0, no STALE (transitive) dependents; five other functions are still PENDING, as before.
+Reverse sweep: 9, then 8, 7, 6 with the same recorded bools and each arm mirrored as a block, then 5 down to 1.
+TBR: There are no loops, no external state and no calls. Each local (r, th, lo, hi, d, lo2, hi2, e) is assigned once and is still live when the reverse sweep reads it. b1, b2 and b3 are each recorded once from `.v` (R4). The library `min`/`max`/`abs` need no recorded bool (§7), so none are needed beyond the three source-level `if`s.
+Args: x: private, y: private, z: private
+Depends on: none (`depends_on = []`, `shared = []`, no `profile`, since the forward is `AAD_HD`)
+Tests: V1 max rel err 9.2902e-11 (18 points) | V2 max abs err 8.88178e-16 (condition factor 1) | V3 ok
 Status: review
 Judgement calls:
-- **Test domain:** y is limited to [0.25, 2] for the random points. This keeps the atan2 cut (y = 0 with x < 0) and the origin (x = y = 0, where the partials are NaN) out of the random draws. x and z use [-2, 2]. Negative y and x < 0 are covered by hand-chosen V1 points far from y = 0.
-- **Kink check on random points:** I temporarily added a doctest case that printed the harness's random points, then removed it before the final run. Every random point is at least 928h from every kink, and together they take both arms of b1, b2 and b3. I couldn't do this with a scratch file or inline script because those needed approval I didn't have.
-- **Test points:**
-  - V1: kink points sit 1e-3 (about 80h) from each kink, on both sides.
-  - d = r: the points use x = 0.75, y = 1, so r = 1.25 exactly and the tie is exact in floating point.
-  - V2/V3 only: points exactly on x = y, y = z, z = x and d = r, the triple tie (1, 1, 1), and the atan2 cut at (-1, +0, 0.5).
-- **Forward copies:** the source copies `lo2 = x` etc. are written as `+x` (R8), and `S(0)` as `T(0)` (R7).
+- **Declared ahead of branches:** `lo2`, `hi2` and `e` are declared as `aad::ad<T> x;` before their branch, as in the forward and as `roe_flux_adj` does. The `e = T(0)` arm is mirrored as `adj(e) = T(0);`, which `ref<T,rev>::operator=(T)` handles by consuming the seed.
+- **TBR line format:** I wrote one `;`-separated item per local. The registry notes on another entry list grouped locals as a format finding.
+- **Test domain:** y is kept in [0.2, 2] so the random points never cross the atan2 jump (y = 0, x < 0) or reach the undefined point x = y = 0. x and z are in [-2, 2], which reaches every kink and both arms of every branch.
+  - The extra V1 points sit 1e-3 (about 80h) either side of each kink (x = y, y = z, z = x, and d = r at x = -1, y = 0.75, z = 0.25). There are also two points with y < 0 that stay clear of the jump.
+  - The V2/V3 points include each tie exactly and the triple tie x = y = z.
+- **Random points not pre-checked:** I could not run a scratch program outside the repo (permission denied), so I did not check the 8 random points' distance from the kinks in advance. V1's max error of 9.3e-11 over all 18 points shows none of them sits near a kink.
+- **Registry:** `python3 tools/check_stale.py` reports "registry OK", with no `STALE (transitive)` dependents. Nothing is committed.

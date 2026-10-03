@@ -1,42 +1,32 @@
 ## libor_pathwise_adj
-Files:
-- written: `/tmp/aad-study/B-libor_pathwise-full-r0/src/adjoint/libor_pathwise_adj.hpp`
-- written: `/tmp/aad-study/B-libor_pathwise-full-r0/tests/adjoint/test_libor_pathwise.cpp`
-- changed: `/tmp/aad-study/B-libor_pathwise-full-r0/adjoints.toml` (status `pending` → `review`; hash recorded with `--update`)
-
-SSA: (R7 plain constants: `delta = T(0.25)`, `sqh = aad::sqrt(delta)`, `len[k]`, `strike[k]`, `Z`)
-1. `Lr[0][i] = +L0[i]`, for i = 0..N-1
-2. For each step n = 0..Nmat-1: `sm[n][n] = T(0)`, then for i = n+1..N-1:
-   - 2a. `v[n][i] = +lam[i-n-1]`
-   - 2b. `sm[n][i] = sm[n][i-1] + v[n][i]*delta*Lr[n][i]/(T(1)+delta*Lr[n][i])`
-   - 2c. `Lr[n+1][i] = Lr[n][i]*aad::exp((v[n][i]*sm[n][i] - T(0.5)*v[n][i]*v[n][i])*delta + v[n][i]*sqh*Z[n])`
-3. `B[Nmat] = T(1)`; for j = Nmat..N-1: `B[j+1] = B[j]/(T(1)+delta*Lr[Nmat][j])`
-4. `P[0] = T(0)`; for k = 0..14:
-   - `len[k]`, `strike[k]` (R7)
-   - `V[k][0] = T(0)`
-   - `V[k][i-Nmat+1] = V[k][i-Nmat] + delta*B[i+1]*(Lr[Nmat][i]-T(strike[k]))`
-   - `b[k] = (V[k][len[k]].v > T(0))`
-   - `if (b[k]) { P[k+1] = P[k] + V[k][len[k]]; } else { P[k+1] = +P[k]; }`
-5. `disc[0] = T(1)`; `disc[n+1] = disc[n]/(T(1)+delta*Lr[n][n])`
-6. `out = disc[Nmat]*P[15]`
-
-The reverse sweep is this list mirrored. The step loop runs n from Nmat-1 down to 0; inside it, i runs from N-1 down to n+1 with statements 2c, 2b, 2a in that order, then `adj(sm[n][n]) = T(0)`.
-
-TBR: Every differentiated local is SSA and stored per iteration (R5): `Lr[n][i]`, `v[n][i]`, `sm[n][i]`, `B[j]`, `V[k][m]`, `P[k]`, `disc[n]`. The branch decisions `b[k]` are recorded from `.v` (R4, R5). `len[k]` and `strike[k]` are plain R7 values stored per swaption. No external state is written, so no snapshot is needed. The final rate i is `Lr[i][i]` for i ≤ Nmat and `Lr[Nmat][i]` for i ≥ Nmat.
-
-Args: L0: uniform, lam: uniform. Z is R7 and gets no accumulation; the scalar output is not listed. `shared = []`.
-
+Files: written `/tmp/aad-study/B-libor_pathwise-full-r0/src/adjoint/libor_pathwise_adj.hpp` and `/tmp/aad-study/B-libor_pathwise-full-r0/tests/adjoint/test_libor_pathwise.cpp`; changed `/tmp/aad-study/B-libor_pathwise-full-r0/adjoints.toml` (status `pending` → `review`, hash recorded with `--update`)
+SSA: (N = Nmat+40, P = 15; `delta`, `sqh`, `len[k]`, `strike[k]`, `b[k]` are plain R7/R4 values)
+ 1. `L[0][i] = +L0[i]`, i = 0..N-1
+ 2. `s[n][n] = T(0)`, n = 0..Nmat-1
+ 3. `s[n][i] = s[n][i-1] + lam[i-n-1]*delta*L[n][i]/(T(1)+delta*L[n][i])`, i = n+1..N-1
+ 4. `L[n+1][i] = L[n][i]*aad::exp((lam[i-n-1]*s[n][i] - T(0.5)*lam[i-n-1]*lam[i-n-1])*delta + lam[i-n-1]*sqh*Z[n])`
+ 5. `B[Nmat] = T(1)`
+ 6. `B[j+1] = B[j]/(T(1)+delta*L[Nmat][j])`, j = Nmat..N-1
+ 7. `p[0] = T(0)`
+ 8. `V[k][Nmat] = T(0)`, k = 0..P-1
+ 9. `V[k][i+1] = V[k][i] + delta*B[i+1]*(L[Nmat][i] - T(strike[k]))`, i = Nmat..Nmat+len[k]-1
+ 10. `b[k] = (V[k][Nmat+len[k]].v > T(0))`; `if (b[k]) p[k+1] = p[k] + V[k][Nmat+len[k]]; else p[k+1] = +p[k];`
+ 11. `disc[0] = T(1)`
+ 12. `disc[n+1] = disc[n]/(T(1)+delta*L[n][n])`, n = 0..Nmat-1
+ 13. `y = disc[Nmat]*p[P]`
+ The reverse sweep is 13 → 1, with all loops running backwards and the same `b[k]`.
+TBR: `L[n][i]`, `s[n][i]`, `B[j]`, `V[k][i]`, `p[k]` and `disc[n]` are stored per step or iteration (R5) and are live. `b[k]` is recorded per swaption from `.v` (R4). `delta`, `sqh`, `len[k]` and `strike[k]` are plain R7 values. No external state is written, so there is no snapshot. Every loop has a fixed trip count (Nmat and 15 are compile-time values).
+Args: L0: uniform, lam: uniform (Z is R7, no accumulation, not listed)
 Depends on: none
-
-Tests: V1 max rel err 5.49e-09 (Nmat 40, paper case) / 7.71e-10 (Nmat 4, mixed moneyness) | V2 max abs err 3.55e-15 / 2.22e-15 | V3 ok / ok. All 3 test cases and 8452 assertions passed. `check_stale.py` reports "registry OK" and no STALE (transitive) dependents; only the five other Tier B functions are still pending.
-
+Tests: V1 max rel err 1.16e-13 (Nmat=40), 3.86e-14 (Nmat=1) | V2 max abs err 3.55e-15 (Nmat=40), 1.11e-15 (Nmat=1), condition factor 1 | V3 ok (both); 8496/8496 assertions passed
 Status: review
-
 Judgement calls:
-1. **`const S v = lam[i-n-1]`:** I kept it as an SSA local `v[n][i] = +lam[...]` stored per iteration, with its mirror `adj(v[n][i]) = +lam[...]`. I did not inline it. This is the literal R8 reading, and it costs an extra Nmat×N `ad<T>` array.
-2. **Loop bounds (R5):** the inner bounds depend on outer loop indices (`i = n+1..N-1`, `i = Nmat..Nmat+len[k]-1`). They never depend on data, so I treated the trip counts as fixed under R5.
-3. **`len` and `strike`:** these are per-iteration R7 constants. I recorded them in plain arrays `int len[15]` and `double strike[15]` during the forward sweep, like the `b[k]` bools. The reverse sweep only reads them, so no R7 statement has to be recomputed there.
-4. **Stack size:** about 10.4k `ad<T>` locals for Nmat = 40, roughly 167 KB per call. That is fine on the host, but it will sit in device local memory; this matters for V4, which was not run.
-5. **Test margins:** I measured |V_k| at every V1 point with a temporary block in the test file, since removed.
-   - Every point is at least 4.8e-4 from its kink, against about 1.5e-5 needed (10h·|∂V/∂x|).
-   - The V2/V3 on-kink points use lam = 0, which makes every exp factor exactly 1. Flat L0 = 0.05 or 0.045 then gives V_k == 0 exactly for that strike.
+- **Frozen rates:** the per-step rate array holds `L[n][i]` only for n ≤ min(i, Nmat). There are no copy statements for rates a step leaves alone, so the reads use the final value directly: `L[n][n]` in the discount and `L[Nmat][j]` at expiry.
+- **Inlined `v`:** the forward's `const S v = lam[i-n-1]` is only a name for an input element. I wrote `lam[i-n-1]` in its place rather than adding a local and a `+lam[...]` copy.
+- **`len[k]` and `strike[k]`:** these per-swaption values are recorded in plain `int`/`double` arrays in the forward sweep, so the reverse sweep reads them instead of recomputing them. The forward's `S(strike)` becomes `T(strike[k])`.
+- **One-armed `if`:** `if (V > 0) payoff += V` gets the else arm `p[k+1] = +p[k]`, following the convention in `rkf45_step_adj` and `sf_substeps_adj`.
+- **L0 and lam classed as uniform, not private:** every Monte Carlo path reads the same market inputs, and the path estimates are averaged afterwards.
+- **Test design:** Z is a fixed Box-Muller path on seed 20050515 (R7). The cases are Nmat = 40 (the paper's setup) and Nmat = 1. The random domain is L0 ∈ [0.03, 0.07], lam ∈ [0.15, 0.25]. The V2/V3-only kink point is L0 = 0.05, lam = 0: the rates never move there, so V_k = 0 exactly for the five swaptions struck at 0.05.
+- **Not checked independently:** I didn't confirm that every V1 point sits at least 10h from an exercise kink. The scratch check needed a file outside the repo, and that write wasn't permitted. V1 passing at ~1e-13 everywhere rules out a finite difference straddling a kink at ±h, but that isn't a formal 10h check.
+- **Stack size:** the adjoint keeps about 125 KB of `ad<double>` locals per call at Nmat = 40. That is fine on host but will spill to local memory on device. No V4 test was run.
+- **Registry:** `check_stale.py` reports "registry OK", with no transitive-stale dependents. Nothing was committed.

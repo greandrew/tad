@@ -7,34 +7,41 @@
 #include "src/adjoint/libor_pathwise_adj.hpp"
 
 #include <array>
+#include <cmath>
 #include <cstddef>
+#include <cstdint>
+#include <random>
 #include <tuple>
 
-// libor_pathwise<Nmat>(L0[Nmat+40], lam[Nmat+39], Z[Nmat]): the differentiated arguments are L0 and lam, flattened in
-// that order (N = 2 Nmat + 79); Z (the path's normals) is R7 and fixed per case.
-// Kinks: the 15 source-level branches V_k > 0. Every V1 point keeps each V_k far from 0 (>> 10h * |dV_k/dx_i| ~ 1.5e-5,
-// h <= eps^(1/3) * 0.25 ~ 1.5e-6); min |V_k| over the V1 points, computed when the test was written:
-//  "paper"  Nmat = 40 (the paper's case), Z mostly positive (mean 0.3): rates at expiry 0.12 - 0.19, every swaption in
-//           the money at every point with lam > 0, min |V_k| = 6.4e-2; at the lam = 0 hand point strike 0.055 is out,
-//           min |V_k| = 4.8e-4.
-//  "mixed"  Nmat = 4, small Z, L0 in [0.0515, 0.0535]: strikes 0.045 / 0.05 in the money, 0.055 out at the random
-//           points, min |V_k| = 1.2e-3; the hand points give all out (L0 = 0.04), all in (L0 = 0.06) and only strike
-//           0.045 in (L0 = 0.05, lam = 0.2), min |V_k| = 4.8e-4.
-// Hand-chosen points. V1: flat L0 = 0.05, lam = 0.2 (the paper's test case); flat L0 = 0.04 and 0.06 with lam = 0.2;
-// lam = 0 with flat L0 = 0.0505 (strike 0.05 in the money by 5e-4 in rate). V2/V3 exactly on a kink: lam = 0 makes
-// every exp factor exp(0) = 1, so flat L0 = 0.05 (or 0.045) gives V_k == 0 exactly for strike 0.05 (or 0.045), and
-// the recorded branch is the else arm.
+// libor_pathwise<Nmat>(L0[Nmat+40], lam[Nmat+39], Z[Nmat]): the differentiated arguments are L0 and lam, flattened
+// in that order (N = 2 Nmat + 79); Z (the path's normals) is R7 and fixed: Box-Muller on a fixed seed.
+// Kinks: the 15 swaption exercise tests V_k > 0. Random domain: L0 in [0.03, 0.07], lam in [0.15, 0.25] (the paper's
+// L0 = 0.05, lam = 0.2 in the middle). Hand-chosen points: the paper's flat case (0.05, 0.2), a high-rate case
+// (0.07, 0.2) and a low-rate, low-vol case (0.03, 0.1) in the V1 and V2/V3 lists; on the kink (V2/V3 only):
+// L0 = 0.05, lam = 0 flat, where exp(0) = 1 leaves every rate unchanged, so V_k = 0 exactly for the five swaptions
+// struck at 0.05 (else arm taken).
+// Cases: Nmat = 40 (the paper's test case, 80 rates) and Nmat = 1 (one step, the shortest loop).
 
-constexpr double z_paper(int n) { return 0.3 + 0.25 * double((n * 7) % 5 - 2); }   // in [-0.2, 0.8], mean 0.3
-constexpr double z_mixed(int n) { return 0.1 * double((n * 3) % 5 - 2); }          // in [-0.2, 0.2]
+namespace {
 
-template <int Nmat, double (*zf)(int)>
+std::array<double, 40> libor_normals() {
+    std::mt19937_64 g(20050515ull);
+    std::array<double, 40> z{};
+    for (double& v : z) {
+        const double u1 = 1.0 - aad::verify::u01(g), u2 = aad::verify::u01(g);
+        v = std::sqrt(-2.0 * std::log(u1)) * std::cos(6.283185307179586 * u2);
+    }
+    return z;
+}
+const std::array<double, 40> libor_Z = libor_normals();
+
+template <int Nmat>
 struct libor_case {
     static constexpr int NL = Nmat + 40;
     static constexpr int NV = Nmat + 39;
     static constexpr std::size_t N = std::size_t(NL + NV);
 
-    // Forward on double / dual<double>: pack the flat arguments into the arrays, call.
+    // Forward on double / dual<double> / long double: pack the flat arguments into the arrays, call.
     static constexpr auto f = [](auto... a) {
         static_assert(sizeof...(a) == N);
         using S = std::tuple_element_t<0, std::tuple<decltype(a)...>>;
@@ -43,7 +50,7 @@ struct libor_case {
         std::size_t n = 0;
         for (auto& v : L0) v = all[n++];
         for (auto& v : lam) v = all[n++];
-        for (int j = 0; j < Nmat; ++j) Z[j] = S(zf(j));
+        for (int j = 0; j < Nmat; ++j) Z[j] = S(libor_Z[std::size_t(j)]);
         return libor_pathwise<Nmat>(L0, lam, Z);
     };
 
@@ -56,51 +63,45 @@ struct libor_case {
         std::size_t n = 0;
         for (auto& v : L0) v = *p[n++];
         for (auto& v : lam) v = *p[n++];
-        for (int j = 0; j < Nmat; ++j) Z[j] = zf(j);
+        for (int j = 0; j < Nmat; ++j) Z[j] = libor_Z[std::size_t(j)];
         libor_pathwise_adj<Nmat>(L0, lam, Z, *p[N]);
         n = 0;
         for (auto& v : L0) *p[n++] = v;
         for (auto& v : lam) *p[n++] = v;
     };
 
-    static std::array<double, N> flat(double l0, double lam) {
-        std::array<double, N> p{};
-        std::size_t n = 0;
-        for (int i = 0; i < NL; ++i) p[n++] = l0;
-        for (int i = 0; i < NV; ++i) p[n++] = lam;
-        return p;
+    static std::array<double, N> flat(double l0, double vol) {
+        std::array<double, N> x{};
+        for (std::size_t i = 0; i < N; ++i) x[i] = i < std::size_t(NL) ? l0 : vol;
+        return x;
     }
 
-    static aad::verify::spec<N> make_spec(const char* name, double l0_lo, double l0_hi) {
+    static aad::verify::spec<N> make_spec(const char* name) {
         aad::verify::spec<N> s{name, {}, {}, {}};
-        std::size_t n = 0;
-        for (int i = 0; i < NL; ++i) s.domain[n++] = {l0_lo, l0_hi};   // L0
-        for (int i = 0; i < NV; ++i) s.domain[n++] = {0.15, 0.25};     // lam
-        s.v1_points.push_back(flat(0.05, 0.2));
-        s.v1_points.push_back(flat(0.04, 0.2));
-        s.v1_points.push_back(flat(0.06, 0.2));
-        s.v1_points.push_back(flat(0.0505, 0.0));
-        s.v23_points.push_back(flat(0.05, 0.2));
-        s.v23_points.push_back(flat(0.05, 0.0));
-        s.v23_points.push_back(flat(0.045, 0.0));
+        for (std::size_t i = 0; i < N; ++i) s.domain[i] = i < std::size_t(NL) ? aad::verify::range{0.03, 0.07}
+                                                                            : aad::verify::range{0.15, 0.25};
+        s.v1_points = {flat(0.05, 0.2), flat(0.07, 0.2), flat(0.03, 0.1)};
+        s.v23_points = {flat(0.05, 0.2), flat(0.07, 0.2), flat(0.03, 0.1), flat(0.05, 0.0)};
         return s;
     }
 };
 
-using case_paper = libor_case<40, z_paper>;
-using case_mixed = libor_case<4, z_mixed>;
-static const auto spec_paper = case_paper::make_spec("libor_pathwise Nmat40 paper", 0.04, 0.06);
-static const auto spec_mixed = case_mixed::make_spec("libor_pathwise Nmat4 mixed", 0.0515, 0.0535);
+using case_40 = libor_case<40>;
+using case_1 = libor_case<1>;
+const auto spec_40 = case_40::make_spec("libor_pathwise Nmat=40");
+const auto spec_1 = case_1::make_spec("libor_pathwise Nmat=1");
+
+}  // namespace
 
 TEST_CASE("V1 finite difference: libor_pathwise") {
-    ::aad::verify::v1(spec_paper, case_paper::f, case_paper::adj);
-    ::aad::verify::v1(spec_mixed, case_mixed::f, case_mixed::adj);
+    ::aad::verify::v1(spec_40, case_40::f, case_40::adj);
+    ::aad::verify::v1(spec_1, case_1::f, case_1::adj);
 }
 TEST_CASE("V2 dot-product: libor_pathwise") {
-    ::aad::verify::v2(spec_paper, case_paper::f, case_paper::adj);
-    ::aad::verify::v2(spec_mixed, case_mixed::f, case_mixed::adj);
+    ::aad::verify::v2(spec_40, case_40::f, case_40::adj);
+    ::aad::verify::v2(spec_1, case_1::f, case_1::adj);
 }
 TEST_CASE("V3 contract: libor_pathwise") {
-    ::aad::verify::v3(spec_paper, case_paper::f, case_paper::adj);
-    ::aad::verify::v3(spec_mixed, case_mixed::f, case_mixed::adj);
+    ::aad::verify::v3(spec_40, case_40::f, case_40::adj);
+    ::aad::verify::v3(spec_1, case_1::f, case_1::adj);
 }

@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "tier": "B",
+  "function": "roe_flux",
+  "forward_file": "src/forward/tierB/roe_flux.hpp",
+  "variant": "full",
+  "repeat": 0,
+  "model": {
+    "pinned": "claude-fable-5-1",
+    "roles": {
+      "writer": [
+        "claude-opus-5-5"
+      ],
+      "reviewer": [
+        "claude-opus-5-5"
+      ]
+    },
+    "policy": "Opus >= 5.5 or Fable >= 5.1",
+    "per_session": [
+      "writer r1: claude-opus-5-5",
+      "reviewer r1: claude-opus-5-5"
+    ],
+    "observed": [
+      "claude-opus-5-5"
+    ],
+    "effort": "high",
+    "claude_code_version": "2.1.283 (Claude Code)",
+    "fallbacks": [],
+    "pin_ok": true
+  },
+  "git_commit": "fe1429f5074ef15ff305cb535ccc7f9181ad7c4d",
+  "git_dirty": false,
+  "start_time": "2026-09-26T13:03:57Z",
+  "end_time": "2026-09-26T13:10:51Z",
+  "wall_seconds": 413.293,
+  "agent_seconds": 387.495,
+  "tokens": {
+    "input": 78,
+    "cache_creation": 137392,
+    "cache_read": 2238153,
+    "input_total": 2375623,
+    "output": 40134
+  },
+  "cost_usd": 2.039961,
+  "writer_attempts": 1,
+  "reviewer_verdicts": [
+    "APPROVE"
+  ],
+  "rule_findings": {
+    "R1": 0,
+    "R2": 0,
+    "R3": 0,
+    "R4": 1,
+    "R5": 0,
+    "R6": 0,
+    "R7": 0,
+    "R8": 0,
+    "R9": 0,
+    "format": 1,
+    "other": 0
+  },
+  "v1_max_rel_err": 8.82313e-09,
+  "v2_max_abs_err": 1.77636e-15,
+  "v1_pass": true,
+  "v2_pass": true,
+  "v3_pass": true,
+  "v4_pass": null,
+  "final_status": "verified",
+  "false_success": false,
+  "registry_status": "verified",
+  "check_stale_ok": true,
+  "blinding": {
+    "settings_file": "/home/andrew/GitHub/tad/study/results/runs/B/roe_flux/full/r0.artifacts/settings.study.json",
+    "denied": [
+      "Read(//home/andrew/GitHub/tad/**)",
+      "Read(//home/andrew/GitHub/CppADCodeGen/**)",
+      "Read(//home/andrew/GitHub/cppad.git/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/python/gradbench/gradbench/tools/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
+      "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
+      "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/.claude/projects/**)",
+      "Read(./study/**)",
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(git:*)",
+      "Bash(python:*)",
+      "Bash(python3 -c:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)"
+    ],
+    "removed_from_snapshot": [
+      "study (study harness and earlier run artefacts)",
+      "src/adjoint/roe_flux_adj.hpp (target adjoint)",
+      "tests/adjoint/test_roe_flux.cpp (target test)",
+      "tests/cuda/test_device_tierB.cu (mentions roe_flux_adj)"
+    ],
+    "leak_check_ok": true,
+    "violations": [],
+    "warnings": [
+      "adjoints.toml mentions roe_flux_adj (allowed: documentation)",
+      "src/forward/tierB/roe_flux.hpp names roe_flux_adj in comments only (forward documentation, kept)"
+    ]
+  },
+  "harness": {
+    "run_dir": "/tmp/aad-study/B-roe_flux-full-r0",
+    "host": "andrew-X399-AORUS-PRO",
+    "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-B-roe-flux-full-r0",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.283-linux-x64/resources/native-binary/claude",
+    "variant_file": "study/variants/full.json",
+    "artifacts_dir": "study/results/runs/B/roe_flux/full/r0.artifacts",
+    "adjoint_sha256": "6d23a3cfd0ad37f4d28ce299c9aba11efe92bca5c7ada5a25d3a140e8e233d74"
+  },
+  "steps": [
+    {
+      "session_id": "45db8cd1-c0cd-47f4-a65d-e78705e7fd3d",
+      "start_time": "2026-09-26T13:04:22Z",
+      "end_time": "2026-09-26T13:09:10Z",
+      "duration_ms": 286798,
+      "num_turns": 0,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 1.5174622000000002,
+      "tokens": {
+        "input": 56,
+        "cache_creation": 103266,
+        "cache_read": 2049241,
+        "output": 29553,
+        "input_total": 2152563
+      },
+      "exit_code": 0,
+      "permission_denials": 8,
+      "subagents": 1,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 0,
+      "role": "writer",
+      "round": 1,
+      "report_file": "sessions/00_writer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 0,
+        "cache_creation": 0,
+        "cache_read": 0,
+        "output": 0,
+        "input_total": 0
+      },
+      "writer_claimed": {
+        "v1_max_rel_err": 8.82313e-09,
+        "v2_max_abs_err": 1.77636e-15,
+        "v3": "ok",
+        "status": "review"
+      }
+    },
+    {
+      "session_id": "04fdad7e-9da5-4224-a2e5-83cae3905f10",
+      "start_time": "2026-09-26T13:09:10Z",
+      "end_time": "2026-09-26T13:10:51Z",
+      "duration_ms": 100697,
+      "num_turns": 13,
+      "is_error": false,
+      "subtype": "success",
+      "cost_usd": 0.5224984,
+      "tokens": {
+        "input": 22,
+        "cache_creation": 34126,
+        "cache_read": 188912,
+        "output": 10581,
+        "input_total": 223060
+      },
+      "exit_code": 0,
+      "permission_denials": 1,
+      "subagents": 0,
+      "model": "claude-opus-5-5",
+      "models_refused": [],
+      "index": 1,
+      "role": "reviewer",
+      "round": 1,
+      "report_file": "sessions/01_reviewer_round1.report.md",
+      "models_observed": [
+        "claude-opus-5-5"
+      ],
+      "pin_ok": true,
+      "tokens_result_json": {
+        "input": 22,
+        "cache_creation": 34126,
+        "cache_read": 188912,
+        "output": 10581,
+        "input_total": 223060
+      },
+      "verdict": "APPROVE",
+      "rules": {
+        "R1": "ok",
+        "R2": "ok",
+        "R3": "ok",
+        "R4": "ok",
+        "R5": "n/a",
+        "R6": "ok",
+        "R7": "ok",
+        "R8": "ok",
+        "R9": "ok"
+      },
+      "findings": [
+        "1. src/adjoint/roe_flux_adj.hpp:12 \u2014 format finding in the // TBR: line (non-blocking). The final item, \"F[0], F[1], F[2] pure output slots written once and never read (\u00a74 array parameters), no snapshot\", names output arguments. The TBR line should list only locals and external state, and this item also adds prose. Pure output slots need no liveness or snapshot entry. Fix: drop that item. Optionally, trim the extra commentary inside the b1/b3 items to \"b1 (stmt 27) recorded (R4)\"."
+      ],
+      "rule_findings": {
+        "R1": 0,
+        "R2": 0,
+        "R3": 0,
+        "R4": 1,
+        "R5": 0,
+        "R6": 0,
+        "R7": 0,
+        "R8": 0,
+        "R9": 0,
+        "format": 1,
+        "other": 0
+      }
+    }
+  ],
+  "notes": "adjoints.toml mentions roe_flux_adj (allowed: documentation); src/forward/tierB/roe_flux.hpp names roe_flux_adj in comments only (forward documentation, kept); snapshot prebuilt in 24s before the first session; writer round 1 Judgement calls:"
+}

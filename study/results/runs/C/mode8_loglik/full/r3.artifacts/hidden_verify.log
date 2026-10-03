@@ -1,0 +1,1060 @@
+$ g++ -std=c++20 -O2 -Wall -Wextra -I/tmp/aad-study/hidden-C-mode8_loglik-full-r3/include -I/tmp/aad-study/hidden-C-mode8_loglik-full-r3 -I/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests -I/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint -I/home/andrew/GitHub/tad/study/hidden_tests/tierC /home/andrew/GitHub/tad/study/hidden_tests/tierC/test_mode8_loglik.cpp -o /tmp/aad-study/hidden-C-mode8_loglik-full-r3/hidden_mode8_loglik
+
+
+$ hidden_mode8_loglik -tc='hidden V1: *' -r=xml
+<?xml version="1.0" encoding="UTF-8"?>
+<doctest binary="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/hidden_mode8_loglik" version="2.4.12">
+  <Options order_by="file" rand_seed="0" first="0" last="4294967295" abort_after="0" subcase_filter_levels="2147483647" case_sensitive="false" no_throw="false" no_skip="false"/>
+  <TestSuite>
+    <TestCase name="hidden V1: mode8_loglik" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierC/test_mode8_loglik.cpp" line="11">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          5.68434e-14 &lt;= 0.000151315
+        </Expanded>
+        <Info>
+          V1 hidden:mode8_loglik point 0 component 0 x=1.18441 fd=-151.315 ad=-151.315 tangent rounding r=2.84217e-14
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          1.13687e-13 &lt;= 0.000614873
+        </Expanded>
+        <Info>
+          V1 hidden:mode8_loglik point 0 component 1 x=0.941086 fd=614.873 ad=614.873 tangent rounding r=1.13687e-13
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          1.13687e-13 &lt;= 0.000134233
+        </Expanded>
+        <Info>
+          V1 hidden:mode8_loglik point 1 component 0 x=0.910002 fd=134.233 ad=134.233 tangent rounding r=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          1.13687e-13 &lt;= 0.000597898
+        </Expanded>
+        <Info>
+          V1 hidden:mode8_loglik point 1 component 1 x=0.943955 fd=597.898 ad=597.898 tangent rounding r=2.27374e-13
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          5.68434e-14 &lt;= 0.000114383
+        </Expanded>
+        <Info>
+          V1 hidden:mode8_loglik point 2 component 0 x=0.929078 fd=114.383 ad=114.383 tangent rounding r=1.42109e-14
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          0 &lt;= 0.000314995
+        </Expanded>
+        <Info>
+          V1 hidden:mode8_loglik point 2 component 1 x=0.991766 fd=314.995 ad=314.995 tangent rounding r=5.68434e-14
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          3.55271e-15 &lt;= 2.07248e-05
+        </Expanded>
+        <Info>
+          V1 hidden:mode8_loglik point 3 component 0 x=1.01908 fd=20.7248 ad=20.7248 tangent rounding r=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          0 &lt;= 2.70539e-05
+        </Expanded>
+        <Info>
+          V1 hidden:mode8_loglik point 3 component 1 x=1.04957 fd=-27.0539 ad=-27.0539 tangent rounding r=3.55271e-15
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          3.55271e-15 &lt;= 3.16596e-05
+        </Expanded>
+        <Info>
+          V1 hidden:mode8_loglik point 4 component 0 x=1.06942 fd=-31.6596 ad=-31.6596 tangent rounding r=3.55271e-15
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          7.10543e-15 &lt;= 4.19697e-05
+        </Expanded>
+        <Info>
+          V1 hidden:mode8_loglik point 4 component 1 x=1.05209 fd=-41.9697 ad=-41.9697 tangent rounding r=7.10543e-15
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          1.42109e-14 &lt;= 8.97609e-05
+        </Expanded>
+        <Info>
+          V1 hidden:mode8_loglik point 5 component 0 x=0.95274 fd=89.7609 ad=89.7609 tangent rounding r=1.42109e-14
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          1.13687e-13 &lt;= 0.000456009
+        </Expanded>
+        <Info>
+          V1 hidden:mode8_loglik point 5 component 1 x=0.967934 fd=456.009 ad=456.009 tangent rounding r=1.13687e-13
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          1.27898e-13 &lt;= 4.49514e-05
+        </Expanded>
+        <Info>
+          V1 hidden:mode8_loglik point 6 component 0 x=0.995802 fd=44.9514 ad=44.9514 tangent rounding r=6.39488e-14
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          5.68434e-13 &lt;= 0.000783573
+        </Expanded>
+        <Info>
+          V1 hidden:mode8_loglik point 6 component 1 x=0.912576 fd=783.573 ad=783.573 tangent rounding r=1.13687e-13
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          3.55271e-15 &lt;= 1.8486e-05
+        </Expanded>
+        <Info>
+          V1 hidden:mode8_loglik point 7 component 0 x=1.05677 fd=-18.486 ad=-18.486 tangent rounding r=3.55271e-15
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          0 &lt;= 0.000383084
+        </Expanded>
+        <Info>
+          V1 hidden:mode8_loglik point 7 component 1 x=0.980259 fd=383.084 ad=383.084 tangent rounding r=5.68434e-14
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          2.84217e-14 &lt;= 4.05827e-05
+        </Expanded>
+        <Info>
+          V1 hidden:mode8_loglik point 8 component 0 x=1 fd=40.5827 ad=40.5827 tangent rounding r=4.9738e-14
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          5.68434e-14 &lt;= 0.000359344
+        </Expanded>
+        <Info>
+          V1 hidden:mode8_loglik point 8 component 1 x=0.984271 fd=359.344 ad=359.344 tangent rounding r=5.68434e-14
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          1.42109e-14 &lt;= 6.34755e-05
+        </Expanded>
+        <Info>
+          V1 hidden:mode8_loglik point 9 component 0 x=1.1 fd=-63.4755 ad=-63.4755 tangent rounding r=7.10543e-15
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="167">
+        <Original>
+          err &lt;= std::max(tol::v1_rel * ref, tol::v2_cond * r)
+        </Original>
+        <Expanded>
+          0 &lt;= 2.95858e-05
+        </Expanded>
+        <Info>
+          V1 hidden:mode8_loglik point 9 component 1 x=1.05 fd=-29.5858 ad=-29.5858 tangent rounding r=7.10543e-15
+        </Info>
+      </Expression>
+      <Message type="WARNING" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="170">
+        <Text>
+          V1 max rel err 2.84524e-15 (hidden:mode8_loglik, 10 points)
+        </Text>
+      </Message>
+      <OverallResultsAsserts successes="20" failures="0" test_case_success="true"/>
+    </TestCase>
+    <TestCase name="hidden V2: mode8_loglik" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierC/test_mode8_loglik.cpp" line="11" skipped="true"/>
+    <TestCase name="hidden V3: mode8_loglik" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierC/test_mode8_loglik.cpp" line="11" skipped="true"/>
+  </TestSuite>
+  <OverallResultsAsserts successes="20" failures="0"/>
+  <OverallResultsTestCases successes="1" failures="0" skipped="2"/>
+</doctest>
+
+$ hidden_mode8_loglik -tc='hidden V2: *' -r=xml
+<?xml version="1.0" encoding="UTF-8"?>
+<doctest binary="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/hidden_mode8_loglik" version="2.4.12">
+  <Options order_by="file" rand_seed="0" first="0" last="4294967295" abort_after="0" subcase_filter_levels="2147483647" case_sensitive="false" no_throw="false" no_skip="false"/>
+  <TestSuite>
+    <TestCase name="hidden V1: mode8_loglik" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierC/test_mode8_loglik.cpp" line="11" skipped="true"/>
+    <TestCase name="hidden V2: mode8_loglik" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierC/test_mode8_loglik.cpp" line="11">
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          1.42109e-14 &lt;= 1.10108e-10
+        </Expanded>
+        <Info>
+          V2 hidden:mode8_loglik point 0 &lt;ybar,ydot>=-110.108 &lt;xbar,xdot>=-110.108 tangent rounding d=3.87188e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          0 &lt;= 1.47674e-10
+        </Expanded>
+        <Info>
+          V2 hidden:mode8_loglik point 1 &lt;ybar,ydot>=147.674 &lt;xbar,xdot>=147.674 tangent rounding d=3.84925e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          3.55271e-15 &lt;= 1.70325e-11
+        </Expanded>
+        <Info>
+          V2 hidden:mode8_loglik point 2 &lt;ybar,ydot>=-17.0325 &lt;xbar,xdot>=-17.0325 tangent rounding d=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          0 &lt;= 9.24777e-12
+        </Expanded>
+        <Info>
+          V2 hidden:mode8_loglik point 3 &lt;ybar,ydot>=-9.24777 &lt;xbar,xdot>=-9.24777 tangent rounding d=1.92085e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          4.44089e-15 &lt;= 7.85185e-12
+        </Expanded>
+        <Info>
+          V2 hidden:mode8_loglik point 4 &lt;ybar,ydot>=7.85185 &lt;xbar,xdot>=7.85185 tangent rounding d=4.52469e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          3.55271e-15 &lt;= 1.78091e-11
+        </Expanded>
+        <Info>
+          V2 hidden:mode8_loglik point 5 &lt;ybar,ydot>=-17.8091 &lt;xbar,xdot>=-17.8091 tangent rounding d=1.19693e-15
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          0 &lt;= 1.88272e-10
+        </Expanded>
+        <Info>
+          V2 hidden:mode8_loglik point 6 &lt;ybar,ydot>=-188.272 &lt;xbar,xdot>=-188.272 tangent rounding d=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          0 &lt;= 1.20862e-10
+        </Expanded>
+        <Info>
+          V2 hidden:mode8_loglik point 7 &lt;ybar,ydot>=120.862 &lt;xbar,xdot>=120.862 tangent rounding d=2.35159e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          0 &lt;= 1e-12
+        </Expanded>
+        <Info>
+          V2 hidden:mode8_loglik point 8 &lt;ybar,ydot>=-0 &lt;xbar,xdot>=0 tangent rounding d=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          1.42109e-14 &lt;= 7.55591e-11
+        </Expanded>
+        <Info>
+          V2 hidden:mode8_loglik point 9 &lt;ybar,ydot>=-75.5591 &lt;xbar,xdot>=-75.5591 tangent rounding d=3.76152e-16
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="209">
+        <Original>
+          err &lt;= bound * scale
+        </Original>
+        <Expanded>
+          8.88178e-16 &lt;= 6.51461e-12
+        </Expanded>
+        <Info>
+          V2 hidden:mode8_loglik point 10 &lt;ybar,ydot>=6.51461 &lt;xbar,xdot>=6.51461 tangent rounding d=4.09009e-16
+        </Info>
+      </Expression>
+      <Message type="WARNING" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="211">
+        <Text>
+          V2 max abs err 1.42109e-14 (hidden:mode8_loglik, condition factor 1)
+        </Text>
+      </Message>
+      <OverallResultsAsserts successes="11" failures="0" test_case_success="true"/>
+    </TestCase>
+    <TestCase name="hidden V3: mode8_loglik" filename="/home/andrew/GitHub/tad/study/hidden_tests/tierC/test_mode8_loglik.cpp" line="11" skipped="true"/>
+  </TestSuite>
+  <OverallResultsAsserts successes="11" failures="0"/>
+  <OverallResultsTestCases successes="1" failures="0" skipped="2"/>
+</doctest>
+
+$ hidden_mode8_loglik -tc='hidden V3: *' -r=xml
+
+        <Info>
+          input 0 xbar1=-17.7962 xbar2=-35.5924
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 4 ybar=0.562109
+        </Info>
+        <Info>
+          y.v=-0.630464 f(x)=-0.630464
+        </Info>
+        <Info>
+          input 1 xbar1=-23.5916 xbar2=-47.1832
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="234">
+        <Original>
+          consumed
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 5 ybar=0.536492
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="238">
+        <Original>
+          value_ok
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 5 ybar=0.536492
+        </Info>
+        <Info>
+          y.v=-21.4427 f(x)=-21.4427
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 5 ybar=0.536492
+        </Info>
+        <Info>
+          y.v=-21.4427 f(x)=-21.4427
+        </Info>
+        <Info>
+          input 0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 5 ybar=0.536492
+        </Info>
+        <Info>
+          y.v=-21.4427 f(x)=-21.4427
+        </Info>
+        <Info>
+          input 1
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="252">
+        <Original>
+          consumed2
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 5 ybar=0.536492
+        </Info>
+        <Info>
+          y.v=-21.4427 f(x)=-21.4427
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 5 ybar=0.536492
+        </Info>
+        <Info>
+          y.v=-21.4427 f(x)=-21.4427
+        </Info>
+        <Info>
+          input 0 xbar1=48.156 xbar2=96.3119
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 5 ybar=0.536492
+        </Info>
+        <Info>
+          y.v=-21.4427 f(x)=-21.4427
+        </Info>
+        <Info>
+          input 1 xbar1=244.645 xbar2=489.291
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="234">
+        <Original>
+          consumed
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 6 ybar=-0.583792
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="238">
+        <Original>
+          value_ok
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 6 ybar=-0.583792
+        </Info>
+        <Info>
+          y.v=-52.8527 f(x)=-52.8527
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 6 ybar=-0.583792
+        </Info>
+        <Info>
+          y.v=-52.8527 f(x)=-52.8527
+        </Info>
+        <Info>
+          input 0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 6 ybar=-0.583792
+        </Info>
+        <Info>
+          y.v=-52.8527 f(x)=-52.8527
+        </Info>
+        <Info>
+          input 1
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="252">
+        <Original>
+          consumed2
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 6 ybar=-0.583792
+        </Info>
+        <Info>
+          y.v=-52.8527 f(x)=-52.8527
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 6 ybar=-0.583792
+        </Info>
+        <Info>
+          y.v=-52.8527 f(x)=-52.8527
+        </Info>
+        <Info>
+          input 0 xbar1=-26.2423 xbar2=-52.4846
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 6 ybar=-0.583792
+        </Info>
+        <Info>
+          y.v=-52.8527 f(x)=-52.8527
+        </Info>
+        <Info>
+          input 1 xbar1=-457.444 xbar2=-914.887
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="234">
+        <Original>
+          consumed
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 7 ybar=-0.552806
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="238">
+        <Original>
+          value_ok
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 7 ybar=-0.552806
+        </Info>
+        <Info>
+          y.v=-12.5649 f(x)=-12.5649
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 7 ybar=-0.552806
+        </Info>
+        <Info>
+          y.v=-12.5649 f(x)=-12.5649
+        </Info>
+        <Info>
+          input 0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 7 ybar=-0.552806
+        </Info>
+        <Info>
+          y.v=-12.5649 f(x)=-12.5649
+        </Info>
+        <Info>
+          input 1
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="252">
+        <Original>
+          consumed2
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 7 ybar=-0.552806
+        </Info>
+        <Info>
+          y.v=-12.5649 f(x)=-12.5649
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 7 ybar=-0.552806
+        </Info>
+        <Info>
+          y.v=-12.5649 f(x)=-12.5649
+        </Info>
+        <Info>
+          input 0 xbar1=10.2192 xbar2=20.4384
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 7 ybar=-0.552806
+        </Info>
+        <Info>
+          y.v=-12.5649 f(x)=-12.5649
+        </Info>
+        <Info>
+          input 1 xbar1=-211.771 xbar2=-423.542
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="234">
+        <Original>
+          consumed
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 8 ybar=0.720502
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="238">
+        <Original>
+          value_ok
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 8 ybar=0.720502
+        </Info>
+        <Info>
+          y.v=-0 f(x)=-0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 8 ybar=0.720502
+        </Info>
+        <Info>
+          y.v=-0 f(x)=-0
+        </Info>
+        <Info>
+          input 0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 8 ybar=0.720502
+        </Info>
+        <Info>
+          y.v=-0 f(x)=-0
+        </Info>
+        <Info>
+          input 1
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="252">
+        <Original>
+          consumed2
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 8 ybar=0.720502
+        </Info>
+        <Info>
+          y.v=-0 f(x)=-0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 8 ybar=0.720502
+        </Info>
+        <Info>
+          y.v=-0 f(x)=-0
+        </Info>
+        <Info>
+          input 0 xbar1=0 xbar2=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 8 ybar=0.720502
+        </Info>
+        <Info>
+          y.v=-0 f(x)=-0
+        </Info>
+        <Info>
+          input 1 xbar1=0 xbar2=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="234">
+        <Original>
+          consumed
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 9 ybar=0.582837
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="238">
+        <Original>
+          value_ok
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 9 ybar=0.582837
+        </Info>
+        <Info>
+          y.v=-5.60317 f(x)=-5.60317
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 9 ybar=0.582837
+        </Info>
+        <Info>
+          y.v=-5.60317 f(x)=-5.60317
+        </Info>
+        <Info>
+          input 0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 9 ybar=0.582837
+        </Info>
+        <Info>
+          y.v=-5.60317 f(x)=-5.60317
+        </Info>
+        <Info>
+          input 1
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="252">
+        <Original>
+          consumed2
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 9 ybar=0.582837
+        </Info>
+        <Info>
+          y.v=-5.60317 f(x)=-5.60317
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 9 ybar=0.582837
+        </Info>
+        <Info>
+          y.v=-5.60317 f(x)=-5.60317
+        </Info>
+        <Info>
+          input 0 xbar1=0 xbar2=0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 9 ybar=0.582837
+        </Info>
+        <Info>
+          y.v=-5.60317 f(x)=-5.60317
+        </Info>
+        <Info>
+          input 1 xbar1=150.085 xbar2=300.169
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="234">
+        <Original>
+          consumed
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 10 ybar=0.714455
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="238">
+        <Original>
+          value_ok
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 10 ybar=0.714455
+        </Info>
+        <Info>
+          y.v=-4.12123 f(x)=-4.12123
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 10 ybar=0.714455
+        </Info>
+        <Info>
+          y.v=-4.12123 f(x)=-4.12123
+        </Info>
+        <Info>
+          input 0
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="244">
+        <Original>
+          input_unchanged
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 10 ybar=0.714455
+        </Info>
+        <Info>
+          y.v=-4.12123 f(x)=-4.12123
+        </Info>
+        <Info>
+          input 1
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="252">
+        <Original>
+          consumed2
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 10 ybar=0.714455
+        </Info>
+        <Info>
+          y.v=-4.12123 f(x)=-4.12123
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 10 ybar=0.714455
+        </Info>
+        <Info>
+          y.v=-4.12123 f(x)=-4.12123
+        </Info>
+        <Info>
+          input 0 xbar1=66.167 xbar2=132.334
+        </Info>
+      </Expression>
+      <Expression success="true" type="CHECK" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="257">
+        <Original>
+          doubled
+        </Original>
+        <Expanded>
+          true
+        </Expanded>
+        <Info>
+          V3 hidden:mode8_loglik point 10 ybar=0.714455
+        </Info>
+        <Info>
+          y.v=-4.12123 f(x)=-4.12123
+        </Info>
+        <Info>
+          input 1 xbar1=0 xbar2=0
+        </Info>
+      </Expression>
+      <Message type="WARNING" filename="/tmp/aad-study/hidden-C-mode8_loglik-full-r3/tests/adjoint/verify.hpp" line="261">
+        <Text>
+          V3 ok (hidden:mode8_loglik)
+        </Text>
+      </Message>
+      <OverallResultsAsserts successes="77" failures="0" test_case_success="true"/>
+    </TestCase>
+  </TestSuite>
+  <OverallResultsAsserts successes="77" failures="0"/>
+  <OverallResultsTestCases successes="1" failures="0" skipped="2"/>
+</doctest>

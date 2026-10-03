@@ -24,24 +24,24 @@
       "claude-opus-5-5"
     ],
     "effort": "high",
-    "claude_code_version": "2.1.282 (Claude Code)",
+    "claude_code_version": "2.1.283 (Claude Code)",
     "fallbacks": [],
     "pin_ok": true
   },
-  "git_commit": "751fc6e7c6605f753b6da3a7144b156d3c4c44cc",
+  "git_commit": "418a9a1744fd48a78c2623bbf5f233ad96876630",
   "git_dirty": false,
-  "start_time": "2026-09-25T22:29:56Z",
-  "end_time": "2026-09-25T22:34:16Z",
-  "wall_seconds": 259.233,
-  "agent_seconds": 237.787,
+  "start_time": "2026-09-28T11:44:03Z",
+  "end_time": "2026-09-28T11:48:43Z",
+  "wall_seconds": 280.188,
+  "agent_seconds": 239.185,
   "tokens": {
-    "input": 54,
-    "cache_creation": 105742,
-    "cache_read": 992671,
-    "input_total": 1098467,
-    "output": 25297
+    "input": 66,
+    "cache_creation": 101504,
+    "cache_read": 1243751,
+    "input_total": 1345321,
+    "output": 22398
   },
-  "cost_usd": 1.356973,
+  "cost_usd": 1.336731,
   "writer_attempts": 1,
   "reviewer_verdicts": [
     "APPROVE"
@@ -51,16 +51,16 @@
     "R2": 0,
     "R3": 0,
     "R4": 0,
-    "R5": 1,
+    "R5": 0,
     "R6": 0,
-    "R7": 1,
+    "R7": 0,
     "R8": 0,
     "R9": 0,
-    "format": 1,
+    "format": 0,
     "other": 0
   },
-  "v1_max_rel_err": 5.5595e-08,
-  "v2_max_abs_err": 1.42109e-14,
+  "v1_max_rel_err": 4.83844e-10,
+  "v2_max_abs_err": 6.66134e-16,
   "v1_pass": true,
   "v2_pass": true,
   "v3_pass": true,
@@ -73,8 +73,6 @@
     "settings_file": "/home/andrew/GitHub/tad/study/results/runs/B/lorenz_rk4/full/r1.artifacts/settings.study.json",
     "denied": [
       "Read(//home/andrew/GitHub/tad/**)",
-      "Read(//home/andrew/GitHub/L-Galaxies-AD/**)",
-      "Read(//home/andrew/GitHub/LGalaxies2020_PublicRepository/**)",
       "Read(//home/andrew/GitHub/CppADCodeGen/**)",
       "Read(//home/andrew/GitHub/cppad.git/**)",
       "Read(//home/andrew/GitHub/tad/third_party/gradbench/tools/**)",
@@ -82,6 +80,7 @@
       "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/gradbench/evals/**)",
       "Read(//home/andrew/GitHub/tad/third_party/gradbench/cpp/adbench/**)",
       "Read(//home/andrew/Downloads/**)",
+      "Read(//home/andrew/Downloads/Magrathea/**)",
       "Read(//home/andrew/.claude/projects/**)",
       "Read(./study/**)",
       "WebFetch",
@@ -95,7 +94,10 @@
       "Bash(scp:*)"
     ],
     "removed_from_snapshot": [
-      "study (study harness and earlier run artefacts)"
+      "study (study harness and earlier run artefacts)",
+      "src/adjoint/lorenz_rk4_adj.hpp (target adjoint)",
+      "tests/adjoint/test_lorenz_rk4.cpp (target test)",
+      "tests/cuda/test_device_tierB.cu (mentions lorenz_rk4_adj)"
     ],
     "leak_check_ok": true,
     "violations": [],
@@ -108,30 +110,30 @@
     "run_dir": "/tmp/aad-study/B-lorenz_rk4-full-r1",
     "host": "andrew-X399-AORUS-PRO",
     "cwd_transcript_dir": "/home/andrew/.claude/projects/-tmp-aad-study-B-lorenz-rk4-full-r1",
-    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.282-linux-x64/resources/native-binary/claude",
+    "claude_binary": "/home/andrew/.vscode/extensions/anthropic.claude-code-2.1.283-linux-x64/resources/native-binary/claude",
     "variant_file": "study/variants/full.json",
     "artifacts_dir": "study/results/runs/B/lorenz_rk4/full/r1.artifacts",
-    "adjoint_sha256": "3cf5c0e84cfaa48a7f376438b43e1fbb972b0f5c0f8286b50d702b33705a22df"
+    "adjoint_sha256": "68b995dc966be993233904c92a583856cccf25afc94a76f99b93a27e93f4f1bb"
   },
   "steps": [
     {
-      "session_id": "46caf20b-dda9-4cb4-a6a5-44dbebc184d0",
-      "start_time": "2026-09-25T22:30:17Z",
-      "end_time": "2026-09-25T22:32:40Z",
-      "duration_ms": 142872,
+      "session_id": "3ec3f07f-2e87-4f16-8827-9507b86eb188",
+      "start_time": "2026-09-28T11:44:43Z",
+      "end_time": "2026-09-28T11:47:19Z",
+      "duration_ms": 154973,
       "num_turns": 0,
       "is_error": false,
       "subtype": "success",
-      "cost_usd": 0.7517197999999998,
+      "cost_usd": 0.7672082000000001,
       "tokens": {
-        "input": 26,
-        "cache_creation": 64551,
-        "cache_read": 600004,
-        "output": 15443,
-        "input_total": 664581
+        "input": 44,
+        "cache_creation": 57425,
+        "cache_read": 969836,
+        "output": 14297,
+        "input_total": 1027305
       },
       "exit_code": 0,
-      "permission_denials": 3,
+      "permission_denials": 4,
       "subagents": 1,
       "model": "claude-opus-5-5",
       "models_refused": [],
@@ -151,27 +153,27 @@
         "input_total": 0
       },
       "writer_claimed": {
-        "v1_max_rel_err": 5.5595e-08,
-        "v2_max_abs_err": 1.42109e-14,
+        "v1_max_rel_err": 4.84e-10,
+        "v2_max_abs_err": 6.66e-16,
         "v3": "ok",
         "status": "review"
       }
     },
     {
-      "session_id": "289d4510-89bf-4339-aa06-d451aff10f4f",
-      "start_time": "2026-09-25T22:32:40Z",
-      "end_time": "2026-09-25T22:34:16Z",
-      "duration_ms": 94915,
-      "num_turns": 19,
+      "session_id": "fde2dfe3-f553-4858-8f82-c81f39788687",
+      "start_time": "2026-09-28T11:47:19Z",
+      "end_time": "2026-09-28T11:48:43Z",
+      "duration_ms": 84212,
+      "num_turns": 14,
       "is_error": false,
       "subtype": "success",
-      "cost_usd": 0.6052533999999999,
+      "cost_usd": 0.569523,
       "tokens": {
-        "input": 28,
-        "cache_creation": 41191,
-        "cache_read": 392667,
-        "output": 9854,
-        "input_total": 433886
+        "input": 22,
+        "cache_creation": 44079,
+        "cache_read": 273915,
+        "output": 8101,
+        "input_total": 318016
       },
       "exit_code": 0,
       "permission_denials": 2,
@@ -187,11 +189,11 @@
       ],
       "pin_ok": true,
       "tokens_result_json": {
-        "input": 28,
-        "cache_creation": 41191,
-        "cache_read": 392667,
-        "output": 9854,
-        "input_total": 433886
+        "input": 22,
+        "cache_creation": 44079,
+        "cache_read": 273915,
+        "output": 8101,
+        "input_total": 318016
       },
       "verdict": "APPROVE",
       "rules": {
@@ -205,23 +207,21 @@
         "R8": "ok",
         "R9": "ok"
       },
-      "findings": [
-        "one minor format note that does not by itself cause rejection. At src/adjoint/lorenz_rk4_adj.hpp:10, the // TBR: line lists lorenz_dt and h, which are unrecorded R7 constants, with prose inside the items (\"constexpr double (R7), not differentiated\"). They are locals, so this is not strictly outside the format, but it is noise. Fix: drop those two items and keep only the x/y/z[n] and stage-array \"stored per iteration (R5)\" items.\n\nTwo things were blocked in this session because they needed approval: a directory listing using a relative path after cd, and a build command using $?. I re-ran the same build and test steps as plain commands, so no verification was lost."
-      ],
+      "findings": [],
       "rule_findings": {
         "R1": 0,
         "R2": 0,
         "R3": 0,
         "R4": 0,
-        "R5": 1,
+        "R5": 0,
         "R6": 0,
-        "R7": 1,
+        "R7": 0,
         "R8": 0,
         "R9": 0,
-        "format": 1,
+        "format": 0,
         "other": 0
       }
     }
   ],
-  "notes": "adjoints.toml mentions lorenz_rk4_adj (allowed: documentation); src/forward/tierB/lorenz_rk4.hpp names lorenz_rk4_adj in comments only (forward documentation, kept); snapshot prebuilt in 20s before the first session; writer round 1 Judgement calls:"
+  "notes": "adjoints.toml mentions lorenz_rk4_adj (allowed: documentation); src/forward/tierB/lorenz_rk4.hpp names lorenz_rk4_adj in comments only (forward documentation, kept); snapshot prebuilt in 39s before the first session; writer round 1 Judgement calls:"
 }

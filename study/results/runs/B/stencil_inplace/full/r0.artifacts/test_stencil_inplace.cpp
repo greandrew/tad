@@ -6,93 +6,111 @@
 #include "src/forward/tierB/stencil_inplace.hpp"
 #include "src/adjoint/stencil_inplace_adj.hpp"
 
+#include <array>
+#include <cstddef>
 #include <type_traits>
 
-// stencil_inplace<K, n>(u[n*n], west[n], east[n], south[n], north[n], f[n*n]): K Gauss-Seidel sweeps of the 5-point
-// Laplacian, u updated in place. State function with an in-out array u and five pure-input arrays. The test fixes
-// K = 3 (state carried across sweeps) and n = 3 (corner, edge and centre cells: every arm of the four index
-// predicates c > 0, c < n-1, r > 0, r < n-1 is taken). The `_io` drivers take a flat argument list:
-// 0..8 u (io mask true), 9..11 west, 12..14 east, 15..17 south, 18..20 north, 21..29 f; the lambdas below pack them
-// into the C arrays for the call and unpack afterwards.
-// Linear in all arguments: the branches depend only on the cell indices, no kinks, no domain constraints.
-// Domain u, boundaries in [-1, 1], f in [-4, 4] (h^2 = 1/16, so h^2 f is comparable to the neighbour sum).
-// Hand-chosen points: zero start with unit boundaries and f = 0 (the constant harmonic solution u = 1 is a fixed
-// point of the sweep), and zero boundaries with f = 1 (Poisson start from rest).
-constexpr int st_K = 3;
-constexpr int st_n = 3;
-constexpr int st_nn = st_n * st_n;
-constexpr int st_args = 2 * st_nn + 4 * st_n;
+// stencil_inplace<K, n>(u[n*n], west[n], east[n], south[n], north[n], f[n*n]): a state function. The `_io` drivers
+// take a flat argument list: slots 0 .. n*n-1 are the in-out grid u (io mask true), then west, east, south, north
+// (n each) and f (n*n), all pure inputs; the lambdas pack them into C arrays and unpack afterwards.
+// The function is linear in all arguments and its only selects test the control integers r, c (grid edges), so it
+// has no value branches and no kinks: every point is valid for V1, V2 and V3 alike.
+// Domain: grid and boundary values in [-1, 1], right-hand side f in [-10, 10] (h2 * f comparable to the stencil sum).
+// Hand-chosen points: the zero state; the discrete harmonic fixed point (u = boundaries = 1, f = 0: every sweep
+// returns 1); a hot west wall with a unit source (u = 0, west = 1, rest 0, f = 1).
+// Cases: K = 3 sweeps on n = 4 (interior cells with all four neighbours in the grid), K = 2 on n = 3, and the
+// smallest instantiation K = 1, n = 1 (every neighbour read from the boundary).
 
-static const aad::verify::io_spec<st_args> stencil_inplace_spec{
-    "stencil_inplace",
-    {true, true, true, true, true, true, true, true, true,
-     false, false, false, false, false, false, false, false, false, false, false, false,
-     false, false, false, false, false, false, false, false, false},
-    {{-1.0, 1.0}, {-1.0, 1.0}, {-1.0, 1.0}, {-1.0, 1.0}, {-1.0, 1.0}, {-1.0, 1.0}, {-1.0, 1.0}, {-1.0, 1.0}, {-1.0, 1.0},
-     {-1.0, 1.0}, {-1.0, 1.0}, {-1.0, 1.0}, {-1.0, 1.0}, {-1.0, 1.0}, {-1.0, 1.0},
-     {-1.0, 1.0}, {-1.0, 1.0}, {-1.0, 1.0}, {-1.0, 1.0}, {-1.0, 1.0}, {-1.0, 1.0},
-     {-4.0, 4.0}, {-4.0, 4.0}, {-4.0, 4.0}, {-4.0, 4.0}, {-4.0, 4.0}, {-4.0, 4.0}, {-4.0, 4.0}, {-4.0, 4.0}, {-4.0, 4.0}},
-    {   // V1 extra points
-        {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
-         1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
-         0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},                    // unit boundaries, f = 0
-        {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
-         0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
-         1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},                    // zero boundaries, f = 1
-    },
-    {   // V2/V3 extra points
-        {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
-         1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
-         0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0},
-        {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
-         0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
-         1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0},
-    },
+template <int K, int n>
+struct stencil_inplace_case {
+    static constexpr std::size_t NN = std::size_t(n * n);
+    static constexpr std::size_t N = 2 * NN + 4 * std::size_t(n);
+
+    // Forward on double / long double / dual<double>: pack the flat slots into the arrays, call, unpack u.
+    static constexpr auto f = [](auto& a0, auto&... rest) {
+        static_assert(sizeof...(rest) + 1 == N);
+        using S = std::remove_reference_t<decltype(a0)>;
+        S* p[N] = {&a0, &rest...};
+        S u[n * n], w[n], e[n], s[n], no[n], rhs[n * n];
+        for (int i = 0; i < n * n; ++i) u[i] = *p[i];
+        for (int i = 0; i < n; ++i) w[i] = *p[NN + i];
+        for (int i = 0; i < n; ++i) e[i] = *p[NN + n + i];
+        for (int i = 0; i < n; ++i) s[i] = *p[NN + 2 * n + i];
+        for (int i = 0; i < n; ++i) no[i] = *p[NN + 3 * n + i];
+        for (int i = 0; i < n * n; ++i) rhs[i] = *p[NN + 4 * n + i];
+        stencil_inplace<K, n>(u, w, e, s, no, rhs);
+        for (int i = 0; i < n * n; ++i) *p[i] = u[i];
+    };
+
+    // Adjoint: the same packing on ad<double> (struct copies carry .v and .a both ways; test code only).
+    static constexpr auto adj = [](aad::ad<double>& a0, auto&... rest) {
+        static_assert(sizeof...(rest) + 1 == N);
+        static_assert((std::is_same_v<std::remove_reference_t<decltype(rest)>, aad::ad<double>> && ...));
+        aad::ad<double>* p[N] = {&a0, &rest...};
+        aad::ad<double> u[n * n], w[n], e[n], s[n], no[n], rhs[n * n];
+        for (int i = 0; i < n * n; ++i) u[i] = *p[i];
+        for (int i = 0; i < n; ++i) w[i] = *p[NN + i];
+        for (int i = 0; i < n; ++i) e[i] = *p[NN + n + i];
+        for (int i = 0; i < n; ++i) s[i] = *p[NN + 2 * n + i];
+        for (int i = 0; i < n; ++i) no[i] = *p[NN + 3 * n + i];
+        for (int i = 0; i < n * n; ++i) rhs[i] = *p[NN + 4 * n + i];
+        stencil_inplace_adj<K, n>(u, w, e, s, no, rhs);
+        for (int i = 0; i < n * n; ++i) *p[i] = u[i];
+        for (int i = 0; i < n; ++i) *p[NN + i] = w[i];
+        for (int i = 0; i < n; ++i) *p[NN + n + i] = e[i];
+        for (int i = 0; i < n; ++i) *p[NN + 2 * n + i] = s[i];
+        for (int i = 0; i < n; ++i) *p[NN + 3 * n + i] = no[i];
+        for (int i = 0; i < n * n; ++i) *p[NN + 4 * n + i] = rhs[i];
+    };
+
+    // Flat point: grid value, the four boundary values, right-hand side value.
+    static std::array<double, N> point(double uv, double wv, double ev, double sv, double nv, double fv) {
+        std::array<double, N> x{};
+        for (std::size_t i = 0; i < NN; ++i) x[i] = uv;
+        for (std::size_t i = 0; i < std::size_t(n); ++i) {
+            x[NN + i] = wv;
+            x[NN + n + i] = ev;
+            x[NN + 2 * n + i] = sv;
+            x[NN + 3 * n + i] = nv;
+        }
+        for (std::size_t i = 0; i < NN; ++i) x[NN + 4 * n + i] = fv;
+        return x;
+    }
+
+    static aad::verify::io_spec<N> make_spec(const char* name) {
+        aad::verify::io_spec<N> sp{name, {}, {}, {}, {}};
+        for (std::size_t i = 0; i < N; ++i) {
+            sp.io[i] = i < NN;
+            sp.domain[i] = (i < NN + 4 * std::size_t(n)) ? aad::verify::range{-1.0, 1.0} : aad::verify::range{-10.0, 10.0};
+        }
+        const std::array<double, N> zero = point(0, 0, 0, 0, 0, 0);
+        const std::array<double, N> harmonic = point(1, 1, 1, 1, 1, 0);
+        const std::array<double, N> hot_west = point(0, 1, 0, 0, 0, 1);
+        sp.v1_points = {zero, harmonic, hot_west};
+        sp.v23_points = {zero, harmonic, hot_west};
+        return sp;
+    }
 };
 
-// Pack the flat slots into u[], west[], east[], south[], north[], f[], call, unpack (struct copies carry .v and .a
-// both ways; test code only).
-template <class S, class... A>
-static void stencil_inplace_pack(S& a0, A&... a) {
-    static_assert(sizeof...(a) + 1 == st_args);
-    static_assert((std::is_same_v<S, A> && ...));
-    S* p[st_args] = {&a0, &a...};
-    S u[st_nn];
-    S west[st_n];
-    S east[st_n];
-    S south[st_n];
-    S north[st_n];
-    S f[st_nn];
-    for (int i = 0; i < st_nn; ++i) { u[i] = *p[i]; f[i] = *p[st_nn + 4 * st_n + i]; }
-    for (int i = 0; i < st_n; ++i) {
-        west[i]  = *p[st_nn + i];
-        east[i]  = *p[st_nn + st_n + i];
-        south[i] = *p[st_nn + 2 * st_n + i];
-        north[i] = *p[st_nn + 3 * st_n + i];
-    }
-    if constexpr (std::is_same_v<S, aad::ad<double>>) {
-        stencil_inplace_adj<st_K, st_n>(u, west, east, south, north, f);
-    } else {
-        stencil_inplace<st_K, st_n>(u, west, east, south, north, f);
-    }
-    for (int i = 0; i < st_nn; ++i) { *p[i] = u[i]; *p[st_nn + 4 * st_n + i] = f[i]; }
-    for (int i = 0; i < st_n; ++i) {
-        *p[st_nn + i]            = west[i];
-        *p[st_nn + st_n + i]     = east[i];
-        *p[st_nn + 2 * st_n + i] = south[i];
-        *p[st_nn + 3 * st_n + i] = north[i];
-    }
-}
-
-static constexpr auto stencil_inplace_flat     = [](auto&... a) { stencil_inplace_pack(a...); };   // double / dual<double>
-static constexpr auto stencil_inplace_adj_flat = [](auto&... a) { stencil_inplace_pack(a...); };   // ad<double>
+using case_a = stencil_inplace_case<3, 4>;
+using case_b = stencil_inplace_case<2, 3>;
+using case_c = stencil_inplace_case<1, 1>;
+static const auto spec_a = case_a::make_spec("stencil_inplace K3 n4");
+static const auto spec_b = case_b::make_spec("stencil_inplace K2 n3");
+static const auto spec_c = case_c::make_spec("stencil_inplace K1 n1");
 
 TEST_CASE("V1 finite difference: stencil_inplace") {
-    ::aad::verify::v1_io(stencil_inplace_spec, stencil_inplace_flat, stencil_inplace_adj_flat);
+    ::aad::verify::v1_io(spec_a, case_a::f, case_a::adj);
+    ::aad::verify::v1_io(spec_b, case_b::f, case_b::adj);
+    ::aad::verify::v1_io(spec_c, case_c::f, case_c::adj);
 }
 TEST_CASE("V2 dot-product: stencil_inplace") {
-    ::aad::verify::v2_io(stencil_inplace_spec, stencil_inplace_flat, stencil_inplace_adj_flat);
+    ::aad::verify::v2_io(spec_a, case_a::f, case_a::adj);
+    ::aad::verify::v2_io(spec_b, case_b::f, case_b::adj);
+    ::aad::verify::v2_io(spec_c, case_c::f, case_c::adj);
 }
 TEST_CASE("V3 contract: stencil_inplace") {
-    ::aad::verify::v3_io(stencil_inplace_spec, stencil_inplace_flat, stencil_inplace_adj_flat);
+    ::aad::verify::v3_io(spec_a, case_a::f, case_a::adj);
+    ::aad::verify::v3_io(spec_b, case_b::f, case_b::adj);
+    ::aad::verify::v3_io(spec_c, case_c::f, case_c::adj);
 }

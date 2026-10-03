@@ -399,3 +399,33 @@ Maintenance mode as built (§2a); M8 split, no agent runs for M8 (§2c); the var
 test in the final verdict, D2 records under tier B (§3b); $10 session cap for `no-skills` and `bare` (§3c); the
 device check (§3d). Order: free work first (implementation, self-tests, `no-reviewer`, detection — builds wait until
 the Tier C perf job has finished, so its timings are not disturbed), then the 20 D1 runs, then the 24 D2 runs.
+
+---
+
+## 9. Part 2 record (updated as the steps complete)
+
+| step | commit | result |
+|---|---|---|
+| design (e) and PROTOCOL amendment (mutation specs frozen, sha256 `3720cbd6…`) | `700d670`, `8358bb1` | — |
+| `no_reviewer.py` replay check | `a93a3ed` | all 239 final adjoints and 236/239 final tests reproduced from the transcripts |
+| `mutate.py check` | `8358bb1` | 110/110 specs unique, in scope, reversible; hash changes exactly for M1–M7, M8c, M8d |
+| drivers, variant self-test | `cb40765` | 24/24 real snapshots patched as specified (`selftest_variants.py`) |
+| blinding self-test per variant | — | `no-tbr`, `no-rules`, `no-skills`, `bare`: 4/4 flagged as blinding violations, $0.38 (artefacts in `study/results/selftest/`, git-ignored) |
+| hidden_verify `--tier D-maint`, dependents check, device check, report script | `997aeae`, `27de8be` | — |
+
+Builds and agent runs waited for the Tier C Stage B perf job (pinned timings) to finish.
+
+### Judgement calls of Part 2 (for the experimenter's review)
+
+- **J1 — shell edits in the `no-reviewer` replay are flagged, not replayed.** Executing the writers' recorded `sed -i`,
+  `cat >>`, `cp` commands on a scratch copy was tried and reproduced fewer final files (231/239) than replaying only
+  Write/Edit calls (236/239), because the writers' other scratch edits interact. Every final adjoint is reproduced
+  either way. Of the 30 multi-round runs, 14 are flagged `round1_test_approximate` and/or `round1_adjoint_approximate`
+  (the pattern also matches probes that only `#include` the file); they are inspected by hand when derived, and the
+  hidden test (which needs only the adjoint) is the verdict that does not depend on the round-1 test.
+- **J2 — `study/results/runs/B/batch.log` untracked** (a dated copy `batch.log.2026-09-28` committed), as was done for
+  Tier C on 2026-09-28: the D2 batch appends to it, and a tracked appended log marks every later record `git_dirty`.
+- **J3 — the device check's reference is the `full` arm, not only the installed adjoint.** Run on the layer-3
+  `full` records, it shows `roe_flux` r2–r4 wrapping neither `qL` nor `qR` in `aad::shared` (the B2 ARGS split, 3
+  shared / 2 private in layer 1); so a "deviation" from the installed adjoint is reported against the `full` arm's own
+  spread, and V4 decides whether it races in the shared layout.

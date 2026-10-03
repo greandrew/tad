@@ -38,8 +38,9 @@
   `study/run_tierD2.sh`, `study/tierD/{no_reviewer,dependents_check,device_check,selftest_variants}.py`,
   `study/tierD/v4_variants.sh`, `hidden_verify.py --tier D-maint`; maintenance mode `maint-M<k>`. Mutation branches
   `tierD/mut/*` (runs) and `tierD/detect/*` (detection, from the worktree `~/Downloads/tad-D`) are kept locally; their
-  commits, which the records name, are all reachable from the single branch **`tierD-mutations-archive`** (a chain of
-  merges on `Paper_TierD`, one per mutation branch, tree = `Paper_TierD`'s), which is what gets pushed.
+  commits, which the records name, are all reachable from the single local branch **`tierD-mutations-archive`** (a chain
+  of merges on `Paper_TierD`, one per mutation branch, tree = `Paper_TierD`'s). It stays local: not pushed, not merged
+  (experimenter's decision, 2026-10-03); keep it, or the D1 records' commits exist nowhere else.
 
 ## Tier C in brief (details: `study/results/tierC.md`, `study/tierC/GRADIENT.md`)
 

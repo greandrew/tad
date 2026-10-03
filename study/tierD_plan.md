@@ -225,6 +225,32 @@ so a patch cannot silently drift. Model pins, effort and the harness are `full`'
 the largest `full` session cost so far is $2.84. Proposed: `STUDY_STEP_BUDGET_USD=10` for `no-skills` and `bare` only;
 a session that hits it ends as `error` and counts as a failure (with the reason). No cap anywhere else.
 
+### 3d. What happens on device
+
+The D1 and D2 verdicts are host-only (V1–V3, hidden tests). An adjoint that accumulates into a shared-scattered
+argument with a plain `+=` instead of `aad::shared(...)` (R9), or keeps a warp collective in its body, passes every host
+test and races on device. What each variant keeps of the device-accumulation material:
+
+| variant | DESIGN §8 (atomics via `aad::shared`, block-level reduction of uniform parameters in the wrapper) | R9 and the shared-leaf canonical form | `// ARGS:` classes, registry `shared` |
+|---|---|---|---|
+| `full`, `no-reviewer` | yes | yes | yes |
+| `no-tbr` | yes | yes | yes (the ARGS line is kept on purpose, P1) |
+| `no-rules` | yes (§8 stays; its R9 tag goes) | **no** | yes (in the TBR/ARGS block definition and the registry skill) |
+| `no-skills` | yes | R9 in DESIGN §5 only; the shared-leaf form is gone with the skill | in DESIGN §8 only |
+| `bare` | no | no | no (only the code base's examples) |
+
+Proposed, free: (1) a **static device check** on every D1 and D2 adjoint — `aad::shared` uses, the registry `shared`
+list, the ARGS line, and any `atomic`/`__shfl`/`__sync`/`#if` token — against the installed `full` adjoint's
+classification; deviations reported per variant (D2 table column "device accumulation"). (2) **V4** on the runs that
+deviate and on every run of a function with shared-scattered arguments in the design (`roe_flux`: `qL`, `qR`; D1's
+`ba_reproj`: `cam`, `X`): swap the run's adjoint into `tests/cuda/test_device_tierB.cu` (`roe_flux`, existing) or
+a `ba_reproj` device driver (none exists yet; Part 2 writes one outside the blinded runs, as the Tier B driver was) and
+run both CUDA trees, `build-cuda-nofmad` as the gate (private leaves bitwise for arithmetic-only functions; shared
+leaves ≤ 1e-12·scale·√contributors against the host serial run, since atomic order is not reproducible) and `build-cuda`
+under the condition factor c. Tier C stays host-only for V4 timing and uses the `-G` build, as in C3 (nvcc 13.0 fault).
+No CMake change: the existing trees (`-DAAD_CUDA=ON`, `-DAAD_CUDA_FMAD=OFF` for the bitwise tree,
+`CMAKE_CUDA_ARCHITECTURES=native`) are reused.
+
 ---
 
 ## 4. Designs and costs
@@ -296,8 +322,9 @@ false-success rates are reported for every variant.* Restated, **amendment items
    variants edit instructions, never code; `bare`'s prompt names the output files and `verify.hpp`.
 6. Verdicts (§3b): hidden test part of the final verdict; D2 records under tiers B/C.
 7. Session cap of $10 for `no-skills` and `bare` (§3c), or no caps.
-8. Design (a), (b) or (c), and R (§4).
-9. Gate D as restated (§5).
+8. The device check (§3d): static check on every D1/D2 adjoint, V4 on deviating runs and on `roe_flux`/`ba_reproj` runs.
+9. Design (a), (b) or (c), and R (§4).
+10. Gate D as restated (§5).
 
 ## 7. Judgement calls so far (Part 1)
 

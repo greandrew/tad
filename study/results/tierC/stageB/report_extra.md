@@ -1,4 +1,4 @@
-## Gate C-B, item by item (Session C4; closed 2026-10-03, J10 on ungated performance awaiting review)
+## Gate C-B, item by item (Session C4; closed 2026-10-03; J10 resolved in Session W)
 
 | item | holds? | evidence |
 |---|---|---|
@@ -12,16 +12,15 @@
 | 6c. chains: R̂ ≤ 1.01, bulk ESS ≥ 400 per parameter, chain vs grid within 3 MCSE | **yes, with J9** | Earth-like (4 × 5000): R̂ ≤ 1.002, ESS ≥ 2357, f_w 0.0771 vs grid 0.0770 (0.06 MCSE). Broad prior, 80 × 8000 per sampler (J4): corrected bulk ESS ≥ 2798, f_w 0.1539 vs grid 0.1527 (0.70 MCSE), R̂ 1.031–1.034 for f_c, f_m, f_w (1.002 for M) — above 1.01 (J9). Mode 8's sampler as written: ESS ≥ 3798, R̂ ≤ 1.021, f_w 0.1609 vs its grid target 0.1524, **6.5 MCSE off** — a finding, not a gate item: the bias of its truncated re-draw proposal (as C3 reported its mass double count) |
 | 6d. comparison with Rice et al. (2025), reported, not gated | reported | f_w: Earth-like grid 7.70 % ± 2.76 % vs Rice 6.9 % ± 2.0 %; broad grid 15.3 % ± 8.6 % vs Rice 16.2 % ± 9.9 % |
 | 7. V4: the changed `AAD_HD` functions on `build-cuda-nofmad` under max(1e-14, 10·d)·c | **yes** | `cuda_test_device_tierC` 17/17 cases (the 7 ice cases new), 153 assertions, on both trees (`v4_nofmad.txt`, `v4_fmad.txt`) |
-| 8. judgement calls reviewed by the experimenter | **yes** | J1–J9 approved by the experimenter on 2026-10-03; J10 (ungated performance) awaits review |
+| 8. judgement calls reviewed by the experimenter | **yes** | J1–J9 approved by the experimenter on 2026-10-03; J10 resolved in Session W (step 5 re-run, step 6 dropped; experimenter's decision) |
 
 Performance (C3 protocol, not gated; core 2, `schedutil`, g++ -O2 driver): one gradient (adjoint, `adj3`) costs
 2.21–2.52 primal solves at B1–B3 and the two MAPs (dual `dual3` 1.62–1.78, centred differences 5.98–6.05); one
 `shot_residual_adj` costs 10.8 primal shots, 51 % of it recompute of the leaves and 49 % reverse sweeps (Stage A: 10.4
 and 56 %); peak heap of the host-only adjoints: water layer 2.3 MB, core layer 30.2 MB, three-layer shot 30.3 MB. The
-CoDiPack/Enzyme baseline matrix (step 5) and the repeat timings (step 6) ran while Tier D's session used the machine and
-are provisional until re-run (J10).
+CoDiPack/Enzyme baseline matrix (step 5) was re-run on a quiet machine in Session W (J10); step 6 was dropped.
 
-## Judgement calls of Session C4 (J1–J9 approved 2026-10-03; J10 for review)
+## Judgement calls of Session C4 (J1–J9 approved 2026-10-03; J10 resolved in Session W)
 
 - **J1 — one derivation per function.** From level 2 on, `REPEATS=1` (experimenter's decision, 2026-09-30); level 1
   keeps its 5 + 2 repeats. The variant stays `full`, so each run is comparable with Tiers A–C, but Stage B reports no
@@ -55,5 +54,10 @@ are provisional until re-run (J10).
   `run_perf_tierC_B.sh` was in step 5: steps 1–4 (per-function, whole gradient, profile, memory) finished at 09:12 UTC
   before its first commit (09:48); steps 5–6 (09:12–11:05) overlapped Tier D's builds, self-tests and D2 runs (from
   10:31). They are to be re-run when the machine is quiet: `study/tierC/run_perf_tierC_B.sh 5 6`.
+  **Resolved in Session W (experimenter's decision, 2026-10-03):** step 5 re-run alone on core 2, 18:39–20:27 UTC
+  (built at `7bc6bf1`, records clean, commit `c8c0b98`); CoDiPack/aad moved by a median 0.6 % (max 15.5 %) from the
+  provisional records (`c1aaeef`), and the load artefact is gone (clang `-O3` `eos_press` primal 402 ns, was 565 ns). Step 6
+  dropped: with one derivation per function (J1) it timed only r0 of three composites, duplicating step 1; no report read
+  `perf/C-B-repeats/`, whose provisional records stay as data.
 - **J8 — Stage B costs.** 14 runs, $55.57 (the resumed `integrate_layer` r0 $12.47 of it, its cut first writer
   included); `shot_residual` r0 alone $14.10.

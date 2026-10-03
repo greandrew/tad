@@ -11,7 +11,9 @@ Paste the block below as the first message of a new session on this machine. It 
 > - `study/results/tierC/stageB/report_extra.md` (Gate C-B and the C4 judgement calls);
 > - `study/production/README.md` (the post-study policy: it makes claims that Tier D measures).
 >
-> Branch `Paper_TierC` (or a new `Paper_TierD` from it once Tier C is committed); start from a clean tree. The frozen layer
+> Work on a new branch `Paper_TierD` from `Paper_TierC`; start from a clean tree. Tier D does not depend on the steps that
+> remain for Tier C (the Stage B chains, the performance runs, the report). Those are finished separately: leave
+> `study/results/tierC/`, `study/results/perf/C-B*` and the Tier C reports to that work. The frozen layer
 > is layer 4: `.claude/`, DESIGN.md, `include/aad/`, `tests/adjoint/verify.hpp`. Change it only by an amendment I approve.
 > Tier D measures that layer; the production policy in `study/production/` stays uninstalled until the study ends.
 > Model pin: writer and reviewer `claude-opus-5-5` in every variant.
@@ -24,16 +26,6 @@ Paste the block below as the first message of a new session on this machine. It 
 > Tier C leaves $1.05–3.74, `evolve_step` $4–6, `integrate_layer` $12–15, `shot_residual` $7–14 (all twelve: ≈ $51).
 > PAPER_PROMPTS' full design costs roughly $1,500 for D2 (18 functions × 5 variants × 5 repeats) plus $500–900 for D1
 > (240 runs).
->
-> ### Part 0 — close Tier C first (no agents)
->
-> If HANDOFF's "Finish C4" item is still open, do it first:
-> - copy the broad-prior chains back from the DL580;
-> - run `infer/analyse_B.py` and check the gate thresholds;
-> - fill the placeholders in `report_extra.md` once the local `run_perf_tierC_B.sh` has finished;
-> - regenerate `study/results/tierC.md` and record Gate C-B closed.
->
-> If the chains miss R̂ ≤ 1.01 or ESS ≥ 400, stop and ask me. Do nothing in Tier D before Tier C is committed.
 >
 > ### Part 1 — plan, then stop at a checkpoint (nothing that costs money before my approval)
 >

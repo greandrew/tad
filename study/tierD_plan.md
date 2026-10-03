@@ -414,7 +414,12 @@ the Tier C perf job has finished, so its timings are not disturbed), then the 20
 | hidden_verify `--tier D-maint`, dependents check, device check, report script | `997aeae`, `27de8be` | — |
 | D1 detection, 10 functions × 11 mutations (worktree `~/Downloads/tad-D`, branches `tierD/detect/*`) | this commit | 110/110 as predicted: M8a/b never flagged (20/20), M8c/d always flagged (20/20), M1–M7 flag the target and exactly its registry-transitive dependents (hook: the target, 90/90); the old adjoint fails its own V1/V2 in 69/70 and its hidden test in 48/49 value-changing mutations — the exception both times is `debye3` M3 (J4) |
 
-Builds and agent runs waited for the Tier C Stage B perf job (pinned timings) to finish.
+| `no-reviewer` derived for 239 `full` runs | `0ad4717` | 236 usable (1 cut writer, 2 blinding violations excluded): writer alone passes 229/236, 1 false success (`integrate_layer` layer-3 r1); writer alone $1.82 vs $3.05 with review |
+| D2: 24 runs (Tier B × `no-tbr`, `no-rules`, `no-skills`, `bare`) | `65b3a89` | 24/24 harness V1–V3 and hidden PASS; $36.45; static device check: `roe_flux` unwrapped in all four (as in 3/5 `full`); V4 of all 24 adjoints PASS on both CUDA trees |
+| D1: 20 maintenance runs | `65b3a89` | 20/20 harness-verified, 19 first-round APPROVE, $25.32; hidden V1–V3 17/20, hidden V2/V3 20/20 (J7); `gmm_loglik`'s old adjoint passes against 4/4 re-derived `gmm_beta_adj` and fails 4/4 with the stale one |
+
+Builds and agent runs first waited for the Tier C Stage B perf job; the experimenter then said Tier D does not wait for it
+(the remaining Tier C job runs on the DL580), and D2 started at once, pinned to cores 4–23 off the perf job's core.
 
 ### Judgement calls of Part 2 (J1–J3 approved by the experimenter, 2026-10-03)
 
@@ -436,3 +441,20 @@ Builds and agent runs waited for the Tier C Stage B perf job (pinned timings) to
   the output by ≥ 1e-3 relative was wrong for this spec. It is kept (frozen, and in the D1 run set): it is reported as
   a mutation no test can see, not as a test gap, and its maintenance run still measures whether the changed text is
   re-derived correctly.
+- **J5 — the writer's claim of success is read from its whole report.** `parse_writer`'s `V3 ok` pattern missed
+  `V3: ok`, `**V3:** ok` and table formats in 13 of 239 round-1 reports of finished, passing writers. For Tier D the
+  claim is `studylib.writer_claims_success`: the report registers the entry for review (`Status: review`) or reports V3
+  ok in any form with no V3 failure. It is used by `no_reviewer.py` and by the report for the writer-only variants;
+  run records are not rewritten. The six remaining non-claims are the five blocked `eos_dP_fd` writers and the
+  `rkf45_step` Stage A r2 writer that wrote nothing.
+- **J6 — `ode_rk4_step` M3 reads `git_dirty = true`.** An edit of `study/tierD/dependents_check.py` sat uncommitted in
+  the main tree from ≈ 14:14 to 14:17:34 while the D1 batch snapshotted that run (14:16:47); it was stashed at once and
+  committed after the batch (`3ffaab0`). `study/` is stripped from every snapshot, so the run saw exactly its commit
+  `74a8a3b`; not re-run (as for the 2026-09-27 Tier C records).
+- **J7 — hidden V1 on mutated forwards.** The hidden tests are frozen for the unmutated functions; their V1 points keep
+  10h from the original kinks only. Three D1 records fail one hidden V1 point each while hidden V2 (adjoint = exact
+  tangent) and V3 pass: `debye3` M4 (the point x = 2 is the new branch's threshold: fd 32.6 across the jump),
+  `lorenz_rk4` M4 (at the origin a ±h nudge flips the new `x > y` test: fd −8.5, adjoint 0 on the branch taken),
+  `lorenz_rk4` M5 (the added chaotic accumulator at the unstable fixed point: fd 46.4788 vs tangent 46.4811, an FD
+  reference error). The report gives both verdicts — strict 17/20, hidden V2/V3 20/20 — and recommends the second for
+  maintenance runs; the experimenter decides.

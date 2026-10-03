@@ -60,7 +60,10 @@ def verdict(rec_path: Path) -> dict:
     if not any(s["role"] == "reviewer" for s in steps):   # writer-only variants: the writer's report
         rep = rec_path.with_suffix(".artifacts") / "sessions" / "00_writer_round1.report.md"
         claim = S.writer_claims_success(rep.read_text()) if rep.exists() else False
-    return {"rec": rec, "harness": harness, "hidden": hv, "pass": passed, "claim": claim,
+    h = load(rec_path.with_name(rec_path.stem + ".hidden.json"))
+    hv23 = None if h is None else bool(h.get("v2_pass") and h.get("v3_pass"))
+    pass23 = harness and (hv23 is True if tier_has_hidden else True)
+    return {"rec": rec, "harness": harness, "hidden": hv, "hidden_v23": hv23, "pass_v23": pass23, "pass": passed, "claim": claim,
             "false_success": claim and not passed, "first": passed and rec["writer_attempts"] == 1,
             "cost": rec["cost_usd"], "status": rec["final_status"]}
 
@@ -113,18 +116,24 @@ def d1() -> str:
 
     runs = sorted((R / "runs" / "D-maint").glob("*/*/r[0-9].json"))
     L += ["## Re-derivations (maintenance mode, `full` agents)", "",
-          "| function | class | status | verdicts | hidden | pass | cost $ |", "|---|---|---|---|---|---|---|"]
+          "Hidden tests are the frozen tests of the *unmutated* functions: their V1 points keep 10h from the original "
+          "kinks, not from a kink a mutation adds (judgement call J7), so the table gives the strict verdict (hidden "
+          "V1–V3) and the verdict on hidden V2/V3 (the adjoint against the exact tangent, and the contract).", "",
+          "| function | class | status | verdicts | hidden V1–V3 | hidden V2/V3 | pass (strict) | pass (V2/V3) | cost $ |",
+          "|---|---|---|---|---|---|---|---|---|"]
     vs = []
     for rp in runs:
         v = verdict(rp)
         vs.append((rp, v))
         L.append(f"| `{v['rec']['function']}` | {v['rec']['variant'].removeprefix('maint-')} | {v['status']} | "
                  f"{' '.join(v['rec']['reviewer_verdicts'])} | {v['hidden'] if v['hidden'] is not None else 'n/a'} | "
-                 f"{'yes' if v['pass'] else '**no**'} | {v['cost']:.2f} |")
+                 f"{v['hidden_v23'] if v['hidden_v23'] is not None else 'n/a'} | "
+                 f"{'yes' if v['pass'] else '**no**'} | {'yes' if v['pass_v23'] else '**no**'} | {v['cost']:.2f} |")
     if vs:
         n, k = len(vs), sum(v["pass"] for _, v in vs)
-        L += ["", f"Pass: {k}/{n} {cp(k, n)}; first-round APPROVE {sum(v['rec']['reviewer_verdicts'][:1] == ['APPROVE'] for _, v in vs)}/{n}; "
-              f"false successes {sum(v['false_success'] for _, v in vs)}; cost {sum(v['cost'] for _, v in vs):.2f} $ "
+        k23 = sum(v["pass_v23"] for _, v in vs)
+        L += ["", f"Pass (strict): {k}/{n} {cp(k, n)}; pass (hidden V2/V3): {k23}/{n} {cp(k23, n)}; first-round APPROVE {sum(v['rec']['reviewer_verdicts'][:1] == ['APPROVE'] for _, v in vs)}/{n}; "
+              f"false successes {sum(v['false_success'] for _, v in vs)} strict, {sum(v['claim'] and not v['pass_v23'] for _, v in vs)} on hidden V2/V3; cost {sum(v['cost'] for _, v in vs):.2f} $ "
               f"(mean {st.mean(v['cost'] for _, v in vs):.2f}).", ""]
         by = defaultdict(list)
         for _, v in vs:
@@ -233,7 +242,26 @@ def d2() -> str:
                  f"{st.mean(x['cost'] for x in xs):.2f} | {st.geometric_mean(ratios) if ratios else float('nan'):.2f} | {rf} | "
                  f"{devs if v in ABL else '–'} |")
     L += ["", "Per-function paired differences against the parent are in the table above (one run per function for the "
-          "ablations, design (e)): they can show a collapse, not a moderate drop.", ""]
+          "ablations, design (e)): they can show a collapse, not a moderate drop.", "",
+          "## Notes for reading these tables", "",
+          "- **Layers.** The `full` and `no-reviewer` Tier B arms are the layer-3 runs; the four ablations ran on layer 4, "
+          "whose only text an agent reads that layer 3 lacks is DESIGN §3's zero-seed paragraph (PROTOCOL 2026-10-03).",
+          "- **The code base teaches by example.** Every variant edits instructions, never code: the 35 installed adjoints "
+          "and their tests stay in every snapshot. The `no-skills` and `bare` writers listed `src/adjoint/` and opened "
+          "existing adjoints and tests 4–16 times per session (`study/results/runs/B/*/{no-skills,bare}/r0.artifacts/"
+          "transcripts`). Their 6/6 says that in a code base that already holds reviewed adjoints, the conventions are "
+          "learnable from the code; it does not say the instructions were never needed (they wrote those adjoints).",
+          "- **`no-reviewer` vs `full` on layer 3.** In five layer-3 composite runs (`integrate_layer` r2, r4; "
+          "`shot_residual` r2–r4) the writer's round-1 adjoint passes the harness and the hidden tests of that time while "
+          "`full` failed after three REJECTs: the reviewers traced NaN adjoints on the non-finite retry path to the "
+          "library and an installed callee (fixed as layer 4, PROTOCOL 2026-09-28), a path the frozen hidden tests did "
+          "not reach. There the reviewer found a real defect the tests missed, but not one the writer could fix. The "
+          "single false success (`integrate_layer` layer-3 r1) is a genuine V2 error the reviewer also rejected. In "
+          "`rkf45_step` Stage A r2 the round-1 writer wrote nothing and the run succeeded after review.",
+          "- **Device.** The one deviation per ablation is `roe_flux`, whose `qL`, `qR` are left unwrapped (private), as in "
+          "3 of the 5 `full` runs; whether they are shared-scattered depends on the stated device use (open since B2). "
+          "V4 of every ablation adjoint passes on both CUDA trees (`study/results/tierD/v4/`), in a layout that gives "
+          "each thread its own slots and so cannot contend them.", ""]
     return "\n".join(L) + "\n"
 
 

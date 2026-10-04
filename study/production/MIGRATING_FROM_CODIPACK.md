@@ -143,6 +143,9 @@ The agents derive from a **forward function** with these properties (DESIGN.md Â
 6. **Not differentiated** values are plain `T` (R7): indices, phase ids, tolerances. Values computed but not
    differentiated (an integrator's error estimate or suggested step, a status) are `aad::scalar_t<S>&` outputs assigned
    from `aad::value(...)`.
+   On CoDiPack types, `scalar_t<S>` falls back to `S`. The shim must therefore also provide
+   `aad::value(const C& x) { return x.getValue(); }`, as `study/baselines/tierC/codi_shim.hpp` does. Optionally
+   specialise `aad::scalar_of<codi::RealReverse>` to `double` so that such outputs stay passive.
 7. **Composites call registered functions by name.** They pass materialised values. On CoDiPack, an expression passed
    straight into a templated callee deduces `S` as an expression type; materialise it, or add an adapter
    (`study/baselines/tierC/codi_adapt.hpp`). A `?:` with two expression types needs both arms cast to `S`.

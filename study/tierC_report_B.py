@@ -23,7 +23,7 @@ def derivations():
     L = ["# Tier C — Stage B (three layers, TRAPPIST-1 f; Session C4)\n",
          "Plan and decisions: `study/tierC_stageB_plan.md` (§12 the Part 2 record); PROTOCOL amendment of 2026-09-30; forward-code audit "
          "`study/auditor/stageB_audit_report.md`.\n",
-         "## Stage B derivation runs (`full`, 5 repeats per function, layer 4)\n",
+         "## Stage B derivation runs (`full`, layer 4; level 1 five and two repeats, then one run per function, J1)\n",
          "`STAGE=B study/run_tierC.sh`, leaves first: six functions changed (`eos_press`, `eos_dP`, `eos_density`, `eos_dTdm`, "
          "`integrate_layer`, `shot_residual`) and three stale transitively (`hydro_rhs`, `rkf45_step`, `evolve_step`); hidden tests re-frozen "
          "(sha256 of `SHA256SUMS` 56cd18c4…). Stage A (layers 3/4) alongside for comparison.\n",

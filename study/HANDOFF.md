@@ -1,7 +1,9 @@
-# aad study handoff — Tier C complete (Gate C-B closed 2026-10-03), Tier D complete (Gate D closed 2026-10-03); next Session W
+# aad study handoff — Tiers A–D complete; Session W done (results and methods drafts for review)
 
-2026-10-03 · Andrew Green · branch **`Paper_TierD`** (Tiers A–D; `Paper_TierC` merged in at `c1aaeef`; branched from it at
-`ef292e2`; Tier D; local commits not yet pushed). Read this, then `study/PROTOCOL.md` (§13 and the Amendments from 2026-09-26 on) and
+2026-10-03 · Andrew Green · branch **`SessionW`** (from `master` at `2e1d92f` = PRs #5, #6 merged, plus the
+`handoff-archive-local` fix `6a370ed`; local commits not yet pushed). Session W: `paper/results.md` and `paper/methods.md` are
+drafts for the experimenter's review; decisions W-1 … W-8 are done (below); the branch goes to `master` by PR; nothing beyond `results.md` is written to `paper/` until then. Before W:
+branch `Paper_TierD`. Read this, then `study/PROTOCOL.md` (§13 and the Amendments from 2026-09-26 on) and
 `study/tierC_spec.md` before touching Tier C. Tier D starts from **`study/D_PROMPT.md`** (paste it as the first message).
 
 ## Where things stand
@@ -16,7 +18,7 @@
 | C3 complete Tier C Stage A | done | corrected Mode 8 chain vs L-BFGS MAP; per-function, whole-gradient and baseline timing; V4 10/10 (amended criterion); Gate C item by item; `study/results/tierC.md` |
 | C4 Stage B (TRAPPIST-1 f) | done (Gate C-B closed 2026-10-03; J10 and the re-run of perf steps 5–6 open) | 9 functions re-derived (one run each from level 2), 14/14 verified and hidden-test PASS; domain checks, MAP, grid, V4; Gate C-B draft with J1–J8 approved: `study/results/tierC/stageB/report_extra.md` |
 | D1, D2 Tier D (design (e), $62.15) | done, Gate D closed | plan, record, Gate D: `study/tierD_plan.md` (§8–§10); reports `study/results/tierD_maintenance.md`, `study/results/tierD_ablation.md` (`study/tierD_report.py`) |
-| **W** | **next** | assemble the results (PAPER_PROMPTS, Session W) |
+| **W** | **in progress (checkpoint)** | `study/collect.py` and every tier report regenerated; script fixes only (`tierB_report.py` reads `layer1/`, `tierC_report*.py` text bugs, `tierA_report.py` dirty count); draft `paper/results.md` (RQ1–RQ4, §6 weaknesses, §7 anomalies, §8 judgement calls) |
 
 ## Tier D in brief (details: `study/tierD_plan.md`, the two reports, PROTOCOL amendment 2026-10-03)
 
@@ -38,8 +40,9 @@
   `study/run_tierD2.sh`, `study/tierD/{no_reviewer,dependents_check,device_check,selftest_variants}.py`,
   `study/tierD/v4_variants.sh`, `hidden_verify.py --tier D-maint`; maintenance mode `maint-M<k>`. Mutation branches
   `tierD/mut/*` (runs) and `tierD/detect/*` (detection, from the worktree `~/Downloads/tad-D`) are kept locally; their
-  commits, which the records name, are all reachable from the single branch **`tierD-mutations-archive`** (a chain of
-  merges on `Paper_TierD`, one per mutation branch, tree = `Paper_TierD`'s), which is what gets pushed.
+  commits, which the records name, are all reachable from the single local branch **`tierD-mutations-archive`** (a chain
+  of merges on `Paper_TierD`, one per mutation branch, tree = `Paper_TierD`'s). It stays local: not pushed, not merged
+  (experimenter's decision, 2026-10-03); keep it, or the D1 records' commits exist nowhere else.
 
 ## Tier C in brief (details: `study/results/tierC.md`, `study/tierC/GRADIENT.md`)
 
@@ -83,10 +86,10 @@
   switches (Dunaeva curve inline); **D1** (forward-code audit): the boundary solve takes at least one Newton step, fraction
   in [−1, 2]. Primal vs MAGRATHEA R ≤ 9.3e-14 (tight).
 - **Derivations:** 6 direct + 3 transitive re-derived, `full`, layer 4; `eos_press` 5/5 and `eos_dP` 2/2, then one run
-  per function (J1). 14/14 verified, 13 first-round APPROVE, hidden 14/14 (incl. the non-finite retry paths). $55.56.
+  per function (J1). 14/14 verified, 13 first-round APPROVE, hidden 14/14 (incl. the non-finite retry paths). $55.57.
   `integrate_layer` r0 resumed at the reviewer after a spend-limit cut (J2); level 7's install finished by hand (J3).
 - **Domain:** 7 points (B1–B3, Ice VI, near each face) at fit 1e-12 / ODE 1e-14: adjoint = dual = implicit ≤ 7e-15, FD
-  plateau 4.6e-10–8.4e-8, 6 directions ≤ 3.6e-7, every event count 0.
+  plateau 4.6e-10–8.4e-8, 6 directions ≤ 3.6e-7 relative (≤ 6.4e-8 of |g|·|Δθ|), every event count 0.
 - **Inference:** Earth-like MAP = exact fit (4/4 starts, f_w 7.36 %); broad: ridge (Hessian eigenvalue −3e-8), unique
   u-mode (4/4 starts, f_w 18.4 %). Grids: f_w 7.70 % ± 2.76 % (Earth-like; Rice 6.9 ± 2.0), 15.3 % ± 8.6 % (broad; Rice
   16.2 ± 9.9). Earth-like chains pass; broad chains 80 × 8000 per sampler on the DL580 (J4): ESS ≥ 2798, corrected f_w 15.4 % vs
@@ -173,6 +176,30 @@
 
 ## Open issues
 
+**Session W decisions (2026-10-03), all as recommended (W-1 … W-8), done:**
+- [x] W-1/J10: Stage B perf step 5 re-run alone on core 2 (18:39–20:27 UTC, records clean, `c8c0b98`); CoDiPack/aad moved
+      by a median 0.6 %; `tierC.md` regenerated; J10 resolved in `report_extra.md`.
+- [x] W-2: step 6 dropped (one run per function; no report reads `perf/C-B-repeats/`).
+- [x] W-3: Tier A on the g++/clang × `-O2`/`-O3` matrix — `study/baselines/tierA/`, `perf/A-baselines/`, section in
+      `tierA.md`: CoDiPack/aad 2.56–24.56 (84/84 cells), Enzyme/aad 0.31–1.20; **Enzyme's `gmm_loglik` gradient is wrong**
+      in 3 cells (d32 `-O2`, d64 `-O2`/`-O3`; correct at `-O0`; not a driver effect).
+- [x] W-4: Tier B V4 logs on both CUDA trees committed (`study/results/tierB/v4/`).
+- [x] W-5: nvcc 13.0 fault reported as a limitation (re-checked 2026-10-03); upstream report is the experimenter's to file.
+- [x] W-6: `no-reviewer` false success kept at 1/236 with a corrected description (own V1 1.1e-6; the round-1 test is exact,
+      checked; the round-1 adjoint passes V2/V3 and the hidden test; `tierD_report.py` prose fixed).
+- [x] W-7: `gmm_loglik` r1–r4 and Stage B `integrate_layer` r0 `git_dirty` accepted as anomalies.
+- [x] W-8: Stage B gate text names its direction measure (3.6e-7 relative vs 6.4e-8 of |g|·|Δθ|); $55.56 → $55.57.
+- [x] Drafts: `paper/results.md` (RQ1–RQ4; §6 weaknesses, §7 anomalies, §8 judgement calls), `paper/methods.md`
+      (design, harness, all tiers, references — DOIs to check against publishers; two entries marked "to verify").
+- [x] Production material: `study/production/MIGRATING_FROM_CODIPACK.md` (bringing aad and its agents into a CoDiPack
+      package; CoDiPack stays the outer tape for now), `codipack_bridge_example.cpp` (tested against CoDiPack 3.1.2),
+      `PROJECT_PROMPTS.md` (four session prompts for the target project).
+- [x] Blinding: `paper/` stripped from snapshots (PROTOCOL amendment 2026-10-04).
+- [ ] **Next:** the experimenter reviews the two drafts and decides what to re-run; then the remaining paper sections.
+- [ ] Repository: no licence file yet (needed before aad is vendored anywhere; GSL-derived Tier C code is GPL-3.0-or-later).
+- [ ] Housekeeping left to the experimenter: an old stash (`checkpoint: Tier C removed from study docs`); local
+      branches `SessionW` and `handoff-archive-local` are merged and can be deleted; keep `tierD-mutations-archive`.
+
 - [x] **Gate C, last item:** the eleven C3 judgement calls confirmed by the experimenter on 2026-09-29; Gate C closed.
 - [x] **C4 judgement calls J1–J8** approved by the experimenter on 2026-10-03.
 - [x] **Finish C4:** chains analysed, report regenerated, Gate C-B closed 2026-10-03 (J9 approved).
@@ -181,8 +208,7 @@
       `study/tierC_report.py`.
 - [ ] **nvcc 13.0 fault:** report upstream with `study/tierC/cuda_repro/` (or re-test on a newer toolkit); until then Tier C device
       timing is not reported.
-- [ ] `study/tierB_report.py` still globs `perf/B-repeats`, which moved to `study/results/layer1/perf/B-repeats/` (regenerating
-      `tierB.md` would drop its repeat-spread section).
+- [x] `study/tierB_report.py` reads `layer1/` (records, hidden results, `perf/B-repeats`) and reproduces `tierB.md` (W).
 - [ ] **Auditor proposal** (`study/auditor/`): experimenter's three decisions pending (one agent or two,
       placement, evaluation as its own experiment / Tier D variant).
 - [x] **Tier D J8** accepted by the experimenter on 2026-10-03; Gate D closed.

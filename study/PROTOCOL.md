@@ -835,3 +835,10 @@ study/results/gradbench/                                         GradBench run o
   withdrawn (no record affected); **J7: the D1 headline verdict is the harness's V1–V3 and the hidden test's V2/V3** (the
   frozen hidden V1 points were placed for the unmutated functions; the strict count is reported beside it); J8 accepted.
   Gate D closed: `study/tierD_plan.md` §10.
+- 2026-10-04 (Session W, no agent runs): **the snapshot also strips `paper/`.** The paper drafts (`paper/results.md`,
+  `paper/methods.md`) name the hidden tests and the specifications and describe earlier derivations; outside `study/` they
+  would have reached every later blinded snapshot. `studylib.make_snapshot` now removes `paper/` beside `study/`
+  (checked on a Tier B and a Tier C target: both stripped, leak check clean). No record is affected: no derivation ran
+  after `paper/` was created. Session W decisions W-1 … W-8 (`study/HANDOFF.md`): Stage B perf step 5 re-run on a quiet
+  machine (J10 resolved, step 6 dropped); Tier A timed on the g++/clang × `-O2`/`-O3` matrix (`study/baselines/tierA/`,
+  `perf/A-baselines/`); Tier B V4 logs committed; report scripts fixed (no record changed).

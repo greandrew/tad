@@ -1,8 +1,8 @@
-# aad study handoff — Tiers A–D complete; Session W in progress (results draft at the experimenter's checkpoint)
+# aad study handoff — Tiers A–D complete; Session W done (results and methods drafts for review)
 
 2026-10-03 · Andrew Green · branch **`Paper_W`** (from `master` at `2e1d92f` = PRs #5, #6 merged, plus the
-`handoff-archive-local` fix `6a370ed`; local commits not yet pushed). Session W: `paper/results.md` is a draft; the
-experimenter's decisions W-1 … W-8 are done (below); nothing beyond `results.md` is written to `paper/` until then. Before W:
+`handoff-archive-local` fix `6a370ed`; local commits not yet pushed). Session W: `paper/results.md` and `paper/methods.md` are
+drafts for the experimenter's review; decisions W-1 … W-8 are done (below); the branch goes to `master` by PR; nothing beyond `results.md` is written to `paper/` until then. Before W:
 branch `Paper_TierD`. Read this, then `study/PROTOCOL.md` (§13 and the Amendments from 2026-09-26 on) and
 `study/tierC_spec.md` before touching Tier C. Tier D starts from **`study/D_PROMPT.md`** (paste it as the first message).
 
@@ -189,8 +189,16 @@ branch `Paper_TierD`. Read this, then `study/PROTOCOL.md` (§13 and the Amendmen
       checked; the round-1 adjoint passes V2/V3 and the hidden test; `tierD_report.py` prose fixed).
 - [x] W-7: `gmm_loglik` r1–r4 and Stage B `integrate_layer` r0 `git_dirty` accepted as anomalies.
 - [x] W-8: Stage B gate text names its direction measure (3.6e-7 relative vs 6.4e-8 of |g|·|Δθ|); $55.56 → $55.57.
-- [ ] **Next in W:** the experimenter reviews `paper/results.md` (§6 weaknesses, §7 anomalies, §8 judgement calls) and
-      decides what to re-run before anything else is written to `paper/`.
+- [x] Drafts: `paper/results.md` (RQ1–RQ4; §6 weaknesses, §7 anomalies, §8 judgement calls), `paper/methods.md`
+      (design, harness, all tiers, references — DOIs to check against publishers; two entries marked "to verify").
+- [x] Production material: `study/production/MIGRATING_FROM_CODIPACK.md` (bringing aad and its agents into a CoDiPack
+      package; CoDiPack stays the outer tape for now), `codipack_bridge_example.cpp` (tested against CoDiPack 3.1.2),
+      `PROJECT_PROMPTS.md` (four session prompts for the target project).
+- [x] Blinding: `paper/` stripped from snapshots (PROTOCOL amendment 2026-10-04).
+- [ ] **Next:** the experimenter reviews the two drafts and decides what to re-run; then the remaining paper sections.
+- [ ] Repository: no licence file yet (needed before aad is vendored anywhere; GSL-derived Tier C code is GPL-3.0-or-later).
+- [ ] Housekeeping left to the experimenter: an old stash (`checkpoint: Tier C removed from study docs`); local
+      branches `SessionW` and `handoff-archive-local` are merged and can be deleted; keep `tierD-mutations-archive`.
 
 - [x] **Gate C, last item:** the eleven C3 judgement calls confirmed by the experimenter on 2026-09-29; Gate C closed.
 - [x] **C4 judgement calls J1–J8** approved by the experimenter on 2026-10-03.

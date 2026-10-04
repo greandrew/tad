@@ -197,6 +197,8 @@ def make_snapshot(repo: Path, run_dir: Path, name: str, forward_file: str, maint
     # 1. the study directory: earlier run artefacts, perf wrappers that call every adjoint, this
     #    harness (the sessions never need it; Read(./study/**) is denied as well)
     rm("study", "study harness and earlier run artefacts")
+    #    the paper drafts (Session W): they name the hidden tests and describe earlier derivations
+    rm("paper", "paper drafts: results and methods of earlier runs")
     # 2. the target's own adjoint and test, and its registry entry -> pending
     reg = run_dir / "adjoints.toml"
     entry = registry_entry(reg, name)

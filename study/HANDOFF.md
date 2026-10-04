@@ -1,6 +1,6 @@
 # aad study handoff — Tiers A–D complete; Session W done (results and methods drafts for review)
 
-2026-10-03 · Andrew Green · branch **`Paper_W`** (from `master` at `2e1d92f` = PRs #5, #6 merged, plus the
+2026-10-03 · Andrew Green · branch **`SessionW`** (from `master` at `2e1d92f` = PRs #5, #6 merged, plus the
 `handoff-archive-local` fix `6a370ed`; local commits not yet pushed). Session W: `paper/results.md` and `paper/methods.md` are
 drafts for the experimenter's review; decisions W-1 … W-8 are done (below); the branch goes to `master` by PR; nothing beyond `results.md` is written to `paper/` until then. Before W:
 branch `Paper_TierD`. Read this, then `study/PROTOCOL.md` (§13 and the Amendments from 2026-09-26 on) and

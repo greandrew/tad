@@ -12,7 +12,7 @@ aad adjoints enter its tape as external functions.
 | placeholder | meaning | value |
 |---|---|---|
 | `<AAD>` | this repository | `/home/andrew/GitHub/tad` |
-| `<AAD_COMMIT>` | the commit to take the library, tools, agents and guide from | `7ff4f69` (branch `Paper_W`; use the merge commit once `Paper_W` is on `master`) |
+| `<AAD_COMMIT>` | the commit to take the library, tools, agents and guide from | `7ff4f69` (branch `SessionW`; use the merge commit once `SessionW` is on `master`) |
 | `<SUBSYSTEMS>` | which parts of the project to consider (or "all differentiated code") | yours |
 | `<BUDGET>` | API spend you allow for agent derivations before the next checkpoint | yours |
 

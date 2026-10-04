@@ -1,6 +1,6 @@
 # Methods (draft, Session W)
 
-Draft of 2026-10-03, branch `Paper_W`. This section describes the system under study, the experimental harness and each
+Draft of 2026-10-03, branch `SessionW`. This section describes the system under study, the experimental harness and each
 tier in the detail a reader needs to reproduce or judge the study. The normative sources are `DESIGN.md` (the library and
 its verification protocol) and `study/PROTOCOL.md` (research questions, metrics, pins, blinding, the run procedure, and
 every amendment). Results and their records are in `paper/results.md`, whose Table 0 gives the run conditions per tier.

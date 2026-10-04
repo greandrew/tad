@@ -1,6 +1,6 @@
 # Results (draft, Session W)
 
-Draft of 2026-10-03, branch `Paper_W`, built from `study/results/` as regenerated in Session W (`study/collect.py`,
+Draft of 2026-10-03, branch `SessionW`, built from `study/results/` as regenerated in Session W (`study/collect.py`,
 `study/tier{A,B,C,D}_report.py`, `study/tierB_layers.py`), updated with the experimenter's decisions W-1 … W-8 (Tier A
 compiler matrix, quiet re-run of Stage B perf step 5, Tier B V4 logs; §6–§8). Every claim is followed by the table that supports it and the
 records it comes from; paths are relative to `study/results/` unless they start with `study/`. Marks: **[weak]** points to an

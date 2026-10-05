@@ -63,7 +63,9 @@ Template shape and argument order per DESIGN.md §4. Body = TBR block, `// ---- 
 the SSA list from step 2, `// ---- reverse sweep ----`, the same list reversed with `adj(` … `)` on
 the LHS, control flow mirrored per the canonical forms, `ad<T> u = g(a.v, b.v, c);` replaced by
 `g_adj(a, b, c, u);`, and an in-out call group (`ad<T> m1 = +m0; g(m1.v, x.v);`) replaced by
-`aad::call_io(g_adj<T>, aad::io(m1, m0), x);` per DESIGN §4 (scalar in-out slots only). Nothing else. Look up each math function you rely on in
+`aad::call_io(g_adj<T>, aad::io(m1, m0), x);` per DESIGN §4, and a call with array arguments written
+`aad::call_io_fwd(g<T>, ARGS);` in the forward sweep and `aad::call_io(g_adj<T>, ARGS);` in the reverse (DESIGN §4,
+"Arrays through a composite call"). Nothing else. Look up each math function you rely on in
 `aad-semantics/references/partials.md`; if a needed math function is missing from `math.hpp`,
 stop and report — adding math functions is a separate change.
 

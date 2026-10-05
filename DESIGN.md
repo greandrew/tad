@@ -191,8 +191,8 @@ reviewer checks textually:
   `.v` (`aad::io(post, pre.v)` would drop the pre-state adjoint; the constant overload takes an rvalue only, so it
   does not compile).
 - Removing `aad::io(` … `, pre)` and the `.v` suffixes turns the reverse argument list into the forward one.
-- In-out parameters through `call_io` are scalars. A fixed-size array in-out parameter (`S (&a)[N]`) through a
-  composite call is **not yet specified** and is rejected by the reviewer.
+- The copy-then-call form above is for scalar in-out slots. A call with any array argument (in-out, pure input or
+  output) uses `aad::call_io_fwd` in the forward sweep (below); a scalar-only call may use either form.
 
 `call_io` (i) sets each scratch slot's `.v` from `pre.v`
 and its `.a` from `post.a`, and zeroes `post.a` (the seed is consumed, as `adj(post) = …` would); (ii) calls the
@@ -203,6 +203,51 @@ the reverse sweep (§3), its text stays a mirror under the canonical forms (R3),
 in-out contract are unchanged. The enclosing body's own in-out parameter composes with this through the R6 form
 (`ad<T> s0 = +s;` … `s = +sN;`). A chain of calls is a chain of post-state locals; in a loop they are array
 elements (R5): `s[i + 1] = +s[i]; g(s[i + 1].v, …);` ↔ `aad::call_io(g_adj<T>, aad::io(s[i + 1], s[i]), …);`.
+
+**Arrays through a composite call (`aad::call_io_fwd`).** An `ad<T>` array interleaves values and adjoints, so a
+forward function instantiated on `T` cannot take it in place. The forward sweep therefore calls the forward function
+through `aad::call_io_fwd`, whose argument list is *textually identical* to the reverse sweep's `aad::call_io`:
+```cpp
+// forward sweep — one statement defines the posts b1, y1 (R1)
+ad<T> y1[NMAX];
+ad<T> b1[NMAX];
+aad::call_io_fwd(transfer_n<NMAX, T>, aad::io(y1, y0, n), aad::io(b1, b0, n), k);
+// reverse sweep, at the mirrored position
+aad::call_io(transfer_n_adj<NMAX, T>, aad::io(y1, y0, n), aad::io(b1, b0, n), k);
+```
+Argument forms, the same in both calls:
+- `aad::io(post, pre)` — a scalar (as above) or a fixed-size array in-out argument, `post` and `pre` local
+  `ad<T>[N]` (the callee takes `S (&)[N]` / `ad<T> (&)[N]`);
+- `aad::io(post, pre, n)` — a bounded array in-out argument: the first `n` elements of two local `ad<T>[NMAX]`
+  (the callee takes `std::span<S>` / `std::span<ad<T>>` of length `n`, below);
+- `aad::first(x, n)` — a plain bounded array: the first `n` elements of a local `ad<T>[NMAX]`, a pure input or an
+  output of the callee (`std::span<const S>` or `std::span<S>` / `std::span<ad<T>>`);
+- a local or parameter `ad<T>[N]` — a plain fixed-size array (pure input or output); an `ad<T>` scalar — a pure
+  input (the forward call receives its `.v`); R7 constants unchanged.
+
+A pre-state array is a local array, or a fixed-size array *input* parameter of the enclosing function; an enclosing
+in-out or output array parameter appears in a call only through its R6 snapshot (`x0[i] = +x[i];`), and a span
+parameter likewise (below). A plain array argument is thread-private (never a shared or uniform array, R9), because
+`call_io_fwd` stores its values back after the call.
+
+`call_io_fwd` copies each post-state's pre-state values (or each plain array's values) into library-owned value
+storage (for a scalar post-state, its own `.v`), calls the forward function on it, and writes the post-state values
+and plain-array values back into `.v`;
+it never reads or writes an `.a`, and returns what the forward function returns (`ad<T> u = aad::call_io_fwd(g<T>,
+…);` ↔ `aad::call_io(g_adj<T>, …, u);`). A pure-input array's write-back stores the values it was given (a no-op).
+`call_io` restores array pre-states element-wise as for scalars: scratch arrays hold `.v = pre.v`, `.a = post.a`,
+the seeds are consumed, and the scratch adjoints are added to `pre.a` after the call. The group rules above apply
+element-wise: post arrays are new locals defined only by the `call_io_fwd` statement (declared, unassigned, just
+before it), each post appears in exactly one `aad::io` and no other argument (debug builds assert that no post element
+overlaps any pre, plain or other post element; overlaps between plain arrays, and between a plain array and a pre,
+are checked textually by the reviewer only — an array the call writes is never also passed to it under another
+name), a pre is defined before the call and never a post of the same call,
+and the same `n` is used for every bounded argument the callee requires to match. A span *parameter* of the enclosing
+function is not itself an `io`/`first` argument: the body first copies it into a local array (`x0[i] = +x[i];`, the
+R6 snapshot form, mirrored by `adj(x0[i]) = +x[i];`). Two galaxies (or any two objects) in one call are simply two
+`aad::io` arguments; the aliasing rules keep their slots apart. Not yet specified, and rejected by the reviewer: an
+array in-out argument whose pre-state is a constant (there is no array form of `aad::io(post, T(c))`), and arrays of
+a host-only function's uncapped length (`std::deque` storage) through a composite call.
 
 **Non-differentiated outputs (R7).** A value the program computes and returns but that is not
 differentiated — an adaptive integrator's suggested next step or error estimate, a status — is a
@@ -218,6 +263,18 @@ pure output otherwise); the adjoint takes `ad<T> (&a)[N]` in the same position a
 element exactly once (R1). Verification of state functions: §9, `*_io` drivers; an array
 parameter is flattened into the driver's argument list by the test.
 
+**Bounded array parameters** (run-time length under a stated cap). A forward parameter `std::span<S>` (in-out or
+output) or `std::span<const S>` (pure input) whose length `n` is set at run time, under a compile-time cap `NMAX` the
+function states (template parameter or `constexpr`). The adjoint takes
+`std::span<ad<T>>` in the same position for both; the contract is that of fixed-size arrays, element-wise over the
+`n` elements. Forward and adjoint both begin `const int n = aad::bounded_size<NMAX>(x);`, with `x` the parameter the
+forward takes its length from: it asserts `x.size() <= NMAX` and returns the length, read once, a control integer
+outside R1. Per-element locals are `ad<T> x[NMAX]` (the storage of R5's bounded form), elements at or past `n`
+never assigned or read. A passive table stays an
+R7 `std::span<const T>` (`std::span<const double>`), not a bounded array parameter. The functions stay `AAD_HD`:
+nothing allocates. A function whose length has no cap is host-only (`AAD_HOST`) with `std::deque` storage (R5).
+Verification flattens an instance at chosen lengths (1, an interior length, the cap).
+
 ---
 
 ## 5. Rules for adjoint bodies (checked by `adjoint-reviewer`)
@@ -225,7 +282,8 @@ parameter is flattened into the driver's argument list by the test.
 - **R1 SSA.** In the adjoint body every local is assigned exactly once on every control path.
   Rewrite `x = 2*x` in the source as `x1 = 2*x0`. Each element of a local array is a distinct
   local. An in-out call group (§4: `post = +pre;` then the forward call on `post.v`) is one
-  definition of `post`. Input arguments are never assigned; each output argument is assigned
+  definition of `post`; an `aad::call_io_fwd` statement is one definition of each of its post-states and
+  plain output arrays (§4). Input arguments are never assigned; each output argument is assigned
   exactly once; in-out external state (arrays updated in place) is assigned only under R6.
 - **R2 No aliasing.** The LHS variable never appears on the RHS of the same statement.
 - **R3 Mirror.** The reverse sweep is exactly the forward sweep's statements in reverse order with
@@ -233,7 +291,8 @@ parameter is flattened into the driver's argument list by the test.
   `.claude/skills/aad-semantics` (branch: same recorded `bool`; loop: same bounds, reversed;
   call: `g(...)` → `g_adj(...)`; in-out call group: the copies and `g(…)` → one
   `aad::call_io(g_adj<T>, …)` with `post.v` → `aad::io(post, pre)` and `x.v` → `x`, no `adj()` statement
-  mirroring the copies, §4).
+  mirroring the copies; `aad::call_io_fwd(g<T>, ARGS)` → `aad::call_io(g_adj<T>, ARGS)` with ARGS textually
+  identical (a return value becomes the trailing output), §4).
   Nothing else appears in the reverse sweep.
 - **R4 Branches.** Record the branch decision in a `bool` in the forward sweep; the reverse sweep
   takes the same branch. At a kink the derivative is that of the branch taken.
@@ -246,6 +305,8 @@ parameter is flattened into the driver's argument list by the test.
     (template parameter or `constexpr`). The forward sweep records the executed count in a plain
     `int n`, decided on `.v` and never re-evaluated — the loop's counterpart of R4's recorded
     `bool`; storage `ad<T> s[NMAX+1]`, elements past `n` never assigned or read. Host and device.
+    A bounded array parameter (§4) is the same idea for a run-time *length*: storage `ad<T> x[NMAX]`, `n` from the
+    span's size.
   - *host-only* — a function declared `AAD_HOST` instead of `AAD_HD` (registry `profile = "host"`)
     may loop with no cap. Its adjoint keeps per-iteration state in `std::deque<ad<T>>` (element
     references stay valid while it grows), appends one value-initialised element per iteration
@@ -255,7 +316,7 @@ parameter is flattened into the driver's argument list by the test.
   changes with the inputs, the derivative is that of the iterations executed, as at a branch (R4).
 - **R6 Snapshots.** If R1/R2 cannot be satisfied for external state (in-place array updates), the
   forward sweep copies the pre-update values into locals before the update, and the reverse sweep
-  reads the copies. This is the only form of "recording" allowed.
+  reads the copies (on a RHS or as a call argument). This is the only form of "recording" allowed.
 - **R7 Constants.** Anything not differentiated is a plain `T`, never an `ad<T>` with a dead adjoint;
   that includes non-differentiated outputs (§4: `scalar_t<S>&` in the forward, `T&` in the adjoint).
   Literals are written `T(2)`, never bare `2`; predicates and other non-differentiated reads use `.v`.

@@ -24,7 +24,13 @@ writer's report. Follow this order and do not skip the first step:
      group — the copies `post = +pre;` and `g(post.v, …, x.v)` — ↔ one `aad::call_io(g_adj<T>, aad::io(post, pre), …, x)`,
      checked against DESIGN §4's group rules: contiguity, `io()` exactly at the callee's `S&` positions, each post in
      exactly one `io()` and in no other argument, pre defined before the group and never a post of the same call,
-     scalar slots only, and no `adj()` mirror for the copies; R1 counts the group as one definition of each post);
+     and no `adj()` mirror for the copies; R1 counts the group as one definition of each post; a call with array
+     arguments is `aad::call_io_fwd(g<T>, ARGS)` ↔ `aad::call_io(g_adj<T>, ARGS)` with ARGS textually identical
+     — `io(post, pre)` / `io(post, pre, n)` / `first(x, n)` / plain `ad<T>[N]` / plain `ad<T>` without `.v` — posts
+     and plain output arrays declared unassigned just before it and defined only by it, span parameters copied
+     into local arrays first, bounded arrays sized `[NMAX]` with `n` from `aad::bounded_size<NMAX>(x)` once, `x` the
+     span the forward takes its length from; no plain array also passed under another name; no constant array
+     pre-state; plain arrays thread-private);
      R4 predicates are recorded bools computed from `.v`, never re-evaluated; R5 the loop's form
      (fixed, bounded under the forward's `NMAX` with `n` recorded once from `.v`, or host-only with
      `std::deque` storage only when the forward is `AAD_HOST`), per-iteration storage where state is

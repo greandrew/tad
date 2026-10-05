@@ -5,6 +5,7 @@
 #include <aad/aad.hpp>
 #include "adjoint/verify.hpp"
 
+#include <span>
 #include <type_traits>
 #include <utility>
 
@@ -262,6 +263,10 @@ template <class A> constexpr bool compare_ad        = requires(A a, A b) { a < b
 template <class A> constexpr bool io_temp_post      = requires(A a) { aad::io(A(1), a); };
 template <class A> constexpr bool io_temp_pre       = requires(A a) { aad::io(a, A(1)); };
 template <class A> constexpr bool io_value_pre      = requires(A a, A b) { aad::io(a, b.v); };
+template <class A> constexpr bool io_array_mismatch = requires(A (&p)[3], A (&q)[2]) { aad::io(p, q); };
+template <class A> constexpr bool io_array_scalar   = requires(A (&p)[3], A q) { aad::io(p, q); };
+template <class A> constexpr bool io_bounded_mismatch = requires(A (&p)[3], A (&q)[2]) { aad::io(p, q, 1); };
+template <class A> constexpr bool io_array_ok       = requires(A (&p)[3], A (&q)[3]) { aad::io(p, q); aad::io(p, q, 2); aad::first(p, 2); };
 template <class A> constexpr bool adj_bare_copy     = requires(A x, A y) { aad::adj(y) = x; };
 template <class A> constexpr bool adj_of_temp       = requires { aad::adj(A{}); };
 template <class A> constexpr bool neg_temp          = requires { -A{}; };
@@ -304,6 +309,10 @@ TEST_CASE("compile-time contract") {
     static_assert(!io_temp_post<ad<double>>);   // aad::io takes lvalues only (§4)
     static_assert(!io_temp_pre<ad<double>>);
     static_assert(!io_value_pre<ad<double>>);   // aad::io(post, pre.v) would drop the pre-state adjoint
+    static_assert(!io_array_mismatch<ad<double>>);   // array in-out: post and pre have the same extent (§4)
+    static_assert(!io_array_scalar<ad<double>>);
+    static_assert(!io_bounded_mismatch<ad<double>>);
+    static_assert(io_array_ok<ad<double>>);
     static_assert(!adj_bare_copy<ad<double>>);
     static_assert(!adj_of_temp<ad<double>>);
     static_assert(!neg_temp<ad<double>>);
@@ -589,6 +598,657 @@ TEST_CASE("call_io: a constant pre-state accumulates nothing and still runs the 
     aad::call_io(bump_adj<T>, aad::io(m1, T(2)), x);
     CHECK(m1.a == 0.0);
     CHECK(x.a == 54.0);                    // d post / d x at pre = 2, x = 3 (see the in-out contract test)
+}
+
+// ---- Arrays through composite calls (DESIGN §4: fixed-size and bounded array parameters, aad::call_io_fwd) ----------
+
+// A bounded-span leaf: the first n = src.size() <= NMAX elements move the fraction k from src to dst (the
+// transferMaterial shape of a merger, element by element), hand-mirrored per the bounded-array form.
+template <int NMAX, class S>
+AAD_HD void transfer_n(std::span<S> src, std::span<S> dst, S k) {
+    const int n = aad::bounded_size<NMAX>(src);
+    for (int i = 0; i < n; ++i) {
+        const S t = src[i] * k;
+        src[i] = src[i] - t;
+        dst[i] = dst[i] + t;
+    }
+}
+template <int NMAX, class U>
+AAD_HD void transfer_n_adj(std::span<ad<U>> src, std::span<ad<U>> dst, ad<U>& k) {
+    // TBR: n recorded from src (control); s0[i] (snapshot, R6) live; d0[i] (snapshot, R6) live; t[i] (stmt 3) live; s1[i] (stmt 4) live; d1[i] (stmt 5) live
+    // ARGS: src private; dst private; k private
+    // ---- forward sweep ----
+    const int n = aad::bounded_size<NMAX>(src);
+    ad<U> s0[NMAX];
+    ad<U> d0[NMAX];
+    ad<U> t[NMAX];
+    ad<U> s1[NMAX];
+    ad<U> d1[NMAX];
+    for (int i = 0; i < n; ++i) {
+        s0[i] = +src[i];
+        d0[i] = +dst[i];
+        t[i] = s0[i] * k;
+        s1[i] = s0[i] - t[i];
+        d1[i] = d0[i] + t[i];
+        src[i] = +s1[i];
+        dst[i] = +d1[i];
+    }
+    // ---- reverse sweep ----
+    for (int i = n - 1; i >= 0; --i) {
+        adj(dst[i]) = +d1[i];
+        adj(src[i]) = +s1[i];
+        adj(d1[i]) = d0[i] + t[i];
+        adj(s1[i]) = s0[i] - t[i];
+        adj(t[i]) = s0[i] * k;
+        adj(d0[i]) = +dst[i];
+        adj(s0[i]) = +src[i];
+    }
+}
+
+// A two-galaxy composite: a -> b, then b -> a, through two calls of the bounded leaf with two bounded io arguments
+// each (aad::io(post, pre, n)); the forward calls are aad::call_io_fwd with the reverse's argument list.
+template <int NMAX, class S>
+AAD_HD void transfer2_n(std::span<S> a, std::span<S> b, S k) {
+    transfer_n<NMAX>(a, b, k);
+    transfer_n<NMAX>(b, a, k);
+}
+template <int NMAX, class U>
+AAD_HD void transfer2_n_adj(std::span<ad<U>> a, std::span<ad<U>> b, ad<U>& k) {
+    // TBR: n recorded from a (control); a0[i] (snapshot, R6) live; b0[i] (snapshot, R6) live; a1[i] (stmt 3, in-out call) live; b1[i] (stmt 3, in-out call) live; a2[i] (stmt 4, in-out call) live; b2[i] (stmt 4, in-out call) live
+    // ARGS: a private; b private; k private
+    // ---- forward sweep ----
+    const int n = aad::bounded_size<NMAX>(a);
+    ad<U> a0[NMAX];
+    ad<U> b0[NMAX];
+    for (int i = 0; i < n; ++i) {
+        a0[i] = +a[i];
+        b0[i] = +b[i];
+    }
+    ad<U> a1[NMAX];
+    ad<U> b1[NMAX];
+    aad::call_io_fwd(transfer_n<NMAX, U>, aad::io(a1, a0, n), aad::io(b1, b0, n), k);
+    ad<U> a2[NMAX];
+    ad<U> b2[NMAX];
+    aad::call_io_fwd(transfer_n<NMAX, U>, aad::io(b2, b1, n), aad::io(a2, a1, n), k);
+    for (int i = 0; i < n; ++i) {
+        a[i] = +a2[i];
+        b[i] = +b2[i];
+    }
+    // ---- reverse sweep ----
+    for (int i = n - 1; i >= 0; --i) {
+        adj(b[i]) = +b2[i];
+        adj(a[i]) = +a2[i];
+    }
+    aad::call_io(transfer_n_adj<NMAX, U>, aad::io(b2, b1, n), aad::io(a2, a1, n), k);
+    aad::call_io(transfer_n_adj<NMAX, U>, aad::io(a1, a0, n), aad::io(b1, b0, n), k);
+    for (int i = n - 1; i >= 0; --i) {
+        adj(b0[i]) = +b[i];
+        adj(a0[i]) = +a[i];
+    }
+}
+
+// Flat wrappers for the io drivers (DESIGN §4: the test flattens arrays), cap NMAX = 3 at n = 1, 2, 3. The adjoint
+// wrappers copy whole ad<double> slots in and out (harness code, not an adjoint body): the seed travels in .a.
+template <class S> AAD_HD void transfer_n3(S& a0, S& a1, S& a2, S& b0, S& b1, S& b2, S k) {
+    S a[3] = {a0, a1, a2}, b[3] = {b0, b1, b2};
+    transfer_n<3>(std::span<S>(a, 3), std::span<S>(b, 3), k);
+    a0 = a[0]; a1 = a[1]; a2 = a[2]; b0 = b[0]; b1 = b[1]; b2 = b[2];
+}
+template <class U> void transfer_n3_adj(ad<U>& a0, ad<U>& a1, ad<U>& a2, ad<U>& b0, ad<U>& b1, ad<U>& b2, ad<U>& k) {
+    ad<U> a[3] = {a0, a1, a2}, b[3] = {b0, b1, b2};
+    transfer_n_adj<3, U>(std::span<ad<U>>(a, 3), std::span<ad<U>>(b, 3), k);
+    a0 = a[0]; a1 = a[1]; a2 = a[2]; b0 = b[0]; b1 = b[1]; b2 = b[2];
+}
+template <class S> AAD_HD void transfer2_n1(S& a0, S& b0, S k) {
+    S a[3] = {a0}, b[3] = {b0};
+    transfer2_n<3>(std::span<S>(a, 1), std::span<S>(b, 1), k);
+    a0 = a[0]; b0 = b[0];
+}
+template <class U> void transfer2_n1_adj(ad<U>& a0, ad<U>& b0, ad<U>& k) {
+    ad<U> a[3] = {a0}, b[3] = {b0};
+    transfer2_n_adj<3, U>(std::span<ad<U>>(a, 1), std::span<ad<U>>(b, 1), k);
+    a0 = a[0]; b0 = b[0];
+}
+template <class S> AAD_HD void transfer2_n2(S& a0, S& a1, S& b0, S& b1, S k) {
+    S a[3] = {a0, a1}, b[3] = {b0, b1};
+    transfer2_n<3>(std::span<S>(a, 2), std::span<S>(b, 2), k);
+    a0 = a[0]; a1 = a[1]; b0 = b[0]; b1 = b[1];
+}
+template <class U> void transfer2_n2_adj(ad<U>& a0, ad<U>& a1, ad<U>& b0, ad<U>& b1, ad<U>& k) {
+    ad<U> a[3] = {a0, a1}, b[3] = {b0, b1};
+    transfer2_n_adj<3, U>(std::span<ad<U>>(a, 2), std::span<ad<U>>(b, 2), k);
+    a0 = a[0]; a1 = a[1]; b0 = b[0]; b1 = b[1];
+}
+template <class S> AAD_HD void transfer2_n3(S& a0, S& a1, S& a2, S& b0, S& b1, S& b2, S k) {
+    S a[3] = {a0, a1, a2}, b[3] = {b0, b1, b2};
+    transfer2_n<3>(std::span<S>(a, 3), std::span<S>(b, 3), k);
+    a0 = a[0]; a1 = a[1]; a2 = a[2]; b0 = b[0]; b1 = b[1]; b2 = b[2];
+}
+template <class U> void transfer2_n3_adj(ad<U>& a0, ad<U>& a1, ad<U>& a2, ad<U>& b0, ad<U>& b1, ad<U>& b2, ad<U>& k) {
+    ad<U> a[3] = {a0, a1, a2}, b[3] = {b0, b1, b2};
+    transfer2_n_adj<3, U>(std::span<ad<U>>(a, 3), std::span<ad<U>>(b, 3), k);
+    a0 = a[0]; a1 = a[1]; a2 = a[2]; b0 = b[0]; b1 = b[1]; b2 = b[2];
+}
+
+// A fixed-size array leaf (S (&)[3]) and a plain-array leaf with a pure-input array and an output array, and a
+// composite using the fixed io form, a plain input array and a plain output array through call_io_fwd / call_io.
+template <class S>
+AAD_HD void transfer_a3(S (&src)[3], S (&dst)[3], S k) {
+    for (int i = 0; i < 3; ++i) {
+        const S t = src[i] * k;
+        src[i] = src[i] - t;
+        dst[i] = dst[i] + t;
+    }
+}
+template <class U>
+AAD_HD void transfer_a3_adj(ad<U> (&src)[3], ad<U> (&dst)[3], ad<U>& k) {
+    // TBR: s0[i] (snapshot, R6) live; d0[i] (snapshot, R6) live; t[i] (stmt 3) live; s1[i] (stmt 4) live; d1[i] (stmt 5) live
+    // ARGS: src private; dst private; k private
+    // ---- forward sweep ----
+    ad<U> s0[3];
+    ad<U> d0[3];
+    ad<U> t[3];
+    ad<U> s1[3];
+    ad<U> d1[3];
+    for (int i = 0; i < 3; ++i) {
+        s0[i] = +src[i];
+        d0[i] = +dst[i];
+        t[i] = s0[i] * k;
+        s1[i] = s0[i] - t[i];
+        d1[i] = d0[i] + t[i];
+        src[i] = +s1[i];
+        dst[i] = +d1[i];
+    }
+    // ---- reverse sweep ----
+    for (int i = 2; i >= 0; --i) {
+        adj(dst[i]) = +d1[i];
+        adj(src[i]) = +s1[i];
+        adj(d1[i]) = d0[i] + t[i];
+        adj(s1[i]) = s0[i] - t[i];
+        adj(t[i]) = s0[i] * k;
+        adj(d0[i]) = +dst[i];
+        adj(s0[i]) = +src[i];
+    }
+}
+template <class S>
+AAD_HD void scale_a3(const S (&x)[3], S (&y)[3], S k) {
+    for (int i = 0; i < 3; ++i) { y[i] = x[i] * k + x[i] * x[i]; }
+}
+template <class U>
+AAD_HD void scale_a3_adj(ad<U> (&x)[3], ad<U> (&y)[3], ad<U>& k) {
+    // TBR: none
+    // ARGS: x private; y private; k private
+    // ---- forward sweep ----
+    for (int i = 0; i < 3; ++i) { y[i] = x[i] * k + x[i] * x[i]; }
+    // ---- reverse sweep ----
+    for (int i = 2; i >= 0; --i) { adj(y[i]) = x[i] * k + x[i] * x[i]; }
+}
+template <class S>
+AAD_HD void mix_a3(S (&b)[3], const S (&x)[3], S k) {
+    S y[3];
+    scale_a3(x, y, k);
+    transfer_a3(y, b, k);
+}
+template <class U>
+AAD_HD void mix_a3_adj(ad<U> (&b)[3], ad<U> (&x)[3], ad<U>& k) {
+    // TBR: b0[i] (snapshot, R6) live; y0[i] (stmt 2, array output of a call) live; y1[i] (stmt 3, in-out call) live; b1[i] (stmt 3, in-out call) live
+    // ARGS: b private; x private; k private
+    // ---- forward sweep ----
+    ad<U> b0[3];
+    for (int i = 0; i < 3; ++i) { b0[i] = +b[i]; }
+    ad<U> y0[3];
+    aad::call_io_fwd(scale_a3<U>, x, y0, k);
+    ad<U> y1[3];
+    ad<U> b1[3];
+    aad::call_io_fwd(transfer_a3<U>, aad::io(y1, y0), aad::io(b1, b0), k);
+    for (int i = 0; i < 3; ++i) { b[i] = +b1[i]; }
+    // ---- reverse sweep ----
+    for (int i = 2; i >= 0; --i) { adj(b[i]) = +b1[i]; }
+    aad::call_io(transfer_a3_adj<U>, aad::io(y1, y0), aad::io(b1, b0), k);
+    aad::call_io(scale_a3_adj<U>, x, y0, k);
+    for (int i = 2; i >= 0; --i) { adj(b0[i]) = +b[i]; }
+}
+template <class S> AAD_HD void mix_a3_flat(S& b0, S& b1, S& b2, S x0, S x1, S x2, S k) {
+    S b[3] = {b0, b1, b2};
+    const S x[3] = {x0, x1, x2};
+    mix_a3(b, x, k);
+    b0 = b[0]; b1 = b[1]; b2 = b[2];
+}
+template <class U> void mix_a3_flat_adj(ad<U>& b0, ad<U>& b1, ad<U>& b2, ad<U>& x0, ad<U>& x1, ad<U>& x2, ad<U>& k) {
+    ad<U> b[3] = {b0, b1, b2}, x[3] = {x0, x1, x2};
+    mix_a3_adj(b, x, k);
+    b0 = b[0]; b1 = b[1]; b2 = b[2]; x0 = x[0]; x1 = x[1]; x2 = x[2];
+}
+
+// The bounded counterpart of mix_a3, with plain bounded arrays through aad::first and a span input snapshotted into a
+// local array first (DESIGN §4: a span parameter is not an io/first argument). scale_n takes its length from the
+// first() input and couples its elements through their mean, so a first() span of the wrong length is visible.
+template <int NMAX, class S>
+AAD_HD void scale_n(std::span<const S> x, std::span<S> y, S k) {
+    const int n = aad::bounded_size<NMAX>(x);
+    S total = S(0.0);
+    for (int j = 0; j < n; ++j) { total = total + x[j]; }
+    const S mean = total / S(static_cast<double>(n));
+    for (int i = 0; i < n; ++i) { y[i] = x[i] * k + x[i] * mean; }
+}
+template <int NMAX, class U>
+AAD_HD void scale_n_adj(std::span<ad<U>> x, std::span<ad<U>> y, ad<U>& k) {
+    // TBR: n recorded from x (control); tot[j] (stmt 2, stored per iteration, R5) live; mean (stmt 3) live
+    // ARGS: x private; y private; k private
+    // ---- forward sweep ----
+    const int n = aad::bounded_size<NMAX>(x);
+    ad<U> tot[NMAX + 1];
+    tot[0] = U(0);
+    for (int j = 0; j < n; ++j) { tot[j + 1] = tot[j] + x[j]; }
+    ad<U> mean = tot[n] / U(n);
+    for (int i = 0; i < n; ++i) { y[i] = x[i] * k + x[i] * mean; }
+    // ---- reverse sweep ----
+    for (int i = n - 1; i >= 0; --i) { adj(y[i]) = x[i] * k + x[i] * mean; }
+    adj(mean) = tot[n] / U(n);
+    for (int j = n - 1; j >= 0; --j) { adj(tot[j + 1]) = tot[j] + x[j]; }
+    adj(tot[0]) = U(0);
+}
+template <int NMAX, class S>
+AAD_HD void mix_n(std::span<S> b, std::span<const S> x, S k) {
+    const int n = aad::bounded_size<NMAX>(x);
+    S y[NMAX];
+    scale_n<NMAX>(x, std::span<S>(y, static_cast<std::size_t>(n)), k);
+    transfer_n<NMAX>(std::span<S>(y, static_cast<std::size_t>(n)), b, k);
+}
+template <int NMAX, class U>
+AAD_HD void mix_n_adj(std::span<ad<U>> b, std::span<ad<U>> x, ad<U>& k) {
+    // TBR: n recorded from x (control); b0[i] (snapshot, R6) live; x0[i] (snapshot) live; y0[i] (stmt 3, array output of a call) live; y1[i] (stmt 4, in-out call) live; b1[i] (stmt 4, in-out call) live
+    // ARGS: b private; x private; k private
+    // ---- forward sweep ----
+    const int n = aad::bounded_size<NMAX>(x);
+    ad<U> b0[NMAX];
+    ad<U> x0[NMAX];
+    for (int i = 0; i < n; ++i) {
+        b0[i] = +b[i];
+        x0[i] = +x[i];
+    }
+    ad<U> y0[NMAX];
+    aad::call_io_fwd(scale_n<NMAX, U>, aad::first(x0, n), aad::first(y0, n), k);
+    ad<U> y1[NMAX];
+    ad<U> b1[NMAX];
+    aad::call_io_fwd(transfer_n<NMAX, U>, aad::io(y1, y0, n), aad::io(b1, b0, n), k);
+    for (int i = 0; i < n; ++i) { b[i] = +b1[i]; }
+    // ---- reverse sweep ----
+    for (int i = n - 1; i >= 0; --i) { adj(b[i]) = +b1[i]; }
+    aad::call_io(transfer_n_adj<NMAX, U>, aad::io(y1, y0, n), aad::io(b1, b0, n), k);
+    aad::call_io(scale_n_adj<NMAX, U>, aad::first(x0, n), aad::first(y0, n), k);
+    for (int i = n - 1; i >= 0; --i) {
+        adj(x0[i]) = +x[i];
+        adj(b0[i]) = +b[i];
+    }
+}
+template <class S> AAD_HD void mix_n2(S& b0, S& b1, S x0, S x1, S k) {
+    S b[4] = {b0, b1};
+    const S x[4] = {x0, x1};
+    mix_n<4>(std::span<S>(b, 2), std::span<const S>(x, 2), k);
+    b0 = b[0]; b1 = b[1];
+}
+template <class U> void mix_n2_adj(ad<U>& b0, ad<U>& b1, ad<U>& x0, ad<U>& x1, ad<U>& k) {
+    ad<U> b[4] = {b0, b1}, x[4] = {x0, x1};
+    mix_n_adj<4, U>(std::span<ad<U>>(b, 2), std::span<ad<U>>(x, 2), k);
+    b0 = b[0]; b1 = b[1]; x0 = x[0]; x1 = x[1];
+}
+
+// A bounded leaf whose result depends on its length and couples its elements (the mean of x divides by n): a span
+// of the wrong length changes its values and adjoints, which element-wise leaves cannot show. In-out a, pure input x.
+template <int NMAX, class S>
+AAD_HD void meanmix_n(std::span<S> a, std::span<const S> x, S k) {
+    const int n = aad::bounded_size<NMAX>(a);
+    S total = S(0.0);
+    for (int j = 0; j < n; ++j) { total = total + x[j]; }
+    const S mean = total / S(static_cast<double>(n));
+    for (int i = 0; i < n; ++i) { a[i] = a[i] * k + x[i] * mean; }
+}
+template <int NMAX, class U>
+AAD_HD void meanmix_n_adj(std::span<ad<U>> a, std::span<ad<U>> x, ad<U>& k) {
+    // TBR: n recorded from a (control); tot[j] (stmt 2, stored per iteration, R5) live; mean (stmt 3) live; a0[i] (snapshot, R6) live; a1[i] (stmt 4) live
+    // ARGS: a private; x private; k private
+    // ---- forward sweep ----
+    const int n = aad::bounded_size<NMAX>(a);
+    ad<U> tot[NMAX + 1];
+    tot[0] = U(0);
+    for (int j = 0; j < n; ++j) { tot[j + 1] = tot[j] + x[j]; }
+    ad<U> mean = tot[n] / U(n);
+    ad<U> a0[NMAX];
+    ad<U> a1[NMAX];
+    for (int i = 0; i < n; ++i) {
+        a0[i] = +a[i];
+        a1[i] = a0[i] * k + x[i] * mean;
+        a[i] = +a1[i];
+    }
+    // ---- reverse sweep ----
+    for (int i = n - 1; i >= 0; --i) {
+        adj(a[i]) = +a1[i];
+        adj(a1[i]) = a0[i] * k + x[i] * mean;
+        adj(a0[i]) = +a[i];
+    }
+    adj(mean) = tot[n] / U(n);
+    for (int j = n - 1; j >= 0; --j) { adj(tot[j + 1]) = tot[j] + x[j]; }
+    adj(tot[0]) = U(0);
+}
+// Twice through the composite: one bounded io argument and one plain bounded input (aad::first) per call.
+template <int NMAX, class S>
+AAD_HD void meanmix2_n(std::span<S> a, std::span<const S> x, S k) {
+    meanmix_n<NMAX>(a, x, k);
+    meanmix_n<NMAX>(a, x, k);
+}
+template <int NMAX, class U>
+AAD_HD void meanmix2_n_adj(std::span<ad<U>> a, std::span<ad<U>> x, ad<U>& k) {
+    // TBR: n recorded from a (control); a0[i] (snapshot, R6) live; x0[i] (snapshot) live; a1[i] (stmt 3, in-out call) live; a2[i] (stmt 4, in-out call) live
+    // ARGS: a private; x private; k private
+    // ---- forward sweep ----
+    const int n = aad::bounded_size<NMAX>(a);
+    ad<U> a0[NMAX];
+    ad<U> x0[NMAX];
+    for (int i = 0; i < n; ++i) {
+        a0[i] = +a[i];
+        x0[i] = +x[i];
+    }
+    ad<U> a1[NMAX];
+    aad::call_io_fwd(meanmix_n<NMAX, U>, aad::io(a1, a0, n), aad::first(x0, n), k);
+    ad<U> a2[NMAX];
+    aad::call_io_fwd(meanmix_n<NMAX, U>, aad::io(a2, a1, n), aad::first(x0, n), k);
+    for (int i = 0; i < n; ++i) { a[i] = +a2[i]; }
+    // ---- reverse sweep ----
+    for (int i = n - 1; i >= 0; --i) { adj(a[i]) = +a2[i]; }
+    aad::call_io(meanmix_n_adj<NMAX, U>, aad::io(a2, a1, n), aad::first(x0, n), k);
+    aad::call_io(meanmix_n_adj<NMAX, U>, aad::io(a1, a0, n), aad::first(x0, n), k);
+    for (int i = n - 1; i >= 0; --i) {
+        adj(x0[i]) = +x[i];
+        adj(a0[i]) = +a[i];
+    }
+}
+// Flat wrappers at n = 2 under cap 4; the caller's storage past n holds nonzero sentinels.
+template <class S> AAD_HD void meanmix_n2(S& a0, S& a1, S x0, S x1, S k) {
+    S a[4] = {a0, a1, S(7.0), S(-3.0)};
+    const S x[4] = {x0, x1, S(5.0), S(2.0)};
+    meanmix_n<4>(std::span<S>(a, 2), std::span<const S>(x, 2), k);
+    a0 = a[0]; a1 = a[1];
+}
+template <class U> void meanmix_n2_adj(ad<U>& a0, ad<U>& a1, ad<U>& x0, ad<U>& x1, ad<U>& k) {
+    ad<U> a[4] = {a0, a1, ad<U>(7.0), ad<U>(-3.0)}, x[4] = {x0, x1, ad<U>(5.0), ad<U>(2.0)};
+    meanmix_n_adj<4, U>(std::span<ad<U>>(a, 2), std::span<ad<U>>(x, 2), k);
+    a0 = a[0]; a1 = a[1]; x0 = x[0]; x1 = x[1];
+}
+template <class S> AAD_HD void meanmix2_n2(S& a0, S& a1, S x0, S x1, S k) {
+    S a[4] = {a0, a1, S(7.0), S(-3.0)};
+    const S x[4] = {x0, x1, S(5.0), S(2.0)};
+    meanmix2_n<4>(std::span<S>(a, 2), std::span<const S>(x, 2), k);
+    a0 = a[0]; a1 = a[1];
+}
+template <class U> void meanmix2_n2_adj(ad<U>& a0, ad<U>& a1, ad<U>& x0, ad<U>& x1, ad<U>& k) {
+    ad<U> a[4] = {a0, a1, ad<U>(7.0), ad<U>(-3.0)}, x[4] = {x0, x1, ad<U>(5.0), ad<U>(2.0)};
+    meanmix2_n_adj<4, U>(std::span<ad<U>>(a, 2), std::span<ad<U>>(x, 2), k);
+    a0 = a[0]; a1 = a[1]; x0 = x[0]; x1 = x[1];
+}
+template <class S> AAD_HD void meanmix2_n3(S& a0, S& a1, S& a2, S x0, S x1, S x2, S k) {
+    S a[4] = {a0, a1, a2, S(7.0)};
+    const S x[4] = {x0, x1, x2, S(5.0)};
+    meanmix2_n<4>(std::span<S>(a, 3), std::span<const S>(x, 3), k);
+    a0 = a[0]; a1 = a[1]; a2 = a[2];
+}
+template <class U> void meanmix2_n3_adj(ad<U>& a0, ad<U>& a1, ad<U>& a2, ad<U>& x0, ad<U>& x1, ad<U>& x2, ad<U>& k) {
+    ad<U> a[4] = {a0, a1, a2, ad<U>(7.0)}, x[4] = {x0, x1, x2, ad<U>(5.0)};
+    meanmix2_n_adj<4, U>(std::span<ad<U>>(a, 3), std::span<ad<U>>(x, 3), k);
+    a0 = a[0]; a1 = a[1]; a2 = a[2]; x0 = x[0]; x1 = x[1]; x2 = x[2];
+}
+
+namespace {
+const aad::verify::io_spec<7> transfer_n3_spec{
+    .name = "transfer_n3",
+    .io = {true, true, true, true, true, true, false},
+    .domain = {{-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-1.0, 1.0}},
+};
+const aad::verify::io_spec<3> transfer2_n1_spec{
+    .name = "transfer2_n1",
+    .io = {true, true, false},
+    .domain = {{-2.0, 2.0}, {-2.0, 2.0}, {-1.0, 1.0}},
+};
+const aad::verify::io_spec<5> transfer2_n2_spec{
+    .name = "transfer2_n2",
+    .io = {true, true, true, true, false},
+    .domain = {{-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-1.0, 1.0}},
+};
+const aad::verify::io_spec<7> transfer2_n3_spec{
+    .name = "transfer2_n3",
+    .io = {true, true, true, true, true, true, false},
+    .domain = {{-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-1.0, 1.0}},
+};
+const aad::verify::io_spec<7> mix_a3_flat_spec{
+    .name = "mix_a3",
+    .io = {true, true, true, false, false, false, false},
+    .domain = {{-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-1.0, 1.0}},
+};
+const aad::verify::io_spec<5> mix_n2_spec{
+    .name = "mix_n2",
+    .io = {true, true, false, false, false},
+    .domain = {{-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-1.0, 1.0}},
+};
+}
+AAD_VERIFY_ADJOINT_IO(transfer_n3, transfer_n3_spec)
+AAD_VERIFY_ADJOINT_IO(transfer2_n1, transfer2_n1_spec)
+AAD_VERIFY_ADJOINT_IO(transfer2_n2, transfer2_n2_spec)
+AAD_VERIFY_ADJOINT_IO(transfer2_n3, transfer2_n3_spec)
+AAD_VERIFY_ADJOINT_IO(mix_a3_flat, mix_a3_flat_spec)
+AAD_VERIFY_ADJOINT_IO(mix_n2, mix_n2_spec)
+namespace {
+const aad::verify::io_spec<5> meanmix_n2_spec{
+    .name = "meanmix_n2",
+    .io = {true, true, false, false, false},
+    .domain = {{-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-1.0, 1.0}},
+};
+const aad::verify::io_spec<5> meanmix2_n2_spec{
+    .name = "meanmix2_n2",
+    .io = {true, true, false, false, false},
+    .domain = {{-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-1.0, 1.0}},
+};
+const aad::verify::io_spec<7> meanmix2_n3_spec{
+    .name = "meanmix2_n3",
+    .io = {true, true, true, false, false, false, false},
+    .domain = {{-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-1.0, 1.0}},
+};
+}
+AAD_VERIFY_ADJOINT_IO(meanmix_n2, meanmix_n2_spec)
+AAD_VERIFY_ADJOINT_IO(meanmix2_n2, meanmix2_n2_spec)
+AAD_VERIFY_ADJOINT_IO(meanmix2_n3, meanmix2_n3_spec)
+
+TEST_CASE("bounded_size: the span's length as an int, under the cap") {
+    double v[5] = {};
+    CHECK(aad::bounded_size<5>(std::span<double>(v, 5)) == 5);
+    CHECK(aad::bounded_size<8>(std::span<const double>(v, 3)) == 3);
+    CHECK(aad::bounded_size<8>(std::span<double>(v, 0)) == 0);
+}
+
+TEST_CASE("io_check ranges: overlap is detected only for intersecting non-empty ranges") {
+    ad<T> s[6];
+    using aad::detail::overlap;
+    using aad::detail::range_of;
+    CHECK(overlap(range_of(&s[0], 3), range_of(&s[2], 2)));
+    CHECK(overlap(range_of(&s[2], 2), range_of(&s[0], 3)));
+    CHECK(!overlap(range_of(&s[0], 3), range_of(&s[3], 3)));
+    CHECK(!overlap(range_of(&s[0], 0), range_of(&s[0], 3)));   // an empty range overlaps nothing
+    CHECK(overlap(range_of(&s[1], 1), range_of(&s[1], 1)));
+}
+
+TEST_CASE("bounded arrays: the elements past n, and every .a in the forward call, are left alone") {
+    // composite-local storage past n holds nonzero sentinels in .v and .a
+    ad<T> x0[4] = {ad<T>(0.5), ad<T>(-0.25), ad<T>(9.0), ad<T>(8.0)};
+    ad<T> a0[4] = {ad<T>(1.5), ad<T>(0.75), ad<T>(6.0), ad<T>(4.0)};
+    ad<T> a1[4] = {ad<T>(0.0), ad<T>(0.0), ad<T>(13.0), ad<T>(12.0)};
+    ad<T> y0[4] = {ad<T>(0.0), ad<T>(0.0), ad<T>(17.0), ad<T>(16.0)};
+    ad<T> k(0.3);
+    for (int i = 0; i < 4; ++i) { x0[i].a = 20 + i; a0[i].a = 30 + i; a1[i].a = 40 + i; y0[i].a = 50 + i; }
+    aad::call_io_fwd(meanmix_n<4, T>, aad::io(a1, a0, 2), aad::first(x0, 2), k);
+    aad::call_io_fwd(scale_n<4, T>, aad::first(x0, 2), aad::first(y0, 2), k);
+    // forward: no .a touched anywhere; nothing past n written
+    for (int i = 0; i < 4; ++i) {
+        CHECK(x0[i].a == 20.0 + i);
+        CHECK(a0[i].a == 30.0 + i);
+        CHECK(a1[i].a == 40.0 + i);
+        CHECK(y0[i].a == 50.0 + i);
+    }
+    CHECK(x0[2].v == 9.0);
+    CHECK(x0[3].v == 8.0);
+    CHECK(a1[2].v == 13.0);
+    CHECK(a1[3].v == 12.0);
+    CHECK(y0[2].v == 17.0);
+    CHECK(y0[3].v == 16.0);
+    // the values within n are those of the forward on the first two elements only (mean over n = 2)
+    const double mean = (0.5 - 0.25) / 2.0;
+    CHECK(a1[0].v == 1.5 * 0.3 + 0.5 * mean);
+    CHECK(a1[1].v == 0.75 * 0.3 + -0.25 * mean);
+    CHECK(y0[0].v == 0.5 * 0.3 + 0.5 * mean);       // scale_n's mean is over the first() length 2 too
+    CHECK(y0[1].v == -0.25 * 0.3 + -0.25 * mean);
+    // reverse: past n, seeds are not consumed and pre adjoints receive nothing
+    aad::call_io(meanmix_n_adj<4, T>, aad::io(a1, a0, 2), aad::first(x0, 2), k);
+    CHECK(a1[0].a == 0.0);
+    CHECK(a1[1].a == 0.0);
+    CHECK(a1[2].a == 42.0);
+    CHECK(a1[3].a == 43.0);
+    CHECK(a0[2].a == 32.0);
+    CHECK(a0[3].a == 33.0);
+    CHECK(x0[2].a == 22.0);
+    CHECK(x0[3].a == 23.0);
+    CHECK(a0[2].v == 6.0);
+    CHECK(x0[2].v == 9.0);
+}
+
+TEST_CASE("call_io_fwd: scalar io equals the copy-then-call form, constant pre-state, no .a touched") {
+    ad<T> m0(0.6), x(0.7);
+    m0.a = 3;
+    x.a = 4;
+    ad<T> m1;
+    m1.a = 9;                                  // a post-state's .a is not the forward helper's business
+    aad::call_io_fwd(bump<T>, aad::io(m1, m0), x);
+    ad<T> r = +m0;
+    bump(r.v, x.v);
+    CHECK(m1.v == r.v);
+    CHECK(m1.a == 9.0);
+    CHECK(m0.v == 0.6);
+    CHECK(m0.a == 3.0);
+    CHECK(x.a == 4.0);
+    ad<T> c1;
+    aad::call_io_fwd(bump<T>, aad::io(c1, T(0.6)), x);
+    CHECK(c1.v == r.v);
+}
+
+TEST_CASE("call_io_fwd: returns the forward function's value; a plain bounded input array passes values") {
+    ad<T> xs[4] = {ad<T>(1.0), ad<T>(2.0), ad<T>(3.0), ad<T>(7.0)};
+    ad<T> ys[4];
+    ad<T> k(0.5);
+    aad::call_io_fwd(scale_n<4, T>, aad::first(xs, 3), aad::first(ys, 3), k);
+    const double xmean = (1.0 + 2.0 + 3.0) / 3.0;
+    for (int i = 0; i < 3; ++i) { CHECK(ys[i].v == xs[i].v * 0.5 + xs[i].v * xmean); }
+    CHECK(ys[3].v == 0.0);                     // past n: never written
+    const auto twice = [](T v) { return T(2) * v; };
+    ad<T> u = aad::call_io_fwd(twice, k);
+    CHECK(u.v == 1.0);
+}
+
+TEST_CASE("bounded io: seeds consumed, pre adjoints accumulate, elements past n untouched in .v and .a") {
+    ad<T> a0[3] = {ad<T>(0.8), ad<T>(-0.3), ad<T>(5.0)};
+    ad<T> b0[3] = {ad<T>(0.2), ad<T>(0.4), ad<T>(6.0)};
+    ad<T> k(0.25);
+    a0[2].a = 11;                              // sentinels past n = 2
+    b0[2].a = 12;
+    ad<T> a1[3];
+    ad<T> b1[3];
+    a1[2] = ad<T>(13.0);
+    a1[2].a = 14;
+    aad::call_io_fwd(transfer_n<3, T>, aad::io(a1, a0, 2), aad::io(b1, b0, 2), k);
+    CHECK(a1[2].v == 13.0);
+    for (int i = 0; i < 2; ++i) {
+        a1[i].a = 1.0;
+        b1[i].a = -2.0;
+        a0[i].a = 0.5;                         // pre adjoints accumulate onto what is there
+    }
+    aad::call_io(transfer_n_adj<3, T>, aad::io(a1, a0, 2), aad::io(b1, b0, 2), k);
+    // reference: the leaf adjoint on fresh slots
+    ad<T> sa[2] = {ad<T>(0.8), ad<T>(-0.3)}, sb[2] = {ad<T>(0.2), ad<T>(0.4)};
+    ad<T> kk(0.25);
+    for (int i = 0; i < 2; ++i) { sa[i].a = 1.0; sb[i].a = -2.0; }
+    transfer_n_adj<3, T>(std::span<ad<T>>(sa, 2), std::span<ad<T>>(sb, 2), kk);
+    for (int i = 0; i < 2; ++i) {
+        CHECK(a1[i].a == 0.0);
+        CHECK(b1[i].a == 0.0);
+        CHECK(a0[i].a == 0.5 + sa[i].a);
+        CHECK(b0[i].a == sb[i].a);
+        CHECK(a0[i].v == (i == 0 ? 0.8 : -0.3));
+    }
+    CHECK(k.a == kk.a);
+    CHECK(a0[2].v == 5.0);
+    CHECK(a0[2].a == 11.0);
+    CHECK(b0[2].a == 12.0);
+    CHECK(a1[2].v == 13.0);
+    CHECK(a1[2].a == 14.0);
+}
+
+TEST_CASE("bounded io: a zero seed pushes nothing; n = 0 is a no-op") {
+    ad<T> a0[2] = {ad<T>(0.8), ad<T>(0.3)}, b0[2] = {ad<T>(0.2), ad<T>(0.4)}, a1[2], b1[2];
+    ad<T> k(0.25);
+    aad::call_io_fwd(transfer_n<2, T>, aad::io(a1, a0, 2), aad::io(b1, b0, 2), k);
+    aad::call_io(transfer_n_adj<2, T>, aad::io(a1, a0, 2), aad::io(b1, b0, 2), k);
+    for (int i = 0; i < 2; ++i) { CHECK(a0[i].a == 0.0); CHECK(b0[i].a == 0.0); }
+    CHECK(k.a == 0.0);
+    a1[0].a = 1.0;
+    aad::call_io(transfer_n_adj<2, T>, aad::io(a1, a0, 0), aad::io(b1, b0, 0), k);
+    CHECK(a1[0].a == 1.0);                     // n = 0: nothing consumed
+    CHECK(k.a == 0.0);
+}
+
+TEST_CASE("bounded io: the composite equals the hand-chained leaf adjoints") {
+    ad<T> a[3] = {ad<T>(0.8), ad<T>(-0.3), ad<T>(1.1)}, b[3] = {ad<T>(0.2), ad<T>(0.4), ad<T>(-0.7)};
+    ad<T> k(0.3);
+    for (int i = 0; i < 3; ++i) { a[i].a = 1.0 + i; b[i].a = -0.5 * i; }
+    transfer2_n_adj<3, T>(std::span<ad<T>>(a, 3), std::span<ad<T>>(b, 3), k);
+    // by hand: call 1 (a -> b) from the inputs, call 2 (b -> a) from call 1's post-states
+    double pa[3] = {0.8, -0.3, 1.1}, pb[3] = {0.2, 0.4, -0.7};
+    double qa[3], qb[3];
+    for (int i = 0; i < 3; ++i) { qa[i] = pa[i]; qb[i] = pb[i]; }
+    transfer_n<3>(std::span<double>(qa, 3), std::span<double>(qb, 3), 0.3);   // after call 1
+    ad<T> r2b[3], r2a[3], r1a[3], r1b[3], kk(0.3);
+    for (int i = 0; i < 3; ++i) {
+        r2b[i] = ad<T>(qb[i]); r2b[i].a = -0.5 * i;   // call 2's src is b, its dst is a
+        r2a[i] = ad<T>(qa[i]); r2a[i].a = 1.0 + i;
+    }
+    transfer_n_adj<3, T>(std::span<ad<T>>(r2b, 3), std::span<ad<T>>(r2a, 3), kk);
+    for (int i = 0; i < 3; ++i) {
+        r1a[i] = ad<T>(pa[i]); r1a[i].a = r2a[i].a;
+        r1b[i] = ad<T>(pb[i]); r1b[i].a = r2b[i].a;
+    }
+    transfer_n_adj<3, T>(std::span<ad<T>>(r1a, 3), std::span<ad<T>>(r1b, 3), kk);
+    double fa[3], fb[3];
+    for (int i = 0; i < 3; ++i) { fa[i] = qa[i]; fb[i] = qb[i]; }
+    transfer_n<3>(std::span<double>(fb, 3), std::span<double>(fa, 3), 0.3);   // after call 2
+    for (int i = 0; i < 3; ++i) {
+        CHECK(a[i].v == fa[i]);
+        CHECK(b[i].v == fb[i]);
+        CHECK(a[i].a == r1a[i].a);
+        CHECK(b[i].a == r1b[i].a);
+    }
+    CHECK(k.a == kk.a);
+}
+
+TEST_CASE("fixed io: the same pre array in two io arguments sums both pre adjoints") {
+    ad<T> p0[3] = {ad<T>(0.8), ad<T>(0.3), ad<T>(-0.4)}, k(0.2);
+    ad<T> p1[3], q1[3];
+    aad::call_io_fwd(transfer_a3<T>, aad::io(p1, p0), aad::io(q1, p0), k);
+    for (int i = 0; i < 3; ++i) { p1[i].a = 0.7; q1[i].a = -1.1; }
+    aad::call_io(transfer_a3_adj<T>, aad::io(p1, p0), aad::io(q1, p0), k);
+    ad<T> sa[3] = {ad<T>(0.8), ad<T>(0.3), ad<T>(-0.4)}, sb[3] = {ad<T>(0.8), ad<T>(0.3), ad<T>(-0.4)}, kk(0.2);
+    for (int i = 0; i < 3; ++i) { sa[i].a = 0.7; sb[i].a = -1.1; }
+    transfer_a3_adj(sa, sb, kk);
+    for (int i = 0; i < 3; ++i) {
+        CHECK(p0[i].a == doctest::Approx(sa[i].a + sb[i].a).epsilon(1e-15));
+        CHECK(p1[i].a == 0.0);
+        CHECK(q1[i].a == 0.0);
+    }
+    CHECK(k.a == kk.a);
 }
 
 TEST_CASE("in-out contract: seed consumed, pre-state adjoint replaces it, pure input accumulates") {

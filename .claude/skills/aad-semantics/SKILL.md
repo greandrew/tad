@@ -41,10 +41,16 @@ their forward type and position; the return value → one trailing `ad<T>&`. Inp
 **State functions** (`void f(S& s, …, S x, …)`): every parameter stays in place as `ad<T>&`; an
 `S&` slot is in-out — on entry `.v` = pre-state, `.a` = seed for the post-state; on exit `.v` =
 post-state, `.a` = adjoint w.r.t. the pre-state (replaced, not accumulated). Composite calls with
-scalar in-out arguments: see "Composite call with in-out arguments"; an array in-out parameter
-through a composite call is not yet specified: reject it. A fixed-size array parameter `S (&a)[N]`
+in-out or array arguments: see "Composite call with in-out arguments" and "Composite call with array
+arguments". A fixed-size array parameter `S (&a)[N]`
 is N slots (pure output when every element is written before any read; in-out otherwise), `ad<T>
 (&a)[N]` in the adjoint, each element assigned once; the test flattens it for the `_io` drivers.
+A **bounded array parameter** `std::span<S>` (in-out/output) or `std::span<const S>` (pure input) has a run-time
+length `n` under a cap `NMAX` the forward states; the adjoint takes `std::span<ad<T>>` for both, begins (forward and adjoint) with
+`const int n = aad::bounded_size<NMAX>(x);` — `x` the parameter the forward takes its length from; it asserts
+`n <= NMAX` — and keeps per-element locals in `ad<T> s[NMAX]`
+(elements at or past `n` never assigned or read), and loops `0 … n-1` / `n-1 … 0`. A passive table stays an R7
+`std::span<const double>`.
 Forward functions are templates on the scalar `S`, use `aad::` math, carry `AAD_HD` (or
 `AAD_HOST` when host-only, R5 — the adjoint then carries `AAD_HOST` too), and are instantiated on
 `double`, `float`, `dual<T>` and, on host, `long double` (the V1 reference) — never `ad<T>`. `dual<T>` has comparison operators (on `.v`) so
@@ -183,8 +189,37 @@ then `pre.a += scratch.a`. A constant pre-state: `ad<T> m1 = T(c); g(m1.v, …);
 copies: `call_io` is their mirror. In a loop: `s[i + 1] = +s[i]; g(s[i + 1].v, …);` ↔
 `aad::call_io(g_adj<T>, aad::io(s[i + 1], s[i]), …);`, the reverse loop running backwards (R5). The TBR line lists
 each post-state local as its own item (`m1 (stmts 1-3, in-out call) live; g1 (stmts 1-3, in-out call) live`);
-the ARGS line is unchanged. The group's textual check, the aliasing rules and the array exclusion are in DESIGN §4
+the ARGS line is unchanged. The group's textual check and the aliasing rules are in DESIGN §4
 ("In-out arguments through a composite call"): a reviewer applies them literally.
+
+**Composite call with array arguments (§4).** Any call with an array argument (in-out, pure input or output) is made
+in the forward sweep through `aad::call_io_fwd` with the SAME argument list as its reverse `aad::call_io`:
+```cpp
+ad<T> b0[NMAX];  ad<T> x0[NMAX];                  // span parameters copied into local arrays (R6 snapshots)
+for (int i = 0; i < n; ++i) { b0[i] = +b[i]; x0[i] = +x[i]; }
+ad<T> y0[NMAX];                                   // plain output array: defined by the call (R1)
+aad::call_io_fwd(scale_n<NMAX, T>, aad::first(x0, n), aad::first(y0, n), k);
+ad<T> y1[NMAX];  ad<T> b1[NMAX];                  // posts: declared, then defined by the call (R1)
+aad::call_io_fwd(transfer_n<NMAX, T>, aad::io(y1, y0, n), aad::io(b1, b0, n), k);
+for (int i = 0; i < n; ++i) { b[i] = +b1[i]; }
+// ---- reverse sweep ----
+for (int i = n - 1; i >= 0; --i) { adj(b[i]) = +b1[i]; }
+aad::call_io(transfer_n_adj<NMAX, T>, aad::io(y1, y0, n), aad::io(b1, b0, n), k);
+aad::call_io(scale_n_adj<NMAX, T>, aad::first(x0, n), aad::first(y0, n), k);
+for (int i = n - 1; i >= 0; --i) { adj(x0[i]) = +x[i]; adj(b0[i]) = +b[i]; }
+```
+Arguments: `aad::io(post, pre)` scalar or fixed `ad<T>[N]` in-out; `aad::io(post, pre, n)` bounded in-out (two local
+`ad<T>[NMAX]`, callee gets a span of length `n`); `aad::first(x, n)` plain bounded array (pure input or output); a
+plain `ad<T>[N]`; a plain `ad<T>` scalar (pure input — written WITHOUT `.v`, the library passes the value); R7
+constants. `call_io_fwd(g<T>, ARGS)` ↔ `call_io(g_adj<T>, ARGS)`: only the function name changes; a return value
+`ad<T> u = aad::call_io_fwd(g<T>, ARGS);` becomes the trailing output `aad::call_io(g_adj<T>, ARGS, u);`. No
+`adj()` statement mirrors a `call_io_fwd`. Two objects (two galaxies) in one call are two `io` arguments; post
+elements never overlap a pre, plain or other post element (debug builds assert it; plain/plain and plain/pre overlaps
+are checked by reading). A pre array is a local or a fixed input parameter; enclosing in-out/output/span parameters go
+through their snapshots; plain arrays are thread-private (their values are stored back). Not yet specified (reject):
+a constant array pre-state; uncapped (`std::deque`) arrays through a call. A scalar-only call may use either
+this form or the copy form above. TBR lists each post and plain output array as its own item
+(`b1[i] (stmt 4, in-out call) live; y0[i] (stmt 3, array output of a call) live`).
 
 **Shared leaf (R9).** Every use of an argument the registry lists under `shared`:
 `aad::shared(grid[j])` in both sweeps. No other argument is wrapped. Uniform parameters are

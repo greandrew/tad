@@ -986,6 +986,28 @@ template <class U> void meanmix2_n2_adj(ad<U>& a0, ad<U>& a1, ad<U>& x0, ad<U>& 
     meanmix2_n_adj<4, U>(std::span<ad<U>>(a, 2), std::span<ad<U>>(x, 2), k);
     a0 = a[0]; a1 = a[1]; x0 = x[0]; x1 = x[1];
 }
+template <class S> AAD_HD void meanmix2_n1(S& a0, S x0, S k) {
+    S a[4] = {a0, S(7.0), S(-3.0), S(1.5)};
+    const S x[4] = {x0, S(5.0), S(2.0), S(-1.0)};
+    meanmix2_n<4>(std::span<S>(a, 1), std::span<const S>(x, 1), k);
+    a0 = a[0];
+}
+template <class U> void meanmix2_n1_adj(ad<U>& a0, ad<U>& x0, ad<U>& k) {
+    ad<U> a[4] = {a0, ad<U>(7.0), ad<U>(-3.0), ad<U>(1.5)}, x[4] = {x0, ad<U>(5.0), ad<U>(2.0), ad<U>(-1.0)};
+    meanmix2_n_adj<4, U>(std::span<ad<U>>(a, 1), std::span<ad<U>>(x, 1), k);
+    a0 = a[0]; x0 = x[0];
+}
+template <class S> AAD_HD void meanmix2_n4(S& a0, S& a1, S& a2, S& a3, S x0, S x1, S x2, S x3, S k) {
+    S a[4] = {a0, a1, a2, a3};
+    const S x[4] = {x0, x1, x2, x3};
+    meanmix2_n<4>(std::span<S>(a, 4), std::span<const S>(x, 4), k);
+    a0 = a[0]; a1 = a[1]; a2 = a[2]; a3 = a[3];
+}
+template <class U> void meanmix2_n4_adj(ad<U>& a0, ad<U>& a1, ad<U>& a2, ad<U>& a3, ad<U>& x0, ad<U>& x1, ad<U>& x2, ad<U>& x3, ad<U>& k) {
+    ad<U> a[4] = {a0, a1, a2, a3}, x[4] = {x0, x1, x2, x3};
+    meanmix2_n_adj<4, U>(std::span<ad<U>>(a, 4), std::span<ad<U>>(x, 4), k);
+    a0 = a[0]; a1 = a[1]; a2 = a[2]; a3 = a[3]; x0 = x[0]; x1 = x[1]; x2 = x[2]; x3 = x[3];
+}
 template <class S> AAD_HD void meanmix2_n3(S& a0, S& a1, S& a2, S x0, S x1, S x2, S k) {
     S a[4] = {a0, a1, a2, S(7.0)};
     const S x[4] = {x0, x1, x2, S(5.0)};
@@ -1056,6 +1078,20 @@ const aad::verify::io_spec<7> meanmix2_n3_spec{
 AAD_VERIFY_ADJOINT_IO(meanmix_n2, meanmix_n2_spec)
 AAD_VERIFY_ADJOINT_IO(meanmix2_n2, meanmix2_n2_spec)
 AAD_VERIFY_ADJOINT_IO(meanmix2_n3, meanmix2_n3_spec)
+namespace {
+const aad::verify::io_spec<3> meanmix2_n1_spec{
+    .name = "meanmix2_n1",
+    .io = {true, false, false},
+    .domain = {{-2.0, 2.0}, {-2.0, 2.0}, {-1.0, 1.0}},
+};
+const aad::verify::io_spec<9> meanmix2_n4_spec{
+    .name = "meanmix2_n4",
+    .io = {true, true, true, true, false, false, false, false, false},
+    .domain = {{-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-2.0, 2.0}, {-1.0, 1.0}},
+};
+}
+AAD_VERIFY_ADJOINT_IO(meanmix2_n1, meanmix2_n1_spec)
+AAD_VERIFY_ADJOINT_IO(meanmix2_n4, meanmix2_n4_spec)
 
 TEST_CASE("bounded_size: the span's length as an int, under the cap") {
     double v[5] = {};

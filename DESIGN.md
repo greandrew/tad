@@ -216,8 +216,8 @@ aad::call_io_fwd(transfer_n<NMAX, T>, aad::io(y1, y0, n), aad::io(b1, b0, n), k)
 aad::call_io(transfer_n_adj<NMAX, T>, aad::io(y1, y0, n), aad::io(b1, b0, n), k);
 ```
 Argument forms, the same in both calls:
-- `aad::io(post, pre)` — a scalar (as above) or a fixed-size array in-out argument, `post` and `pre` local
-  `ad<T>[N]` (the callee takes `S (&)[N]` / `ad<T> (&)[N]`);
+- `aad::io(post, pre)` — a scalar (as above) or a fixed-size array in-out argument, `post` a local `ad<T>[N]` and
+  `pre` a local (or a fixed input parameter, below) `ad<T>[N]` (the callee takes `S (&)[N]` / `ad<T> (&)[N]`);
 - `aad::io(post, pre, n)` — a bounded array in-out argument: the first `n` elements of two local `ad<T>[NMAX]`
   (the callee takes `std::span<S>` / `std::span<ad<T>>` of length `n`, below);
 - `aad::first(x, n)` — a plain bounded array: the first `n` elements of a local `ad<T>[NMAX]`, a pure input or an
@@ -267,8 +267,8 @@ parameter is flattened into the driver's argument list by the test.
 output) or `std::span<const S>` (pure input) whose length `n` is set at run time, under a compile-time cap `NMAX` the
 function states (template parameter or `constexpr`). The adjoint takes
 `std::span<ad<T>>` in the same position for both; the contract is that of fixed-size arrays, element-wise over the
-`n` elements. Forward and adjoint both begin `const int n = aad::bounded_size<NMAX>(x);`, with `x` the parameter the
-forward takes its length from: it asserts `x.size() <= NMAX` and returns the length, read once, a control integer
+`n` elements. Every bounded function that uses the length, forward and adjoint alike, begins
+`const int n = aad::bounded_size<NMAX>(x);`, with `x` the parameter the forward takes its length from: it asserts `x.size() <= NMAX` and returns the length, read once, a control integer
 outside R1. Per-element locals are `ad<T> x[NMAX]` (the storage of R5's bounded form), elements at or past `n`
 never assigned or read. A passive table stays an
 R7 `std::span<const T>` (`std::span<const double>`), not a bounded array parameter. The functions stay `AAD_HD`:

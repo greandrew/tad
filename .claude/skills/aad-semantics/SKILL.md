@@ -46,7 +46,7 @@ arguments". A fixed-size array parameter `S (&a)[N]`
 is N slots (pure output when every element is written before any read; in-out otherwise), `ad<T>
 (&a)[N]` in the adjoint, each element assigned once; the test flattens it for the `_io` drivers.
 A **bounded array parameter** `std::span<S>` (in-out/output) or `std::span<const S>` (pure input) has a run-time
-length `n` under a cap `NMAX` the forward states; the adjoint takes `std::span<ad<T>>` for both, begins (forward and adjoint) with
+length `n` under a cap `NMAX` the forward states; the adjoint takes `std::span<ad<T>>` for both, and every bounded function that uses the length begins (forward and adjoint) with
 `const int n = aad::bounded_size<NMAX>(x);` — `x` the parameter the forward takes its length from; it asserts
 `n <= NMAX` — and keeps per-element locals in `ad<T> s[NMAX]`
 (elements at or past `n` never assigned or read), and loops `0 … n-1` / `n-1 … 0`. A passive table stays an R7

@@ -6,3 +6,4 @@
 #include <aad/ops.hpp>    // arithmetic operators
 #include <aad/dual.hpp>
 #include <aad/math.hpp>   // math library (§7): T, dual<T> and node overloads
+#include <aad/io.hpp>     // in-out arguments through composite calls (§4)

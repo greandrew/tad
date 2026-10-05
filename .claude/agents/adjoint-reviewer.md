@@ -20,7 +20,11 @@ writer's report. Follow this order and do not skip the first step:
    - Body is exactly TBR block + `// ---- forward sweep ----` + `// ---- reverse sweep ----`; nothing else.
    - R1 every local assigned once per path, inputs never assigned, outputs once; R2 LHS not on RHS;
      R3 reverse sweep is the exact mirror (same expression text, reversed order, `adj()` on LHS,
-     same recorded bools, loops reversed, `ad<T> u = g(a.v, …)` ↔ `g_adj(a, …, u)`);
+     same recorded bools, loops reversed, `ad<T> u = g(a.v, …)` ↔ `g_adj(a, …, u)`; an in-out call
+     group — the copies `post = +pre;` and `g(post.v, …, x.v)` — ↔ one `aad::call_io(g_adj<T>, aad::io(post, pre), …, x)`,
+     checked against DESIGN §4's group rules: contiguity, `io()` exactly at the callee's `S&` positions, each post in
+     exactly one `io()` and in no other argument, pre defined before the group and never a post of the same call,
+     scalar slots only, and no `adj()` mirror for the copies; R1 counts the group as one definition of each post);
      R4 predicates are recorded bools computed from `.v`, never re-evaluated; R5 the loop's form
      (fixed, bounded under the forward's `NMAX` with `n` recorded once from `.v`, or host-only with
      `std::deque` storage only when the forward is `AAD_HOST`), per-iteration storage where state is

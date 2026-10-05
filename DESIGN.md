@@ -156,10 +156,53 @@ the contract above. In the adjoint body the in-out slot is external state under 
 sweep snapshots it (`ad<T> s0 = +s;`), all computation reads the snapshot and the SSA locals, and
 the update is the single statement `s = +sN;` (or an expression over locals); the reverse sweep
 mirrors it, so `adj(s0) = +s;` is what writes the pre-state adjoint. The caller (test driver or
-kernel wrapper) owns the pre-state: to call the adjoint again it must restore `.v`. Passing an
-in-out argument through a *composite* call (`g_adj` on a slot the enclosing body also updates) is
-**not yet specified** — the callee would need the pre-state the caller has overwritten — and is
-rejected by the reviewer until it is.
+kernel wrapper) owns the pre-state: to call the adjoint again it must restore `.v`.
+
+**In-out arguments through a composite call.** A composite passes a value it owns to a callee's in-out
+parameter by giving the callee a *new* SSA local for the post-state: the forward sweep declares the post-state
+local as a value copy of the pre-state local and lets the forward function update it in place, on values;
+the pre-state local is never written again (R1). The reverse sweep calls the callee's adjoint through
+`aad::call_io`, which hands the callee, for each in-out argument, a library-owned scratch slot holding the
+pre-state value and the post-state seed, and afterwards adds the scratch slot's pre-state adjoint to the
+pre-state local:
+```cpp
+// forward sweep — the three statements are one definition of m1, g1 (R1)
+ad<T> m1 = +m0;
+ad<T> g1 = +g0;
+g(m1.v, g1.v, rate.v, h.v, dt);
+// reverse sweep, at the mirrored position — the single mirror of the three
+aad::call_io(g_adj<T>, aad::io(m1, m0), aad::io(g1, g0), rate, h, dt);
+```
+`aad::io(post, pre)` takes two distinct `ad<T>` lvalues (`aad::io(post, T(c))`, an rvalue constant, for a
+pre-state the source starts from a constant: the scratch slot takes it, and nothing is accumulated, R7). Rules a
+reviewer checks textually:
+- The group is contiguous: one copy per in-out parameter, in the callee's parameter order, immediately before
+  the call; nothing reads a post-state local between its copy and the call.
+- `aad::io(post, pre)` appears exactly at the callee's in-out (`S&`) positions. Each post-state local appears in
+  exactly one `aad::io` and in no other argument of that call; a pure input the source passes from the same
+  variable reads the pre-state (`g(m1.v, m0.v)` ↔ `aad::call_io(g_adj<T>, aad::io(m1, m0), m0)`).
+- `pre` is defined before the group (an SSA local, an input, or the enclosing in-out slot's snapshot), never a
+  post-state of the same call, and is thread-private: a shared element is snapshotted first
+  (`ad<T> g0 = +aad::shared(grid[j]);`, R9). An expression pre-state becomes its own SSA local.
+- A callee return value is the trailing output, as in the plain composite call
+  (`ad<T> m1 = +m0; ad<T> u = g(m1.v, x.v);` ↔ `aad::call_io(g_adj<T>, aad::io(m1, m0), x, u);`).
+- Each `aad::io`'s second argument is textually its copy's operand: `post = +pre;` ↔ `aad::io(post, pre)`; for a
+  constant pre-state the copy is `ad<T> post = T(c);` (R7) ↔ `aad::io(post, T(c))`. The second argument is never a
+  `.v` (`aad::io(post, pre.v)` would drop the pre-state adjoint; the constant overload takes an rvalue only, so it
+  does not compile).
+- Removing `aad::io(` … `, pre)` and the `.v` suffixes turns the reverse argument list into the forward one.
+- In-out parameters through `call_io` are scalars. A fixed-size array in-out parameter (`S (&a)[N]`) through a
+  composite call is **not yet specified** and is rejected by the reviewer.
+
+`call_io` (i) sets each scratch slot's `.v` from `pre.v`
+and its `.a` from `post.a`, and zeroes `post.a` (the seed is consumed, as `adj(post) = …` would); (ii) calls the
+adjoint with the scratch slots in place of the in-out arguments and every other argument unchanged (pure inputs
+accumulate as usual); (iii) adds each scratch slot's `.a` (the pre-state adjoint) to `pre.a`. The restore of the
+pre-state happens in library-owned storage, as `shared` hides its atomic: the body itself never writes a `.v` in
+the reverse sweep (§3), its text stays a mirror under the canonical forms (R3), and the callee's adjoint and its
+in-out contract are unchanged. The enclosing body's own in-out parameter composes with this through the R6 form
+(`ad<T> s0 = +s;` … `s = +sN;`). A chain of calls is a chain of post-state locals; in a loop they are array
+elements (R5): `s[i + 1] = +s[i]; g(s[i + 1].v, …);` ↔ `aad::call_io(g_adj<T>, aad::io(s[i + 1], s[i]), …);`.
 
 **Non-differentiated outputs (R7).** A value the program computes and returns but that is not
 differentiated — an adaptive integrator's suggested next step or error estimate, a status — is a
@@ -181,13 +224,17 @@ parameter is flattened into the driver's argument list by the test.
 
 - **R1 SSA.** In the adjoint body every local is assigned exactly once on every control path.
   Rewrite `x = 2*x` in the source as `x1 = 2*x0`. Each element of a local array is a distinct
-  local. Input arguments are never assigned; each output argument is assigned exactly once;
-  in-out external state (arrays updated in place) is assigned only under R6.
+  local. An in-out call group (§4: `post = +pre;` then the forward call on `post.v`) is one
+  definition of `post`. Input arguments are never assigned; each output argument is assigned
+  exactly once; in-out external state (arrays updated in place) is assigned only under R6.
 - **R2 No aliasing.** The LHS variable never appears on the RHS of the same statement.
 - **R3 Mirror.** The reverse sweep is exactly the forward sweep's statements in reverse order with
   `adj()` on the LHS, with control flow mirrored per the canonical forms in
   `.claude/skills/aad-semantics` (branch: same recorded `bool`; loop: same bounds, reversed;
-  call: `g(...)` → `g_adj(...)`). Nothing else appears in the reverse sweep.
+  call: `g(...)` → `g_adj(...)`; in-out call group: the copies and `g(…)` → one
+  `aad::call_io(g_adj<T>, …)` with `post.v` → `aad::io(post, pre)` and `x.v` → `x`, no `adj()` statement
+  mirroring the copies, §4).
+  Nothing else appears in the reverse sweep.
 - **R4 Branches.** Record the branch decision in a `bool` in the forward sweep; the reverse sweep
   takes the same branch. At a kink the derivative is that of the branch taken.
 - **R5 Loops.** The reverse loop runs the iterations the forward loop executed, backwards

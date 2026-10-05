@@ -41,7 +41,8 @@ their forward type and position; the return value → one trailing `ad<T>&`. Inp
 **State functions** (`void f(S& s, …, S x, …)`): every parameter stays in place as `ad<T>&`; an
 `S&` slot is in-out — on entry `.v` = pre-state, `.a` = seed for the post-state; on exit `.v` =
 post-state, `.a` = adjoint w.r.t. the pre-state (replaced, not accumulated). Composite calls with
-in-out arguments are not yet specified: reject them. A fixed-size array parameter `S (&a)[N]`
+scalar in-out arguments: see "Composite call with in-out arguments"; an array in-out parameter
+through a composite call is not yet specified: reject it. A fixed-size array parameter `S (&a)[N]`
 is N slots (pure output when every element is written before any read; in-out otherwise), `ad<T>
 (&a)[N]` in the adjoint, each element assigned once; the test flattens it for the `_io` drivers.
 Forward functions are templates on the scalar `S`, use `aad::` math, carry `AAD_HD` (or
@@ -166,6 +167,24 @@ argument order (inputs, R7 constants, then outputs). Repeated calls of a registe
 function on arguments that are identical after loop-index substitution (the same expression over
 the same SSA locals and R7 constants) may be merged into one SSA local, hoisted into one per-index
 loop ahead of the first use; its `g_adj` then collects every use's adjoint before it runs.
+
+**Composite call with in-out arguments (§4).** The post-state is a NEW local: a value copy of the pre-state,
+updated in place by the forward function on values; the reverse sweep's single mirror of the group is `aad::call_io`.
+```cpp
+ad<T> m1 = +m0;                                   // forward: one definition of m1, g1 (R1) —
+ad<T> g1 = +g0;                                   //   copy, copy, call
+g(m1.v, g1.v, rate.v, h.v, dt);
+...
+aad::call_io(g_adj<T>, aad::io(m1, m0), aad::io(g1, g0), rate, h, dt);   // reverse: the group's only mirror
+```
+`aad::io(post, pre)`: scratch `.v = pre.v`, `.a = post.a`, `post.a = 0`; the adjoint runs on the scratch slots;
+then `pre.a += scratch.a`. A constant pre-state: `ad<T> m1 = T(c); g(m1.v, …);` ↔
+`aad::call_io(g_adj<T>, aad::io(m1, T(c)), …);` (nothing accumulated); the second argument of `aad::io` is never a `.v`. Same argument order as the forward call. No `adj(m1) = +m0;` mirror is written for the
+copies: `call_io` is their mirror. In a loop: `s[i + 1] = +s[i]; g(s[i + 1].v, …);` ↔
+`aad::call_io(g_adj<T>, aad::io(s[i + 1], s[i]), …);`, the reverse loop running backwards (R5). The TBR line lists
+each post-state local as its own item (`m1 (stmts 1-3, in-out call) live; g1 (stmts 1-3, in-out call) live`);
+the ARGS line is unchanged. The group's textual check, the aliasing rules and the array exclusion are in DESIGN §4
+("In-out arguments through a composite call"): a reviewer applies them literally.
 
 **Shared leaf (R9).** Every use of an argument the registry lists under `shared`:
 `aad::shared(grid[j])` in both sweeps. No other argument is wrapped. Uniform parameters are

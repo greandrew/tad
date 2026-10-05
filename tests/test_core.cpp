@@ -259,6 +259,9 @@ template <class A> constexpr bool mul_rvalue_leaf   = requires(A a, A b) { std::
 template <class A> constexpr bool mul_temp_leaf     = requires(A a) { a * A(1); };
 template <class A> constexpr bool both_temp         = requires { A(1) * A(2); };
 template <class A> constexpr bool compare_ad        = requires(A a, A b) { a < b; };
+template <class A> constexpr bool io_temp_post      = requires(A a) { aad::io(A(1), a); };
+template <class A> constexpr bool io_temp_pre       = requires(A a) { aad::io(a, A(1)); };
+template <class A> constexpr bool io_value_pre      = requires(A a, A b) { aad::io(a, b.v); };
 template <class A> constexpr bool adj_bare_copy     = requires(A x, A y) { aad::adj(y) = x; };
 template <class A> constexpr bool adj_of_temp       = requires { aad::adj(A{}); };
 template <class A> constexpr bool neg_temp          = requires { -A{}; };
@@ -298,6 +301,9 @@ TEST_CASE("compile-time contract") {
     static_assert(!mul_temp_leaf<ad<double>>);
     static_assert(!both_temp<ad<double>>);
     static_assert(!compare_ad<ad<double>>);
+    static_assert(!io_temp_post<ad<double>>);   // aad::io takes lvalues only (§4)
+    static_assert(!io_temp_pre<ad<double>>);
+    static_assert(!io_value_pre<ad<double>>);   // aad::io(post, pre.v) would drop the pre-state adjoint
     static_assert(!adj_bare_copy<ad<double>>);
     static_assert(!adj_of_temp<ad<double>>);
     static_assert(!neg_temp<ad<double>>);
@@ -376,6 +382,214 @@ const aad::verify::io_spec<2> bump_spec{
 };
 }
 AAD_VERIFY_ADJOINT_IO(bump, bump_spec)
+
+// A composite that passes its own in-out slot through two calls of the in-out leaf `bump`, written per
+// the "Composite call with in-out arguments" canonical form (DESIGN §4): each call's post-state is a new
+// local, and the reverse sweep's only mirror of each call group is aad::call_io.
+template <class S>
+AAD_HD void bump2(S& s, S x) {
+    bump(s, x);
+    bump(s, x);
+}
+template <class U>
+AAD_HD void bump2_adj(ad<U>& s, ad<U>& x) {
+    // TBR: s0 (snapshot) live; s1 (stmts 2-3, in-out call) live; s2 (stmts 4-5, in-out call) live
+    // ARGS: s private; x private
+    // ---- forward sweep ----
+    ad<U> s0 = +s;
+    ad<U> s1 = +s0;
+    bump(s1.v, x.v);
+    ad<U> s2 = +s1;
+    bump(s2.v, x.v);
+    s = +s2;
+    // ---- reverse sweep ----
+    adj(s) = +s2;
+    aad::call_io(bump_adj<U>, aad::io(s2, s1), x);
+    aad::call_io(bump_adj<U>, aad::io(s1, s0), x);
+    adj(s0) = +s;
+}
+namespace {
+const aad::verify::io_spec<2> bump2_spec{
+    .name = "bump2",
+    .io = {true, false},
+    .domain = {{-1.0, 1.0}, {-1.0, 1.0}},
+};
+}
+AAD_VERIFY_ADJOINT_IO(bump2, bump2_spec)
+
+TEST_CASE("call_io: seed consumed, pre-state adjoint ACCUMULATES into pre, pure input accumulates, scratch only") {
+    ad<T> pre(2), post(2), x(3);
+    bump(post.v, x.v);           // forward: post = bump(pre)
+    const T postValue = post.v;
+    pre.a = 5;                   // pre is an ordinary local: its adjoint accumulates
+    post.a = 1;                  // seed for the post-state
+    x.a = 10;
+    aad::call_io(bump_adj<T>, aad::io(post, pre), x);
+    // as the in-out test below: d post/d pre = 54, d post/d x = 54
+    CHECK(post.a == 0.0);        // consumed
+    CHECK(pre.a == 59.0);        // 5 + 54
+    CHECK(x.a == 64.0);          // 10 + 54
+    CHECK(pre.v == 2.0);         // values untouched: the restore ran on the scratch slot
+    CHECK(post.v == postValue);
+    CHECK(x.v == 3.0);
+}
+
+TEST_CASE("call_io: a zero seed pushes nothing") {
+    ad<T> pre(2), post(2), x(3);
+    bump(post.v, x.v);
+    aad::call_io(bump_adj<T>, aad::io(post, pre), x);
+    CHECK(pre.a == 0.0);
+    CHECK(x.a == 0.0);
+}
+
+TEST_CASE("call_io: the composite equals the hand-chained leaf adjoints") {
+    ad<T> s(0.5), x(0.7);
+    s.a = 1;
+    bump2_adj(s, x);
+    // chain the leaf by hand: two calls of bump_adj on restored slots
+    ad<T> a(0.5), b(0.5), y(0.7);
+    bump(b.v, y.v);              // b = post-state of call 1
+    ad<T> c = +b;
+    bump(c.v, y.v);              // c = post-state of call 2
+    ad<T> r2(b.v);               // call 2 restored to its pre-state, seeded with 1
+    r2.a = 1;
+    bump_adj(r2, y);
+    ad<T> r1(a.v);               // call 1 restored to its pre-state, seeded with call 2's pre-state adjoint
+    r1.a = r2.a;
+    bump_adj(r1, y);
+    CHECK(s.v == c.v);
+    CHECK(s.a == r1.a);
+    CHECK(x.a == y.a);
+}
+
+// A two-slot in-out leaf (the agnEddingtonAccretion m/g pattern), hand-mirrored per the "In-out slot" form, and a
+// composite running it three times in a fixed loop through aad::call_io with two io arguments per call.
+template <class S>
+AAD_HD void transfer(S& a, S& b, S k) {
+    const S t = a * k;
+    a = a - t;
+    b = b + t;
+}
+template <class U>
+AAD_HD void transfer_adj(ad<U>& a, ad<U>& b, ad<U>& k) {
+    // TBR: a0 (snapshot) live; b0 (snapshot) live; t (stmt 3) live; a1 (stmt 4) live; b1 (stmt 5) live
+    // ARGS: a private; b private; k private
+    // ---- forward sweep ----
+    ad<U> a0 = +a;
+    ad<U> b0 = +b;
+    ad<U> t = a0 * k;
+    ad<U> a1 = a0 - t;
+    ad<U> b1 = b0 + t;
+    a = +a1;
+    b = +b1;
+    // ---- reverse sweep ----
+    adj(b) = +b1;
+    adj(a) = +a1;
+    adj(b1) = b0 + t;
+    adj(a1) = a0 - t;
+    adj(t) = a0 * k;
+    adj(b0) = +b;
+    adj(a0) = +a;
+}
+template <class S>
+AAD_HD void transfer3(S& a, S& b, S k) {
+    for (int i = 0; i < 3; ++i) {
+        transfer(a, b, k);
+    }
+}
+template <class U>
+AAD_HD void transfer3_adj(ad<U>& a, ad<U>& b, ad<U>& k) {
+    // TBR: as[i] (in-out call, stored per iteration, R5) live; bs[i] (in-out call, stored per iteration, R5) live
+    // ARGS: a private; b private; k private
+    // ---- forward sweep ----
+    ad<U> as[4];
+    ad<U> bs[4];
+    as[0] = +a;
+    bs[0] = +b;
+    for (int i = 0; i < 3; ++i) {
+        as[i + 1] = +as[i];
+        bs[i + 1] = +bs[i];
+        transfer(as[i + 1].v, bs[i + 1].v, k.v);
+    }
+    a = +as[3];
+    b = +bs[3];
+    // ---- reverse sweep ----
+    adj(b) = +bs[3];
+    adj(a) = +as[3];
+    for (int i = 2; i >= 0; --i) {
+        aad::call_io(transfer_adj<U>, aad::io(as[i + 1], as[i]), aad::io(bs[i + 1], bs[i]), k);
+    }
+    adj(bs[0]) = +b;
+    adj(as[0]) = +a;
+}
+namespace {
+const aad::verify::io_spec<3> transfer_spec{
+    .name = "transfer",
+    .io = {true, true, false},
+    .domain = {{-2.0, 2.0}, {-2.0, 2.0}, {-1.0, 1.0}},
+};
+const aad::verify::io_spec<3> transfer3_spec{
+    .name = "transfer3",
+    .io = {true, true, false},
+    .domain = {{-2.0, 2.0}, {-2.0, 2.0}, {-1.0, 1.0}},
+};
+}
+AAD_VERIFY_ADJOINT_IO(transfer, transfer_spec)
+AAD_VERIFY_ADJOINT_IO(transfer3, transfer3_spec)
+
+TEST_CASE("call_io: the same pre-state in two io arguments sums both pre-state adjoints") {
+    ad<T> p0(0.8), k(0.3);
+    ad<T> p1 = +p0;
+    ad<T> q1 = +p0;
+    transfer(p1.v, q1.v, k.v);
+    p1.a = 0.7;
+    q1.a = -1.1;
+    aad::call_io(transfer_adj<T>, aad::io(p1, p0), aad::io(q1, p0), k);
+    ad<T> sa(0.8), sb(0.8), kk(0.3);       // the reference: the leaf on fresh slots, the two pre adjoints summed
+    sa.a = 0.7;
+    sb.a = -1.1;
+    transfer_adj(sa, sb, kk);
+    CHECK(p0.a == doctest::Approx(sa.a + sb.a).epsilon(1e-15));
+    CHECK(k.a == kk.a);
+    CHECK(p1.a == 0.0);
+    CHECK(q1.a == 0.0);
+}
+
+TEST_CASE("call_io: a pure input that is also the pre-state reads the pre-state") {
+    ad<T> m0(0.6);
+    ad<T> m1 = +m0;
+    bump(m1.v, m0.v);                      // source g(m, m): the pure input reads the pre-state
+    m1.a = 1.0;
+    aad::call_io(bump_adj<T>, aad::io(m1, m0), m0);
+    ad<T> s(0.6), x(0.6);                  // reference: the leaf on separate slots, adjoints summed
+    s.a = 1.0;
+    bump_adj(s, x);
+    CHECK(m0.a == doctest::Approx(s.a + x.a).epsilon(1e-15));
+    CHECK(m0.v == 0.6);
+}
+
+TEST_CASE("call_io: nested (the callee is itself a call_io composite)") {
+    ad<T> t0(0.5), x(0.7);
+    ad<T> t1 = +t0;
+    bump2(t1.v, x.v);
+    t1.a = 1.0;
+    aad::call_io(bump2_adj<T>, aad::io(t1, t0), x);
+    ad<T> s(0.5), y(0.7);
+    s.a = 1.0;
+    bump2_adj(s, y);
+    CHECK(t0.a == s.a);
+    CHECK(x.a == y.a);
+    CHECK(t1.a == 0.0);
+}
+
+TEST_CASE("call_io: a constant pre-state accumulates nothing and still runs the callee on its value") {
+    ad<T> m1(T(2)), x(3);
+    bump(m1.v, x.v);
+    m1.a = 1.0;
+    aad::call_io(bump_adj<T>, aad::io(m1, T(2)), x);
+    CHECK(m1.a == 0.0);
+    CHECK(x.a == 54.0);                    // d post / d x at pre = 2, x = 3 (see the in-out contract test)
+}
 
 TEST_CASE("in-out contract: seed consumed, pre-state adjoint replaces it, pure input accumulates") {
     ad<T> s(2), x(3);

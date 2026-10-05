@@ -53,6 +53,7 @@ const spec<1> tan_spec   {"tan",   {{-1.0, 1.0}}};
 const spec<1> exp_spec   {"exp",   {{-2.0, 2.0}}};
 const spec<1> log_spec   {"log",   {{0.5, 3.0}}};
 const spec<1> log1p_spec {"log1p", {{-0.5, 3.0}}};
+const spec<1> log10_spec {"log10", {{0.5, 3.0}}};
 const spec<1> expm1_spec {"expm1", {{-2.0, 2.0}}};
 const spec<1> sqrt_spec  {"sqrt",  {{0.25, 4.0}}};
 const spec<1> cbrt_spec  {"cbrt",  {{0.5, 2.0}}};
@@ -82,6 +83,7 @@ AAD_MATH_UNARY(tan,   tan_spec,   aad::tan(x))
 AAD_MATH_UNARY(exp,   exp_spec,   aad::exp(x))
 AAD_MATH_UNARY(log,   log_spec,   aad::log(x))
 AAD_MATH_UNARY(log1p, log1p_spec, aad::log1p(x))
+AAD_MATH_UNARY(log10, log10_spec, aad::log10(x))
 AAD_MATH_UNARY(expm1, expm1_spec, aad::expm1(x))
 AAD_MATH_UNARY(sqrt,  sqrt_spec,  aad::sqrt(x))
 AAD_MATH_UNARY(cbrt,  cbrt_spec,  aad::cbrt(x))

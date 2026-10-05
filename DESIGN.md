@@ -315,7 +315,7 @@ which the `dual<T>` form reuses — documented in a comment there and, normative
 `.claude/skills/aad-semantics/references/partials.md`. `abs`, `min`, `max` are plain selects in
 every form (no `fabs`/`fmin`), so host and device agree bitwise and the conventions below are literal.
 
-v0.1 set: `sin cos tan exp log log1p expm1 sqrt cbrt pow(x,y) pow(x,c) abs min max tanh sinh cosh
+v0.1 set: `sin cos tan exp log log1p log10 expm1 sqrt cbrt pow(x,y) pow(x,c) abs min max tanh sinh cosh
 atan atan2 erf hypot`. `abs`, `min`, `max` are piecewise: the partial is that of
 the selected branch; at ties `min`/`max` choose the first argument, and `abs` takes
 `sign(0) = +1`. The select lives inside the node and is re-evaluated in the reverse sweep on leaf

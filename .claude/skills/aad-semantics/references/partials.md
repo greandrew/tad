@@ -24,6 +24,7 @@ scalar-left shapes (`pow(c, w)`, `min(c, w)`, …) whose only partial is the `�
 | `exp(u)` | exp u | | use cached value v |
 | `log(u)` | 1/u | | |
 | `log1p(u)` | 1/(1+u) | | |
+| `log10(u)` | 1/(u·ln 10) | | |
 | `expm1(u)` | exp u = v + 1 | | |
 | `sqrt(u)` | 1/(2·sqrt u) = 1/(2v) | | v == 0 → partial is inf; document, do not guard silently |
 | `cbrt(u)` | 1/(3·cbrt²u) = 1/(3v²) | | v == 0 → partial is inf; document, do not guard silently |

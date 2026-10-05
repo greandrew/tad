@@ -61,6 +61,7 @@ AAD_SCALAR_UNARY(tan,   tan,   tanf)
 AAD_SCALAR_UNARY(exp,   exp,   expf)
 AAD_SCALAR_UNARY(log,   log,   logf)
 AAD_SCALAR_UNARY(log1p, log1p, log1pf)
+AAD_SCALAR_UNARY(log10, log10, log10f)
 AAD_SCALAR_UNARY(expm1, expm1, expm1f)
 AAD_SCALAR_UNARY(sqrt,  sqrt,  sqrtf)
 AAD_SCALAR_UNARY(cbrt,  cbrt,  cbrtf)
@@ -85,6 +86,7 @@ template <detail::scalar_float T> AAD_HD constexpr T max(T a, T b) { return a >=
 namespace detail {
 
 template <class T> constexpr T two_over_sqrt_pi = T(1.1283791670955125739L);   // 2/√π
+template <class T> constexpr T ln_10 = T(2.3025850929940456840L);              // ln 10
 
 struct op_sin   { template <class T> static AAD_HD T value(T a) { return aad::sin(a); }
                   template <class T> static AAD_HD T d(T a, T)   { return aad::cos(a); } };          // cos u
@@ -98,6 +100,8 @@ struct op_log   { template <class T> static AAD_HD T value(T a) { return aad::lo
                   template <class T> static AAD_HD T d(T a, T)   { return T(1) / a; } };             // 1/u
 struct op_log1p { template <class T> static AAD_HD T value(T a) { return aad::log1p(a); }
                   template <class T> static AAD_HD T d(T a, T)   { return T(1) / (T(1) + a); } };    // 1/(1+u)
+struct op_log10 { template <class T> static AAD_HD T value(T a) { return aad::log10(a); }
+                  template <class T> static AAD_HD T d(T a, T)   { return T(1) / (a * ln_10<T>); } }; // 1/(u·ln 10)
 struct op_expm1 { template <class T> static AAD_HD T value(T a) { return aad::expm1(a); }
                   template <class T> static AAD_HD T d(T, T v)   { return v + T(1); } };             // exp u = v + 1
 struct op_sqrt  { template <class T> static AAD_HD T value(T a) { return aad::sqrt(a); }
@@ -178,6 +182,7 @@ AAD_DUAL_UNARY(tan,   detail::op_tan)
 AAD_DUAL_UNARY(exp,   detail::op_exp)
 AAD_DUAL_UNARY(log,   detail::op_log)
 AAD_DUAL_UNARY(log1p, detail::op_log1p)
+AAD_DUAL_UNARY(log10, detail::op_log10)
 AAD_DUAL_UNARY(expm1, detail::op_expm1)
 AAD_DUAL_UNARY(sqrt,  detail::op_sqrt)
 AAD_DUAL_UNARY(cbrt,  detail::op_cbrt)
@@ -209,6 +214,7 @@ AAD_UNARY_EXPR(tan,   detail::op_tan)
 AAD_UNARY_EXPR(exp,   detail::op_exp)
 AAD_UNARY_EXPR(log,   detail::op_log)
 AAD_UNARY_EXPR(log1p, detail::op_log1p)
+AAD_UNARY_EXPR(log10, detail::op_log10)
 AAD_UNARY_EXPR(expm1, detail::op_expm1)
 AAD_UNARY_EXPR(sqrt,  detail::op_sqrt)
 AAD_UNARY_EXPR(cbrt,  detail::op_cbrt)

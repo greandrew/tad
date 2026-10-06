@@ -3,13 +3,21 @@ add_library(doctest INTERFACE)
 target_include_directories(doctest INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
 
 # Core / math tests appear in Sessions 1–2; registered when the files exist.
-foreach(core_test test_core test_math)
+foreach(core_test test_core test_math test_verify)
   if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/${core_test}.cpp)
     add_executable(${core_test} ${core_test}.cpp)
     target_link_libraries(${core_test} PRIVATE aad::aad doctest)
     add_test(NAME ${core_test} COMMAND ${core_test})
   endif()
 endforeach()
+
+# The V1-free macros register exactly V2 and V3 (two cases per macro, no V1); listing runs nothing.
+if(TARGET test_verify)
+  add_test(NAME test_verify_cases COMMAND test_verify --list-test-cases)
+  set_tests_properties(test_verify_cases PROPERTIES
+    PASS_REGULAR_EXPRESSION "unskipped test cases passing the current filters: 4\n"
+    FAIL_REGULAR_EXPRESSION "V1 finite difference")
+endif()
 
 # One executable per adjoint: tests/adjoint/test_<name>.cpp -> ctest name adjoint_<name>.
 # Zero-touch registration (CONFIGURE_DEPENDS re-globs on every build); the writer never edits CMake.

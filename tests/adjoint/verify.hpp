@@ -470,3 +470,23 @@ void v3_io(const io_spec<N>& s, F f, A adj) {
     TEST_CASE("V3 contract: " #NAME) {                                                           \
         ::aad::verify::v3(SPEC, [](auto... x) { return NAME(x...); }, [](auto&... a) { NAME##_adj(a...); }); \
     }
+
+// The same tests without V1, for a project that does not run finite differences (L-Galaxies-AD bans them): two
+// TEST_CASEs, V2 and V3, with the drivers, tolerances and points of the forms above. They also avoid instantiating
+// NAME on `long double` (the V1 reference), which a kernel with a mixed-type literal such as `aad::pow(x, 2.0)`
+// cannot compile.
+#define AAD_VERIFY_ADJOINT_IO_NO_V1(NAME, SPEC)                                                   \
+    TEST_CASE("V2 dot-product: " #NAME) {                                                        \
+        ::aad::verify::v2_io(SPEC, [](auto&... x) { NAME(x...); }, [](auto&... a) { NAME##_adj(a...); }); \
+    }                                                                                            \
+    TEST_CASE("V3 contract: " #NAME) {                                                           \
+        ::aad::verify::v3_io(SPEC, [](auto&... x) { NAME(x...); }, [](auto&... a) { NAME##_adj(a...); }); \
+    }
+
+#define AAD_VERIFY_ADJOINT_NO_V1(NAME, SPEC)                                                      \
+    TEST_CASE("V2 dot-product: " #NAME) {                                                        \
+        ::aad::verify::v2(SPEC, [](auto... x) { return NAME(x...); }, [](auto&... a) { NAME##_adj(a...); }); \
+    }                                                                                            \
+    TEST_CASE("V3 contract: " #NAME) {                                                           \
+        ::aad::verify::v3(SPEC, [](auto... x) { return NAME(x...); }, [](auto&... a) { NAME##_adj(a...); }); \
+    }

@@ -489,7 +489,9 @@ a tolerance, not a bitwise check: the second call adds every leaf contribution o
 running sum left by the first, so a leaf receiving ≥ 2 contributions (e.g. `x*x`) rounds
 differently (observed at ≈ 5 % of random points); `y.a == 0` and input `.v` unchanged remain exact.
 The drivers and tolerances live once in
-`tests/adjoint/verify.hpp`; a test declares only function, arity, domain and hand-chosen points.
+`tests/adjoint/verify.hpp`; a test declares only function, arity, domain and hand-chosen points. A project that does not run
+finite differences uses `AAD_VERIFY_ADJOINT_NO_V1` / `AAD_VERIFY_ADJOINT_IO_NO_V1`: the same V2 and V3 cases with no
+V1 case (and no `long double` instantiation of the forward).
 State functions (§4 in-out) use the `_io` drivers with an in-out mask: outputs are the post-states
 of the in-out slots (M of them), inputs are all N pre-states. V1 compares each `∂post_m/∂pre_i`
 with a central difference; V2 seeds all M slots with random `ȳ`; V3 checks post-state values,

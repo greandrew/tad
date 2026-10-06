@@ -89,6 +89,9 @@ points) and `AAD_VERIFY_ADJOINT_IO(NAME, SPEC)`; choose the domain so that at th
 predicate stays ≥ 10h from its threshold (branches may differ between iterations — that is not a
 kink); hand-chosen points that exercise the other arm of each branch go in the V1 list too, as
 long as their predicates are ≥ 10h from flipping, and points exactly on a flip go in V2/V3 only.
+In a project that does not run finite differences, use `AAD_VERIFY_ADJOINT_NO_V1` /
+`AAD_VERIFY_ADJOINT_IO_NO_V1` (V2 and V3 only, no `long double` instantiation) — never a local copy of the
+macro; the V1 point list is then unused.
 The build globs `tests/adjoint/test_*.cpp`; the ctest name is `adjoint_<name>` automatically.
 
 ## 6. Build and verify

@@ -30,6 +30,14 @@ canonical forms:
   under the forward's cap `NMAX`, storage `s[NMAX+1]`, executed count recorded once in `int n`
   from `.v`); host-only (forward marked `AAD_HOST`: no cap, `std::deque<ad<T>>` storage, `n`
   recorded). The reverse loop runs `n-1 … 0` with no exit test;
+- passive computation (R7): a loop or library search with no `ad<T>` state (reads `.v` and R7 values
+  only, assigns no `ad<T>`, calls no registered function — plain-value `aad::` math is fine) is copied into the forward sweep in the
+  forward's own form — no storage, no mirror, no cap needed; its own `if`s and exits are part of it
+  (an exit into differentiated code sets a plain `bool`, followed by an R4 branch on it); its results
+  are recorded values. A passive real-valued result that varies continuously with a differentiated
+  value carries the term the forward injects (a root: the implicit-function rule,
+  `x0 + (a - a.v) * dxda` under the forward's gate), mirrored as a branch; if the forward injects
+  nothing, mirror the forward and escalate it — never add a term;
 - in-place external updates: snapshot statement `ad<T> g0 = +grid[j];` before the write (R6);
 - any value copy is `+x`, never a bare `ad<T>` RHS (R8); literals are `T(2)` (R7);
 - differentiated locals are `ad<T>`; non-differentiated locals keep their plain type (R7); a

@@ -34,7 +34,15 @@ writer's report. Follow this order and do not skip the first step:
      R4 predicates are recorded bools computed from `.v`, never re-evaluated; R5 the loop's form
      (fixed, bounded under the forward's `NMAX` with `n` recorded once from `.v`, or host-only with
      `std::deque` storage only when the forward is `AAD_HOST`), per-iteration storage where state is
-     loop-carried, reverse loop `n-1 … 0` with no exit test; R6 every external element
+     loop-carried, reverse loop `n-1 … 0` with no exit test; a loop with no `ad<T>` state is passive
+     computation (R7): in the forward sweep only, in the forward's form, no storage or mirror, results
+     final before the first differentiated statement reads them, no registered function called inside;
+     its own `if`s, `?:`, loop conditions and `break`s are part of it, not R4/R5; an exit into
+     differentiated code is a plain `bool` set where the forward exits, followed by an R4 branch;
+     a passive real-valued result that varies continuously with a differentiated value carries the
+     forward's injected term, mirrored as a branch — if the forward has none, escalate the forward,
+     do not add one;
+     R6 every external element
      written in the sweep appears on a RHS only inside its `+grid[j]` snapshot; R7 constants are
      plain `T`/`int`/`bool`, literals `T(2)`; R8 no bare `ad<T>` on any RHS (grep `= [a-z_]*;`
      and `= [a-z_]*\[`); R9 no `atomic`, `__shfl`, `__sync`, `#if` tokens; every argument in the

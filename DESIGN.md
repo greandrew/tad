@@ -284,7 +284,8 @@ Verification flattens an instance at chosen lengths (1, an interior length, the 
   local. An in-out call group (§4: `post = +pre;` then the forward call on `post.v`) is one
   definition of `post`; an `aad::call_io_fwd` statement is one definition of each of its post-states and
   plain output arrays (§4). Input arguments are never assigned; each output argument is assigned
-  exactly once; in-out external state (arrays updated in place) is assigned only under R6.
+  exactly once; in-out external state (arrays updated in place) is assigned only under R6. The plain
+  locals of a passive computation (R7) are outside R1 and R2.
 - **R2 No aliasing.** The LHS variable never appears on the RHS of the same statement.
 - **R3 Mirror.** The reverse sweep is exactly the forward sweep's statements in reverse order with
   `adj()` on the LHS, with control flow mirrored per the canonical forms in
@@ -314,12 +315,52 @@ Verification flattens an instance at chosen lengths (1, an interior length, the 
     form. It never runs on device.
   Loop indices and the recorded count are control integers, outside R1. Where the recorded count
   changes with the inputs, the derivative is that of the iterations executed, as at a branch (R4).
+  R5 governs loops that carry `ad<T>` state. A loop that carries none is a passive computation (R7): it has no
+  storage, no recorded count and no reverse loop.
 - **R6 Snapshots.** If R1/R2 cannot be satisfied for external state (in-place array updates), the
   forward sweep copies the pre-update values into locals before the update, and the reverse sweep
-  reads the copies (on a RHS or as a call argument). This is the only form of "recording" allowed.
+  reads the copies (on a RHS or as a call argument). This is the only form of recording differentiated
+  (`ad<T>`) values allowed; R4's `bool`s, R5's `n` and R7's passive results are plain values.
 - **R7 Constants.** Anything not differentiated is a plain `T`, never an `ad<T>` with a dead adjoint;
   that includes non-differentiated outputs (§4: `scalar_t<S>&` in the forward, `T&` in the adjoint).
   Literals are written `T(2)`, never bare `2`; predicates and other non-differentiated reads use `.v`.
+  - *Passive computation.* A loop or library algorithm — a search, a scan, a bisection, a fixed-point solve,
+    `std::upper_bound` over a passive table — that reads only `.v` values of inputs and SSA locals, R7 parameters and
+    R7 constants, assigns no `ad<T>` and calls no registered function (one with a registry entry and a `g_adj`;
+    `aad::` math and standard-library functions on plain values are allowed) is R7 computation, not an R5 loop. Reads
+    of external state that the sweep writes go through its R6 snapshot (`g0.v`); it writes no `.v` or `.a` member.
+    The forward sweep copies it in the forward's own form (`while`, `for … break`, the same library call), so it runs
+    once; it has no storage, no mirror and no reverse loop, and the reverse sweep reads its results and never re-runs
+    it. Its own control flow — plain `if`s, `?:`, loop conditions, `break` — is part of it, not an R4 branch or an R5
+    loop. An exit from inside it into differentiated code (a `return e;` of a differentiated expression, as in a
+    solver that gives up) sets a plain `bool` where the forward exits and stops the computation as the forward does;
+    the differentiated statement follows the computation as an R4 branch on that `bool`, mirrored as a branch. Its
+    plain locals may be reassigned (outside R1/R2), and it may use plain helper lambdas that capture only plain values,
+    by value, or nothing; every result that a differentiated statement reads is final before the first such statement
+    and is not modified afterwards. Inside an R5 loop body its results are per-iteration plain values, stored per
+    iteration as plain arrays (`int idx[NMAX]`) and read by the reverse loop. It needs no cap, because the adjoint
+    loops exactly as often as the forward, so by itself it does not make a function host-only (a library call with no
+    device form does); a passive loop the forward writes under a cap `NMAX` is the same construct. The TBR item lists
+    only its results (values read after it), not its internal locals:
+    `<result>[, <result>…] (stmt k[-m]) passive R7 <search|scan|solve> on .v, no mirror`, e.g.
+    `x0, dxda (stmts 1-5) passive R7 solve on .v, no mirror; b1 (stmt 6) recorded once from .v (R4)`.
+  - *Its derivative.* This covers results that are discrete or piecewise constant in the differentiated values (an
+    index, a count, a `bool`, a table entry `grid[idx]`), and only computations the forward itself performs on values
+    (`aad::value(...)`, plain `double`/`scalar_t<S>` locals, comparisons). Such a result contributes nothing where it is
+    constant; where it changes with the inputs, the derivative is that of the result taken, as at a branch (R4), and V1
+    treats the change as a kink. A passive **real-valued** result that varies continuously with a differentiated value
+    (an input or SSA local) and feeds a differentiated statement would silently drop its derivative if used as is. It
+    carries the derivative the forward injects: for a root, the *implicit-function rule* below; otherwise the forward's
+    closed form (`x0 + (a − a.v)·d`, a passive closed-form value with its derivative injected). If the forward injects
+    nothing there, the adjoint mirrors the forward and the writer escalates the forward; it never adds a term.
+  - *The implicit-function rule.* For a root `x0` of `G(x, a) = 0` solved passively on `a.v`, the forward writes
+    `S y{x0}; if (gate) { y = y + (a - S{aad::value(a)}) * S{dxda}; }`, with `dxda = −G_a/G_x` at `x0` a plain value,
+    one such term per differentiated argument of `G`, and `gate` a recorded `bool` (R4), the forward's own condition,
+    that holds only where the root is accepted (converged, an admissible `G_x`) and every injected multiplier is
+    finite. Then `(a − a.v)·dxda` is exactly ±0, the primal is exactly `x0` on both arms, and the gate changes only the
+    derivative: that of the root, not of the iterations executed. The adjoint mirrors it as a branch
+    (`y = x0 + (a - a.v) * dxda;` ↔ `adj(y) = x0 + (a - a.v) * dxda;`, else `y = x0;` ↔ `adj(y) = x0;`, which consumes
+    the seed and pushes nothing).
 - **R8 No object copies.** An `ad<T>` is never copied from or assigned another `ad<T>` in an
   adjoint body (§3: a struct copy carries `.a`). Value copies — snapshots (R6), loop-state
   initialisation (R5) — are written `+x`.
@@ -440,7 +481,9 @@ valid inputs), plus hand-chosen points near branches/kinks. V1 kink points sit a
 from the kink on each side (a central difference straddling a kink fails by construction); V2/V3
 may sit exactly on it. A change of a loop's recorded count (R5) is treated as a kink: V1 points
 keep the count the same at `x ± h`, unless the change moves the value by less than V1 resolves
-(an iteration converged to a tolerance far below it). Error definitions: V1 `|fd − ad| ≤ max(1e-6·max(1, |fd|, |f(x)|/D_i), 10·r_i)`, fd on `f<long double>`; V2
+(an iteration converged to a tolerance far below it). A passive solve's result under the implicit-function rule (R7) is checked by V1 only where the
+solve's tolerance moves the root by far less than V1 resolves; otherwise V1 omits those components and V2 (against the
+forward's injected tangent) carries them. A flip of its gate is a kink. Error definitions: V1 `|fd − ad| ≤ max(1e-6·max(1, |fd|, |f(x)|/D_i), 10·r_i)`, fd on `f<long double>`; V2
 `scale = max(1, |⟨ȳ,ẏ⟩|, |⟨x̄,ẋ⟩|)`, bound `max(1e-12, 10·d)·scale`; V3 doubling `|x̄₂ − 2x̄₁| ≤ 1e-14·max(1,|x̄₁|)`. The doubling is
 a tolerance, not a bitwise check: the second call adds every leaf contribution onto the nonzero
 running sum left by the first, so a leaf receiving ≥ 2 contributions (e.g. `x*x`) rounds

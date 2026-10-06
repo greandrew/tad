@@ -59,10 +59,13 @@ forward branches compile for V2; `ad<T>` does not — adjoint bodies compare `.v
 ## Rules R1–R9 (short form; full text in DESIGN.md §5)
 R1 single assignment per control path (inputs never assigned, outputs once, in-out only via R6) ·
 R2 LHS never on RHS · R3 reverse sweep is the exact mirror incl. control flow (canonical forms) ·
-R4 branches recorded in a bool · R5 loops fixed, bounded (run-time count under a cap `NMAX`,
-recorded in an `int n`) or host-only (uncapped, `std::deque` storage); reverse loop `n-1 … 0` ·
-R6 in-place external state snapshotted into locals · R7 non-differentiated quantities are plain
-`T`/`int`/`bool`, literals `T(2)` · R8 no `ad<T>` object copies, value copies are `+x` ·
+R4 branches recorded in a bool · R5 loops carrying `ad<T>` state: fixed, bounded (run-time count
+under a cap `NMAX`, recorded in an `int n`) or host-only (uncapped, `std::deque` storage); reverse
+loop `n-1 … 0` · R6 in-place external state snapshotted into locals · R7 non-differentiated
+quantities are plain `T`/`int`/`bool`, literals `T(2)`; a loop with no `ad<T>` state is passive
+computation (forward sweep only, no mirror); a passive real-valued result that varies
+continuously with a differentiated value carries the term the forward injects (a root: the
+implicit-function rule) · R8 no `ad<T>` object copies, value copies are `+x` ·
 R9 no atomics/warp intrinsics/`#ifdef` in bodies; shared leaves only via `aad::shared(...)`.
 
 ## Canonical forms (normative — the reviewer checks R3–R9 against these textually)
@@ -138,6 +141,51 @@ y = +s[n];
 ...  // reverse sweep exactly as in the bounded form
 ```
 `emplace_back()` is storage management, not a statement: it has no mirror.
+
+**Passive computation (R7).** A loop or library algorithm (a search, a scan, a bisection, a
+fixed point, `std::upper_bound` over a passive table) that reads only `.v` values, R7 parameters
+and R7 constants, assigns no `ad<T>` and calls no registered function (plain-value `aad::` math
+and standard-library calls are fine) is not an R5 loop. External state the sweep writes is read
+through its R6 snapshot. The forward sweep copies it in the forward's own form; it runs once and
+has no storage, no mirror and no reverse loop. Its own `if`s, `?:`, loop conditions and `break`s
+are part of it (not R4/R5); an exit from inside it into differentiated code (a solver's
+`return e;`) sets a plain `bool` and stops as the forward does, and the differentiated statement
+follows as an R4 branch on that `bool`. Its plain locals may be reassigned (outside R1/R2); plain
+helper lambdas capture only plain values, by value, or nothing; its results are final before the
+first differentiated statement reads them. Inside an R5 loop body its results are stored per
+iteration as plain arrays (`int idx[NMAX]`). No cap is needed (the adjoint loops exactly as often
+as the forward), so it does not by itself make a function host-only; a passive loop written under
+the forward's `NMAX` is the same construct.
+```cpp
+int idx = 0;                                                   // passive scan: .v and R7 tables only
+while (idx + 1 < NMAX && x.v > T(grid[idx + 1])) { ++idx; }
+y = T(c[idx]) + (x - T(grid[idx])) * T(slope[idx]);            // reads the recorded idx
+...
+adj(y) = T(c[idx]) + (x - T(grid[idx])) * T(slope[idx]);       // reverse: reads idx, never re-scans
+```
+TBR item, results only (values read after it), never its internal locals:
+`<result>[, <result>…] (stmt k[-m]) passive R7 <search|scan|solve> on .v, no mirror` — here
+`idx (stmt 1) passive R7 scan on .v, no mirror`. A discrete or piecewise-constant result changes
+the derivative only as a branch does (R4; V1 treats the change as a kink). A passive real-valued
+result that varies continuously with a differentiated value and feeds a differentiated statement
+carries the derivative the forward injects (a root: the rule below; otherwise the forward's closed
+form `x0 + (a - a.v) * d`); if the forward injects nothing, mirror the forward and escalate it —
+never add a term.
+
+**Implicit-function rule (R7 + R4).** A passive root `x0` of `G(x, a) = 0` solved on `a.v`
+would drop its derivative if used as is. The forward injects it:
+`S y{x0}; if (gate) { y = y + (a - S{aad::value(a)}) * S{dxda}; }`, `dxda = −G_a/G_x` at `x0` (a
+plain value; one term per differentiated argument of `G`), `gate` the forward's own condition,
+true only where the root is accepted and every injected multiplier is finite — so `(a − a.v)·dxda`
+is exactly ±0 and the primal is exactly `x0` on both arms; the derivative is that of the root, not
+of the iterations. The adjoint is a branch:
+```cpp
+const bool b1 = (converged && std::isfinite(dxda));  // the forward's gate, verbatim; at least: every multiplier finite
+if (b1) { y = x0 + (a - a.v) * dxda; } else { y = x0; }
+...
+if (b1) { adj(y) = x0 + (a - a.v) * dxda; } else { adj(y) = x0; }   // else: consumes the seed, pushes nothing
+```
+TBR item: `x0, dxda (stmts 1-5) passive R7 solve on .v, no mirror; b1 (stmt 6) recorded once from .v (R4)`.
 
 **In-out slot (R6 + R5).** An in-out parameter is external state: snapshot it first, compute on
 locals, write it once at the end; the mirror of the snapshot is what delivers the pre-state adjoint.

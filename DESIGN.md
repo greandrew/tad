@@ -414,7 +414,11 @@ reference type of V1, §9), `dual<T>`, and the expression
 form (overloads on an `ad<T>&` leaf and on any node, returning `unary`/`binary` nodes; rvalue
 `ad<T>` deleted). The partial lives in exactly one place — the function's op table in `math.hpp`,
 which the `dual<T>` form reuses — documented in a comment there and, normatively, in
-`.claude/skills/aad-semantics/references/partials.md`. `abs`, `min`, `max` are plain selects in
+`.claude/skills/aad-semantics/references/partials.md`. `tests/test_partials.cpp` checks every partial against an
+independent `long double` closed form of the exact derivative over the representable range, tails included (it
+states each tolerance and each excluded domain); a partial is formed from the node's cached value only where that
+does not cancel.
+`abs`, `min`, `max` are plain selects in
 every form (no `fabs`/`fmin`), so host and device agree bitwise and the conventions below are literal.
 
 v0.1 set: `sin cos tan exp log log1p log10 expm1 sqrt cbrt pow(x,y) pow(x,c) abs min max tanh sinh cosh
@@ -507,7 +511,7 @@ accumulated).
 include/aad/        ad.hpp expr.hpp ops.hpp math.hpp dual.hpp cuda.hpp aad.hpp
 src/forward/        one header per forward function, with AAD-FORWARD markers
 src/adjoint/        <name>_adj.hpp
-tests/              test_core.cpp test_math.cpp adjoint/verify.hpp adjoint/test_<name>.cpp cuda/test_device.cu
+tests/              test_core.cpp test_math.cpp test_partials.cpp adjoint/verify.hpp adjoint/test_<name>.cpp cuda/test_device.cu
 bench/              forward_bench.cpp (ctest bench_forward; forward overhead ratio, Gate 2)
                     adjoint_bench.cpp (ctest bench_adjoint; plain / dual / f_adj / CoDiPack cost per point)
 tools/              check_stale.py, gen_test.py (later)
@@ -539,3 +543,4 @@ DESIGN.md           this file (the spec); docs/decisions.md is the log
 - 2026-09-27 Non-differentiated outputs (layer 3, §4, R7): `scalar_t<S>&` in the forward, assigned from `aad::value(...)`, plain `T&` in the adjoint, no reverse statement, not checked by V1–V3. Reason: at tight tolerances an adaptive integrator's error estimate is rounding and its suggested next step inherits that noise, so their derivatives are meaningless and fail V1/V2 even for a correct adjoint (Tier C `rkf45_step`, `evolve_step`, `integrate_layer`).
 - 2026-09-29 V4 for functions calling §7 math is condition-aware without contraction too: bound max(1e-14, 10·d_s)(·c), d_s the largest host V2 split defect over the test points. Reason: with `--fmad=false`, MAGRATHEA's EOS adjoints (Tier C: `eos_press`, `eos_dP`) deviate from host by up to 3e-12 because device math differs from glibc in the last bit and their partials cancel; their own tangent rounding (V2 split defect up to 6e-12) shows the same conditioning, and the fixed 1e-14 separates nothing. Arithmetic-only functions stay bitwise; every earlier device test passes under the fixed bound, which implies the new one (§9; study PROTOCOL amendment of 2026-09-29).
 - 2026-09-28 Zero seeds push nothing (layer 4, §3): `adj(y) = e` skips `e.propagate` when the consumed seed is exactly 0. Reason: Tier C's adaptive integrator discards non-finite attempts (P < 0 gives ρ = NaN) and retries; the mirrored discarded work carried zero seeds through NaN partials and poisoned the input adjoints (5 of 7 failed Tier C runs). No finite result changes.
+- 2026-10-08 `expm1` and `tanh` partials are exp u and sech²u = (1/cosh u)², not v + 1 and 1 − v²: rebuilding them from the cached value cancels (expm1: relative error 1e−13 at u = −10, 30 % at u = −37, 0 for u ≤ −38; tanh: 3e−13 at |u| = 5, 0 for |u| ≳ 19.1, where the exact value is ~4e^(−2|u|)), found by L-Galaxies-AD against exact exp and CoDiPack. Exactness over the representable range comes before reusing v; `tests/test_partials.cpp` checks every partial against its exact derivative on the dual and the reverse paths (§7).

@@ -102,16 +102,22 @@ struct op_log1p { template <class T> static AAD_HD T value(T a) { return aad::lo
                   template <class T> static AAD_HD T d(T a, T)   { return T(1) / (T(1) + a); } };    // 1/(1+u)
 struct op_log10 { template <class T> static AAD_HD T value(T a) { return aad::log10(a); }
                   template <class T> static AAD_HD T d(T a, T)   { return T(1) / (a * ln_10<T>); } }; // 1/(u·ln 10)
+// expm1: exp u, not v + 1 — that rebuilds exp u by cancellation as v → −1, so its result is a multiple of 2^−53:
+// relative error 1e−13 at u = −10, 2e−8 at u = −20, 30 % at u = −37, and 0 for u ≤ −38.
 struct op_expm1 { template <class T> static AAD_HD T value(T a) { return aad::expm1(a); }
-                  template <class T> static AAD_HD T d(T, T v)   { return v + T(1); } };             // exp u = v + 1
+                  template <class T> static AAD_HD T d(T a, T)   { return aad::exp(a); } };          // exp u
 struct op_sqrt  { template <class T> static AAD_HD T value(T a) { return aad::sqrt(a); }
                   template <class T> static AAD_HD T d(T, T v)   { return T(1) / (T(2) * v); } };    // 1/(2·sqrt u) = 1/(2v); v == 0 → inf
 struct op_cbrt  { template <class T> static AAD_HD T value(T a) { return aad::cbrt(a); }
                   template <class T> static AAD_HD T d(T, T v)   { return T(1) / (T(3) * v * v); } }; // 1/(3·cbrt²u) = 1/(3v²)
 struct op_abs   { template <class T> static AAD_HD constexpr T value(T a) { return aad::abs(a); }
                   template <class T> static AAD_HD constexpr T d(T a, T) { return a >= T(0) ? T(1) : T(-1); } }; // sign(u), sign(0) = +1
+// tanh: sech²u, not 1 − v² — that cancels as v → ±1 (relative error 3e−13 at |u| = 5, 2e−4 at |u| = 15, 0 for |u| ≳ 19.1).
+// sech u = 1/cosh u is formed first and squared, so no intermediate overflows: the partial is 0 only for |u| ≳ 373.5,
+// where the true 4·e^(−2|u|) is below half the smallest subnormal. 1/(cosh u · cosh u) would be 0 from |u| ≈ 355.3
+// (cosh² overflows) although the true value there is a non-zero subnormal.
 struct op_tanh  { template <class T> static AAD_HD T value(T a) { return aad::tanh(a); }
-                  template <class T> static AAD_HD T d(T, T v)   { return T(1) - v * v; } };         // 1 − tanh²u = 1 − v²
+                  template <class T> static AAD_HD T d(T a, T)   { const T s = T(1) / aad::cosh(a); return s * s; } }; // sech²u
 struct op_sinh  { template <class T> static AAD_HD T value(T a) { return aad::sinh(a); }
                   template <class T> static AAD_HD T d(T a, T)   { return aad::cosh(a); } };         // cosh u
 struct op_cosh  { template <class T> static AAD_HD T value(T a) { return aad::cosh(a); }

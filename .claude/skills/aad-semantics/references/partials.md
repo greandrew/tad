@@ -25,7 +25,7 @@ scalar-left shapes (`pow(c, w)`, `min(c, w)`, …) whose only partial is the `�
 | `log(u)` | 1/u | | |
 | `log1p(u)` | 1/(1+u) | | |
 | `log10(u)` | 1/(u·ln 10) | | |
-| `expm1(u)` | exp u = v + 1 | | |
+| `expm1(u)` | exp u | | not v + 1: rebuilding exp u from the cached value cancels as v → −1 (relative error 1e−13 at u = −10, 2e−8 at u = −20, 30 % at u = −37, 0 for u ≤ −38) |
 | `sqrt(u)` | 1/(2·sqrt u) = 1/(2v) | | v == 0 → partial is inf; document, do not guard silently |
 | `cbrt(u)` | 1/(3·cbrt²u) = 1/(3v²) | | v == 0 → partial is inf; document, do not guard silently |
 | `pow(u, c)` | c·u^(c−1) | | c constant |
@@ -33,7 +33,7 @@ scalar-left shapes (`pow(c, w)`, `min(c, w)`, …) whose only partial is the `�
 | `abs(u)` | sign(u) | | sign(0) = +1 (branch convention); value is the select `u ≥ 0 ? u : −u`, so abs(−0) = −0 |
 | `min(u, w)` | u ≤ w ? 1 : 0 | u ≤ w ? 0 : 1 | tie → first argument |
 | `max(u, w)` | u ≥ w ? 1 : 0 | u ≥ w ? 0 : 1 | tie → first argument |
-| `tanh(u)` | 1 − tanh²u = 1 − v² | | |
+| `tanh(u)` | sech²u = (1/cosh u)² | | not 1 − v², which cancels as v → ±1 (relative error 3e−13 at \|u\| = 5, 2e−4 at \|u\| = 15, 0 for \|u\| ≳ 19.1); sech u is formed first and squared, so no intermediate overflows and the partial is 0 only where the exact 4e^(−2\|u\|) rounds to 0 (\|u\| ≳ 373.5); 1/(cosh u·cosh u) would be 0 from \|u\| ≈ 355.3, where the exact value is a non-zero subnormal |
 | `sinh(u)` | cosh u | | |
 | `cosh(u)` | sinh u | | |
 | `atan(u)` | 1/(1+u²) | | |
@@ -45,7 +45,11 @@ Conventions
 - Piecewise functions (`abs`, `min`, `max`): the select is inside the node and is re-evaluated in the
   reverse sweep on leaf values R1 keeps unchanged, so the reverse sweep takes the forward arm by
   construction. No recorded `bool` (R4) is needed for a library call; R4 applies to source-level `if`.
-- Where the partial can be expressed with the node's cached value `v`, do so (saves a transcendental on device).
+- `tests/test_partials.cpp` checks every partial against an independent `long double` closed form of the
+  exact derivative over the representable range, tails included; it states each tolerance and each excluded
+  domain. Where the partial can be expressed with the node's cached value `v` without cancellation, do so
+  (saves a transcendental on device); where rebuilding it from `v` cancels (`expm1`, `tanh`), compute it from `u`.
 - A new function is added in one commit that touches: `math.hpp` (scalar overload, op table,
   `dual<T>` form, expression form — one macro line each), this table, `tests/test_math.cpp`
-  (V1 + V2 on the function alone).
+  (V1 + V2 on the function alone) and `tests/test_partials.cpp` (the partial against its exact
+  derivative, evaluated independently in `long double`, over the representable range).

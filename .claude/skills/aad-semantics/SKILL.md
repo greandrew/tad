@@ -320,4 +320,6 @@ tests `tests/adjoint/test_<name>.cpp` + harness `tests/adjoint/verify.hpp` · re
 
 ## Partials
 See `references/partials.md` for every math function's derivative and its branch/tie convention.
+`tests/test_partials.cpp` checks every partial against the exact derivative over the representable range; a
+partial is built from the cached `v` only where that does not cancel (`expm1` and `tanh` use `u`).
 Read it before writing the reverse sweep of any function that uses `pow`, `abs`, `min`, `max`, `atan2`, `hypot`.

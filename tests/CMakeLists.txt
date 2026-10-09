@@ -3,7 +3,7 @@ add_library(doctest INTERFACE)
 target_include_directories(doctest INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
 
 # Core / math tests appear in Sessions 1–2; registered when the files exist.
-foreach(core_test test_core test_math test_verify)
+foreach(core_test test_core test_math test_partials test_verify)
   if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/${core_test}.cpp)
     add_executable(${core_test} ${core_test}.cpp)
     target_link_libraries(${core_test} PRIVATE aad::aad doctest)

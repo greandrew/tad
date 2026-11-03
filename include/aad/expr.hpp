@@ -79,6 +79,10 @@ struct op_div {   // ∂/∂u = 1/w, ∂/∂w = −u/w² = −v/w
     template <class T> static AAD_HD constexpr T value(T a, T b) { return a / b; }
     template <class T> static AAD_HD constexpr T dl(T, T b, T) { return T(1) / b; }
     template <class T> static AAD_HD constexpr T dr(T, T b, T v) { return -v / b; }
+    // The adjoints as quotients, ū = ȳ/w and w̄ = −v·(ȳ/w): 1/w is never formed on its own, so they are
+    // representable wherever the products are (a subnormal w makes 1/w overflow while ȳ/w is finite).
+    template <class T> static AAD_HD constexpr T bar_l(T, T b, T, T bar) { return bar / b; }
+    template <class T> static AAD_HD constexpr T bar_r(T, T b, T v, T bar) { return -v * (bar / b); }
 };
 struct op_neg {   // ∂/∂u = −1
     template <class T> static AAD_HD constexpr T value(T a) { return -a; }
@@ -107,8 +111,15 @@ struct binary : Expr<binary<L, R, Op>> {
     AAD_HD constexpr void propagate(T bar) const {
         const T lv = detail::val(l);
         const T rv = detail::val(r);
-        if constexpr (!detail::scalar_val<L>) detail::push(l, Op::dl(lv, rv, v) * bar);
-        if constexpr (!detail::scalar_val<R>) detail::push(r, Op::dr(lv, rv, v) * bar);
+        // An op with bar_l/bar_r forms each child's adjoint from ȳ directly instead of partial × ȳ.
+        if constexpr (!detail::scalar_val<L>) {
+            if constexpr (requires { Op::bar_l(lv, rv, v, bar); }) detail::push(l, Op::bar_l(lv, rv, v, bar));
+            else detail::push(l, Op::dl(lv, rv, v) * bar);
+        }
+        if constexpr (!detail::scalar_val<R>) {
+            if constexpr (requires { Op::bar_r(lv, rv, v, bar); }) detail::push(r, Op::bar_r(lv, rv, v, bar));
+            else detail::push(r, Op::dr(lv, rv, v) * bar);
+        }
     }
 };
 
